@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La diffusion du clavier en simulation · Klavyé Kréyòl Karukera</title>
+<meta name="description" content="Simulation agent-based de la diffusion de Klavyé Kréyòl Karukera en Guadeloupe : bouche-à-oreille, choc médiatique et comparaison aux téléchargements réels, dans votre navigateur.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="assets/theme.css">
+<script>(function(){var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);})();</script>
+<script defer src="assets/theme.js"></script>
+<script>(function(){if(new URLSearchParams(location.search).get('embed')==='1')document.documentElement.classList.add('embed-mode');})();</script>
+<style>
+*{box-sizing:border-box;}
+main{max-width:980px;margin:0 auto;padding:0 18px 60px;}
+
+/* ---- mode embed (?embed=1) : la page se glisse dans une <iframe> hôte ---- */
+html.embed-mode nav.site,
+html.embed-mode footer.site,
+html.embed-mode header.hero,
+html.embed-mode .lecture,
+html.embed-mode .pourquoi,
+html.embed-mode .bas-de-page { display:none !important; }
+html.embed-mode main{max-width:none;padding:8px;}
+
+header.hero{text-align:center;padding:34px 0 6px;}
+.eyebrow{color:var(--sea);font-weight:700;font-size:13px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px;}
+h1{font-size:27px;margin:0 0 12px;color:var(--ink);}
+.lede{color:var(--ink-soft);font-size:15.5px;line-height:1.6;margin:0 auto;max-width:640px;}
+
+/* ---- cadre de la simulation ---- */
+.sim-cadre{
+  margin:26px auto 8px;background:var(--card);border:1px solid var(--line);
+  border-radius:18px;padding:14px;box-shadow:0 18px 44px rgba(0,0,0,.16);
+}
+.sim-facade{position:relative;width:100%;height:760px;border-radius:12px;overflow:hidden;
+  background:var(--paper);border:1px solid var(--line);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;padding:24px;}
+.sim-facade img{width:min(340px,70vw);height:auto;opacity:.85;}
+.sim-facade p{margin:0;color:var(--ink-soft);font-size:14.5px;max-width:440px;line-height:1.55;}
+.sim-facade .btn{margin-top:4px;}
+.sim-ifframe{display:block;width:100%;height:900px;border:1px solid var(--line);border-radius:12px;background:var(--paper);}
+.sim-barre{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:12px;}
+.sim-barre .aide{color:var(--ink-soft);font-size:13.5px;margin:0;}
+.sim-barre a{color:var(--sea);font-weight:600;font-size:13.5px;}
+
+/* ---- lire la courbe ---- */
+section h2{font-size:21px;color:var(--ink);margin:38px 0 10px;}
+section p{color:var(--ink-soft);font-size:15.5px;line-height:1.65;margin:0 0 12px;}
+.regimes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:16px 0 6px;}
+.regime{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;}
+.regime b{display:block;color:var(--ink);margin-bottom:6px;}
+.regime span{color:var(--ink-soft);font-size:14px;line-height:1.55;}
+.note{font-size:13.5px;color:var(--ink-soft);border-left:3px solid var(--sea);padding:2px 0 2px 12px;margin:18px 0;}
+.bas-de-page{margin-top:34px;}
+@media (max-width:640px){.sim-facade{height:620px;}.sim-ifframe{height:780px;}}
+</style>
+</head>
+<body>
+
+<!-- nav:start -->
+<nav class="site">
+  <a class="nav-brand" href="./">⌨️ Klavyé Kréyòl</a>
+  <a href="simulateur.html">🧪 Essayer</a>
+  <a href="nouveautes.html">🎁 Nouveautés</a>
+  <details class="menu" name="navmenu">
+    <summary>ℹ️ Le projet</summary>
+    <div class="menu-panel">
+      <a href="corpus.html">Le corpus en chiffres</a>
+      <a href="presskit.html">Dossier de presse</a>
+      <a href="partenaires.html">Partenariats institutionnels</a>
+      <a href="notes_techniques.html">Notes techniques</a>
+      <a href="https://github.com/famibelle/KreyolKeyb">Code source</a>
+      <a href="privacy/privacy-policy.html">Confidentialité</a>
+    </div>
+  </details>
+  <a href="faq.html">❓ FAQ</a>
+  <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.potomitan.kreyolkeyboard&amp;referrer=utm_source%3Dlanding%26utm_campaign%3Dlaunch10k%26utm_content%3Dnav">📲 Installer, c'est gratuit</a>
+  <details class="menu nav-after" name="navmenu">
+    <summary>Déjà installé ?</summary>
+    <div class="menu-panel">
+      <a href="guide.html">Guide d'installation</a>
+      <a href="feedbacks_form.html">Donner son avis</a>
+      <a href="beta_onboarding.html">Devenir bêta-testeur</a>
+    </div>
+  </details>
+  <details class="menu nav-after" name="navmenu">
+    <summary>📣 Ambassadeurs</summary>
+    <div class="menu-panel">
+      <a href="ambassadeurs.html">Espace ambassadeurs</a>
+      <a href="ambassade.html">Vin Anbasadè</a>
+      <a href="charte-ambassadeur.html">Charte de l'ambassadeur</a>
+      <a href="tract.html">Tract à imprimer</a>
+      <a href="affiche.html">Affiche à imprimer</a>
+      <a href="triptyque.html">Triptyque à imprimer</a>
+      <a href="publicites.html">Visuels publicitaires</a>
+      <a href="charte-graphique.html">Charte graphique</a>
+    </div>
+  </details>
+  <button type="button" class="theme-toggle" aria-label="Changer de thème">🌙</button>
+</nav>
+<!-- Sur mobile, le bouton de la barre est masqué et remplacé par celle-ci,
+     fixée en bas dans la zone du pouce, donc atteignable à toute profondeur
+     de défilement. -->
+<div class="install-bar">
+  <a class="install-bar-cta" href="https://play.google.com/store/apps/details?id=com.potomitan.kreyolkeyboard&amp;referrer=utm_source%3Dlanding%26utm_campaign%3Dlaunch10k%26utm_content%3Dbarre-mobile">📲 Installer, c'est gratuit</a>
+  <a class="install-bar-alt" href="simulateur.html">Essayer d'abord dans le navigateur</a>
+</div>
+<!-- nav:end -->
+
+<main>
+
+<header class="hero">
+  <p class="eyebrow">Le projet · modèle agent-based</p>
+  <h1>Comment le clavier se diffuse-t-il ?</h1>
+  <p class="lede">Cette simulation joue la diffusion de Klavyé Kréyòl Karukera sur une
+  carte de la Guadeloupe : des milliers de personnes reliées à leurs amis, touchées
+  par le bouche-à-oreille et par la presse. La courbe montre les téléchargements
+  cumulés, comparés aux vrais chiffres du Google Play.</p>
+</header>
+
+<section class="sim-cadre" aria-label="Simulation NetLogo">
+  <div class="sim-facade" id="facade">
+    <img src="assets/carte-guadeloupe.svg" alt="">
+    <p>La simulation tourne dans votre navigateur grâce à NetLogo Web. Elle charge
+    le moteur depuis netlogoweb.org : cliquez pour lancer.</p>
+    <button class="btn primary" id="lancer" type="button">▶ Lancer la simulation</button>
+  </div>
+  <div class="sim-barre">
+    <p class="aide">① <b>setup</b> construit le réseau social sur l'île · ② <b>go</b> fait avancer les jours · ③ regardez le graphique en bas à droite</p>
+    <a href="https://www.netlogoweb.org/launch#https://raw.githubusercontent.com/famibelle/AgentBasedModelingKreyolKeyb/32350c7/models/KlavyeKreyol-Web.nlogox" target="_blank" rel="noopener">Ouvrir en plein écran ↗</a>
+  </div>
+</section>
+
+<section class="lecture">
+  <h2>Lire la courbe</h2>
+  <p>Le graphique « Téléchargements cumulés » compare la simulation (ligne) aux
+  sept points réels importés du Play Store (points noirs). Le monde simule une
+  population restreinte, ramenée à la taille du marché adressable : l'axe vertical
+  est bien en nombre de téléchargements.</p>
+  <div class="regimes">
+    <div class="regime"><b>Jours 1 à 21</b><span>Régime lent : le bouche-à-oreille
+      seul. Les amis des premiers utilisateurs goûtent au clavier, un à deux par jour.</span></div>
+    <div class="regime"><b>Jours 22 à 31</b><span>Le burst : le sujet du journal de 19h30
+      de Guadeloupe la 1ère, la chronique de Canal 10, France-Antilles. Le modèle le
+      reproduit comme une fenêtre d'exposition médiatique.</span></div>
+    <div class="regime"><b>Jour 32 et après</b><span>Retour au rythme du bouche-à-oreille,
+      sur une base d'utilisateurs plus large. C'est ce régime qui porte la croissance
+      sur la durée.</span></div>
+  </div>
+  <p class="note">Un modèle purement social ne reproduit pas le burst : sans choc
+  extérieur, la courbe reste lente du début à la fin. C'est la leçon principale de la
+  simulation — et une bonne nouvelle pour la langue.</p>
+</section>
+
+<section class="pourquoi">
+  <h2>Sous le capot</h2>
+  <p>Chaque point est une personne ; chaque trait, une amitié. Une personne installe
+  l'application si un ami installé la convainc (la probabilité croît avec le nombre
+  d'amis équipés) ou si la presse la touche ce jour-là. Les communautés sont posées
+  sur les terres réelles de l'archipel — Basse-Terre, Grande-Terre, Marie-Galante,
+  La Désirade — proportionnément à leur surface.</p>
+  <p>Le modèle complet (100 000 agents, calibration sur les données réelles) est un
+  travail de recherche ouvert : code, données et audit sont sur
+  <a href="https://github.com/famibelle/AgentBasedModelingKreyolKeyb">GitHub</a>.</p>
+</section>
+
+<section class="bas-de-page">
+  <p class="note">Cette page charge le moteur NetLogo Web depuis un tiers
+  (netlogoweb.org), qui mesure ses visites. Rien de ce qui se passe dans la
+  simulation ne quitte votre navigateur — et l'application, elle, reste 100 % hors ligne.</p>
+  <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.potomitan.kreyolkeyboard&referrer=utm_source%3Dlanding%26utm_campaign%3Dlaunch10k%26utm_content%3Dsimulation">📲 Installer, c'est gratuit</a>
+</section>
+
+</main>
+
+<!-- footer:start -->
+<footer class="site">
+  <div class="footer-cta">
+    <p class="footer-baseline">An kréyòl nou ka palé, an kréyòl nou ka maké.</p>
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.potomitan.kreyolkeyboard&amp;referrer=utm_source%3Dlanding%26utm_campaign%3Dlaunch10k%26utm_content%3Dpied">📲 Installer, c'est gratuit</a>
+  </div>
+  <div class="footer-cols">
+    <div>
+      <strong>Le clavier</strong>
+      <a href="./">Accueil</a>
+      <a href="en-detail.html">Le clavier en détail</a>
+      <a href="simulateur.html">Essayer en ligne</a>
+      <a href="guide.html">Guide d'installation</a>
+      <a href="faq.html">Questions fréquentes</a>
+      <a href="nouveautes.html">Nouveautés</a>
+      <a href="newsletter/">Newsletters</a>
+    </div>
+    <div>
+      <strong>Le projet</strong>
+      <a href="corpus.html">Le corpus en chiffres</a>
+      <a href="presskit.html">Dossier de presse</a>
+      <a href="partenaires.html">Partenariats institutionnels</a>
+      <a href="notes_techniques.html">Notes techniques</a>
+      <a href="ergotherapie.html">Fiche ergothérapie</a>
+      <a href="comparatif.html">Comparatif des claviers</a>
+      <a href="comparatif-gboard.html">Mesures face à Gboard</a>
+      <a href="https://github.com/famibelle/KreyolKeyb">Code source</a>
+    </div>
+    <div>
+      <strong>Faire connaître</strong>
+      <a href="ambassadeurs.html">Espace ambassadeurs</a>
+      <a href="ambassade.html">Vin Anbasadè</a>
+      <a href="charte-ambassadeur.html">Charte de l'ambassadeur</a>
+      <a href="tract.html">Tract</a>
+      <a href="affiche.html">Affiche</a>
+      <a href="triptyque.html">Triptyque</a>
+      <a href="publicites.html">Visuels publicitaires</a>
+      <a href="charte-graphique.html">Charte graphique</a>
+    </div>
+    <div>
+      <strong>Participer</strong>
+      <a href="beta_onboarding.html">Devenir bêta-testeur</a>
+      <a href="feedbacks_form.html">Donner son avis</a>
+      <a href="jauge.html">La jauge des 10 000</a>
+      <a href="mailto:contact@potomitan.io">contact@potomitan.io</a>
+    </div>
+  </div>
+  <div class="footer-legal">
+    <span>Potomitan™, Teknoloji pou tout moun.</span>
+    <a href="privacy/privacy-policy.html">Politique de confidentialité</a>
+    <span>Gratuit, open source (MIT), zéro pub, 100&nbsp;% hors ligne.</span>
+  </div>
+</footer>
+<!-- footer:end -->
+
+<script>
+(function(){
+  var url = "https://www.netlogoweb.org/launch#https://raw.githubusercontent.com/famibelle/AgentBasedModelingKreyolKeyb/32350c7/models/KlavyeKreyol-Web.nlogox";
+  var bouton = document.getElementById("lancer");
+  var facade = document.getElementById("facade");
+  if (bouton) bouton.addEventListener("click", function(){
+    var f = document.createElement("iframe");
+    f.className = "sim-ifframe";
+    f.src = url;
+    f.title = "Simulation de diffusion du Klavyé Kréyòl (NetLogo Web)";
+    f.allow = "fullscreen";
+    f.loading = "lazy";
+    facade.replaceWith(f);
+  });
+  // ?embed=1&auto=1 : la page hôte assume le clic (vitrine).
+  if (new URLSearchParams(location.search).get("auto") === "1" && bouton) bouton.click();
+})();
+</script>
+
+</body>
+</html>
