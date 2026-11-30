@@ -24,11 +24,14 @@ import java.io.File
  *
  * Ne tourne que sur demande, avec le dossier où poser les images :
  *
- *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheCartes]
+ *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheCartes]
  *
  * - `fenetres_<lieu>.png` : le lieu à ses quatre heures (une par rareté),
  *   en théâtre de papier (les calques de [Paysages.plans] empilés à plat,
  *   comme sur la carte ouverte), au carême ;
+ * - avec `-PplancheBetes` en plus, `betes_<lieu>.png` : la carte ouverte du
+ *   lieu au matin à six instants, ses bêtes peintes par [Paysages.Atelier]
+ *   comme l'ambiance les repeint à chaque trame ;
  * - avec `-PplancheCartes` en plus, `cartes.png` : quelques cartes entières
  *   telles que l'image de partage les fige, avec leur vraie phrase d'exemple
  *   (pour relire le mot en gras, [VedetteExemple]).
@@ -71,6 +74,27 @@ class PlancheFenetresTest {
                 "${lieu.nom} · ${r.name}" to theatre(lieu, Heure.de(r, null), souvenir)
             }
             planche(cases, 2, File(dossier, "fenetres_${lieu.name.lowercase()}.png"))
+        }
+    }
+
+    @Test
+    fun betes() {
+        assumeTrue(dossier != null && System.getProperty("planche.betes") != null)
+        dossier!!.mkdirs()
+        val heure = Heure.de(Rarete.COMMUN, null)
+        val atelier = Paysages.Atelier(heure)
+        val k = Paysages.cadrage(L.toFloat(), H.toFloat())
+        for (lieu in lieuxChoisis()) {
+            val betes = Paysages.BETES[lieu] ?: continue
+            val cases = floatArrayOf(0f, 5f, 10f, 15f, 20f, 25f).map { t ->
+                val b = theatre(lieu, heure, Souvenir(Saison.CAREME, null)) ?: return@map "t = $t s" to null
+                val c = Canvas(b)
+                c.translate(k[1], k[2])
+                c.scale(k[0], k[0])
+                betes.forEachIndexed { i, bete -> atelier.peindre(c, bete, t, i) }
+                "${lieu.nom} · t = ${t.toInt()} s" to b
+            }
+            planche(cases, 3, File(dossier, "betes_${lieu.name.lowercase()}.png"))
         }
     }
 

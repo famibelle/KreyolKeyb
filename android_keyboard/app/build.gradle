@@ -126,12 +126,13 @@ android {
         // reprises de LuxKeyb : Robolectric dessine les lieux par le vrai code
         // sur un vrai canevas, sans appareil ni émulateur. Elles ne tournent
         // que sur demande :
-        // ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=<dossier> [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheCartes]
+        // ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=<dossier> [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheCartes]
         unitTests.includeAndroidResources = true
         unitTests.all {
             if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
             if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
             if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'
+            if (project.hasProperty('plancheBetes')) systemProperty 'planche.betes', 'oui'
         }
     }
 
