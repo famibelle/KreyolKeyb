@@ -24,7 +24,7 @@ import java.io.File
  *
  * Ne tourne que sur demande, avec le dossier où poser les images :
  *
- *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheCartes]
+ *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheTrames=<n>] [-PplancheCartes]
  *
  * - `fenetres_<lieu>.png` : le lieu à ses quatre heures (une par rareté),
  *   en théâtre de papier (les calques de [Paysages.plans] empilés à plat,
@@ -32,6 +32,9 @@ import java.io.File
  * - avec `-PplancheBetes` en plus, `betes_<lieu>.png` : la carte ouverte du
  *   lieu au matin à six instants, ses bêtes peintes par [Paysages.Atelier]
  *   comme l'ambiance les repeint à chaque trame ;
+ * - avec `-PplancheTrames=<n>` en plus, `trame_<lieu>_<k>.png` : les n
+ *   premières trames de la carte ouverte au matin, à dix par seconde, ses
+ *   bêtes en mouvement : de quoi monter un GIF pour la page Nouveautés ;
  * - avec `-PplancheCartes` en plus, `cartes.png` : quelques cartes entières
  *   telles que l'image de partage les fige, avec leur vraie phrase d'exemple
  *   (pour relire le mot en gras, [VedetteExemple]).
@@ -95,6 +98,29 @@ class PlancheFenetresTest {
                 "${lieu.nom} · t = ${t.toInt()} s" to b
             }
             planche(cases, 3, File(dossier, "betes_${lieu.name.lowercase()}.png"))
+        }
+    }
+
+    @Test
+    fun trames() {
+        val n = System.getProperty("planche.trames")?.toIntOrNull()
+        assumeTrue(dossier != null && n != null && n > 0)
+        dossier!!.mkdirs()
+        val heure = Heure.de(Rarete.COMMUN, null)
+        val atelier = Paysages.Atelier(heure)
+        val k = Paysages.cadrage(L.toFloat(), H.toFloat())
+        for (lieu in lieuxChoisis()) {
+            val fond = theatre(lieu, heure, Souvenir(Saison.CAREME, null)) ?: continue
+            val betes = Paysages.BETES[lieu].orEmpty()
+            for (i in 0 until n!!) {
+                val b = fond.copy(Bitmap.Config.ARGB_8888, true)
+                val c = Canvas(b)
+                c.translate(k[1], k[2])
+                c.scale(k[0], k[0])
+                betes.forEachIndexed { j, bete -> atelier.peindre(c, bete, i / 10f, j) }
+                File(dossier, "trame_${lieu.name.lowercase()}_%03d.png".format(i)).outputStream()
+                    .use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
         }
     }
 

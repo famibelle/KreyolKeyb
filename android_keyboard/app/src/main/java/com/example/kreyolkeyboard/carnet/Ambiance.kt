@@ -2544,8 +2544,8 @@ private class BetesDuLieu(zone: RectF, lieu: Lieu, heure: Heure) : Ambiance(zone
                 Espece.MANGUE -> if (chute[i] < 0f) rafale[i] = 0f
                 Espece.TOURTERELLE, Espece.PELICAN_PIEU, Espece.PELICAN -> if (envol[i] < 0f) envol[i] = 0f
                 Espece.PARULINE, Espece.PELICAN_QUAI -> if (envol[i] < 0f && !nuit) envol[i] = 0f
-                // La raie et le requin citron filent vers le fond, comme la tortue y plonge.
-                Espece.TORTUE, Espece.ECREVISSE, Espece.RAIE, Espece.REQUIN_CITRON -> if (plongee[i] < 0f) plongee[i] = 0f
+                // La raie file vers le fond, comme la tortue y plonge.
+                Espece.TORTUE, Espece.ECREVISSE, Espece.RAIE -> if (plongee[i] < 0f) plongee[i] = 0f
                 Espece.PIC, Espece.ANOLI -> if (plongee[i] < 0f && !nuit) plongee[i] = 0f
                 Espece.BALEINE -> if (saut[i] < 0f) saut[i] = 0f
                 else -> Unit

@@ -58,8 +58,8 @@ android {
         minSdk = 24
         targetSdk = 36
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 250000
-        versionName "25.0.0"
+        versionCode = 250100
+        versionName "25.1.0"
         
         // Améliorer la compatibilité Samsung ULTRA
         multiDexEnabled true
@@ -126,13 +126,14 @@ android {
         // reprises de LuxKeyb : Robolectric dessine les lieux par le vrai code
         // sur un vrai canevas, sans appareil ni émulateur. Elles ne tournent
         // que sur demande :
-        // ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=<dossier> [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheCartes]
+        // ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=<dossier> [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheTrames=<n>] [-PplancheCartes]
         unitTests.includeAndroidResources = true
         unitTests.all {
             if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
             if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
             if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'
             if (project.hasProperty('plancheBetes')) systemProperty 'planche.betes', 'oui'
+            if (project.hasProperty('plancheTrames')) systemProperty 'planche.trames', project.property('plancheTrames')
         }
     }
 

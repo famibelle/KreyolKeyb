@@ -157,12 +157,6 @@ enum class Espece {
      * bord de ses ailes (demande du propriétaire, 2026-11-30).
      */
     RAIE,
-    /**
-     * Un jeune requin citron, qui patrouille les hauts-fonds du lagon de
-     * Petite-Terre, vu de dessus au travers de l'eau : il nage en ondulant,
-     * la queue qui bat bien plus vite que le corps n'avance.
-     */
-    REQUIN_CITRON,
     /** Pas une bête : une barque au mouillage, qui se balance comme elles bougent (voir [Paysages.BETES]). */
     BARQUE,
     /** Pas une bête : la guirlande de fanions de la place de la Victoire, qui flotte au vent. */
@@ -1171,10 +1165,10 @@ object Paysages {
         Lieu.GRANDE_VIGIE to listOf(Bete(Espece.BALEINE, 22f, 43f, plan = 1)),
         Lieu.PORTE_ENFER to listOf(Bete(Espece.CANOT, 86.6f, 43.6f, plan = 1),
             Bete(Espece.TOULOULOU, 30f, 61f), Bete(Espece.TOULOULOU, 62f, 62.4f)),
-        // Sous l'eau claire du lagon (voir [Peintre.lagonClair]), une raie et un jeune requin citron :
-        // sur le plan de l'eau, pour glisser avec elle quand la carte penche.
+        // Sous l'eau claire du lagon (voir [Peintre.lagonClair]), une raie : sur le plan
+        // de l'eau, pour glisser avec elle quand la carte penche. Le jeune requin citron
+        // qui patrouillait avec elle a été retiré à la demande du propriétaire (2026-11-30).
         Lieu.PETITE_TERRE to listOf(Bete(Espece.RAIE, 70f, 50.4f, plan = 1, taille = 1.1f),
-            Bete(Espece.REQUIN_CITRON, 82f, 48.4f, plan = 1, taille = 1.6f),
             Bete(Espece.IGUANE, 9.6f, 50.6f, taille = 1.5f), Bete(Espece.TOULOULOU, 62f, 58.6f), Bete(Espece.TOULOULOU, 78f, 60.4f)),
         Lieu.ILET_GOSIER to listOf(Bete(Espece.BARQUE_BOIS, 13f, 55f, plan = 1), Bete(Espece.PELICAN, 30f, 48f, plan = 1, taille = 1.6f),
             Bete(Espece.TOULOULOU, 40f, 61.6f), Bete(Espece.TOULOULOU, 58f, 62.6f)),
@@ -1723,7 +1717,7 @@ object Paysages {
 
     /**
      * L'aplatissement de ce qui nage au fond d'un lagon vu de biais : la
-     * raie et le requin citron de Petite-Terre, et leurs boucles.
+     * raie de Petite-Terre, et sa boucle.
      */
     internal const val FUITE_LAGON = 0.42f
 
@@ -6107,66 +6101,6 @@ object Paysages {
         }
 
         /**
-         * Un jeune requin citron vu de dessus, long de [s] × 6 unités, au
-         * cap [cap] : un fuseau brun-jaune pâle, les pectorales en faux, et
-         * ses **deux dorsales presque de même taille**, le trait qui le
-         * distingue des autres requins de lagon. [nage] fait onduler le corps
-         * de la tête vers la queue, qui bat le plus : c'est elle, et non la
-         * dérive, qui dit qu'il nage au lieu de flotter.
-         */
-        fun requinCitron(x: Float, y: Float, s: Float, cap: Float = 0f, nage: Float = 0f) = sousLeLagon(x, y, cap) { eau, o ->
-            val peau = mix(papier(0xFFB49A52.toInt()), eau, if (P.nuit) 0.7f else 0.28f)
-            val ombre = mix(peau, papier(0xFF2A3A3A.toInt()), 0.32f)
-            val l = 6f * s
-            // L'épine : de la tête (u = 0) à la queue (u = 1), l'écart latéral croît vers la queue.
-            fun ecart(u: Float) = sin(nage - u * 3.4f) * 0.42f * s * u * u
-            fun ax(u: Float) = (0.5f - u) * l
-            // Trapu, la tête large et arrondie : un jeune requin citron n'est pas une aiguille.
-            fun largeur(u: Float) = s * when {
-                u < 0.1f -> 0.55f * sqrt(u / 0.1f)
-                u < 0.38f -> 0.55f + 0.17f * (u - 0.1f) / 0.28f
-                else -> 0.72f * (1f - (u - 0.38f) / 0.64f).coerceAtLeast(0.07f)
-            }
-            val corps = Path()
-            val n = 16
-            corps.moveTo(ax(0f), 0f)
-            for (k in 1..n) { val u = k / n.toFloat(); corps.lineTo(ax(u), ecart(u) + largeur(u)) }
-            for (k in n downTo 1) { val u = k / n.toFloat(); corps.lineTo(ax(u), ecart(u) - largeur(u)) }
-            corps.close()
-            // La caudale en croissant, au bout de l'épine, tournée selon la queue.
-            val uq = 1f
-            val angleQueue = (ecart(uq) - ecart(0.9f)) / (0.1f * l)
-            val caudale = Path().apply {
-                moveTo(0f, 0f)
-                quadTo(-0.6f * s, -0.2f * s, -1.25f * s, -0.85f * s)
-                quadTo(-0.8f * s, 0f, -1.25f * s, 0.7f * s)
-                quadTo(-0.6f * s, 0.16f * s, 0f, 0f)
-                close()
-                transform(Matrix().apply { setRotate(angleQueue * 57.3f); postTranslate(ax(uq) + 0.15f * s, ecart(uq)) })
-            }
-            // Les pectorales, en faux, un peu en arrière de la tête.
-            val up = 0.3f
-            val pectorales = Path().apply {
-                for (cote in floatArrayOf(-1f, 1f)) {
-                    moveTo(ax(up), ecart(up) + cote * largeur(up) * 0.8f)
-                    quadTo(ax(up) - 0.5f * s, ecart(up) + cote * (largeur(up) + 1.2f * s), ax(up) - 1.5f * s, ecart(up) + cote * (largeur(up) + 1.35f * s))
-                    quadTo(ax(up) - 0.6f * s, ecart(up) + cote * (largeur(up) + 0.25f * s), ax(up) - 0.7f * s, ecart(up) + cote * largeur(up) * 0.6f)
-                    close()
-                }
-            }
-            forme(caudale, ombre, o)
-            forme(pectorales, ombre, o)
-            forme(corps, peau, o)
-            // Les deux dorsales, vues d'en haut : deux traits sombres sur l'épine, presque égaux.
-            for ((ud, lg) in arrayOf(0.42f to 0.55f, 0.7f to 0.45f)) {
-                val d = Path().apply {
-                    addOval(RectF(ax(ud) - lg * s, ecart(ud) - 0.11f * s, ax(ud) + 0.2f * s, ecart(ud) + 0.11f * s), Path.Direction.CW)
-                }
-                forme(d, ombre, o)
-            }
-        }
-
-        /**
          * Une bête à l'instant [t]. [immobile] : la pose de repos, celle des
          * vignettes, à l'endroit exact de la table. Chaque mouvement est celui
          * de l'espèce : le touloulou file de côté, l'anoli fait ses pompes et
@@ -6195,7 +6129,6 @@ object Paysages {
                     Espece.BALEINE -> baleine(x, y)
                     Espece.ECREVISSE -> ecrevisse(x, y, b.taille)
                     Espece.RAIE -> raie(x, y, 2.4f * b.taille, -8f)
-                    Espece.REQUIN_CITRON -> requinCitron(x, y, b.taille, 172f, 0.6f)
                     Espece.IGUANE -> iguane(x, y, 0f, b.taille)
                     Espece.BARQUE -> barque(x, y)
                     Espece.FANIONS -> fanions(0f)
@@ -6349,16 +6282,6 @@ object Paysages {
                     val dv = -sin(a) * 3f
                     raie(x + sin(a) * 7f, y + cos(a) * 3f * FUITE_LAGON, 2.4f * b.taille,
                         atan2(dv, du) * 57.3f, t * 2.4f + ph)
-                }
-                // Il patrouille d'un bout à l'autre des hauts-fonds en lacets, sans
-                // jamais s'arrêter : un requin citron nage pour respirer. Aux demi-tours
-                // il vient vers soi ou s'en éloigne, et se raccourcit de lui-même.
-                Espece.REQUIN_CITRON -> {
-                    val a = t * 0.16f + ph
-                    val du = cos(a) * 12f
-                    val dv = cos(2f * a) * 2f * 1.6f
-                    requinCitron(x + sin(a) * 12f, y + sin(2f * a) * 1.6f * FUITE_LAGON, b.taille,
-                        atan2(dv, du) * 57.3f, t * 5.2f + ph)
                 }
                 Espece.IGUANE -> {
                     val u = (t + ph) % 5f

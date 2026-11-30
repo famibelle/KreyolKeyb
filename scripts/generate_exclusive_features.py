@@ -40,6 +40,35 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "25.1.0": [
+        {
+            "emoji": "🐠",
+            "title": "Des lagons clairs, et une raie à Petite-Terre",
+            "description": "À l'Îlet du Gosier et à Petite-Terre, l'eau des cartes de Sanblé est devenue transparente : près du bord on voit le sable, les herbiers et la lumière qui danse au fond, et l'eau fonce vers la barrière de corail. Sous celle de Petite-Terre, une raie pastenague plane sur le sable en ondulant le bord de ses ailes ; secouez le téléphone, elle file vers le fond, puis revient.",
+            "image": "Screenshots/nouveaute_25.1.0_lagons_clairs.gif",
+            "image_alt": (
+                "Animation : le lagon de l'Îlet du Gosier avant, fait de "
+                "bandes de papier turquoise opaques, puis maintenant, une "
+                "seule eau claire où l'on voit le sable, des herbiers et des "
+                "reflets de lumière, plus sombre vers la barrière. Puis le "
+                "lagon de Petite-Terre, avec son phare et son iguane, où une "
+                "raie glisse lentement sous l'eau, au-dessus du sable."
+            ),
+        },
+        {
+            "emoji": "🅱️",
+            "title": "Le mot de la carte, en gras dans sa phrase",
+            "description": "Sur chaque carte de Sanblé, le mot gagné est maintenant en gras dans la phrase d'auteur qui le montre à l'œuvre : on le retrouve d'un coup d'œil, sans relire la ligne.",
+            "image": "Screenshots/nouveaute_25.1.0_mot_en_gras.gif",
+            "image_alt": (
+                "Animation : quatre cartes de Sanblé l'une après l'autre. "
+                "« lanmè » (mer), avec « Dèyè dènyé lizyè a on lanm a lanmè », "
+                "« pyébwa » (arbre), avec « Désèwten ti pyébwa ni plizyè wòl », "
+                "« mèsi » (merci) et « kouté » (écouter) : dans chaque phrase, "
+                "le mot de la carte est en gras."
+            ),
+        },
+    ],
     "25.0.0": [
         {
             "emoji": "🏖️",
