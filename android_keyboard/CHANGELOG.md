@@ -5,6 +5,24 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [25.1.0] - 2026-11-30
+
+Des lagons où l'on voit le fond, une raie qui y nage, et le mot de la carte
+en gras dans sa phrase.
+
+### ✨ Ajouté
+
+- **Des lagons clairs** : à l'Îlet du Gosier et à Petite-Terre, l'eau des
+  cartes de Sanblé est devenue transparente. Près du bord on voit le sable,
+  les herbiers et la lumière qui danse au fond ; l'eau fonce vers la barrière
+  de corail. Le soir l'adoucit, la nuit la rend profonde.
+- **Une raie à Petite-Terre** : sous l'eau claire du lagon, une raie
+  pastenague plane sur le sable, le bord de ses ailes ondulant d'avant en
+  arrière. Secouez le téléphone, elle file vers le fond, puis revient.
+- **Le mot en gras dans sa phrase** : sur chaque carte, le mot gagné est en
+  gras dans la phrase d'auteur qui le montre à l'œuvre, pour le retrouver
+  d'un coup d'œil.
+
 ## [25.0.0] - 2026-11-10
 
 Deux nouveaux lieux de Guadeloupe pour les cartes, et des paysages qui

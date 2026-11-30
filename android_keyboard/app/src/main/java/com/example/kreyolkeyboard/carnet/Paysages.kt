@@ -151,6 +151,12 @@ enum class Lieu(val nom: String) {
 enum class Espece {
     TOULOULOU, TORTUE, PELICAN_PIEU, PELICAN, PELICAN_QUAI, LIBELLULE, ANOLI, PIC, AGOUTI, RATON,
     SIFFLEUR, PARULINE, BALEINE, ECREVISSE, IGUANE,
+    /**
+     * La raie pastenague américaine du lagon de Petite-Terre, vue de dessus
+     * au travers de l'eau claire : elle plane sur le sable en ondulant le
+     * bord de ses ailes (demande du propriétaire, 2026-11-30).
+     */
+    RAIE,
     /** Pas une bête : une barque au mouillage, qui se balance comme elles bougent (voir [Paysages.BETES]). */
     BARQUE,
     /** Pas une bête : la guirlande de fanions de la place de la Victoire, qui flotte au vent. */
@@ -1159,7 +1165,11 @@ object Paysages {
         Lieu.GRANDE_VIGIE to listOf(Bete(Espece.BALEINE, 22f, 43f, plan = 1)),
         Lieu.PORTE_ENFER to listOf(Bete(Espece.CANOT, 86.6f, 43.6f, plan = 1),
             Bete(Espece.TOULOULOU, 30f, 61f), Bete(Espece.TOULOULOU, 62f, 62.4f)),
-        Lieu.PETITE_TERRE to listOf(Bete(Espece.IGUANE, 9.6f, 50.6f, taille = 1.5f), Bete(Espece.TOULOULOU, 62f, 58.6f), Bete(Espece.TOULOULOU, 78f, 60.4f)),
+        // Sous l'eau claire du lagon (voir [Peintre.lagonClair]), une raie : sur le plan
+        // de l'eau, pour glisser avec elle quand la carte penche. Le jeune requin citron
+        // qui patrouillait avec elle a été retiré à la demande du propriétaire (2026-11-30).
+        Lieu.PETITE_TERRE to listOf(Bete(Espece.RAIE, 70f, 50.4f, plan = 1, taille = 1.1f),
+            Bete(Espece.IGUANE, 9.6f, 50.6f, taille = 1.5f), Bete(Espece.TOULOULOU, 62f, 58.6f), Bete(Espece.TOULOULOU, 78f, 60.4f)),
         Lieu.ILET_GOSIER to listOf(Bete(Espece.BARQUE_BOIS, 13f, 55f, plan = 1), Bete(Espece.PELICAN, 30f, 48f, plan = 1, taille = 1.6f),
             Bete(Espece.TOULOULOU, 40f, 61.6f), Bete(Espece.TOULOULOU, 58f, 62.6f)),
         Lieu.GRAND_CUL_DE_SAC to listOf(Bete(Espece.RATON_MANGROVE, 15f, 48.2f, taille = 1.3f)),
@@ -1704,6 +1714,12 @@ object Paysages {
 
     /** Le bassin rond de la Cascade aux Écrevisses, où tombe la chute : gauche, haut, droite, bas. */
     internal val BASSIN_ECREVISSES = floatArrayOf(22f, 45f, 98f, 64f)
+
+    /**
+     * L'aplatissement de ce qui nage au fond d'un lagon vu de biais : la
+     * raie de Petite-Terre, et sa boucle.
+     */
+    internal const val FUITE_LAGON = 0.42f
 
     /**
      * La chute du Saut de la Lézarde, à droite du mot, sur le plan du milieu : x en haut, haut,
@@ -3899,6 +3915,129 @@ object Paysages {
 
         // ------------------------------------------- la Pointe des Châteaux en papier
 
+        /**
+         * Un lagon clair, où l'on voit le fond au travers de l'eau.
+         *
+         * Repris de LuxKeyb (`Peintre.eauClaire`, 2026-11-21), dont le
+         * propriétaire demandait pour toute grande eau « une eau cristalline,
+         * très claire, reflétant la couleur bleue d'un ciel éclatant », et
+         * pour les petites « qu'on soit capable de voir ce qu'il y a sous
+         * l'eau ». Les lagons de Petite-Terre et du Gosier étaient faits de
+         * lanières de papier turquoise d'un bord à l'autre : une eau opaque,
+         * rayée comme un mur de briques, où rien ne disait qu'elle est basse.
+         *
+         * Les couches, et c'est leur ordre qui fait l'eau :
+         *
+         * 1. **le lagon**, d'une seule pièce de papier, de [large] (la
+         *    barrière, côté horizon) jusqu'au bas de la fenêtre ;
+         * 2. **le fond**, à partir de [fond] et en venant vers soi : le sable,
+         *    les herbiers en taches sombres, des débris clairs. Une eau n'est
+         *    transparente que là où elle est basse : près de la barrière, on
+         *    ne voit pas le fond ;
+         * 3. **les ridules de lumière** que la surface projette sur le sable,
+         *    de jour seulement ;
+         * 4. **le voile d'eau**, qui noie le fond sans l'effacer, plus épais
+         *    vers le large : c'est ce dégradé qui donne la profondeur ;
+         * 5. **le creux**, des voiles qui s'accumulent près de la barrière.
+         *
+         * Deux leçons de LuxKeyb, reprises telles quelles : ce que le fond
+         * transparaît suit la lumière de l'heure (au couchant, un sable posé à
+         * sa clarté de midi sort kaki sous l'eau rose), et la nuit garde son
+         * eau profonde. Tout est [mineral] : l'eau n'est pas de la végétation.
+         */
+        private fun lagonClair(large: Float, fond: Float, graine: Int, eau: Int, herbiers: Int = 7) {
+            if (!actif) return
+            val r = Alea(graine)
+            val bas = BAS + 2f
+            // Le bord haut du fond ondule : droit, il faisait une bande de papier de plus.
+            val bord = { x: Float -> fond + 1.2f * sin(x * 0.09f) + 0.7f * sin(x * 0.23f + 1.4f) }
+            fun bande(haut: (Float) -> Float): Path {
+                val t = Path()
+                t.moveTo(-2f, haut(-2f))
+                var x = -2f
+                while (x < LARGEUR + 2f) { x = min(LARGEUR + 2f, x + 2f); t.lineTo(x, haut(x)) }
+                t.lineTo(LARGEUR + 2f, bas); t.lineTo(-2f, bas); t.close()
+                return t
+            }
+            mineral {
+                val lagon = bande { large }
+                piece(lagon, eau, 0.2f)
+                c.save(); c.clipPath(lagon)
+                val hautFond = bande(bord)
+                val clarte = if (P.nuit) 0.24f else if (P.allume) 0.42f else 0.78f
+                // Le sable du fond, clair : c'est lui qui fait le turquoise d'un lagon.
+                forme(hautFond, papier(0xFFEFE4C2.toInt()), clarte)
+                c.save(); c.clipPath(hautFond)
+                // Les herbiers, en taches sombres et irrégulières, plus grandes vers soi.
+                val herbe = papier(0xFF3E7E66.toInt())
+                repeat(herbiers) {
+                    val hx = -2f + r() * 104f
+                    val hy = fond + 2f + r() * (bas - fond - 4f)
+                    val e = 0.6f + (hy - fond) / (bas - fond)
+                    val tache = Path()
+                    repeat(3) {
+                        val ox = hx + (r() - 0.5f) * 6f * e
+                        val oy = hy + (r() - 0.5f) * 1.4f * e
+                        tache.addOval(RectF(ox - (2.4f + r() * 3f) * e, oy - (0.7f + r() * 0.6f) * e,
+                            ox + (2.4f + r() * 3f) * e, oy + (0.7f + r() * 0.6f) * e), Path.Direction.CW)
+                    }
+                    forme(tache, herbe, clarte * 0.8f)
+                }
+                // Des débris de corail et des coquilles, pâles.
+                repeat(26) {
+                    val gx = -2f + r() * 104f
+                    val gy = fond + 1f + r() * (bas - fond - 2f)
+                    val e = 0.5f + (gy - fond) / (bas - fond)
+                    val o = Path().apply { addOval(RectF(gx - 0.8f * e, gy - 0.35f * e, gx + 0.8f * e, gy + 0.35f * e), Path.Direction.CW) }
+                    forme(o, papier(if (r() < 0.5f) 0xFFFFFAEE.toInt() else 0xFFB8A880.toInt()), clarte * 0.9f)
+                }
+                c.restore()
+                // Le voile d'eau : partout un peu, et de plus en plus vers le large.
+                forme(hautFond, eau, if (P.nuit) 0.62f else if (P.allume) 0.44f else 0.22f)
+                for (k in 1..5) {
+                    val jusque = fond + (bas - fond) * (1f - k / 6f)
+                    forme(Path(hautFond).apply { op(bande { jusque }, Path.Op.DIFFERENCE) }, eau, 0.12f)
+                }
+                c.save(); c.clipPath(hautFond)
+                // Les ridules de lumière que la surface projette sur le sable, de
+                // jour. Posées **par-dessus** le voile : sous lui, du blanc sur un
+                // sable pâle ne se voyait pas (deuxième rendu, 2026-11-30). C'est
+                // la lumière qui traverse l'eau, plus claire que l'eau teintée.
+                // Un tiers d'unité au moins : plus fins, le grain du papier les
+                // mangeait sur la vignette (premier rendu, 2026-11-30).
+                if (!P.nuit) {
+                    p.style = Paint.Style.STROKE
+                    p.strokeCap = Paint.Cap.ROUND
+                    var y = fond + 2f
+                    while (y < bas) {
+                        val q = (y - fond) / (bas - fond)
+                        p.strokeWidth = 0.32f + 0.3f * q
+                        teinte(0xFFFFFFFF.toInt(), (if (P.allume) 0.3f else 0.55f) * (0.55f + 0.45f * q))
+                        var x = -2f + r() * 6f
+                        while (x < LARGEUR + 2f) {
+                            val l = (3f + r() * 5f) * (0.7f + q)
+                            val trait = Path()
+                            trait.moveTo(x, y)
+                            trait.quadTo(x + l * 0.25f, y - 0.5f * (0.6f + q), x + l * 0.5f, y)
+                            trait.quadTo(x + l * 0.75f, y + 0.5f * (0.6f + q), x + l, y)
+                            c.drawPath(trait, p)
+                            x += l + 1.2f + r() * 3f
+                        }
+                        y += 1.4f + 1.6f * q + r() * 0.8f
+                    }
+                    p.style = Paint.Style.FILL
+                }
+                c.restore()
+                // Le creux, près de la barrière, où l'on ne voit plus le fond.
+                val creux = mix(eau, papier(0xFF1A6A96.toInt()), 0.45f)
+                for (k in 0 until 4) {
+                    val jusque = large + (fond - large) * (1f - k * 0.22f) + 1.5f
+                    forme(Path(lagon).apply { op(bande { jusque }, Path.Op.DIFFERENCE) }, creux, 0.16f)
+                }
+                c.restore()
+            }
+        }
+
         /** Des bandes d'eau en lanières de [y0] à [y1], plus épaisses vers soi. */
         private fun lanieresMer(y0: Float, y1: Float, graine: Int, cols: IntArray) {
             val r = Alea(graine)
@@ -5897,6 +6036,71 @@ object Paysages {
         }
 
         /**
+         * Ce qui nage **sous** l'eau claire d'un lagon se peint à plat, sans
+         * contour ni ombre, et déjà mêlé à la couleur de l'eau : c'est ce
+         * mélange qui le met dessous. Bordé de carton, il se lirait posé sur
+         * la surface, comme une feuille morte (règle des truites de LuxKeyb,
+         * 2026-11-21). La nuit on le devine à peine.
+         *
+         * La scène est vue de biais : le fond du lagon fuit, et ce qui y
+         * nage est aplati d'autant ([FUITE_LAGON]). Le cap se donne dans le
+         * plan de l'eau, en degrés, 0 vers la droite : un poisson qui vire
+         * vers soi se raccourcit de lui-même.
+         */
+        private fun sousLeLagon(x: Float, y: Float, cap: Float, dessin: (Int, Float) -> Unit) {
+            val eau = papier(0xFF3EBCB6.toInt())
+            val o = if (P.nuit) 0.3f else if (P.allume) 0.6f else 0.85f
+            c.save()
+            c.translate(x, y)
+            c.scale(1f, FUITE_LAGON)
+            c.rotate(cap)
+            mineral { dessin(eau, o) }
+            c.restore()
+        }
+
+        /**
+         * La raie pastenague américaine, vue de dessus, de [s] unités de
+         * large, au cap [cap] : un disque en losange arrondi, gris-brun sur
+         * le dos, la longue queue fine qui traîne. [onde] fait courir une
+         * vague le long du bord des ailes, de l'avant vers l'arrière : c'est
+         * ainsi qu'elle avance, sans battre.
+         */
+        fun raie(x: Float, y: Float, s: Float, cap: Float = 0f, onde: Float = 0f) = sousLeLagon(x, y, cap) { eau, o ->
+            val dos = mix(papier(0xFF7C705C.toInt()), eau, if (P.nuit) 0.7f else 0.38f)
+            val ombre = mix(dos, papier(0xFF2A3A3A.toInt()), 0.3f)
+            // Le bord de chaque aile, de la pointe du museau à l'arrière, par neuf points
+            // décalés de la vague : elle passe de l'avant vers l'arrière.
+            val bord = Path()
+            val n = 9
+            fun point(k: Int, cote: Float): Pair<Float, Float> {
+                val u = k / (n - 1f)
+                // Le contour d'un losange arrondi : large au premier tiers.
+                val ax = (1.25f - 2.25f * u) * s
+                val larg = (sin(PI.toFloat() * u.pow(0.75f)) * 1.25f) * s
+                val vague = sin(onde - u * 4.2f) * 0.16f * s * sin(PI.toFloat() * u)
+                return ax to cote * (larg + vague)
+            }
+            val (x0, y0) = point(0, 1f)
+            bord.moveTo(x0, y0)
+            for (k in 1 until n) { val (px, py) = point(k, 1f); bord.lineTo(px, py) }
+            for (k in n - 1 downTo 0) { val (px, py) = point(k, -1f); bord.lineTo(px, py) }
+            bord.close()
+            // La queue, longue et fine, qui ondule un peu en traînant.
+            val q = Path()
+            q.moveTo(-0.95f * s, -0.08f * s)
+            q.quadTo(-2.2f * s, sin(onde * 0.7f) * 0.3f * s, -3.4f * s, sin(onde * 0.7f - 1f) * 0.45f * s)
+            q.lineTo(-3.4f * s, sin(onde * 0.7f - 1f) * 0.45f * s + 0.06f * s)
+            q.quadTo(-2.2f * s, sin(onde * 0.7f) * 0.3f * s + 0.08f * s, -0.95f * s, 0.08f * s)
+            q.close()
+            forme(q, ombre, o)
+            forme(bord, dos, o)
+            // L'arête du dos, plus sombre, et les deux yeux tout à l'avant.
+            forme(Path().apply { addOval(RectF(-0.9f * s, -0.18f * s, 0.7f * s, 0.18f * s), Path.Direction.CW) }, ombre, o * 0.7f)
+            forme(disque(0.62f * s, -0.2f * s, 0.07f * s), ombre, o)
+            forme(disque(0.62f * s, 0.2f * s, 0.07f * s), ombre, o)
+        }
+
+        /**
          * Une bête à l'instant [t]. [immobile] : la pose de repos, celle des
          * vignettes, à l'endroit exact de la table. Chaque mouvement est celui
          * de l'espèce : le touloulou file de côté, l'anoli fait ses pompes et
@@ -5924,6 +6128,7 @@ object Paysages {
                     Espece.PARULINE -> { c.save(); c.scale(b.taille, b.taille, x, y + 0.8f); oiselet(x, y, COULEUR_PARULINE); c.restore() }
                     Espece.BALEINE -> baleine(x, y)
                     Espece.ECREVISSE -> ecrevisse(x, y, b.taille)
+                    Espece.RAIE -> raie(x, y, 2.4f * b.taille, -8f)
                     Espece.IGUANE -> iguane(x, y, 0f, b.taille)
                     Espece.BARQUE -> barque(x, y)
                     Espece.FANIONS -> fanions(0f)
@@ -6067,6 +6272,16 @@ object Paysages {
                     c.scale(sens, 1f, x, y)
                     ecrevisse(x + dx, y, b.taille, repli, if (u < 4.5f) u else 0f)
                     c.restore()
+                }
+                // Elle plane en grande boucle sur le sable, lentement, le bord des
+                // ailes parcouru d'une vague de l'avant vers l'arrière. Le cap suit
+                // la boucle, dans le plan de l'eau ([sousLeLagon]).
+                Espece.RAIE -> {
+                    val a = t * 0.09f + ph
+                    val du = cos(a) * 7f
+                    val dv = -sin(a) * 3f
+                    raie(x + sin(a) * 7f, y + cos(a) * 3f * FUITE_LAGON, 2.4f * b.taille,
+                        atan2(dv, du) * 57.3f, t * 2.4f + ph)
                 }
                 Espece.IGUANE -> {
                     val u = (t + ph) % 5f
@@ -7823,10 +8038,8 @@ object Paysages {
             pieceD("M${px - 1.4f} 21.6L$px 20L${px + 1.4f} 21.6Z", papier(0xFF3A3C40.toInt()), 0.2f)
             pieceD("M38 39.6Q70 39 102 39.4L102 40.4L38 40.6Z", papier(0xFFF2E8CE.toInt()), 0f)
             plan(1)
-            // Le lagon turquoise, très clair sur le sable.
-            pieceD("M-2 40.4L102 40.4L102 68L-2 68Z", papier(0xFF3EBCB6.toInt()), 0.2f)
-            pieceD("M-2 47Q50 46 102 47L102 68L-2 68Z", papier(0xFF72D4C6.toInt()), 0f)
-            lanieresMer(41f, 52f, 2105, intArrayOf(papier(0xFF52C6BC.toInt()), papier(0xFF8ADCCC.toInt()), papier(0xFF30AAAA.toInt())))
+            // Le lagon, si clair qu'on y voit le sable et les herbiers (repris de LuxKeyb, voir [lagonClair]).
+            lagonClair(40.4f, 45f, 2105, papier(0xFF3EBCB6.toInt()))
             plan(2)
             // La plage à droite, pour les touloulous.
             pieceD("M30 56Q60 53.6 102 54.4L102 68L30 68Z", papier(0xFFF0E2C0.toInt()), 0.5f)
@@ -7892,10 +8105,8 @@ object Paysages {
             pieceD("M-2 38.6L102 38.6L102 44L-2 44Z", papier(0xFF2A7AB0.toInt()), 0.2f)
             lanieresMer(39f, 43.4f, 2203, intArrayOf(papier(0xFF3A8ABE.toInt()), papier(0xFF2068A0.toInt())))
             plan(1)
-            // Le lagon turquoise, en lanières, plus clair vers soi.
-            pieceD("M-2 43.6L102 43.6L102 68L-2 68Z", papier(0xFF3EB8B4.toInt()), 0.2f)
-            pieceD("M-2 52Q50 50.6 102 52L102 68L-2 68Z", papier(0xFF5ACCC0.toInt()), 0f)
-            lanieresMer(44.2f, 60f, 2204, intArrayOf(papier(0xFF4EC2BA.toInt()), papier(0xFF78D6C8.toInt()), papier(0xFF34A8AA.toInt())))
+            // Le lagon, si clair qu'on y voit le sable et les herbiers (repris de LuxKeyb, voir [lagonClair]).
+            lagonClair(43.6f, 48f, 2204, papier(0xFF3EB8B4.toInt()))
             // Le reflet de l'îlet, d'une seule pièce au bord ondulé.
             val ondes = Alea(2205)
             val reflet = StringBuilder("M52 45.6L102 45.6")
