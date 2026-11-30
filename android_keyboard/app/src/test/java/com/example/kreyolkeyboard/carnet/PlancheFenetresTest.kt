@@ -1,0 +1,117 @@
+package com.example.kreyolkeyboard.carnet
+
+import android.app.Application
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import org.json.JSONObject
+import org.junit.Assume.assumeTrue
+import org.robolectric.RuntimeEnvironment
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * Les planches de relecture des fenêtres des cartes : pas un test, un outil,
+ * repris de LuxKeyb (`carnet/PlancheCartesTest`). Les lieux y sont dessinés
+ * par le vrai code, sur un vrai canevas (le rendu natif de Robolectric), sans
+ * appareil ni émulateur : c'est ce qui permet de relire un lieu là où
+ * `PlancheLieuxTest` (androidTest) demande un émulateur.
+ *
+ * Ne tourne que sur demande, avec le dossier où poser les images :
+ *
+ *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheCartes]
+ *
+ * - `fenetres_<lieu>.png` : le lieu à ses quatre heures (une par rareté),
+ *   en théâtre de papier (les calques de [Paysages.plans] empilés à plat,
+ *   comme sur la carte ouverte), au carême ;
+ * - avec `-PplancheCartes` en plus, `cartes.png` : quelques cartes entières
+ *   telles que l'image de partage les fige, avec leur vraie phrase d'exemple
+ *   (pour relire le mot en gras, [VedetteExemple]).
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], application = Application::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class PlancheFenetresTest {
+
+    private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it) }
+
+    private val L = 400
+    private val H = 264
+
+    /** Les lieux des planches : tous, ou ceux de `-PplancheLieux=GRANDE_ANSE,DATCHA`. */
+    private fun lieuxChoisis(): List<Lieu> = System.getProperty("planche.lieux")?.takeIf { it.isNotBlank() }
+        ?.split(',')?.map { Lieu.valueOf(it.trim()) } ?: Lieu.values().toList()
+
+    /** Le théâtre de papier de la carte ouverte, carte à plat : les calques empilés sans glissement. */
+    private fun theatre(lieu: Lieu, heure: Heure, souvenir: Souvenir?): Bitmap? {
+        val plans = Paysages.plans(lieu, heure, null, L, H, souvenir) ?: return null
+        val out = Bitmap.createBitmap(L, H, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        val k = Paysages.cadrage(L.toFloat(), H.toFloat())
+        val p = Paint(Paint.FILTER_BITMAP_FLAG)
+        plans.forEachIndexed { i, b ->
+            if (i == Paysages.NUAGES) c.drawBitmap(b, k[1], k[2], p)
+            else c.drawBitmap(b, -Paysages.marge(i, L).toFloat(), -Paysages.marge(i, H).toFloat(), p)
+        }
+        return out
+    }
+
+    @Test
+    fun fenetres() {
+        assumeTrue(dossier != null)
+        dossier!!.mkdirs()
+        val souvenir = Souvenir(Saison.CAREME, null)
+        for (lieu in lieuxChoisis()) {
+            val cases = Rarete.values().map { r ->
+                "${lieu.nom} · ${r.name}" to theatre(lieu, Heure.de(r, null), souvenir)
+            }
+            planche(cases, 2, File(dossier, "fenetres_${lieu.name.lowercase()}.png"))
+        }
+    }
+
+    @Test
+    fun cartes() {
+        assumeTrue(dossier != null && System.getProperty("planche.cartes") != null)
+        dossier!!.mkdirs()
+        val ctx = RuntimeEnvironment.getApplication()
+        val exemples = JSONObject(File("src/main/assets/creole_exemples.json").readText()).getJSONObject("exemples")
+        val gloses = JSONObject(File("src/main/assets/creole_translations.json").readText()).getJSONObject("translations")
+        val mots = listOf("lanmè", "solèy", "pyébwa", "mèsi", "lapli", "kouté")
+        val cases = mots.mapIndexed { i, mot ->
+            val ex = exemples.getJSONArray(mot).getJSONObject(0)
+            val glose = gloses.optJSONObject(mot)?.optString("g") ?: gloses.opt(mot)?.toString() ?: ""
+            val contenu = ContenuCarte(
+                carte = CarteMot(mot, 0L, 1, i + 1), rarete = Rarete.values()[i % 4], rang = null,
+                glose = glose, exemple = ex.getString("p"), creditExemple = ex.getString("crd")
+            )
+            mot to PartageCarte.dessiner(ctx, contenu)
+        }
+        val l = cases.maxOf { it.second.width }
+        val h = cases.maxOf { it.second.height }
+        val out = Bitmap.createBitmap(3 * (l + 8), 2 * (h + 8), Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        c.drawColor(Color.WHITE)
+        cases.forEachIndexed { i, (_, b) -> c.drawBitmap(b, (i % 3) * (l + 8f), (i / 3) * (h + 8f), null) }
+        File(dossier, "cartes.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    private fun planche(cases: List<Pair<String, Bitmap?>>, colonnes: Int, fichier: File) {
+        val lignes = (cases.size + colonnes - 1) / colonnes
+        val out = Bitmap.createBitmap(colonnes * (L + 8), lignes * (H + 30), Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        c.drawColor(Color.WHITE)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 20f; color = Color.BLACK }
+        cases.forEachIndexed { i, (titre, b) ->
+            val x = (i % colonnes) * (L + 8f)
+            val y = (i / colonnes) * (H + 30f)
+            c.drawText(titre, x + 4f, y + 22f, p)
+            b?.let { c.drawBitmap(it, x, y + 28f, null) }
+        }
+        fichier.outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

@@ -3899,6 +3899,129 @@ object Paysages {
 
         // ------------------------------------------- la Pointe des Châteaux en papier
 
+        /**
+         * Un lagon clair, où l'on voit le fond au travers de l'eau.
+         *
+         * Repris de LuxKeyb (`Peintre.eauClaire`, 2026-11-21), dont le
+         * propriétaire demandait pour toute grande eau « une eau cristalline,
+         * très claire, reflétant la couleur bleue d'un ciel éclatant », et
+         * pour les petites « qu'on soit capable de voir ce qu'il y a sous
+         * l'eau ». Les lagons de Petite-Terre et du Gosier étaient faits de
+         * lanières de papier turquoise d'un bord à l'autre : une eau opaque,
+         * rayée comme un mur de briques, où rien ne disait qu'elle est basse.
+         *
+         * Les couches, et c'est leur ordre qui fait l'eau :
+         *
+         * 1. **le lagon**, d'une seule pièce de papier, de [large] (la
+         *    barrière, côté horizon) jusqu'au bas de la fenêtre ;
+         * 2. **le fond**, à partir de [fond] et en venant vers soi : le sable,
+         *    les herbiers en taches sombres, des débris clairs. Une eau n'est
+         *    transparente que là où elle est basse : près de la barrière, on
+         *    ne voit pas le fond ;
+         * 3. **les ridules de lumière** que la surface projette sur le sable,
+         *    de jour seulement ;
+         * 4. **le voile d'eau**, qui noie le fond sans l'effacer, plus épais
+         *    vers le large : c'est ce dégradé qui donne la profondeur ;
+         * 5. **le creux**, des voiles qui s'accumulent près de la barrière.
+         *
+         * Deux leçons de LuxKeyb, reprises telles quelles : ce que le fond
+         * transparaît suit la lumière de l'heure (au couchant, un sable posé à
+         * sa clarté de midi sort kaki sous l'eau rose), et la nuit garde son
+         * eau profonde. Tout est [mineral] : l'eau n'est pas de la végétation.
+         */
+        private fun lagonClair(large: Float, fond: Float, graine: Int, eau: Int, herbiers: Int = 7) {
+            if (!actif) return
+            val r = Alea(graine)
+            val bas = BAS + 2f
+            // Le bord haut du fond ondule : droit, il faisait une bande de papier de plus.
+            val bord = { x: Float -> fond + 1.2f * sin(x * 0.09f) + 0.7f * sin(x * 0.23f + 1.4f) }
+            fun bande(haut: (Float) -> Float): Path {
+                val t = Path()
+                t.moveTo(-2f, haut(-2f))
+                var x = -2f
+                while (x < LARGEUR + 2f) { x = min(LARGEUR + 2f, x + 2f); t.lineTo(x, haut(x)) }
+                t.lineTo(LARGEUR + 2f, bas); t.lineTo(-2f, bas); t.close()
+                return t
+            }
+            mineral {
+                val lagon = bande { large }
+                piece(lagon, eau, 0.2f)
+                c.save(); c.clipPath(lagon)
+                val hautFond = bande(bord)
+                val clarte = if (P.nuit) 0.24f else if (P.allume) 0.42f else 0.78f
+                // Le sable du fond, clair : c'est lui qui fait le turquoise d'un lagon.
+                forme(hautFond, papier(0xFFEFE4C2.toInt()), clarte)
+                c.save(); c.clipPath(hautFond)
+                // Les herbiers, en taches sombres et irrégulières, plus grandes vers soi.
+                val herbe = papier(0xFF3E7E66.toInt())
+                repeat(herbiers) {
+                    val hx = -2f + r() * 104f
+                    val hy = fond + 2f + r() * (bas - fond - 4f)
+                    val e = 0.6f + (hy - fond) / (bas - fond)
+                    val tache = Path()
+                    repeat(3) {
+                        val ox = hx + (r() - 0.5f) * 6f * e
+                        val oy = hy + (r() - 0.5f) * 1.4f * e
+                        tache.addOval(RectF(ox - (2.4f + r() * 3f) * e, oy - (0.7f + r() * 0.6f) * e,
+                            ox + (2.4f + r() * 3f) * e, oy + (0.7f + r() * 0.6f) * e), Path.Direction.CW)
+                    }
+                    forme(tache, herbe, clarte * 0.8f)
+                }
+                // Des débris de corail et des coquilles, pâles.
+                repeat(26) {
+                    val gx = -2f + r() * 104f
+                    val gy = fond + 1f + r() * (bas - fond - 2f)
+                    val e = 0.5f + (gy - fond) / (bas - fond)
+                    val o = Path().apply { addOval(RectF(gx - 0.8f * e, gy - 0.35f * e, gx + 0.8f * e, gy + 0.35f * e), Path.Direction.CW) }
+                    forme(o, papier(if (r() < 0.5f) 0xFFFFFAEE.toInt() else 0xFFB8A880.toInt()), clarte * 0.9f)
+                }
+                c.restore()
+                // Le voile d'eau : partout un peu, et de plus en plus vers le large.
+                forme(hautFond, eau, if (P.nuit) 0.62f else if (P.allume) 0.44f else 0.22f)
+                for (k in 1..5) {
+                    val jusque = fond + (bas - fond) * (1f - k / 6f)
+                    forme(Path(hautFond).apply { op(bande { jusque }, Path.Op.DIFFERENCE) }, eau, 0.12f)
+                }
+                c.save(); c.clipPath(hautFond)
+                // Les ridules de lumière que la surface projette sur le sable, de
+                // jour. Posées **par-dessus** le voile : sous lui, du blanc sur un
+                // sable pâle ne se voyait pas (deuxième rendu, 2026-11-30). C'est
+                // la lumière qui traverse l'eau, plus claire que l'eau teintée.
+                // Un tiers d'unité au moins : plus fins, le grain du papier les
+                // mangeait sur la vignette (premier rendu, 2026-11-30).
+                if (!P.nuit) {
+                    p.style = Paint.Style.STROKE
+                    p.strokeCap = Paint.Cap.ROUND
+                    var y = fond + 2f
+                    while (y < bas) {
+                        val q = (y - fond) / (bas - fond)
+                        p.strokeWidth = 0.32f + 0.3f * q
+                        teinte(0xFFFFFFFF.toInt(), (if (P.allume) 0.3f else 0.55f) * (0.55f + 0.45f * q))
+                        var x = -2f + r() * 6f
+                        while (x < LARGEUR + 2f) {
+                            val l = (3f + r() * 5f) * (0.7f + q)
+                            val trait = Path()
+                            trait.moveTo(x, y)
+                            trait.quadTo(x + l * 0.25f, y - 0.5f * (0.6f + q), x + l * 0.5f, y)
+                            trait.quadTo(x + l * 0.75f, y + 0.5f * (0.6f + q), x + l, y)
+                            c.drawPath(trait, p)
+                            x += l + 1.2f + r() * 3f
+                        }
+                        y += 1.4f + 1.6f * q + r() * 0.8f
+                    }
+                    p.style = Paint.Style.FILL
+                }
+                c.restore()
+                // Le creux, près de la barrière, où l'on ne voit plus le fond.
+                val creux = mix(eau, papier(0xFF1A6A96.toInt()), 0.45f)
+                for (k in 0 until 4) {
+                    val jusque = large + (fond - large) * (1f - k * 0.22f) + 1.5f
+                    forme(Path(lagon).apply { op(bande { jusque }, Path.Op.DIFFERENCE) }, creux, 0.16f)
+                }
+                c.restore()
+            }
+        }
+
         /** Des bandes d'eau en lanières de [y0] à [y1], plus épaisses vers soi. */
         private fun lanieresMer(y0: Float, y1: Float, graine: Int, cols: IntArray) {
             val r = Alea(graine)
@@ -7823,10 +7946,8 @@ object Paysages {
             pieceD("M${px - 1.4f} 21.6L$px 20L${px + 1.4f} 21.6Z", papier(0xFF3A3C40.toInt()), 0.2f)
             pieceD("M38 39.6Q70 39 102 39.4L102 40.4L38 40.6Z", papier(0xFFF2E8CE.toInt()), 0f)
             plan(1)
-            // Le lagon turquoise, très clair sur le sable.
-            pieceD("M-2 40.4L102 40.4L102 68L-2 68Z", papier(0xFF3EBCB6.toInt()), 0.2f)
-            pieceD("M-2 47Q50 46 102 47L102 68L-2 68Z", papier(0xFF72D4C6.toInt()), 0f)
-            lanieresMer(41f, 52f, 2105, intArrayOf(papier(0xFF52C6BC.toInt()), papier(0xFF8ADCCC.toInt()), papier(0xFF30AAAA.toInt())))
+            // Le lagon, si clair qu'on y voit le sable et les herbiers (repris de LuxKeyb, voir [lagonClair]).
+            lagonClair(40.4f, 45f, 2105, papier(0xFF3EBCB6.toInt()))
             plan(2)
             // La plage à droite, pour les touloulous.
             pieceD("M30 56Q60 53.6 102 54.4L102 68L30 68Z", papier(0xFFF0E2C0.toInt()), 0.5f)
@@ -7892,10 +8013,8 @@ object Paysages {
             pieceD("M-2 38.6L102 38.6L102 44L-2 44Z", papier(0xFF2A7AB0.toInt()), 0.2f)
             lanieresMer(39f, 43.4f, 2203, intArrayOf(papier(0xFF3A8ABE.toInt()), papier(0xFF2068A0.toInt())))
             plan(1)
-            // Le lagon turquoise, en lanières, plus clair vers soi.
-            pieceD("M-2 43.6L102 43.6L102 68L-2 68Z", papier(0xFF3EB8B4.toInt()), 0.2f)
-            pieceD("M-2 52Q50 50.6 102 52L102 68L-2 68Z", papier(0xFF5ACCC0.toInt()), 0f)
-            lanieresMer(44.2f, 60f, 2204, intArrayOf(papier(0xFF4EC2BA.toInt()), papier(0xFF78D6C8.toInt()), papier(0xFF34A8AA.toInt())))
+            // Le lagon, si clair qu'on y voit le sable et les herbiers (repris de LuxKeyb, voir [lagonClair]).
+            lagonClair(43.6f, 48f, 2204, papier(0xFF3EB8B4.toInt()))
             // Le reflet de l'îlet, d'une seule pièce au bord ondulé.
             val ondes = Alea(2205)
             val reflet = StringBuilder("M52 45.6L102 45.6")

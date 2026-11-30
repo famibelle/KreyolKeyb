@@ -122,6 +122,17 @@ android {
         // Les tests JVM appellent du code qui loggue via android.util.Log :
         // sans cette option, chaque Log.d lève "Method d not mocked"
         unitTests.returnDefaultValues = true
+        // Les planches de relecture des fenêtres (carnet/PlancheFenetresTest),
+        // reprises de LuxKeyb : Robolectric dessine les lieux par le vrai code
+        // sur un vrai canevas, sans appareil ni émulateur. Elles ne tournent
+        // que sur demande :
+        // ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=<dossier> [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheCartes]
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
+            if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
+            if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'
+        }
     }
 
     buildFeatures {
@@ -178,6 +189,8 @@ dependencies {
     testImplementation 'org.jetbrains.kotlin:kotlin-test:1.9.22'
     // Implémentation réelle de org.json pour les tests JVM (sinon le stub Android renvoie des valeurs vides)
     testImplementation 'org.json:json:20240303'
+    // Rendu natif des planches de relecture des fenêtres (voir testOptions).
+    testImplementation 'org.robolectric:robolectric:4.16.1'
     androidTestImplementation 'androidx.test.ext:junit:1.2.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.6.1'
 }

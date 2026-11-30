@@ -420,7 +420,10 @@ object CarteCarnet {
             c.exemple?.let { phrase ->
                 // Espaces insécables à l'intérieur des guillemets, sinon le
                 // chevron fermant part seul à la ligne.
-                addView(bloc(context, "« $phrase »", 12f, ENCRE_DOUCE, 2f).apply {
+                // Le mot de la carte en gras dans sa phrase : c'est lui qu'on
+                // vient voir à l'œuvre (repris de LuxKeyb, voir [VedetteExemple]).
+                val illustree = VedetteExemple.enGras("« $phrase »", phrase, c.carte.forme)
+                addView(bloc(context, illustree, 12f, ENCRE_DOUCE, 2f).apply {
                     setTypeface(null, Typeface.ITALIC)
                     maxLines = 2
                 })
@@ -492,7 +495,7 @@ object CarteCarnet {
     /** Une ligne du panneau de texte : elle, a le droit de revenir à la ligne. */
     private fun bloc(
         context: Context,
-        contenu: String,
+        contenu: CharSequence,
         taille: Float,
         couleur: Int,
         margeHaute: Float

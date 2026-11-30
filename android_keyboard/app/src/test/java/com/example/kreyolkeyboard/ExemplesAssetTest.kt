@@ -4,6 +4,7 @@ import org.json.JSONObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.example.kreyolkeyboard.carnet.VedetteExemple
 import java.io.File
 import java.text.Normalizer
 
@@ -123,5 +124,27 @@ class ExemplesAssetTest {
             if (plier(mot) !in glosees) orphelins.add(mot)
         }
         assertEquals("des mots illustrés n'ont pas de glose : $orphelins", 0, orphelins.size)
+    }
+
+    /**
+     * Chaque phrase désigne son mot : [VedetteExemple] le retrouve pour le
+     * mettre en gras sur la carte. Il rejoue le découpage et le pli du
+     * générateur ; s'ils divergent, une carte montre sa phrase sans rien en
+     * gras, et rien d'autre ne le signale.
+     */
+    @Test
+    fun `chaque phrase designe son mot en gras`() {
+        val exemples = exemples()
+        val muettes = ArrayList<String>()
+        val mots = exemples.keys()
+        while (mots.hasNext()) {
+            val mot = mots.next()
+            val liste = exemples.getJSONArray(mot)
+            for (i in 0 until liste.length()) {
+                val phrase = liste.getJSONObject(i).getString("p")
+                if (VedetteExemple.positions(phrase, mot).isEmpty()) muettes.add("$mot : $phrase")
+            }
+        }
+        assertEquals("des phrases ne désignent pas leur mot : ${muettes.take(10)}", 0, muettes.size)
     }
 }
