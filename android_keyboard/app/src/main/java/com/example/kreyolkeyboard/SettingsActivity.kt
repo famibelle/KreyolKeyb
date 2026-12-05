@@ -10446,10 +10446,14 @@ class SettingsActivity : AppCompatActivity() {
             }
             colonne.addView(conteneurResultats)
 
-            // Les deux sources sont en CC BY-SA : la citation n'est pas une
+            // Les trois sources demandent leur citation : ce n'est pas une
             // politesse, c'est la condition de la réutilisation. C'est aussi ce
             // qui dit d'où sort la traduction qu'on lit, et donc jusqu'où on
-            // peut lui faire confiance. Le texte vient de l'actif lui-même.
+            // peut lui faire confiance. Le texte vient des actifs eux-mêmes, et
+            // chaque ligne porte sa propre licence : elles ne sont pas toutes
+            // les mêmes. Chalviraj vient en tête, elle fournit quatre gloses
+            // sur cinq. Les trois demandent en revanche le même partage à
+            // l'identique, d'où la dernière ligne, qui reste au singulier.
             colonne.addView(TextView(activity).apply {
                 text = "Traductions issues de :\n" +
                         TranslationDictionary.attribution(activity) +
@@ -10753,7 +10757,10 @@ class SettingsActivity : AppCompatActivity() {
 
             colonne.addView(titreSection(activity, "SOURCE", 26))
             colonne.addView(TextView(activity).apply {
-                text = entree.libelleSource + " · CC BY-SA 4.0"
+                // La licence vient de l'entrée : les trois sources n'ont pas
+                // la même, et l'écrire en dur afficherait CC BY-SA sous une
+                // glose de Chalviraj, qui est en CC BY-NC-SA.
+                text = entree.libelleSource + " · " + entree.licence
                 textSize = 15f
                 setTextColor(Color.parseColor("#555555"))
             })

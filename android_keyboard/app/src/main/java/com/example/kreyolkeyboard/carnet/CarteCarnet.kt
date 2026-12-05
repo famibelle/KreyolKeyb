@@ -44,7 +44,8 @@ data class ContenuCarte(
      */
     val creditExemple: String? = null,
     /**
-     * Le nom de la source de la glose : « Kreyolopedia » ou « Wiktionnaire ».
+     * Le nom de la source de la glose : « Chalviraj », « Kreyolopedia » ou
+     * « Wiktionnaire ».
      *
      * Vide quand le mot n'a pas de glose du tout, ce qui ne devrait pas
      * arriver — les cinq jeux ne tirent que dans les mots glosés — mais un
@@ -191,7 +192,8 @@ object CarteCarnet {
      * - la **gemme de coût**, c'est la longueur du mot — le seul chiffre qui
      *   mesure un effort réel ;
      * - la **pastille de source**, sous la plaque, dit d'où vient le sens :
-     *   « Kreyolopedia » ou « Wiktionnaire ». Le carnet luxembourgeois y met
+     *   « Chalviraj », « Kreyolopedia » ou « Wiktionnaire ». Le carnet
+     *   luxembourgeois y met
      *   la catégorie grammaticale du LOD ; voir [complete] pour pourquoi elle
      *   n'a pas d'équivalent kréyòl et pourquoi c'est l'attribution qui prend
      *   la place ;
@@ -278,9 +280,12 @@ object CarteCarnet {
         // sur toutes les cartes ne dirait rien.
         //
         // La source, elle, est connue carte par carte, et elle est due : les
-        // gloses sont sous CC BY-SA 4.0, donc l'attribution doit accompagner
-        // ce qu'elle couvre. C'est la même règle que le crédit sous la
-        // phrase, en haut de carte plutôt qu'en bas.
+        // trois sources de gloses demandent toutes leur citation, CC BY-SA
+        // 4.0 pour deux d'entre elles et CC BY-NC-SA 4.0 pour Chalviraj, qui
+        // exige en plus que la mention paraisse là où la donnée s'affiche et
+        // non dans une page de crédits. Cette pastille est cet endroit.
+        // C'est la même règle que le crédit sous la phrase, en haut de carte
+        // plutôt qu'en bas.
         val vueNature = ligne(context, c.sourceGlose, TYPE_CORPS, ENCRE, gras = true)
         vueNature.tag = floatArrayOf(corpsDeLEtiquette(vueNature), 0f)
         carte.posee(vueNature, Ornement.NATURE_TEXTE)
@@ -369,11 +374,12 @@ object CarteCarnet {
     /**
      * Le corps de l'étiquette de nature : onze, et moins si elle déborde.
      *
-     * Elle porte ici un nom de source, « Kreyolopedia » ou « Wiktionnaire »,
-     * dont le plus large demande 84 unités pour les 92 de la pastille : elle
-     * ne descend donc jamais en pratique. Le rattrapage reste parce qu'il est
-     * gratuit et qu'une troisième source, un jour, n'aura pas à se mesurer
-     * avant d'être ajoutée.
+     * Elle porte ici un nom de source, « Chalviraj », « Kreyolopedia » ou
+     * « Wiktionnaire », dont le plus large demande 84 unités pour les 92 de
+     * la pastille : elle ne descend donc jamais en pratique. Le rattrapage
+     * avait été gardé pour qu'une troisième source n'ait pas à se mesurer
+     * avant d'être ajoutée ; elle est arrivée, et « Chalviraj » est plus
+     * court que « Kreyolopedia ».
      */
     private fun corpsDeLEtiquette(vue: TextView): Float {
         // Le pinceau de la vue elle-même, et non un neuf : les tailles sont

@@ -5,6 +5,29 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.0.0] - 2026-12-05
+
+Le dictionnaire traduit quatre fois plus de mots, et les jeux ont enfin de quoi
+puiser.
+
+### ✨ Ajouté
+
+- **2 208 mots kréyòl de plus avec leur sens en français** : l'onglet
+  Dictionnaire en traduit 3 353 au lieu de 1 145. Sur les mots du clavier, la
+  traduction passe de 622 à 2 870 formes, soit 86 % de ce qui s'écrit vraiment
+  en kréyòl contre 42 % avant.
+- **Les mots les plus courants de la langue sont traduits** : `sé`, `on`,
+  `pou`, `ou`, `ki`, `la`, `ni`, `fè`, `sa`, `mwen`, `di`. Ce sont ceux qu'on
+  rencontre à chaque phrase, et ils n'avaient aucun sens affiché.
+- **Plusieurs sens par mot** : la fiche d'un mot montre ses acceptions l'une
+  après l'autre. `kou` en a dix, du coup du sort au cours d'école.
+- **Une troisième source, Chalviraj** : un dictionnaire kréyòl gwadloupéyen de
+  11 560 mots, dont l'auteur a ouvert l'accès au clavier. Chaque fiche dit d'où
+  vient son sens et renvoie à l'article d'origine.
+- **Plus de mots dans les jeux et dans le carnet** : Mots Mêlés et Mo an
+  Karénaj tirent dans tout ce qui est traduit, et un mot gagné devient une
+  carte dès qu'il a un sens à montrer.
+
 ## [25.1.0] - 2026-11-30
 
 Des lagons où l'on voit le fond, une raie qui y nage, et le mot de la carte

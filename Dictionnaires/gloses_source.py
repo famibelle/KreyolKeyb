@@ -8,7 +8,17 @@ Ce module ne produit aucun actif. Il porte le téléchargement, le cache et le
 nettoyage du wikitexte dont `generate_translations.py` a besoin, pour qu'une
 seule copie décide des URL et de la façon de lire les sources.
 
-Deux sources, toutes deux en **CC BY-SA 4.0**, donc combinables :
+Trois sources, et **deux licences qui ne se mélangent pas**. Les deux
+premières sont en CC BY-SA 4.0, donc combinables dans une même table ; la
+troisième est en CC BY-NC-SA 4.0, et CC BY-SA interdit d'ajouter la
+restriction NC à un dérivé. Elle a donc son propre actif, son propre
+générateur et sa propre ligne de licence. Voir `ATTRIBUTION_TOUTES`.
+
+- **Chalviraj** (`chalviraj.com`), 11 560 mots et 14 930 sens, de loin la plus
+  large des trois : elle glose à elle seule 2 248 des mots du clavier que les
+  deux autres laissent sans traduction, dont `sé`, troisième mot le plus
+  fréquent du kréyòl, que ni l'une ni l'autre ne traite. L'accès à son export
+  complet est accordé par l'auteur du site, clé par clé.
 
 - **Kreyolopedia** (`kreyolopedia.org`), dictionnaire collaboratif des langues
   créoles. Ses fiches sont écrites à la main, sourcées, avec phonétique et
@@ -55,6 +65,7 @@ DOSSIER_CACHE = Path(__file__).resolve().parent / "gloses_data"
 
 URL_KREYOLOPEDIA = "https://kreyolopedia.org/api/export/mots.json"
 API_WIKTIONNAIRE = "https://fr.wiktionary.org/w/api.php"
+URL_CHALVIRAJ_EXPORT = "https://chalviraj.com/api/v1/export"
 
 # La variante que le clavier écrit. Kreyolopedia range huit créoles dans le même
 # export ; le martiniquais et le saint-lucien sont proches, mais leurs graphies
@@ -69,10 +80,33 @@ CATEGORIE_TRADUCTIONS = "Catégorie:Traductions en créole guadeloupéen"
 USER_AGENT = ("KlavyeKreyolKarukera/12.0 "
               "(https://github.com/famibelle/KreyolKeyb) generate_translations")
 
+# La citation que Chalviraj impose, reprise mot pour mot du champ `license`
+# de son export : sa licence demande une mention précise, ce n'est pas un
+# libellé qu'on reformule à la maison. D'où le « CC BY-NC-SA 4.0 » sans le mot
+# « licence » que portent les deux autres lignes.
+ATTRIBUTION_CHALVIRAJ = (
+    "Chalviraj Kréyòl Gwadloupéyen · https://chalviraj.com · CC BY-NC-SA 4.0")
+
+# Ce que porte `creole_translations.json`, et lui seul. Cette table est un
+# dérivé CC BY-SA, et CC BY-SA interdit d'y ajouter une restriction : les
+# gloses Chalviraj, non commerciales, vivent donc dans leur propre actif avec
+# leur propre licence. Ce n'est pas une précaution de style, c'est ce qui
+# empêche d'annoncer une licence fausse sur l'une des deux moitiés.
 ATTRIBUTION = [
     "Kreyolopedia · https://kreyolopedia.org · licence CC BY-SA 4.0",
     "Wiktionnaire · https://fr.wiktionary.org · licence CC BY-SA 4.0",
 ]
+
+# L'ordre d'affichage partout où les trois sources se listent ensemble : pied
+# de l'onglet Dictionnaire, règles de Mokwaré et de *Mo an plas*, actifs des
+# deux jeux de grilles.
+#
+# **Chalviraj en tête, et par contribution, pas par ancienneté.** Mesuré le
+# 5 décembre 2026 : elle apporte 2 248 des 2 870 mots du clavier glosés, soit
+# 78 % de la couverture et quatre pastilles de carte sur cinq. La citer en
+# troisième position, derrière deux sources qui en couvrent 622 à elles deux,
+# serait exact sur la liste et faux sur la proportion.
+ATTRIBUTION_TOUTES = [ATTRIBUTION_CHALVIRAJ] + ATTRIBUTION
 
 # Pause entre deux appels à l'API. Les lots font déjà 50 pages ; ce délai n'est
 # pas là pour contourner une limite mais pour ne pas en approcher.
@@ -423,3 +457,125 @@ def charger_wiktionnaire(hors_ligne=False, verbeux=True, tolerant=False):
               f"{len(cache['definitions'])} définitions, "
               f"{len(cache['traductions'])} traductions")
     return cache, False
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Source 3 — Chalviraj
+# ═══════════════════════════════════════════════════════════════════════════
+
+FICHIER_CHALVIRAJ = "chalviraj_export.json"
+
+# Noms acceptés pour la clé, dans l'ordre : l'environnement d'abord (ce que la
+# CI fournit, par un secret GitHub), puis le `.env` de la racine du dépôt, qui
+# est ignoré par git. Aucun autre chemin : une clé ne se cherche pas dans un
+# fichier suivi.
+VARIABLE_CLE = "CHALVIRAJ_API_KEY"
+CHEMIN_ENV = Path(__file__).resolve().parent.parent / ".env"
+
+
+def cle_chalviraj():
+    """La clé d'API, ou None si elle n'est nulle part.
+
+    Le `.env` est lu à la main plutôt qu'avec `python-dotenv` : une dépendance
+    de plus dans la CI pour trois lignes d'analyse ne se justifie pas. Toute
+    variable dont le nom contient « CHALVIRAJ » est acceptée, parce que c'est
+    ainsi qu'elle est écrite dans le `.env` du propriétaire.
+    """
+    import os
+    if os.environ.get(VARIABLE_CLE):
+        return os.environ[VARIABLE_CLE].strip()
+    if not CHEMIN_ENV.exists():
+        return None
+    with open(CHEMIN_ENV, encoding="utf-8") as f:
+        for ligne in f:
+            ligne = ligne.strip()
+            if not ligne or ligne.startswith("#") or "=" not in ligne:
+                continue
+            nom, valeur = ligne.split("=", 1)
+            nom = nom.strip()
+            if nom.startswith("export "):
+                nom = nom[len("export "):].strip()
+            if "CHALVIRAJ" in nom.upper():
+                return valeur.strip().strip('"').strip("'")
+    return None
+
+
+def charger_chalviraj(hors_ligne=False, verbeux=True, tolerant=False):
+    """Le dictionnaire entier de Chalviraj : `(entrées, frais)`.
+
+    Un seul appel, `/api/v1/export`, qui rend les 11 560 fiches en 6,4 Mo.
+    C'est le point d'entrée réservé aux partenaires à qui le projet l'ouvre
+    expressément, et il est **limité à deux appels par heure** : le cache n'est
+    donc pas un confort de mise au point ici, c'est la condition pour pouvoir
+    relancer le générateur deux fois de suite.
+
+    La clause 6 de leurs conditions interdit de reconstituer la base en
+    moissonnant `/api/v1/search`. C'est pour cela que ce module n'a qu'un
+    chemin : sans autorisation d'export, la source est absente, pas contournée.
+
+    `tolerant` la rend facultative, comme les deux autres. Le volume garde le
+    reste : `generate_gloses_chalviraj.py` refuse une table vide, et l'étape
+    « Verify Generated Assets » du workflow a son propre plancher.
+    """
+    if not hors_ligne:
+        cle = cle_chalviraj()
+        if not cle:
+            if verbeux:
+                print(f"      ⚠️  pas de clé ({VARIABLE_CLE} ou .env)")
+        else:
+            try:
+                if verbeux:
+                    print("   🌐 Chalviraj — export complet du dictionnaire")
+                requete = urllib.request.Request(
+                    URL_CHALVIRAJ_EXPORT,
+                    headers={"User-Agent": USER_AGENT,
+                             "Accept": "application/json",
+                             "X-API-Key": cle})
+                with urllib.request.urlopen(requete, timeout=180) as reponse:
+                    export = json.load(reponse)
+                entrees = export.get("entries", [])
+                _ecrire_cache(FICHIER_CHALVIRAJ, {
+                    "licence": export.get("license"),
+                    "terms_version": export.get("terms_version"),
+                    "genere_le": export.get("generated_at"),
+                    "entrees": entrees,
+                })
+                if verbeux:
+                    sens = sum(len(e.get("senses") or []) for e in entrees)
+                    print(f"      {len(entrees)} entrées, {sens} sens "
+                          f"(conditions v{export.get('terms_version', '?')})")
+                return entrees, True
+            except Exception as erreur:
+                if verbeux:
+                    print(f"      ⚠️  injoignable : {erreur}")
+
+    cache = _lire_cache(FICHIER_CHALVIRAJ)
+    if cache is None:
+        if tolerant:
+            if verbeux:
+                print("      ⏭️  ni réseau ni cache : source ignorée")
+            return [], False
+        raise RuntimeError("Chalviraj injoignable et jamais mise en cache")
+    if verbeux:
+        print(f"   📁 cache Chalviraj du {cache['_recupere_le'][:10]} — "
+              f"{len(cache['entrees'])} entrées")
+    return cache["entrees"], False
+
+
+# ═══════════════════════════════════════════════════════════════════════════
+# Noms propres
+# ═══════════════════════════════════════════════════════════════════════════
+
+# La liste vivait dans `generate_crossword.py`, où elle n'était qu'un filet de
+# sûreté : ni Kreyolopedia ni le Wiktionnaire ne glosant `Gwadloup`, l'exigence
+# de glose suffisait à tenir les noms propres hors des grilles et des cartes.
+#
+# **Chalviraj glose `gwadloup` par « Guadeloupe ».** Ce filet devient donc la
+# seule barrière, sur un vivier cinq fois plus large, et il remonte ici pour
+# que les trois générateurs qui en dépendent lisent la même liste. Tenue à la
+# main, comme le veut la règle sur les listes de mots kréyòl : les entrées
+# ci-dessous sont les formes que le corpus emploie, pas une nomenclature.
+NOMS_PROPRES = {
+    "gwadloup", "matnik", "gwiyàn", "ayiti", "lafrans", "pari", "bastè",
+    "pwentapit", "kayenn", "viktò", "sentàn",
+}

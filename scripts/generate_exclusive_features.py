@@ -40,6 +40,27 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "26.0.0": [
+        {
+            "emoji": "📖",
+            "title": "Quatre fois plus de mots traduits",
+            "description": "L'onglet Dictionnaire donne le sens en français de 3 353 mots kréyòl au lieu de 1 145. Les mots qu'on rencontre à chaque phrase sont enfin traduits : sé, on, pou, ou, ki, la, ni, fè, sa, mwen, di. Un mot qui a plusieurs sens les montre l'un après l'autre, et chaque fiche dit d'où vient sa traduction et renvoie à l'article d'origine. Les jeux et le carnet y puisent aussi : un mot gagné devient une carte dès qu'il a un sens à montrer.",
+            "chiffres": [
+                {"valeur": 3353, "libelle": "mots traduits"},
+                {"valeur": 2208, "libelle": "traductions nouvelles"},
+                {"valeur": 86, "libelle": "% des mots du corpus"},
+            ],
+            "image": "Screenshots/nouveaute_26.0.0_dictionnaire.png",
+            "image_alt": (
+                "L'onglet Dictionnaire ouvert sur la fiche de « sé », le "
+                "troisième mot le plus fréquent du kréyòl, qui n'avait "
+                "aucune traduction. En français : « c'est, ce sont », puis "
+                "les autres sens, « être (copule) précédé d'un nom ou d'un "
+                "pronom », « ces », « les ». Sous la fiche, la source de la "
+                "traduction et le bouton qui ouvre son article."
+            ),
+        },
+    ],
     "25.1.0": [
         {
             "emoji": "🐠",

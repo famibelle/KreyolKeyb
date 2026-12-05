@@ -93,6 +93,8 @@ from collections import Counter
 from datetime import datetime
 from pathlib import Path
 
+from gloses_source import NOMS_PROPRES
+
 if sys.platform.startswith('win'):
     import codecs
     sys.stdout = codecs.getwriter('utf-8')(sys.stdout.buffer, 'strict')
@@ -134,14 +136,10 @@ LONGUEUR_MIN, LONGUEUR_MAX = 3, 11
 LONGUEUR_MAX_ACCEPTION = 46
 ACCEPTIONS_MAX = 3
 
-# Noms propres que ni Kreyolopedia ni le Wiktionnaire ne devraient gloser, mais
-# qu'on écarte par sûreté : la glose est la seule barrière et une fausse glose
-# suffirait à les faire entrer. Liste courte et tenue à la main, comme le veut
-# [[feedback-no-invented-kreyol]] pour tout ce qui touche aux listes de mots.
-NOMS_PROPRES = {
-    "gwadloup", "matnik", "gwiyàn", "ayiti", "lafrans", "pari", "bastè",
-    "pwentapit", "kayenn", "viktò", "sentàn",
-}
+# Les noms propres à tenir hors des grilles viennent de `gloses_source`, voir
+# l'importation en tête de fichier : la liste a cessé d'être un filet de sûreté
+# le jour où une source a glosé `Gwadloup`, elle est maintenant la seule
+# barrière, et deux copies divergeraient.
 
 # Les trois niveaux : un plancher de fréquence, une taille de grille et un
 # nombre de mots visé. Faute d'un vrai gradient de rareté (au-delà de la
