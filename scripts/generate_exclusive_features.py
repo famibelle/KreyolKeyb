@@ -26,6 +26,14 @@ CHANGELOG = REPO_ROOT / "android_keyboard" / "CHANGELOG.md"
 OUTPUT = REPO_ROOT / "docs" / "stats" / "exclusive_features.json"
 RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
+# Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
+# Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
+# l'actif, jamais recopiée ici : une licence écrite à deux endroits finit par
+# diverger, et c'est la règle que `TranslationDictionary` suit déjà côté
+# Android.
+ASSETS = REPO_ROOT / "android_keyboard" / "app" / "src" / "main" / "assets"
+TABLES_DE_GLOSES = ("creole_gloses_chalviraj.json", "creole_translations.json")
+
 FEATURE_EMOJIS = {"✨", "😀", "🎮", "📤", "🎉"}
 DIAGNOSTIC_PREFIXES = (
     "**Constat**",
@@ -60,7 +68,7 @@ CURATED: dict[str, list[dict[str, str]]] = {
         {
             "emoji": "📖",
             "title": "Quatre fois plus de mots traduits",
-            "description": "L'onglet Dictionnaire donne le sens en français de 3 353 mots kréyòl au lieu de 1 145. Les mots qu'on rencontre à chaque phrase sont enfin traduits : sé, on, pou, ou, ki, la, ni, fè, sa, mwen, di. Un mot qui a plusieurs sens les montre l'un après l'autre, et chaque fiche dit d'où vient sa traduction et renvoie à l'article d'origine. Les jeux et le carnet y puisent aussi : un mot gagné devient une carte dès qu'il a un sens à montrer.",
+            "description": "L'onglet Dictionnaire donne le sens en français de 3 353 mots kréyòl au lieu de 1 145. Les mots qu'on rencontre à chaque phrase sont enfin traduits : sé, on, pou, ou, ki, la, ni, fè, sa, mwen, di. Un mot qui a plusieurs sens les montre l'un après l'autre. Ce saut ne vient pas de nous : il vient de Chalviraj, un dictionnaire kréyòl gwadloupéyen de 11 560 mots dont l'auteur a accepté d'en ouvrir l'accès au clavier, et que nous remercions. Chaque fiche dit d'où vient sa traduction et renvoie à l'article d'origine. Les jeux et le carnet y puisent aussi : un mot gagné devient une carte dès qu'il a un sens à montrer.",
             "chiffres": [
                 {"valeur": 3353, "libelle": "mots traduits"},
                 {"valeur": 2208, "libelle": "traductions nouvelles"},
@@ -1515,6 +1523,28 @@ def build_features(
     return features
 
 
+def lire_credits() -> list[str]:
+    """Les lignes d'attribution des tables de gloses, telles qu'elles y sont.
+
+    La page les affiche à l'identique : nom, adresse et licence. CC BY-NC-SA
+    demande que la mention paraisse là où la donnée se montre, et une page qui
+    raconte ce que les gloses ont apporté montre bien quelque chose d'elles.
+    """
+    credits: list[str] = []
+    for nom in TABLES_DE_GLOSES:
+        fichier = ASSETS / nom
+        if not fichier.exists():
+            continue
+        attribution = json.loads(fichier.read_text(encoding="utf-8")).get("attribution")
+        if isinstance(attribution, str):
+            attribution = attribution.splitlines()
+        for ligne in attribution or []:
+            ligne = ligne.strip()
+            if ligne and ligne not in credits:
+                credits.append(ligne)
+    return credits
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1545,6 +1575,7 @@ def main() -> None:
         "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "features": features,
         "passees": passees,
+        "credits": lire_credits(),
     }
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)

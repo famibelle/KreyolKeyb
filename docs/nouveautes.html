@@ -57,6 +57,12 @@ section{margin-top:36px;}
 .feature .chiffre span{display:block;font-size:12.5px;color:var(--ink-soft);margin-top:2px;}
 .feature .meta a{color:var(--sea);text-decoration:none;font-weight:600;}
 .feature .meta a:hover{text-decoration:underline;}
+/* Les crédits des dictionnaires : une ligne par source, lisible telle
+   quelle, adresse comprise. Pas de puce, l'adresse suffit à les séparer. */
+.credits{list-style:none;margin:0;padding:0;display:grid;gap:10px;}
+.credits li{font-size:14.5px;line-height:1.5;color:var(--ink);word-break:break-word;}
+.credits a{color:var(--sea);text-decoration:none;font-weight:600;}
+.credits a:hover{text-decoration:underline;}
 .beta-frame{display:block;width:100%;height:440px;border:1px solid var(--line);border-radius:12px;margin-top:6px;background:var(--card);}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;}
 .btn{display:inline-block;text-decoration:none;text-align:center;cursor:pointer;font-size:14px;font-weight:700;border-radius:9px;padding:11px 16px;border:1.5px solid var(--sea);color:var(--sea);background:transparent;font-family:inherit;}
@@ -164,6 +170,18 @@ footer a{color:var(--sea);}
   <div class="note">💡 Le programme bêta passe par le Play Store officiel : pas besoin d'autoriser les « sources inconnues ». L'APK GitHub, lui, est disponible immédiatement mais s'installe manuellement. Dans les deux cas, même code que celui envoyé à Google Play : zéro collecte de données.</div>
 </section>
 
+<!--
+  Les dictionnaires qui donnent leur sens aux mots. Les lignes viennent du
+  champ `attribution` des actifs, écrites par leurs auteurs : la page les
+  rend telles quelles. Chalviraj est en tête, par contribution, comme
+  l'application joint ses trois crédits.
+-->
+<section id="ef-credits-section" hidden>
+  <h2>D'où viennent les traductions</h2>
+  <p class="lead" style="font-size:14.5px;">Le clavier ne traduit rien lui-même : le sens des mots vient de dictionnaires kréyòl qui ont ouvert leurs portes, et que nous remercions. Chaque fiche de l'application, et chaque carte, dit de laquelle elle tient son sens.</p>
+  <div class="card"><ul id="ef-credits" class="credits"></ul></div>
+</section>
+
 <footer>
   <p>Journal complet des versions : <a href="https://github.com/famibelle/KreyolKeyb/blob/main/android_keyboard/CHANGELOG.md">CHANGELOG.md</a></p>
 </footer>
@@ -248,6 +266,20 @@ function afficherPassees(passees){
   bouton.addEventListener('click', lotSuivant);
 }
 
+// Les crédits des tables de gloses, rendus tels que leurs auteurs les
+// écrivent. La seule retouche est de rendre l'adresse cliquable : le texte
+// de la ligne, lui, n'est ni coupé ni reformulé.
+function afficherCredits(credits){
+  if (!credits.length) return;
+  document.getElementById('ef-credits').innerHTML = credits.map(function(ligne){
+    var avecLien = ligne.replace(/(https?:\/\/[^\s·]+)/g, function(url){
+      return '<a href="' + url + '" target="_blank" rel="noopener">' + url + '</a>';
+    });
+    return '<li>' + avecLien + '</li>';
+  }).join('');
+  document.getElementById('ef-credits-section').hidden = false;
+}
+
 fetch('stats/exclusive_features.json').then(function(r){ return r.json(); }).then(function(d){
   document.getElementById('ef-prod').textContent = 'v' + d.production_version;
   document.getElementById('ef-latest').textContent = 'v' + d.latest_version;
@@ -266,6 +298,7 @@ fetch('stats/exclusive_features.json').then(function(r){ return r.json(); }).the
     animerChiffres(list);
   }
   afficherPassees(d.passees || []);
+  afficherCredits(d.credits || []);
 }).catch(function(){
   document.getElementById('ef-list').innerHTML = '<div class="card"><p style="color:var(--ink-soft);">Impossible de charger les nouveautés pour le moment.</p></div>';
 });

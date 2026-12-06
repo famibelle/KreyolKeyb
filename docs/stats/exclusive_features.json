@@ -18,7 +18,7 @@
       "version": "26.0.0",
       "emoji": "📖",
       "title": "Quatre fois plus de mots traduits",
-      "description": "L'onglet Dictionnaire donne le sens en français de 3 353 mots kréyòl au lieu de 1 145. Les mots qu'on rencontre à chaque phrase sont enfin traduits : sé, on, pou, ou, ki, la, ni, fè, sa, mwen, di. Un mot qui a plusieurs sens les montre l'un après l'autre, et chaque fiche dit d'où vient sa traduction et renvoie à l'article d'origine. Les jeux et le carnet y puisent aussi : un mot gagné devient une carte dès qu'il a un sens à montrer.",
+      "description": "L'onglet Dictionnaire donne le sens en français de 3 353 mots kréyòl au lieu de 1 145. Les mots qu'on rencontre à chaque phrase sont enfin traduits : sé, on, pou, ou, ki, la, ni, fè, sa, mwen, di. Un mot qui a plusieurs sens les montre l'un après l'autre. Ce saut ne vient pas de nous : il vient de Chalviraj, un dictionnaire kréyòl gwadloupéyen de 11 560 mots dont l'auteur a accepté d'en ouvrir l'accès au clavier, et que nous remercions. Chaque fiche dit d'où vient sa traduction et renvoie à l'article d'origine. Les jeux et le carnet y puisent aussi : un mot gagné devient une carte dès qu'il a un sens à montrer.",
       "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v26.0.0",
       "curated": true,
       "image": "Screenshots/nouveaute_26.0.0_dictionnaire.png",
@@ -948,5 +948,10 @@
       "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v1.0.0",
       "curated": false
     }
+  ],
+  "credits": [
+    "Chalviraj Kréyòl Gwadloupéyen · https://chalviraj.com · CC BY-NC-SA 4.0",
+    "Kreyolopedia · https://kreyolopedia.org · licence CC BY-SA 4.0",
+    "Wiktionnaire · https://fr.wiktionary.org · licence CC BY-SA 4.0"
   ]
 }
