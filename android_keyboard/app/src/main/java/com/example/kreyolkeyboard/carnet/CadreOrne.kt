@@ -63,9 +63,8 @@ import kotlin.math.sqrt
  * - **Peu commun** — bronze, **plaque de parchemin**, rivets sertis, filet
  *   clair sur l'ouverture.
  * - **Rare** — argent, **plaque d'argent à filet réglé**, ouverture **en
- *   arche**, rayons en éventail, volutes aux quatre angles, pastilles de type
- *   à filet clair, couronne de griffes autour de la gemme de coût, double
- *   filet.
+ *   arche**, rayons en éventail, volutes aux quatre angles, couronne de
+ *   griffes autour de la gemme de coût, double filet.
  * - **Très rare** — or, **plaque d'or aux pans repliés**, clef de voûte
  *   sertie, griffes à l'agrafe, huit volutes, feuilles d'acanthe sur les
  *   flancs, joyaux satellites, semis d'étincelles, et un reflet spéculaire qui
@@ -324,32 +323,6 @@ object Ornement {
     private const val TAILLE_LEGENDE = 5.6f
     private const val INTERLETTRAGE = 0.06f
     /**
-     * Ce qu'est le mot : un **onglet** posé sur le bord haut du panneau, sur
-     * l'axe de la carte.
-     *
-     * Une seule bande portait « Substantif · le jeu », deux informations
-     * qui n'ont ni la même source ni la même durée de vie — la nature vient du
-     * mot, la provenance de la partie qui l'a donné — séparées par un point
-     * médian qui ne disait pas laquelle est laquelle. Deux capsules le disent
-     * sans ponctuation, et elles ont fini par se séparer aussi dans l'espace :
-     * la nature est une propriété du mot, elle reste sous lui ; la provenance
-     * est une mention d'inventaire, elle est descendue entre les écus, avec le
-     * reste de ce que le carnet sait de la partie. Voir [PROVENANCE].
-     *
-     * Centrée, donc, et non plus calée à gauche d'une rangée : elle prolonge
-     * l'aplomb de la clef de voûte et de la plaque. Ses 92 unités de texte
-     * tiennent « Kreyolopedia », le plus large des libellés de source une fois
-     * les trois genres composés abrégés.
-     *
-     * Elle mord de 10 unités sur le panneau, comme le médaillon mord sur son
-     * bord bas : le panneau est tenu par deux pièces, l'une en haut qui dit ce
-     * qu'est le mot, l'autre en bas qui dit d'où il vient. Elle flottait
-     * auparavant à 26 unités de la plaque et 6 du panneau, dans la bande que
-     * la gemme avait quittée ; le panneau a remonté d'autant, et gagné 21
-     * unités de texte.
-     */
-    val NATURE = RectF(96f, 244f, 204f, 272f)
-    /**
      * Où le mot a été gagné : un **médaillon** dans le bas de carte, entre les
      * écus.
      *
@@ -372,16 +345,30 @@ object Ornement {
      */
     val PROVENANCE = RectF(127f, 369f, 173f, 415f)
 
-    /** Le texte de la nature, en retrait des bouts ronds de la capsule. */
-    val NATURE_TEXTE = RectF(104f, 244f, 196f, 272f)
-    val PANNEAU = RectF(38f, 262f, 262f, 384f)
+    /**
+     * Le panneau de texte, qui commence là où l'onglet commençait.
+     *
+     * Un onglet le mordait par le haut, sur l'axe de la carte : il portait la
+     * nature du mot dans le carnet luxembourgeois, et ici la source de la
+     * glose, faute d'une nature que le kréyòl donne. C'est cette place qui
+     * disait la mauvaise chose — un emplacement qui annonce une propriété du
+     * mot, occupé par une provenance (propriétaire, 2026-12-06) — alors la
+     * source est descendue dans le panneau, citée en entier, et l'onglet a
+     * disparu faute de contenu.
+     *
+     * Le panneau prend donc ses 244, et les 18 unités gagnées sont exactement
+     * ce que la citation demande : voir [CarteCarnet.panneau]. Il n'est plus
+     * tenu que par le médaillon qui mord son bord bas, ce qui va bien à une
+     * carte où le haut est une plaque et le bas un inventaire.
+     */
+    val PANNEAU = RectF(38f, 244f, 262f, 384f)
     /**
      * Le texte, en retrait du panneau : le double filet passe entre les deux.
-     * Il commence sous l'onglet de nature (bas à 272), à 5 unités de lui ; sur
-     * le dos de révision, où l'ardoise réutilise ce rectangle, l'onglet n'existe
-     * pas et le texte s'y centre simplement.
+     * Six unités en haut comme en bas, dix sur les flancs, et plus de décalage
+     * à calculer depuis un onglet qui n'existe plus. Le dos de révision
+     * réutilise ce rectangle pour son ardoise.
      */
-    val PANNEAU_TEXTE = RectF(48f, 277f, 252f, 378f)
+    val PANNEAU_TEXTE = RectF(48f, 250f, 252f, 378f)
     /**
      * Les écus, alignés sur les bords de la plaque (28 et 272) : à 26 et 274,
      * deux unités de décalage se lisaient comme une erreur plutôt que comme un
@@ -991,38 +978,6 @@ object Ornement {
     }
 
     /**
-     * Une pastille : la capsule des deux étiquettes de la ligne de type.
-     *
-     * Elle n'a pas de pointes, et ce n'est pas un oubli : deux pastilles
-     * séparées de huit unités se toucheraient par leurs pointes dès que le
-     * palier les fait pousser. L'échelle passe donc ici par le filet clair,
-     * celui que l'ouverture reçoit déjà à *Peu commun*.
-     */
-    private fun pastille(c: Canvas, p: Paint, r: RectF, filet: Boolean, m: Metal) {
-        val rayon = r.height() / 2f
-        p.style = Paint.Style.FILL
-        // Opaque d'abord : les griffes de la sertissure précédente ont laissé
-        // leur liseré à 55 % dans le pinceau.
-        p.color = Color.BLACK
-        p.shader = LinearGradient(
-            0f, r.top, 0f, r.bottom,
-            intArrayOf(m.hi, m.mid, m.lo), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
-        )
-        c.drawRoundRect(r, rayon, rayon, p)
-        p.shader = null
-        p.style = Paint.Style.STROKE
-        p.strokeWidth = 1.2f
-        p.color = m.trait
-        c.drawRoundRect(r, rayon, rayon, p)
-        if (filet) {
-            p.strokeWidth = 0.9f
-            p.color = 0x8CFFFFFF.toInt()
-            val dedans = RectF(r.left + 2.5f, r.top + 2.5f, r.right - 2.5f, r.bottom - 2.5f)
-            c.drawRoundRect(dedans, rayon - 2.5f, rayon - 2.5f, p)
-        }
-    }
-
-    /**
      * La sertissure d'une pierre : le chaton de métal qui la tient.
      *
      * Elle est tracée avec le cadre et non avec la pierre, parce qu'elle ne
@@ -1582,7 +1537,7 @@ object Ornement {
 
     /**
      * Tout ce qui ne dépend que du palier : le plateau, la sertissure de
-     * l'ouverture, les volutes, la plaque, les pastilles, les écus.
+     * l'ouverture, les volutes, la plaque, les écus.
      *
      * Le centre reste transparent — la face teintée et l'illustration sont
      * peintes dessous, en direct, par [CarteOrnee].
@@ -1739,9 +1694,6 @@ object Ornement {
                 5f, 5f, p
             )
         }
-
-        // 10. L'onglet de nature, par-dessus le bord haut du panneau qu'il mord.
-        pastille(c, p, NATURE, palier >= 2, m)
 
         // 11. Les deux écus, et leur libellé gravé.
         //
@@ -2246,7 +2198,7 @@ object Ornement {
         // passe pour un défaut d'impression. On retire, au même générateur.
         val interdits = if (vignette) arrayOf(NOM_VIGNETTE, GLOSE_VIGNETTE, BOITE_VIGNETTE)
         else arrayOf(
-            GEMME, PLAQUE, GEMME_CENTRE, NATURE, PANNEAU,
+            GEMME, PLAQUE, GEMME_CENTRE, PANNEAU,
             if (imprime) ECU_G_IMPRIME else ECU_G, if (imprime) ECU_D_IMPRIME else ECU_D, PROVENANCE
         )
         var poses = 0
@@ -2306,7 +2258,7 @@ object Ornement {
     }
 
     /**
-     * Les pièces en volume : la pastille de nature, les deux écus, le disque
+     * Les pièces en volume : les deux écus, le disque
      * du médaillon, les deux sertissures, et la plaque quand elle est de
      * métal (argent, or ; le bois et le parchemin des deux paliers bas ne
      * brillent pas).
@@ -2363,13 +2315,11 @@ object Ornement {
         Array(4) { palier ->
             fun ovale(r: RectF) = Piece(Path().apply { addOval(r, Path.Direction.CW) }, r)
             val ecus = listOf(ECU_G, ECU_D).map { Piece(cheminEcu(it), it) }
-            val rayon = NATURE.height() / 2f
-            val pastille = Piece(Path().apply { addRoundRect(NATURE, rayon, rayon, Path.Direction.CW) }, NATURE)
             val plaque = if (palier >= 2) {
                 val q = if (palier >= 3) panDePlaque(PLAQUE) else 0f
                 listOf(Piece(cheminPlaque(PLAQUE, palier >= 3), RectF(PLAQUE.left - q, PLAQUE.top, PLAQUE.right + q, PLAQUE.bottom)))
             } else emptyList()
-            plaque + pastille + ecus + ovale(PROVENANCE) + ovale(GEMME) + ovale(GEMME_CENTRE)
+            plaque + ecus + ovale(PROVENANCE) + ovale(GEMME) + ovale(GEMME_CENTRE)
         }
     }
 
@@ -2495,7 +2445,6 @@ object Ornement {
     private const val Z_OUVERTURE = 0.4f
     const val Z_FACE = 1f
     private const val Z_PANNEAU = 1.1f
-    private const val Z_PASTILLE = 1.6f
     private const val Z_PLAQUE = 2.2f
     private const val Z_MEDAILLON = 1.8f
     private const val Z_ECU = 2f
@@ -2592,7 +2541,6 @@ object Ornement {
             )
         ) return Z_MEDAILLON
         if (ECU_G.contains(x, y) || ECU_D.contains(x, y)) return Z_ECU
-        if (NATURE.contains(x, y)) return Z_PASTILLE
         if (PLAQUE.contains(x, y)) return Z_PLAQUE
         val bord = 12f + rarete.ordinal * 2f
         if (x < bord || x > LARGEUR - bord || y < bord || y > HAUTEUR - bord) return Z_PLATEAU
@@ -4542,7 +4490,8 @@ class CarteOrnee(
  *
  * - le lieu dit le champ par une forme et plus seulement par une teinte, ce
  *   qui était justement le service que la partition rendait ; la nature, elle,
- *   reste écrite en toutes lettres dans la pastille sous la plaque ;
+ *   n'est pas une donnée que le kréyòl livre, et la carte ne l'affiche nulle
+ *   part ;
  * - l'heure dit la rareté d'un coup d'œil : matin, après-midi, soir, nuit ;
  * - la saison dit le jour où la carte a été gagnée ([Souvenir], [Habillage]) :
  *   neige, fleurs, chaleur ou feuilles, et la fête du jour s'il y en avait une.

@@ -1543,8 +1543,9 @@ class CarnetFragment : DialogFragment() {
             etape(R.string.visite_paysage_titre, R.string.visite_paysage_texte, "paysage", cible = zone(Ornement.FENETRE)),
             etape(R.string.visite_mot_titre, R.string.visite_mot_texte, "mot",
                 autres = { listOfNotNull(zone(Ornement.GEMME)()) }, cible = zone(Ornement.PLAQUE)),
+            // Le panneau seul : l'onglet de source qui le surmontait a
+            // disparu, sa citation vit maintenant dans le panneau même.
             etape(R.string.visite_sens_titre, R.string.visite_sens_texte, "sens", cible = zone(
-                Ornement.NATURE,
                 android.graphics.RectF(Ornement.PANNEAU.left, Ornement.PANNEAU.top, Ornement.PANNEAU.right, Ornement.ECU_G.top)
             )),
             etape(R.string.visite_compteurs_titre, R.string.visite_compteurs_texte, "compteurs",

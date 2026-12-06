@@ -9,11 +9,25 @@ technique.
 
 | Source | Ce qu'elle apporte | Licence |
 |---|---|---|
+| [Chalviraj](https://chalviraj.com) | 11 560 mots et 14 930 sens, l'essentiel de la table | CC BY-**NC**-SA 4.0 |
 | [Kreyolopedia](https://kreyolopedia.org) | fiches écrites à la main, sourcées, avec phonétique et exemples | CC BY-SA 4.0 |
 | [Wiktionnaire](https://fr.wiktionary.org) | le volume, par deux chemins distincts | CC BY-SA 4.0 |
 
-**Les deux sont en CC BY-SA 4.0**, donc combinables, et cela emporte deux
-obligations sur la table produite :
+**Chalviraj est dans un actif à part**, `creole_gloses_chalviraj.json`, produit
+par `generate_gloses_chalviraj.py`. Ce n'est pas un choix d'architecture : la
+table ci-dessous est un dérivé CC BY-SA, et CC BY-SA interdit d'y ajouter la
+restriction NC. Chaque fichier porte donc sa licence et son attribution, et
+l'affichage réunit les trois crédits, **Chalviraj en tête** puisqu'elle
+fournit 2 248 des 2 870 mots du clavier glosés. Sa clause 3 demande en outre
+que la mention paraisse là où la donnée s'affiche : c'est ce que font la
+ligne SOURCE de la fiche et le pied du panneau de la carte, qui citent la
+source du mot en entier, nom, adresse **et licence** (« Chalviraj Kréyòl
+Gwadloupéyen · https://chalviraj.com · CC BY-NC-SA 4.0 »). La carte se partage
+en image, donc la citation doit voyager sur le dessin lui-même ; elle est lue
+dans le champ `attribution` de l'actif, jamais réécrite dans le code.
+
+**Les deux dernières sont en CC BY-SA 4.0**, donc combinables entre elles, et
+cela emporte deux obligations sur la table qu'elles produisent :
 
 - **Citer les sources.** L'attribution voyage dans l'actif (champ
   `attribution`), s'affiche en pied de l'onglet Dictionnaire, et chaque entrée
@@ -81,6 +95,48 @@ Trois limites qu'il faut connaître avant de conclure à un bug :
   dans un onglet qui s'appelle Dictionnaire cela se lit comme une panne. Sept
   formes sont dans ce cas ; celles qu'une autre source rattrape reviennent par
   elle.
+
+## La table Chalviraj
+
+`generate_gloses_chalviraj.py` consomme le dictionnaire **et** la table
+CC BY-SA : il tourne après `generate_translations.py`, et ne vient que
+combler ses trous. Mesuré le 5 décembre 2026 : 2 208 formes livrées, le
+dictionnaire du clavier passant de 622 mots glosés et 42 % des occurrences à
+2 870 et 86 %, et le vivier des grilles de 563 formes à environ 2 780.
+
+```bash
+cd Dictionnaires
+python generate_gloses_chalviraj.py            # clé dans CHALVIRAJ_API_KEY ou .env
+python generate_gloses_chalviraj.py --strict   # refuse le cache et moins de 2 000 formes
+python generate_gloses_chalviraj.py --hors-ligne
+```
+
+Trois règles de reprise, chacune mesurée, chacune gardant autre chose :
+
+- **Le repli d'accents ne donne jamais sa glose à une graphie nue.** `manje`
+  plié trouve `manjé` ; l'écrire dans la table en ferait une forme glosée pour
+  elle-même, et `AccentRestoration` s'abstient devant celles-là. Le clavier
+  cesserait de corriger `manje` en `manjé`, 64 occurrences du corpus contre 1.
+  Sans la garde : 87 formes nues bloquantes contre 8 avant. Avec : 7, toutes
+  des correspondances exactes, aucune ne changeant de comportement.
+- **On ne saute que ce que la première table glose exactement.** Elle ne glose
+  pas `sé` mais glose `sè`, qui plie sur la même clé : sauter au repli
+  laisserait le troisième mot le plus fréquent du kréyòl sur « sœur ».
+- **Les noms propres restent dehors**, le temps que le filtre descende du côté
+  du tirage des jeux : Chalviraj glose `gwadloup`, et la glose était jusqu'ici
+  la seule barrière. `NOMS_PROPRES` a quitté `generate_crossword.py` pour
+  `gloses_source.py`, partagée par les trois générateurs.
+
+Deux choses ne sont **pas** reprises de Chalviraj. Ses exemples, qui ne sont
+pas toujours des paires de phrases (la fiche `kou` y donne une sous-entrée) :
+la phrase du dos des cartes reste un extrait d'auteur du corpus, avec son
+crédit. Et sa catégorie grammaticale, renseignée pour 115 seulement de nos
+2 850 mots couverts, trop peu pour ressusciter `Armorial.natureDe`.
+
+`GlosesChalvirajAssetTest` verrouille la licence annoncée, l'attribution, le
+volume, le code de source `C`, l'adresse de fiche par mot, l'absence de
+doublon avec la première table, et la non-régression de la restauration des
+accents en appelant la vraie règle.
 
 ## Lancer la régénération
 

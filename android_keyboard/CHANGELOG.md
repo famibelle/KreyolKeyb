@@ -5,6 +5,32 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.1.0] - 2026-12-06
+
+La carte dit d'où vient son sens, et Mots Mélangés se termine jusqu'au bout.
+
+### 🔧 Modifié
+
+- **La carte cite sa source en entier** : au pied du panneau, sous le sens et
+  la phrase, la carte nomme le dictionnaire d'où vient sa traduction, avec son
+  adresse et sa licence. Une carte partagée en image emporte donc son crédit
+  avec elle.
+- **Le panneau du sens est plus grand** : l'étiquette qui surmontait le
+  panneau a disparu, et la place qu'elle occupait revient au texte. Le sens,
+  la phrase d'auteur et les deux crédits tiennent ensemble.
+- **La visite des cartes suit le nouvel ordre de lecture** : l'étape « Son
+  sens » décrit le panneau tel qu'il se lit maintenant, du sens à la source.
+
+### 🐛 Corrigé
+
+- **L'indice de Mots Mélangés fonctionne sur les mots à lettre double** : sur
+  `manyòkann` ou `kabodas`, le bouton 💡 ne plaçait plus rien et la manche
+  restait bloquée. Il place désormais la bonne lettre jusqu'au dernier mot.
+- **Retirer une lettre d'un mot en cours remet les suivantes en place** :
+  toucher une case déjà remplie décalait les lettres d'un cran et pouvait
+  emporter la dernière lettre du mot. Les cases et les lettres disponibles
+  restent maintenant en vis-à-vis.
+
 ## [26.0.0] - 2026-12-05
 
 Le dictionnaire traduit quatre fois plus de mots, et les jeux ont enfin de quoi

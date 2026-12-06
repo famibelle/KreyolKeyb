@@ -44,14 +44,19 @@ data class ContenuCarte(
      */
     val creditExemple: String? = null,
     /**
-     * Le nom de la source de la glose : « Chalviraj », « Kreyolopedia » ou
-     * « Wiktionnaire ».
+     * La citation de la source de la glose, en entier : le nom, le lien et la
+     * licence, par exemple « Chalviraj Kréyòl Gwadloupéyen ·
+     * https://chalviraj.com · CC BY-NC-SA 4.0 ».
+     *
+     * Le nom seul tenait dans l'onglet sous la plaque, et c'est là qu'il se
+     * lisait de travers. La ligne entière descend donc au pied du panneau,
+     * avec le crédit de la phrase : voir [CarteCarnet.panneau].
      *
      * Vide quand le mot n'a pas de glose du tout, ce qui ne devrait pas
      * arriver — les cinq jeux ne tirent que dans les mots glosés — mais un
      * carnet repris d'une version antérieure peut en porter.
      */
-    val sourceGlose: String = "",
+    val citationSource: String = "",
     /** Le joueur a écrit ce mot au clavier : la carte porte la plume. */
     val plume: Boolean = false
 )
@@ -120,8 +125,6 @@ object CarteCarnet {
     private const val ENCRE_PALE = 0xFF7A7160.toInt()
 
     /** Le corps des étiquettes de type, et le plancher où il cesse de céder. */
-    private const val TYPE_CORPS = 11f
-    private const val TYPE_CORPS_MIN = 9f
 
     fun contenu(context: Context, carte: CarteMot): ContenuCarte {
         val entree = TranslationDictionary.entree(context, carte.forme)
@@ -137,7 +140,7 @@ object CarteCarnet {
             // rangement, contrairement au carnet luxembourgeois.
             blason = Armorial.pour(context, carte.forme, carte.forme),
             creditExemple = exemple?.credit?.ifEmpty { null },
-            sourceGlose = entree?.libelleSource.orEmpty(),
+            citationSource = entree?.citation.orEmpty(),
             plume = PreuveDeFrappe.aLaPlume(context, carte.forme)
         )
     }
@@ -191,18 +194,14 @@ object CarteCarnet {
      *
      * - la **gemme de coût**, c'est la longueur du mot — le seul chiffre qui
      *   mesure un effort réel ;
-     * - la **pastille de source**, sous la plaque, dit d'où vient le sens :
-     *   « Chalviraj », « Kreyolopedia » ou « Wiktionnaire ». Le carnet
-     *   luxembourgeois y met
-     *   la catégorie grammaticale du LOD ; voir [complete] pour pourquoi elle
-     *   n'a pas d'équivalent kréyòl et pourquoi c'est l'attribution qui prend
-     *   la place ;
+     * - **pas d'onglet sous la plaque** : le carnet luxembourgeois y met la
+     *   catégorie grammaticale du LOD, que le kréyòl ne donne pas, et la
+     *   source du sens y a été essayée avant d'en descendre ; voir [complete] ;
      * - le **médaillon de provenance**, entre les écus, dit la partie qui a
      *   donné la carte : l'emblème du jeu sur un émail de sa couleur, « gagné
      *   à » et son nom en légende. C'est une mention d'inventaire, comme le
      *   numéro de la ligne juste dessous. Il est tracé par la carte
      *   elle-même (voir [Ornement.dessinerMedaillon]), pas posé comme une vue.
-     *   Le corps de l'étiquette de nature s'ajuste : voir [corpsDeLEtiquette] ;
      * - les deux **écus** comptent les rencontres et la boîte de révision ;
      * - la **ligne de série** situe la carte dans la collection : son numéro
      *   d'entrée et le rang de fréquence qui a décidé de sa rareté. Le jour
@@ -268,27 +267,22 @@ object CarteCarnet {
             Ornement.PLAQUE
         )
 
-        // La pastille dit d'où vient le sens, et non ce qu'est le mot.
+        // D'où vient le sens ne se dit plus sous la plaque.
         //
-        // C'est un écart assumé avec le carnet luxembourgeois, où elle porte
-        // la catégorie grammaticale du LOD. Ici cette catégorie n'existe pas,
-        // et la deviner est hors de portée : le kréyòl ne capitalise pas ses
-        // substantifs, et lire la nature sur la glose française échoue une
-        // fois sur trois (« té » se glose « terre », « manman » « mère »,
-        // « kat » « quatre » — le premier mot de la glose finit en -re et
-        // aucun des trois n'est un verbe). Une pastille qui dirait « Mot »
-        // sur toutes les cartes ne dirait rien.
+        // La source y tenait l'onglet que le carnet luxembourgeois réserve à
+        // la nature du mot — « Substantif », « Verbe ». Le kréyòl n'a pas
+        // cette catégorie à donner, et la deviner est hors de portée : lire
+        // la nature sur la glose française échoue une fois sur trois (« té »
+        // se glose « terre », « manman » « mère », « kat » « quatre »). La
+        // source avait donc pris la place libre, et elle s'y lisait comme ce
+        // que l'emplacement annonce, une propriété du mot, alors que c'est
+        // une provenance, au même titre que le Wiktionnaire (propriétaire,
+        // 2026-12-06).
         //
-        // La source, elle, est connue carte par carte, et elle est due : les
-        // trois sources de gloses demandent toutes leur citation, CC BY-SA
-        // 4.0 pour deux d'entre elles et CC BY-NC-SA 4.0 pour Chalviraj, qui
-        // exige en plus que la mention paraisse là où la donnée s'affiche et
-        // non dans une page de crédits. Cette pastille est cet endroit.
-        // C'est la même règle que le crédit sous la phrase, en haut de carte
-        // plutôt qu'en bas.
-        val vueNature = ligne(context, c.sourceGlose, TYPE_CORPS, ENCRE, gras = true)
-        vueNature.tag = floatArrayOf(corpsDeLEtiquette(vueNature), 0f)
-        carte.posee(vueNature, Ornement.NATURE_TEXTE)
+        // Elle est descendue au pied du panneau, citée en entier, à côté du
+        // crédit de la phrase qui est la même obligation : voir [panneau].
+        // L'onglet, qui n'avait plus rien à porter, a quitté le dessin —
+        // le panneau remonte à sa place ([Ornement.PANNEAU]).
         // La provenance n'est pas une vue : c'est le médaillon, tracé par la
         // carte elle-même à partir du jeu. Une vue vide le double pour les
         // lecteurs d'écran, qui ne lisent pas une légende dessinée.
@@ -372,28 +366,8 @@ object CarteCarnet {
     }
 
     /**
-     * Le corps de l'étiquette de nature : onze, et moins si elle déborde.
-     *
-     * Elle porte ici un nom de source, « Chalviraj », « Kreyolopedia » ou
-     * « Wiktionnaire », dont le plus large demande 84 unités pour les 92 de
-     * la pastille : elle ne descend donc jamais en pratique. Le rattrapage
-     * avait été gardé pour qu'une troisième source n'ait pas à se mesurer
-     * avant d'être ajoutée ; elle est arrivée, et « Chalviraj » est plus
-     * court que « Kreyolopedia ».
-     */
-    private fun corpsDeLEtiquette(vue: TextView): Float {
-        // Le pinceau de la vue elle-même, et non un neuf : les tailles sont
-        // en unités de carte, donc la largeur mesurée l'est aussi.
-        val large = android.text.TextPaint(vue.paint)
-            .apply { textSize = TYPE_CORPS }
-            .measureText(vue.text.toString())
-        val boite = Ornement.NATURE_TEXTE.width()
-        val corps = if (large > boite) TYPE_CORPS * boite / large else TYPE_CORPS
-        return corps.coerceAtLeast(TYPE_CORPS_MIN)
-    }
-
-    /**
-     * Le panneau de texte : le sens, la phrase du corpus, son crédit.
+     * Le panneau de texte : le sens, la phrase du corpus, son crédit, et la
+     * citation de la source du sens.
      *
      * C'est la boîte de texte d'une carte à jouer, et c'est le cœur de
      * celle-ci : sur une carte de jeu ce cadre dit ce que la carte *fait*, ici
@@ -401,12 +375,15 @@ object CarteCarnet {
      * de déborder — la carte a une taille fixe, et une glose à rallonge ne
      * peut pas pousser les écus hors du cadre.
      *
-     * **Le crédit ne cède jamais sa place.** C'est la seule des trois lignes
-     * qui soit une obligation et non un contenu : une phrase d'auteur affichée
-     * sans son auteur n'est pas une carte dégradée, c'est une citation non
-     * attribuée. Comme [PanneauTexte] coupe par le bas quand la place manque,
-     * la glose est bornée à une ligne dès qu'il y a une phrase, pour que le
-     * crédit reste sous celle qu'il crédite.
+     * **Les deux crédits ne cèdent jamais leur place.** Ce sont les seules
+     * lignes qui soient une obligation et non un contenu : une phrase
+     * d'auteur affichée sans son auteur n'est pas une carte dégradée, c'est
+     * une citation non attribuée, et une glose affichée sans sa source est la
+     * même faute doublée d'une infraction de licence. Comme [PanneauTexte]
+     * coupe par le bas quand la place manque, la glose est bornée à une ligne
+     * dès qu'il y a une phrase, pour que les deux restent sous ce qu'ils
+     * créditent. Le panneau y suffit : il a gagné les 18 unités de l'onglet
+     * supprimé, et les quatre blocs en demandent 81 sur 128.
      */
     private fun panneau(context: Context, c: ContenuCarte): View =
         PanneauTexte(context).apply {
@@ -439,6 +416,29 @@ object CarteCarnet {
                 // Trois unités d'air : collé à la phrase, le crédit se lisait
                 // comme sa troisième ligne.
                 addView(bloc(context, credit, 9f, ENCRE_PALE, 3f).apply { maxLines = 1 })
+            }
+
+            // La provenance du sens, citée en entier, en pied de panneau.
+            //
+            // Le nom seul — « Chalviraj » — tenait dans un onglet sous la
+            // plaque, à l'emplacement que le carnet luxembourgeois donne à la
+            // nature du mot : il s'y lisait comme un attribut du mot et non
+            // comme une source, au même titre que le Wiktionnaire
+            // (propriétaire, 2026-12-06).
+            //
+            // En entier, parce que c'est ce que les licences demandent et que
+            // la carte est l'endroit où elles le demandent : CC BY-NC-SA 4.0
+            // réclame le nom, le lien et la licence **là où la donnée
+            // s'affiche**, et une carte se partage en image, où rien d'autre
+            // de l'application ne la suit. Deux corps plus bas que le crédit
+            // de la phrase, pour qu'elle reste une mention et ne vienne pas
+            // concurrencer la glose.
+            // Sept unités d'air, deux fois plus que le crédit de la phrase :
+            // celui-ci se range sous la phrase qu'il crédite, celle-là est un
+            // pied de panneau et doit se détacher de la glose, sans quoi elle
+            // se lit comme sa sous-titre.
+            if (c.citationSource.isNotEmpty()) {
+                addView(bloc(context, c.citationSource, 7f, ENCRE_PALE, 7f).apply { maxLines = 2 })
             }
         }
 
