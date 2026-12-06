@@ -1823,6 +1823,20 @@ object Paysages {
     }
 
     /**
+     * Les jetons d'un chemin SVG : une commande, ou un nombre.
+     *
+     * Compilée une fois. Recompilée à chaque [chemin], elle coûtait à elle
+     * seule plus d'une milliseconde par trame et par pièce animée sur un
+     * Galaxy A21s chez le projet frère (LuxKeyb 41.1.4), et autant à chaque
+     * contour d'un lieu quand une carte se prépare. Nos pélicans, nos
+     * aigrettes et nos guirlandes de décembre passent tous par là, à chaque
+     * trame d'une carte ouverte.
+     */
+    private val JETONS_SVG by lazy {
+        Regex("[MLHVCQZmlhvcqz]|-?\\d*\\.?\\d+(?:[eE]-?\\d+)?")
+    }
+
+    /**
      * Un chemin écrit comme en SVG, en coordonnées absolues : M, L, H, V, C, Q, Z.
      *
      * Les lieux ont été mis au point en SVG ; recopier leurs contours tels
@@ -1831,7 +1845,7 @@ object Paysages {
      */
     internal fun chemin(d: String): Path {
         val path = Path()
-        val jetons = Regex("[MLHVCQZmlhvcqz]|-?\\d*\\.?\\d+(?:[eE]-?\\d+)?").findAll(d).map { it.value }.toList()
+        val jetons = JETONS_SVG.findAll(d).map { it.value }.toList()
         var i = 0
         var cmd = 'M'
         var x = 0f

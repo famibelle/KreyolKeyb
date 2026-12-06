@@ -3492,11 +3492,30 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * ratées (LuxKeyb 40.0.0).
      */
     protected fun relancer() {
+        if (enPause) return
         if (!relancePrevue) {
             relancePrevue = true
             postOnAnimationDelayed(relance, 1000L / IMAGES_PAR_SECONDE - 8)
         }
     }
+
+    /**
+     * Vrai pendant que la carte arrive (retournement, feuilletage) : ce qui
+     * vit dans la fenêtre s'arrête, et la carte ne se redessine plus qu'à la
+     * demande. Elle tourne alors d'un bloc dans sa couche matérielle, sans
+     * être repeinte à chaque image.
+     *
+     * Mesuré chez le projet frère sur son Galaxy A21s (LuxKeyb 41.1.4) : le
+     * glissement de la carte voisine coûtait 15 ms de travail graphique par
+     * image, et 4 ms une fois la carte en pause. Remis à faux, la carte
+     * repart d'elle-même.
+     */
+    var enPause = false
+        set(valeur) {
+            if (field == valeur) return
+            field = valeur
+            if (!valeur) invalidate()
+        }
 
     protected var relancePrevue = false
     protected val relance = Runnable {
