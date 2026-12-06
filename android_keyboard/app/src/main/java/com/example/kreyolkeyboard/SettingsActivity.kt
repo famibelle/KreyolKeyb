@@ -6333,29 +6333,45 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         
+        /**
+         * Rend au vivier la lettre d'une case touchée.
+         *
+         * Les cases 0 et dernière portent la première et la dernière lettre du
+         * mot, données d'avance : elles ne viennent d'aucune tuile et ne se
+         * reprennent pas. Pour les autres, la correspondance est celle que
+         * [addLetterToAnswer] installe en remplissant toujours le premier
+         * trou : la k-ième tuile consommée occupe la k-ième case intérieure,
+         * et les lettres placées forment donc un bloc collé à gauche.
+         *
+         * C'est cette correspondance que l'ancienne version perdait, deux fois
+         * dans la même méthode : elle lisait `selectedPositions` avec l'indice
+         * de la case, décalé de un puisque la case 0 ne vient d'aucune tuile,
+         * et elle tassait ensuite vers la gauche *toutes* les lettres non
+         * vides, dernière lettre du mot comprise, qui se retrouvait au milieu
+         * de la réponse, le mot devenant impossible à reconstituer.
+         */
         private fun removeLetterFromAnswer(position: Int) {
-            if (position < currentAnswer.size && currentAnswer[position] != null) {
-                currentAnswer[position] = null
-                
-                if (position < selectedPositions.size) {
-                    selectedPositions.removeAt(position)
-                }
-                
-                val nonNullLetters = currentAnswer.filterNotNull().toMutableList()
-                currentAnswer.clear()
-                currentAnswer.addAll(nonNullLetters)
-                repeat(currentWord.length - nonNullLetters.size) { currentAnswer.add(null) }
-                
-                scrambledAdapter?.clearSelections()
-                selectedPositions.forEachIndexed { index, pos ->
-                    if (index < selectedPositions.size) {
-                        scrambledAdapter?.markAsSelected(pos)
-                    }
-                }
-                
-                answerAdapter?.updateLetters(currentAnswer)
-                btnValidate.isEnabled = false
+            val derniere = currentWord.length - 1
+            if (position <= 0 || position >= derniere) return
+            if (currentAnswer[position] == null) return
+
+            val rangInterieur = position - 1
+            val interieur = currentAnswer.subList(1, derniere).filterNotNull().toMutableList()
+            if (rangInterieur >= interieur.size || rangInterieur >= selectedPositions.size) return
+
+            // Retirer la k-ième lettre ramène les suivantes d'un cran, des
+            // deux côtés à la fois : les cases et les tuiles consommées
+            // restent en vis-à-vis.
+            interieur.removeAt(rangInterieur)
+            selectedPositions.removeAt(rangInterieur)
+            for (case in 1 until derniere) {
+                currentAnswer[case] = interieur.getOrNull(case - 1)
             }
+
+            scrambledAdapter?.clearSelections()
+            selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
+            answerAdapter?.updateLetters(currentAnswer)
+            btnValidate.isEnabled = false
         }
         
         private fun validateAnswer() {
@@ -6399,10 +6415,16 @@ class SettingsActivity : AppCompatActivity() {
             if (firstEmpty != -1) {
                 val correctLetter = currentWord[firstEmpty]
                 
-                val posInScrambled = scrambledLetters.indexOfFirst { 
-                    it == correctLetter && !selectedPositions.contains(scrambledLetters.indexOf(it))
-                }
-                
+                // La tuile se cherche par son **rang**, jamais par sa lettre.
+                // `indexOf(it)` dans le test rendait toujours la position de
+                // la *première* tuile portant cette lettre : une fois celle-ci
+                // placée, toutes ses jumelles étaient déclarées prises et
+                // l'indice ne remplissait plus rien. Un mot à lettre double
+                // (`manyòkann`, deux N) bloquait donc la partie, sans message.
+                val posInScrambled = scrambledLetters.indices.firstOrNull { rang ->
+                    scrambledLetters[rang] == correctLetter && rang !in selectedPositions
+                } ?: -1
+
                 if (posInScrambled != -1) {
                     addLetterToAnswer(posInScrambled)
                     score -= 20

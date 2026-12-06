@@ -40,6 +40,22 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "26.1.0": [
+        {
+            "emoji": "📜",
+            "title": "La carte dit d'où vient son sens",
+            "description": "Au pied du panneau, sous la traduction et la phrase d'auteur, chaque carte de Sanblé nomme maintenant en entier le dictionnaire qui lui donne son sens, avec son adresse et sa licence : Chalviraj, Kreyolopedia ou le Wiktionnaire. Une carte partagée en image emporte son crédit avec elle. L'étiquette qui surmontait le panneau a disparu, et la place qu'elle prenait revient au texte : le sens, la phrase et les deux crédits tiennent ensemble.",
+            "image": "Screenshots/nouveaute_26.1.0_source_carte.png",
+            "image_alt": (
+                "La carte « manjé » ouverte dans Sanblé, devant le ponton de "
+                "la Darse. Sous le mot gravé, le panneau donne « manger, la "
+                "nourriture », puis la phrase « An kay òwganizé on bwè é "
+                "manjé bòdlanmè », créditée « Corpus Potomitan », et en pied "
+                "la source du sens : Kreyolopedia, son adresse et sa licence "
+                "CC BY-SA 4.0."
+            ),
+        },
+    ],
     "26.0.0": [
         {
             "emoji": "📖",

@@ -120,6 +120,23 @@ object TranslationDictionary {
             }
 
         /**
+         * La citation entière de la source : le nom, le lien, la licence.
+         *
+         * C'est ce qu'affiche une carte du carnet, où la mention doit voyager
+         * avec l'image partagée plutôt que de vivre dans une page de crédits.
+         * Elle n'est pas réécrite ici : elle est **lue dans l'actif**, parmi
+         * les lignes d'`attribution` que le générateur y a mises. Une licence
+         * recopiée dans le Kotlin serait une seconde vérité, qui cesserait de
+         * l'être le jour où une source changerait la sienne.
+         *
+         * Le rattrapage ne sert que si un actif perd son attribution : il dit
+         * alors le peu qui est sûr, le nom et la licence, plutôt que rien.
+         */
+        val citation: String
+            get() = lignesCredit.firstOrNull { it.startsWith(libelleSource) }
+                ?: "$libelleSource · licence $licence"
+
+        /**
          * L'adresse de l'article qui a fourni la glose, ou chaîne vide.
          *
          * Trois formes selon la source, et c'est la raison d'être du code :
@@ -163,6 +180,17 @@ object TranslationDictionary {
     private var parFormePliee: Map<String, Entree> = emptyMap()
 
     private var attribution: String = ""
+
+    /**
+     * Les lignes de crédit des deux actifs, gardées telles quelles.
+     *
+     * [attribution] les assemble pour l'écran des réglages ; [Entree.citation]
+     * y retrouve celle de sa propre source. Les garder séparées est ce qui
+     * permet à une carte de ne citer que ce qu'elle montre : une glose de
+     * Chalviraj sous la ligne du Wiktionnaire serait une fausse attribution,
+     * et deux licences différentes rendent la confusion coûteuse.
+     */
+    private var lignesCredit: List<String> = emptyList()
     private var estCharge = false
 
     /**
@@ -206,7 +234,8 @@ object TranslationDictionary {
         // Chalviraj en tête, par contribution et non par ancienneté : elle
         // apporte 2 248 des 2 870 mots du clavier glosés. La citer en dernier
         // serait exact sur la liste et faux sur la proportion.
-        attribution = (creditsChalviraj + creditsBySa).joinToString("\n")
+        lignesCredit = creditsChalviraj + creditsBySa
+        attribution = lignesCredit.joinToString("\n")
 
         Log.d(TAG, "${exactes.size} gloses chargées")
     }
