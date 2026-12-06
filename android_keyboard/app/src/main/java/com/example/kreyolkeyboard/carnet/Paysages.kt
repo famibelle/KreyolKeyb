@@ -355,6 +355,65 @@ object Paysages {
     const val HAUTEUR = 66f
 
     /**
+     * Les mains qui finissent une carte ouverte de front ([deFront]) :
+     * peindre ses plans l'un après l'autre prenait 600 à 700 ms sur un
+     * Galaxy A21s chez le projet frère, même modèle que notre appareil de
+     * référence, et la première carte qu'on ouvrait attendait d'autant,
+     * voile tiré, avant de se retourner. Trois fils, plus celui qui demande.
+     */
+    private val ATELIER by lazy {
+        Executors.newFixedThreadPool(3) { tache ->
+            Thread(tache, "plans").apply { isDaemon = true }
+        }
+    }
+
+    /**
+     * Fait [taches] de front et ne rend la main qu'une fois toutes finies.
+     *
+     * Le fil appelant fait la première : jamais il n'attend sans rien faire
+     * un atelier occupé ailleurs. Aucune tâche ne doit elle-même attendre
+     * l'atelier. Une erreur, la mémoire qui manque, remonte telle quelle.
+     *
+     * Chaque tâche tourne à la priorité du fil qui demande : les voisines du
+     * lecteur, préparées en fond pendant que la carte montrée s'anime, ne
+     * passent pas devant son dessin. À priorité normale, elles y faisaient
+     * des accrocs de 150 ms (LuxKeyb 41.1.5, Galaxy A21s).
+     */
+    internal fun deFront(vararg taches: () -> Unit) {
+        val priorite = android.os.Process.getThreadPriority(android.os.Process.myTid())
+        val futurs = taches.drop(1).map { t ->
+            ATELIER.submit(Runnable {
+                val avant = android.os.Process.getThreadPriority(android.os.Process.myTid())
+                prioriser(priorite)
+                try {
+                    t()
+                } finally {
+                    prioriser(avant)
+                }
+            })
+        }
+        try {
+            taches.firstOrNull()?.invoke()
+        } finally {
+            for (f in futurs) {
+                try {
+                    f.get()
+                } catch (e: java.util.concurrent.ExecutionException) {
+                    throw e.cause ?: e
+                }
+            }
+        }
+    }
+
+    /** Un refus d'Android laisse la tâche tourner à la priorité qu'elle a. */
+    private fun prioriser(priorite: Int) {
+        try {
+            android.os.Process.setThreadPriority(priorite)
+        } catch (e: RuntimeException) {
+        }
+    }
+
+    /**
      * Un huitième du tas : un tiroir du carnet montre jusqu'à cent vingt
      * paysages différents (trente lieux, quatre heures) et chacun pèse un demi
      * mégaoctet en vignette. Un cache plus petit que ce qu'une seule page
@@ -779,13 +838,24 @@ object Paysages {
         if (PAPIER) {
             // Chaque plan est peint sur du kraft découpé avec une petite
             // marge, et son ombre est posée à part, à chaque trame.
-            for (devant in 2 until plans.size) {
-                val forme = silhouettes[devant] ?: continue
-                krafter(plans[devant], forme, unite, heure)
-                if (devant < ombres.size) ombres[devant] = flouter(forme, unite)
-            }
+            //
+            // Les cartons se finissent **de front** (porté de LuxKeyb 41.1.5,
+            // qui mesurait 710 ms de plans ramenés à 225 sur un Galaxy A21s,
+            // et l'attente voile tiré de 0,65 s à 0,13 s). Chaque tâche ne
+            // touche que son propre indice, `plans[i]`, `silhouettes[i]` et
+            // `ombres[i]` : rien n'y est partagé en écriture. `Grain.poser`
+            // fabrique son `Paint` et son `Canvas` à chaque appel et sa tuile
+            // est construite sous verrou, `krafter` et `flouter` de même.
+            deFront(*Array(plans.size) { i ->
+                {
+                    silhouettes[i]?.let { forme ->
+                        krafter(plans[i], forme, unite, heure)
+                        if (i < ombres.size) ombres[i] = flouter(forme, unite)
+                    }
+                    Grain.poser(plans[i])
+                }
+            })
             silhouettes.forEach { it?.recycle() }
-            plans.forEach { Grain.poser(it) }
             return plans
         }
         for (devant in 2 until plans.size) {
