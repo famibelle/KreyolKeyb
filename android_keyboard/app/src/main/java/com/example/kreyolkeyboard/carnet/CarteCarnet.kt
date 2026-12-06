@@ -128,18 +128,30 @@ object CarteCarnet {
 
     fun contenu(context: Context, carte: CarteMot): ContenuCarte {
         val entree = TranslationDictionary.entree(context, carte.forme)
-        val exemple = TranslationDictionary.exemples(context, carte.forme).firstOrNull()
+        // La phrase du corpus d'abord : c'est un extrait d'auteur
+        // guadeloupéen, et c'est ce que la carte montre depuis la 21.0.0.
+        // À défaut, celle du dictionnaire source, reprise le 2026-12-06 :
+        // 87 mots glosés en ont une là et aucune au corpus, qui restaient
+        // nus sur leur carte avec leur seule glose. Sa traduction française
+        // ne descend pas ici : le panneau a une hauteur fixe, déjà partagée
+        // entre la glose, la phrase, son crédit et la citation de licence.
+        // La fiche du Dictionnaire, elle, a la place et la montre.
+        val duCorpus = TranslationDictionary.exemples(context, carte.forme).firstOrNull()
+        val deLaSource = entree?.complement?.exemples?.firstOrNull()
+        val phraseMontree = duCorpus?.phrase ?: deLaSource?.phrase
+        val creditPhrase = duCorpus?.credit?.ifEmpty { null }
+            ?: deLaSource?.let { entree.complement?.libelleSource }
         return ContenuCarte(
             carte = carte,
             rarete = Carnet.rarete(context, carte),
             rang = Carnet.rang(context, carte.forme),
             glose = entree?.glose.orEmpty(),
-            exemple = exemple?.phrase,
+            exemple = phraseMontree,
             // La clé du blason est la forme elle-même : sans familles de
             // flexions, il n'y a pas de représentant à qui déléguer le
             // rangement, contrairement au carnet luxembourgeois.
             blason = Armorial.pour(context, carte.forme, carte.forme),
-            creditExemple = exemple?.credit?.ifEmpty { null },
+            creditExemple = creditPhrase,
             citationSource = entree?.citation.orEmpty(),
             plume = PreuveDeFrappe.aLaPlume(context, carte.forme)
         )

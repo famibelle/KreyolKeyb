@@ -41,10 +41,45 @@ Trois règles de reprise, chacune pour une raison mesurée :
   rien ne distingue « cou » de « coup ». Les autres sens partent dans `d`,
   numérotés, que seule la fiche affiche.
 
-Les exemples de Chalviraj ne sont pas repris : le champ existe (270 sur nos
-mots) mais n'est pas toujours une paire de phrases, la fiche `kou` y donnant
-une sous-entrée. La question se tranchera sur pièces, et la phrase du dos des
-cartes reste de toute façon un extrait d'auteur du corpus, avec son crédit.
+Cinq champs de plus, repris depuis le 2026-12-06
+----------------------------------------------------------------------------
+L'auteur a confirmé que son accord couvre tout l'export. Le générateur en
+tire, quand la source les donne :
+
+- `ex` **les phrases d'exemple, avec leur traduction**. C'est ce que le corpus
+  ne sait pas donner : `creole_exemples.json` livre des extraits d'auteurs,
+  jamais traduits. Le champ de l'export n'est pas fait que de phrases, la
+  fiche `kou` y rangeant une sous-entrée (`Koudaché` / « Mouvement
+  saccadé… ») et `sa` deux locutions (`Sa-w` / « le tien »). Trois conditions
+  les écartent sans qu'on ait à trier à la main : la phrase kréyòl tient
+  **de 4 à 14 mots**, la bande déjà mesurée pour la carte ; elle **contient
+  le mot** qu'elle illustre ; et les deux langues sont présentes. Sur 504
+  entrées de l'export, il en reste 295, sur 167 de nos mots glosés dont
+  **109 n'ont aucune phrase du corpus**.
+- `v` **les mots voisins**, c'est-à-dire les synonymes de la source, réduits
+  à ceux qui sont eux-mêmes au dictionnaire du clavier : un voisin qui
+  n'ouvre aucune fiche ne vaut pas d'être touché. Chalviraj en donne pour
+  1 685 de nos mots glosés, 1 199 en ont au moins un qui mène quelque part.
+  Le mot y est parfois voisin plutôt que synonyme (`abiyé` renvoie `lenj`,
+  le linge), d'où le libellé.
+- `va` **les autres graphies** de la même entrée (`latansyon` pour
+  `atansyon`). Attention à ce qu'elles ne sont pas : sur 2 092 couples, 33
+  seulement ne diffèrent que par les accents. Elles ne disent donc rien de la
+  norme orthographique, qui reste l'affaire des professeurs de créole.
+- `fr` **les termes français** de l'index inverse de la source, gardés quand
+  le texte de la glose et de la définition ne les contient pas déjà. Ils ne
+  s'affichent pas : ils donnent à la recherche français → kréyòl des clés
+  qu'elle n'avait pas (`abattoir`, `accueil`, `agouti`).
+- `n` **la nature du mot** et `ul` **le registre**, rares (la nature ne
+  couvre que 5 % de nos mots glosés) mais gratuits. La nature est écrite en
+  kréyòl dans l'export (`non`, `vèb`, `adjektif`) : elle est rendue en
+  français, parce qu'un « non » affiché sous un mot se lit comme une
+  négation. Une étiquette hors de la table connue est abandonnée plutôt que
+  devinée.
+
+Tout cela reste dans **cette** table, jamais dans la CC BY-SA : c'est la même
+raison qu'au-dessus, et elle vaut pour une phrase d'auteur autant que pour une
+glose.
 
 Il consomme le dictionnaire livré et la table CC BY-SA : il tourne donc
 **après** `KreyolComplet.py` et `generate_translations.py`.
@@ -53,6 +88,7 @@ Fait avec ❤️ pour préserver le Kréyòl
 """
 
 import json
+import re
 import sys
 import unicodedata
 from collections import defaultdict
@@ -92,6 +128,46 @@ LONGUEUR_DEFINITION = 300
 # a maigri.
 MINIMUM_STRICT = 2000
 
+# La bande de la phrase de carte, reprise telle quelle de `generate_exemples`
+# : au-dessous, l'export range des sous-entrées plutôt que des phrases
+# (`Sa-w`, `tibèt`, `Fè mal`) ; au-dessus, la phrase ne tient plus au dos
+# d'une carte.
+MOTS_PHRASE_MIN = 4
+MOTS_PHRASE_MAX = 14
+
+# La traduction aussi doit être une phrase. C'est ce qui sépare un exemple
+# d'une locution glossée : « sant an mil an » tient les quatre mots du
+# kréyòl, mais sa traduction est « indéfiniment », un mot. Une vraie phrase
+# française en a au moins trois.
+MOTS_TRADUCTION_MIN = 3
+
+# Une clé de recherche française est un mot ou une petite locution. Au-delà,
+# l'export range une note de grammaire (« permet de former l'adjectif
+# possessif »), que personne ne tapera dans un champ de recherche.
+MOTS_CLE_FRANCAISE_MAX = 3
+
+# Deux phrases au plus par mot : la fiche en montre trois en comptant celles
+# du corpus, et la carte une seule.
+EXEMPLES_PAR_MOT = 2
+
+# Les voisins et les graphies sont des listes à toucher du doigt : au-delà,
+# la fiche devient un index.
+VOISINS_PAR_MOT = 6
+GRAPHIES_PAR_MOT = 4
+
+# Les natures que l'export écrit en kréyòl, rendues en français. Hors de
+# cette table, l'étiquette est abandonnée : `lòd`, vu une fois, serait une
+# devinette.
+NATURES = {
+    "non": "nom",
+    "vèb": "verbe",
+    "adjektif": "adjectif",
+    "adjèktif": "adjectif",
+    "advèb": "adverbe",
+    "prépozisyon": "préposition",
+    "lokisyon": "locution",
+}
+
 
 def plier(texte):
     """Casse et accents retirés, comme `AccentTolerantMatcher.normalize()`."""
@@ -121,8 +197,14 @@ def charger_formes_deja_glosees():
     """
     with open(CHEMIN_TRAD, encoding="utf-8") as f:
         table = json.load(f)["translations"]
-    formes = set(table)
-    formes.update(mot.lower() for mot in table)
+    # La valeur est le texte que la fiche affiche déjà pour cette forme. Il ne
+    # sert qu'à une chose : ne pas recopier en clé de recherche un mot français
+    # que l'écran porte de toute façon.
+    formes = {}
+    for mot, entree in table.items():
+        affiche = entree.get("g", "") + " " + entree.get("d", "")
+        formes[mot] = affiche
+        formes.setdefault(mot.lower(), affiche)
     return formes
 
 
@@ -187,6 +269,211 @@ def sens_de(fiches):
     return sens
 
 
+def mots_de(texte):
+    """Les mots d'une phrase, ponctuation écartée."""
+    return [m for m in re.split(r"[^\w'\u2019-]+", texte or "") if m]
+
+
+def index_du_clavier(dico):
+    """Le dictionnaire du clavier, cherchable en graphie exacte puis pliée.
+
+    La forme pliée ne répond que si elle désigne une graphie unique : rendre
+    `bo` pour qui cherche `bò` enverrait le lecteur sur un autre mot.
+    """
+    exact = {mot.lower(): mot for mot in dico}
+    plies = defaultdict(set)
+    for mot in dico:
+        plies[plier(mot)].add(mot)
+    uniques = {cle: next(iter(formes))
+               for cle, formes in plies.items() if len(formes) == 1}
+    return exact, uniques
+
+
+def forme_du_clavier(candidat, index):
+    """La forme du clavier que désigne `candidat`, ou None."""
+    exact, uniques = index
+    if not candidat:
+        return None
+    net = candidat.strip().lower()
+    if not net or re.search(r"[^\w'\u2019-]", net):
+        return None
+    return exact.get(net) or uniques.get(plier(net))
+
+
+def exemples_de(fiches, mot):
+    """Les phrases d'exemple utilisables d'un mot, traduction comprise.
+
+    Le champ `examples` de l'export ne contient pas que des phrases : il sert
+    aussi de rangement aux sous-entrées (`Sa-w` / « le tien », `Koudaché` /
+    « Mouvement saccadé… »). Trois conditions les écartent sans tri manuel,
+    et la première fait presque tout le travail.
+    """
+    gardees = []
+    vues = set()
+    plie = plier(mot)
+    for fiche in fiches:
+        for acception in fiche.get("senses") or []:
+            for brut in acception.get("examples") or []:
+                kreyol = (brut.get("kreyol") or "").strip()
+                francais = (brut.get("francais") or "").strip()
+                if not kreyol or not francais:
+                    continue
+                mots = mots_de(kreyol)
+                if not MOTS_PHRASE_MIN <= len(mots) <= MOTS_PHRASE_MAX:
+                    continue
+                if len(mots_de(francais)) < MOTS_TRADUCTION_MIN:
+                    continue
+                # La phrase doit montrer le mot qu'elle illustre, sans quoi
+                # elle illustre autre chose. Le kréyòl colle ses clitiques au
+                # mot (`manjé-w`), d'où le préfixe en plus de l'égalité.
+                if not any(plier(m) == plie or plier(m).startswith(plie + "-")
+                           for m in mots):
+                    continue
+                cle = plier(kreyol)
+                if cle in vues:
+                    continue
+                vues.add(cle)
+                gardees.append({"p": kreyol, "f": francais})
+                if len(gardees) >= EXEMPLES_PAR_MOT:
+                    return gardees
+    return gardees
+
+
+def voisins_de(fiches, mot, index):
+    """Les synonymes de la source qui sont eux-mêmes au dictionnaire.
+
+    Un voisin qui n'ouvre aucune fiche ne vaut pas d'être touché, et un mot
+    n'est pas son propre voisin.
+    """
+    voisins = []
+    for fiche in fiches:
+        for acception in fiche.get("senses") or []:
+            for brut in acception.get("synonyms") or []:
+                forme = forme_du_clavier(brut, index)
+                if not forme or forme == mot or forme in voisins:
+                    continue
+                voisins.append(forme)
+                if len(voisins) >= VOISINS_PAR_MOT:
+                    return voisins
+    return voisins
+
+
+def graphies_de(fiches, mot):
+    """Les autres graphies que l'export donne pour la même entrée."""
+    autres = []
+    for fiche in fiches:
+        for brut in fiche.get("variants") or []:
+            forme = (brut or "").strip().lower()
+            # L'export range aussi des motifs d'emploi parmi les variantes :
+            # `sé` y donne « sé... lasa » et « sé...la ». Une autre graphie
+            # d'un mot est un mot, en un seul morceau.
+            if re.search(r"[\s.\u2026]", forme):
+                continue
+            if not forme or plier(forme) == plier(mot) or forme in autres:
+                continue
+            autres.append(forme)
+            if len(autres) >= GRAPHIES_PAR_MOT:
+                return autres
+    return autres
+
+
+def termes_francais_de(fiches, affiche):
+    """Les clés de recherche françaises absentes du texte déjà affiché.
+
+    L'index inverse de la source nomme des mots français que la glose n'écrit
+    pas : `abattoir`, `accueil`, `agouti`. Ils ne paraissent nulle part, ils
+    servent à trouver. Ceux que la glose ou la définition portent déjà ne sont
+    pas recopiés, la recherche les voit par le texte.
+    """
+    connus = {plier(m) for m in mots_de(affiche)}
+    termes = []
+    for fiche in fiches:
+        for acception in fiche.get("senses") or []:
+            for brut in acception.get("french_terms") or []:
+                terme = (brut.get("term") or "").strip().lstrip("=").strip()
+                if not terme:
+                    continue
+                terme = terme.lower()
+                decoupe = mots_de(terme)
+                if len(decoupe) > MOTS_CLE_FRANCAISE_MAX:
+                    continue
+                parts = {plier(m) for m in decoupe}
+                if not parts or parts <= connus or terme in termes:
+                    continue
+                termes.append(terme)
+    return termes
+
+
+def nature_de(fiches, rejets):
+    """La nature du mot, rendue en français, ou None.
+
+    L'export l'écrit en kréyòl. Affichée telle quelle sous un mot, « non » se
+    lirait comme une négation : elle est donc traduite, et une étiquette hors
+    de la table connue est abandonnée plutôt que devinée.
+    """
+    for fiche in fiches:
+        for acception in fiche.get("senses") or []:
+            brute = (acception.get("part_of_speech") or "").strip().lower()
+            if not brute:
+                continue
+            rendues = [NATURES.get(part.strip()) for part in brute.split(",")]
+            if all(rendues):
+                return ", ".join(rendues)
+            rejets["nature inconnue"] += 1
+    return None
+
+
+def registre_de(fiches):
+    """Le registre d'emploi (« familier », « figuré »), ou None."""
+    for fiche in fiches:
+        for acception in fiche.get("senses") or []:
+            etiquette = (acception.get("usage_label") or "").strip()
+            if etiquette:
+                return etiquette.lower()
+    return None
+
+
+def complement(fiches, mot, index_clavier, affiche, rejets, compte):
+    """Les cinq champs repris de l'export, ou un dictionnaire vide.
+
+    Partagé par les deux branches de [construire] : un mot glosé ici les reçoit
+    dans son entrée, un mot déjà glosé en CC BY-SA dans une entrée d'appoint
+    qui ne porte qu'eux.
+    """
+    ajouts = {}
+
+    nature = nature_de(fiches, rejets)
+    if nature:
+        ajouts["n"] = nature
+
+    registre = registre_de(fiches)
+    if registre:
+        ajouts["ul"] = registre
+
+    exemples = exemples_de(fiches, mot)
+    if exemples:
+        ajouts["ex"] = exemples
+        compte["mots illustrés"] += 1
+        compte["phrases"] += len(exemples)
+
+    voisins = voisins_de(fiches, mot, index_clavier)
+    if voisins:
+        ajouts["v"] = voisins
+        compte["mots avec voisins"] += 1
+
+    graphies = graphies_de(fiches, mot)
+    if graphies:
+        ajouts["va"] = graphies
+        compte["mots avec autre graphie"] += 1
+
+    termes = termes_francais_de(fiches, affiche)
+    if termes:
+        ajouts["fr"] = termes
+        compte["clés françaises"] += len(termes)
+
+    return ajouts
+
+
 def construire(dico, entrees, deja_glosees):
     """La table complète, ordonnée par fréquence décroissante.
 
@@ -197,15 +484,36 @@ def construire(dico, entrees, deja_glosees):
     print("-" * 45)
 
     exactes, pliees = indexer(entrees)
+    index_clavier = index_du_clavier(dico)
     print(f"   {len(entrees)} fiches, {len(exactes)} formes distinctes")
 
     table = {}
+    complements = {}
     rejets = defaultdict(int)
+    compte = defaultdict(int)
     par_frequence = sorted(dico.items(), key=lambda couple: -couple[1])
 
     for mot, _frequence in par_frequence:
+        # Déjà glosé en CC BY-SA : la glose de Chalviraj ne la remplace
+        # jamais, mais le reste de sa fiche n'a aucune raison d'être perdu.
+        # `manjé` est glosé par Kreyolopedia et illustré par Chalviraj : sans
+        # cette branche, les deux tiers des phrases et des voisins de l'export
+        # tombaient avec le mot. Ces entrées-là n'ont pas de `g`, elles vont
+        # dans une section à part de l'actif et ne rendent aucun mot
+        # « glosé » : elles enrichissent une entrée qui existe déjà.
         if mot in deja_glosees or mot.lower() in deja_glosees:
             rejets["déjà glosé en CC BY-SA"] += 1
+            fiches = fiches_de(mot, exactes, pliees, defaultdict(int))
+            if fiches:
+                affiche = deja_glosees.get(mot) or deja_glosees.get(mot.lower(), "")
+                appoint = complement(fiches, mot, index_clavier, affiche,
+                                     rejets, compte)
+                if appoint:
+                    appoint["s"] = SOURCE_CHALVIRAJ
+                    adresse = (fiches[0].get("url") or "").strip()
+                    if adresse:
+                        appoint["u"] = adresse
+                    complements[mot] = appoint
             continue
 
         # Les noms propres n'entrent pas, et c'est provisoire plutôt que
@@ -269,15 +577,28 @@ def construire(dico, entrees, deja_glosees):
         if adresse:
             entree["u"] = adresse
 
+        # Les cinq champs repris depuis le 2026-12-06. Chacun n'est écrit que
+        # s'il porte quelque chose : une entrée sur deux n'en a aucun, et un
+        # champ vide pèserait sur les 2 208 formes pour n'en servir aucune.
+        # `affiche` est ce que la fiche montre déjà, pour ne pas recopier en
+        # clé de recherche un mot français qui y est.
+        entree.update(complement(
+            fiches, mot, index_clavier,
+            entree["g"] + " " + entree.get("d", ""), rejets, compte))
+
         table[mot] = entree
 
     print(f"   ✅ {len(table)} formes glosées")
     for motif, nombre in sorted(rejets.items(), key=lambda c: -c[1]):
         print(f"      • {nombre} écartées — {motif}")
-    return table
+    print(f"   📎 {len(complements)} entrées d'appoint "
+          f"(mots glosés ailleurs, enrichis d'ici)")
+    for motif, nombre in sorted(compte.items(), key=lambda c: -c[1]):
+        print(f"      • {nombre} {motif}")
+    return table, complements
 
 
-def sauvegarder(table):
+def sauvegarder(table, complements):
     """Écrit l'actif, après copie horodatée de la version précédente."""
     print("\n💾 ÉCRITURE DE L'ACTIF")
     print("-" * 45)
@@ -300,6 +621,13 @@ def sauvegarder(table):
         "attribution": [ATTRIBUTION_CHALVIRAJ],
         "count": len(table),
         "translations": table,
+        # Les entrées d'appoint : des mots que la table CC BY-SA glose déjà,
+        # et dont Chalviraj apporte la phrase, les voisins ou la nature. Elles
+        # n'ont pas de `g` et vivent hors de `translations` exprès : le
+        # simulateur du site et les générateurs qui lisent ce fichier comptent
+        # ses clés pour des mots glosés, et une entrée sans glose y passerait
+        # pour un trou plutôt que pour un supplément.
+        "complements": complements,
     }
     for chemin in (CHEMIN_SORTIE, CHEMIN_SORTIE_DOCS):
         chemin.parent.mkdir(parents=True, exist_ok=True)
@@ -307,7 +635,8 @@ def sauvegarder(table):
             json.dump(charge, f, ensure_ascii=False, separators=(",", ":"))
 
     taille = CHEMIN_SORTIE.stat().st_size
-    print(f"   ✅ {CHEMIN_SORTIE.name} — {len(table)} formes, "
+    print(f"   ✅ {CHEMIN_SORTIE.name} — {len(table)} formes glosées, "
+          f"{len(complements)} d'appoint, "
           f"{taille / 1024:.0f} Ko (application et simulateur)")
 
 
@@ -375,7 +704,7 @@ def main():
         print("\n⚠️  Aucune fiche : l'actif n'est pas réécrit.")
         return 1 if strict else 0
 
-    table = construire(dico, entrees, deja_glosees)
+    table, complements = construire(dico, entrees, deja_glosees)
 
     if not table:
         print("\n❌ Table vide : l'actif n'est pas réécrit.")
@@ -385,7 +714,7 @@ def main():
               f"de {MINIMUM_STRICT} : l'actif n'est pas réécrit.")
         return 1
 
-    sauvegarder(table)
+    sauvegarder(table, complements)
     rapport(dico, table)
 
     print("\n" + "=" * 70)

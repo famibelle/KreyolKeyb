@@ -5,6 +5,35 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.2.0] - 2026-12-06
+
+Le Dictionnaire montre les mots au travail, et dit vers quoi ils voisinent.
+
+### ✨ Ajouté
+
+- **Des phrases d'exemple sur 548 mots** : la fiche d'un mot montre maintenant
+  des phrases qui l'emploient. Les unes sont des extraits d'auteurs
+  guadeloupéens, avec le nom de l'auteur ou de l'œuvre ; les autres viennent
+  du dictionnaire Chalviraj **avec leur traduction en français**, et se lisent
+  donc même quand la phrase résiste.
+- **Les mots voisins** : au bas d'une fiche, les mots du même domaine se
+  touchent du doigt et ouvrent la leur. De *kou* on passe à *gaté*, et de
+  *gaté* on revient à *kou*.
+- **La nature du mot** quand le dictionnaire la donne : nom, verbe, adjectif,
+  sous le mot.
+- **Les autres graphies** d'un même mot, quand il s'en écrit plusieurs.
+- **La recherche en français trouve 350 mots de plus** : tapez « véranda »,
+  elle vous donne *galri*. Ces mots-là n'étaient écrits nulle part à l'écran,
+  et la recherche ne pouvait donc pas les voir.
+- **62 cartes de Sanblé gagnent leur phrase** : des mots qui n'avaient que
+  leur sens à montrer portent maintenant une phrase qui les emploie, avec le
+  nom du dictionnaire qui l'a écrite.
+
+### 🔧 Modifié
+
+- **La fiche d'un mot ne répète plus deux fois la même phrase** : le corpus en
+  livre parfois deux qui ne diffèrent que par leur fin, et elles se suivaient.
+
 ## [26.1.0] - 2026-12-06
 
 La carte dit d'où vient son sens, et Mots Mélangés se termine jusqu'au bout.

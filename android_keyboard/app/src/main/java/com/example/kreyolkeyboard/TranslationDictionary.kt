@@ -82,11 +82,56 @@ object TranslationDictionary {
     )
 
     /**
+     * Une phrase d'exemple **avec sa traduction**, venue de Chalviraj.
+     *
+     * Les phrases du corpus (`creole_exemples.json`) sont des extraits
+     * d'auteurs : elles ont un crédit mais jamais de traduction, parce que
+     * personne ne les a traduites. Celles-ci sont écrites et traduites par le
+     * dictionnaire source, qui est donc leur crédit à lui seul.
+     */
+    data class ExempleBilingue(val phrase: String, val traduction: String)
+
+    /**
+     * Ce que Chalviraj dit d'un mot **en plus de sa glose**.
+     *
+     * Repris le 2026-12-06, quand l'auteur a confirmé que son accord couvrait
+     * tout l'export. Un complément peut rejoindre une entrée que Chalviraj
+     * glose, ou une entrée glosée en CC BY-SA : `manjé` est glosé par
+     * Kreyolopedia et illustré par Chalviraj, et c'est le cas le plus
+     * fréquent. [source] dit donc d'où vient le complément, qui n'est pas
+     * forcément d'où vient la glose, et l'écran doit nommer les deux.
+     */
+    data class Complement(
+        val source: String = SOURCE_CHALVIRAJ,
+        val nature: String = "",
+        val registre: String = "",
+        val exemples: List<ExempleBilingue> = emptyList(),
+        val voisins: List<String> = emptyList(),
+        val graphies: List<String> = emptyList(),
+        /** Mots français que la fiche n'écrit pas : ils servent à trouver, pas à lire. */
+        val clesFrancaises: List<String> = emptyList(),
+        val reference: String = ""
+    ) {
+        val vide: Boolean
+            get() = nature.isEmpty() && registre.isEmpty() && exemples.isEmpty() &&
+                voisins.isEmpty() && graphies.isEmpty() && clesFrancaises.isEmpty()
+
+        /** Le nom de la source, tel qu'il crédite une phrase sur une carte. */
+        val libelleSource: String
+            get() = when (source) {
+                SOURCE_KREYOLOPEDIA -> "Kreyolopedia"
+                SOURCE_CHALVIRAJ -> "Chalviraj"
+                else -> "Wiktionnaire"
+            }
+    }
+
+    /**
      * Une entrée de la table, telle qu'elle est livrée.
      *
      * [glose] tient sur une ligne sous le mot ; [definition] est vide quand
      * elle n'aurait rien dit de plus. [exemples] et [phonetique] ne viennent
      * que de Kreyolopedia, dont les fiches sont écrites à la main.
+     * [complement] est ce que Chalviraj ajoute, qu'il glose le mot ou non.
      */
     data class Entree(
         val mot: String,
@@ -95,8 +140,25 @@ object TranslationDictionary {
         val definition: String = "",
         val phonetique: String = "",
         val exemples: List<String> = emptyList(),
-        val reference: String = ""
+        val reference: String = "",
+        val complement: Complement? = null
     ) {
+        /**
+         * Le nom de la source du complément, quand elle diffère de celle de
+         * la glose. Vide sinon : répéter « Chalviraj » sous une glose de
+         * Chalviraj n'apprendrait rien.
+         */
+        val libelleSourceComplement: String
+            get() {
+                val c = complement ?: return ""
+                if (c.source.isEmpty() || c.source == source) return ""
+                return when (c.source) {
+                    SOURCE_KREYOLOPEDIA -> "Kreyolopedia"
+                    SOURCE_CHALVIRAJ -> "Chalviraj"
+                    else -> "Wiktionnaire"
+                }
+            }
+
         /** Le nom de la source, tel qu'il s'affiche sous une fiche. */
         val libelleSource: String
             get() = when (source) {
@@ -224,8 +286,14 @@ object TranslationDictionary {
         // *exactement* alors que la première ne les atteignait qu'au repli :
         // [entree] cherche l'exact avant de plier, et `sé` cesse donc
         // d'afficher la glose de `sè`.
-        val creditsBySa = lireTable(context, ASSET, exactes, pliees)
-        val creditsChalviraj = lireTable(context, ASSET_CHALVIRAJ, exactes, pliees)
+        // Les entrées d'appoint de Chalviraj : des mots glosés ailleurs dont
+        // elle apporte la phrase, les voisins ou la nature. Récoltées pendant
+        // la lecture, appliquées une fois les deux tables en place, parce
+        // qu'elles enrichissent une entrée que la première a pu poser.
+        val appoints = HashMap<String, Complement>(512)
+        val creditsBySa = lireTable(context, ASSET, exactes, pliees, appoints)
+        val creditsChalviraj = lireTable(context, ASSET_CHALVIRAJ, exactes, pliees, appoints)
+        appliquerAppoints(appoints, exactes, pliees)
 
         entrees = exactes
         parFormePliee = pliees
@@ -253,7 +321,8 @@ object TranslationDictionary {
         context: Context,
         actif: String,
         exactes: MutableMap<String, Entree>,
-        pliees: MutableMap<String, Entree>
+        pliees: MutableMap<String, Entree>,
+        appoints: MutableMap<String, Complement>
     ): List<String> {
         try {
             val contenu = BufferedReader(
@@ -276,7 +345,8 @@ object TranslationDictionary {
                     phonetique = brut.optString("p", ""),
                     exemples = if (exemples == null) emptyList() else
                         (0 until exemples.length()).map { exemples.getString(it) },
-                    reference = brut.optString("u", "")
+                    reference = brut.optString("u", ""),
+                    complement = lireComplement(brut).takeIf { !it.vide }
                 )
                 // La première table garde ses formes : elle est la mieux
                 // relue, et Chalviraj ne vient que combler les trous.
@@ -289,12 +359,74 @@ object TranslationDictionary {
                 if (!pliees.containsKey(cle)) pliees[cle] = entree
             }
 
+            // La section d'appoint, si l'actif en a une : des mots glosés
+            // par l'autre table, dont celle-ci apporte le reste.
+            val appoint = racine.optJSONObject("complements")
+            if (appoint != null) {
+                val motsAppoint = appoint.keys()
+                while (motsAppoint.hasNext()) {
+                    val mot = motsAppoint.next()
+                    val lu = lireComplement(appoint.getJSONObject(mot))
+                    if (!lu.vide) appoints[mot] = lu
+                }
+            }
+
             val sources = racine.optJSONArray("attribution")
             return if (sources == null) emptyList() else
                 (0 until sources.length()).map { sources.getString(it) }
         } catch (e: Exception) {
             Log.e(TAG, "Actif $actif illisible: ${e.message}", e)
             return emptyList()
+        }
+    }
+
+    /** Les champs d'appoint d'une entrée brute, vides par défaut. */
+    private fun lireComplement(brut: JSONObject): Complement {
+        fun liste(cle: String): List<String> {
+            val tableau = brut.optJSONArray(cle) ?: return emptyList()
+            return (0 until tableau.length()).map { tableau.getString(it) }
+        }
+        val phrases = brut.optJSONArray("ex")
+        return Complement(
+            source = brut.optString("s", SOURCE_CHALVIRAJ),
+            nature = brut.optString("n", ""),
+            registre = brut.optString("ul", ""),
+            exemples = if (phrases == null) emptyList() else
+                (0 until phrases.length()).mapNotNull {
+                    val o = phrases.getJSONObject(it)
+                    val phrase = o.optString("p")
+                    val traduction = o.optString("f")
+                    if (phrase.isEmpty()) null else ExempleBilingue(phrase, traduction)
+                },
+            voisins = liste("v"),
+            graphies = liste("va"),
+            clesFrancaises = liste("fr"),
+            reference = brut.optString("u", "")
+        )
+    }
+
+    /**
+     * Pose les compléments sur les entrées déjà chargées.
+     *
+     * Une même instance d'[Entree] figure dans les deux index, sous sa graphie
+     * et sous sa graphie pliée ; `copy` en fabrique une autre, donc les deux
+     * cases sont réécrites, et seulement si elles portaient bien l'originale.
+     * Une clé pliée peut appartenir à un autre mot (`sé` et `se`), et l'écraser
+     * donnerait à celui-ci la phrase du voisin.
+     */
+    private fun appliquerAppoints(
+        appoints: Map<String, Complement>,
+        exactes: MutableMap<String, Entree>,
+        pliees: MutableMap<String, Entree>
+    ) {
+        for ((mot, appoint) in appoints) {
+            val cle = AccentTolerantMatcher.normalize(mot)
+            val existante = exactes[mot] ?: pliees[cle] ?: continue
+            // Une entrée que Chalviraj glose porte déjà le sien, plus complet.
+            if (existante.complement != null) continue
+            val enrichie = existante.copy(complement = appoint)
+            if (exactes[mot] === existante) exactes[mot] = enrichie
+            if (pliees[cle] === existante) pliees[cle] = enrichie
         }
     }
 
@@ -523,21 +655,36 @@ object TranslationDictionary {
         return requete.substring(debut, fin).replace(Regex("\\s+"), " ")
     }
 
+    /** Une entrée et ses textes repliés, calculés une fois par recherche. */
+    private data class Indexee(
+        val entree: Entree,
+        val formePliee: String,
+        val glosePliee: String,
+        val clesPliees: List<String>
+    )
+
     fun rechercher(context: Context, requete: String, maximum: Int = 40): List<Entree> {
         charger(context)
         val pliee = AccentTolerantMatcher.normalize(nettoyerRequete(requete))
         if (pliee.isEmpty()) return emptyList()
 
         // Repliés une fois par recherche, pas une fois par entrée et par rang.
+        // Les clés françaises de Chalviraj entrent ici : ce sont des mots que
+        // la fiche n'écrit pas (« abattoir », « accueil », « agouti ») et que
+        // la recherche ne pouvait donc pas trouver, puisqu'elle ne lisait que
+        // le texte affiché.
         val index = entrees.values.map {
-            Triple(it, AccentTolerantMatcher.normalize(it.mot),
-                AccentTolerantMatcher.normalize(it.glose))
+            Indexee(it, AccentTolerantMatcher.normalize(it.mot),
+                AccentTolerantMatcher.normalize(it.glose),
+                it.complement?.clesFrancaises
+                    ?.map { cle -> AccentTolerantMatcher.normalize(cle) }
+                    ?: emptyList())
         }
 
         fun sensExact(glosePliee: String) =
             glosePliee.split(",").any { it.trim() == pliee }
 
-        val requeteFrancaise = index.any { sensExact(it.third) }
+        val requeteFrancaise = index.any { sensExact(it.glosePliee) }
         val rangFormeExacte = if (requeteFrancaise) 1 else 0
 
         val prioritaire = FORMES_PRIORITAIRES.entries
@@ -545,15 +692,22 @@ object TranslationDictionary {
             ?.let { AccentTolerantMatcher.normalize(it.value) }
 
         val trouves = ArrayList<Pair<Int, Entree>>()
-        for ((entree, formePliee, glosePliee) in index) {
+        for ((entree, formePliee, glosePliee, clesPliees) in index) {
             val rang = when {
                 // N'arrive que si la requête est française : sinon aucune glose
                 // ne lui est exactement égale.
                 sensExact(glosePliee) -> 0
                 formePliee == pliee -> rangFormeExacte
+                // Un terme français de la source, pris en entier, vaut un sens
+                // exact : « abattoir » ne désigne qu'un mot.
+                clesPliees.any { it == pliee } -> 1
                 formePliee.startsWith(pliee) -> 2
                 debuteUnMot(glosePliee, pliee) -> 3
                 glosePliee.contains(pliee) -> 4
+                // Un début de terme français passe après le texte affiché :
+                // ce qu'on lit à l'écran explique mieux un résultat que ce
+                // qu'on ne lit pas.
+                clesPliees.any { debuteUnMot(it, pliee) } -> 5
                 else -> continue
             }
             trouves.add(rang to entree)

@@ -127,11 +127,53 @@ Trois règles de reprise, chacune mesurée, chacune gardant autre chose :
   la seule barrière. `NOMS_PROPRES` a quitté `generate_crossword.py` pour
   `gloses_source.py`, partagée par les trois générateurs.
 
-Deux choses ne sont **pas** reprises de Chalviraj. Ses exemples, qui ne sont
-pas toujours des paires de phrases (la fiche `kou` y donne une sous-entrée) :
-la phrase du dos des cartes reste un extrait d'auteur du corpus, avec son
-crédit. Et sa catégorie grammaticale, renseignée pour 115 seulement de nos
-2 850 mots couverts, trop peu pour ressusciter `Armorial.natureDe`.
+### Les cinq champs repris le 2026-12-06
+
+Le propriétaire a confirmé ce jour-là que l'accord de l'auteur couvre
+l'export entier. Le générateur en tire donc, en plus de la glose :
+
+| Champ | Ce qu'il porte | Livré |
+|---|---|---|
+| `ex` | la phrase d'exemple **et sa traduction** | 131 phrases sur 87 mots |
+| `v` | les mots voisins (synonymes de la source) | 1 123 mots |
+| `va` | les autres graphies de l'entrée | 386 mots |
+| `fr` | les clés de recherche françaises | 1 197, dont 350 d'un seul mot |
+| `n` / `ul` | la nature du mot et son registre | rares, 5 % des mots |
+
+Trois précautions, chacune pour une raison vue sur pièces :
+
+- **Les exemples sont filtrés, pas pris en bloc.** Le champ `examples` sert
+  aussi de rangement aux sous-entrées : `sa` y donne « Sa-w » / « le tien »,
+  `kou` y donne « Koudaché » / « Mouvement saccadé… ». Une phrase doit tenir
+  **4 à 14 mots kréyòl** (la bande mesurée pour la carte), sa traduction au
+  moins **3 mots français**, et elle doit **contenir le mot** qu'elle
+  illustre. La première condition fait presque tout le travail.
+- **La nature est traduite.** L'export l'écrit en kréyòl (`non`, `vèb`,
+  `adjektif`) ; affiché tel quel sous un mot, « non » se lirait comme une
+  négation. Une étiquette hors de la table connue est abandonnée plutôt que
+  devinée : `lòd`, vue une fois, serait une devinette. Cela ne ressuscite pas
+  `Armorial.natureDe` pour autant, 136 mots sur 2 850 ne partitionnent pas un
+  blason.
+- **Une variante ne dit rien de la norme orthographique.** Sur 2 092 couples,
+  **33** seulement ne diffèrent que par les accents ; le reste est d'une autre
+  nature (`latansyon` pour `atansyon`). L'écran les présente donc sous
+  « aussi écrit », sans jamais désigner la bonne graphie.
+
+### La section `complements`
+
+Un mot que la table CC BY-SA glose déjà ne reçoit jamais la glose de
+Chalviraj, et il perdait avec elle **tout le reste** de sa fiche : `manjé` est
+glosé par Kreyolopedia et illustré par Chalviraj, et les deux tiers des
+phrases et des voisins tombaient ainsi. Ces 384 entrées-là n'ont pas de `g` et
+vivent hors de `translations`, dans une section `complements` : le simulateur
+du site et les générateurs qui lisent ce fichier comptent les clés de
+`translations` pour des mots glosés, et une entrée sans glose y passerait pour
+un trou plutôt que pour un supplément.
+
+Conséquence d'affichage, et c'est une obligation plus qu'un détail : une fiche
+peut montrer **deux licences à la fois**, la glose sous CC BY-SA et la phrase
+sous CC BY-NC-SA. Chaque phrase porte donc le nom de sa source sous elle, sauf
+quand la glose vient déjà de là, où la ligne SOURCE suffit.
 
 `GlosesChalvirajAssetTest` verrouille la licence annoncée, l'attribution, le
 volume, le code de source `C`, l'adresse de fiche par mot, l'absence de

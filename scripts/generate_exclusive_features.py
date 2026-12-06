@@ -48,19 +48,50 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "26.2.0": [
+        {
+            "emoji": "\U0001f5e3\ufe0f",
+            "title": "Les mots se montrent \u00e0 l'\u0153uvre",
+            "description": "La fiche d'un mot, dans l'onglet Dictionnaire, porte maintenant des phrases qui l'emploient : 548 mots en ont. Les unes sont des extraits d'auteurs guadeloup\u00e9ens, avec le nom de l'auteur ou de l'\u0153uvre ; les autres viennent du dictionnaire Chalviraj avec leur traduction en fran\u00e7ais, et se lisent donc m\u00eame quand la phrase r\u00e9siste. Au-dessous, les mots voisins se touchent du doigt et ouvrent leur propre fiche : de kou \u00e0 gat\u00e9, et de gat\u00e9 on revient. La nature du mot et ses autres graphies s'affichent quand le dictionnaire les donne.",
+            "image": "Screenshots/nouveaute_26.2.0_phrases_et_voisins.png",
+            "image_alt": (
+                "La fiche du mot \u00ab vw\u00e8 \u00bb dans l'onglet Dictionnaire. En "
+                "fran\u00e7ais : voir, constater, apercevoir, se rendre compte, "
+                "rep\u00e9rer. Puis deux phrases d'exemple avec leur traduction, "
+                "\u00ab Ou vw\u00e8 ou pa vw\u00e8, ou tann ou pa tann \u00bb, \u00ab Motus et "
+                "bouche cousue \u00bb, et \u00ab I pa ka vw\u00e8 \u00bb, \u00ab Il est aveugle \u00bb. "
+                "Dessous, trois mots voisins en pastilles, ap\u00e9si, av\u00e8g et "
+                "gad\u00e9, et la source du sens, Chalviraj en CC BY-NC-SA 4.0."
+            ),
+        },
+        {
+            "emoji": "\U0001f50d",
+            "title": "La recherche en fran\u00e7ais trouve 350 mots de plus",
+            "description": "Tapez \u00ab v\u00e9randa \u00bb dans l'onglet Dictionnaire : il vous donne galri, la galerie qui fait le tour de la maison. Ces mots fran\u00e7ais-l\u00e0 n'\u00e9taient \u00e9crits nulle part \u00e0 l'\u00e9cran, et la recherche ne pouvait donc pas les voir ; ils viennent de l'index fran\u00e7ais du dictionnaire Chalviraj.",
+        },
+        {
+            "emoji": "\U0001f0cf",
+            "title": "62 cartes gagnent leur phrase",
+            "description": "Dans le carnet Sanbl\u00e9, des mots qui n'avaient que leur sens \u00e0 montrer portent maintenant une phrase qui les emploie, avec le nom du dictionnaire qui l'a \u00e9crite. Le mot y ressort en gras, comme sur les cartes qui en avaient d\u00e9j\u00e0 une.",
+        },
+    ],
     "26.1.0": [
         {
             "emoji": "📜",
             "title": "La carte dit d'où vient son sens",
             "description": "Au pied du panneau, sous la traduction et la phrase d'auteur, chaque carte de Sanblé nomme maintenant en entier le dictionnaire qui lui donne son sens, avec son adresse et sa licence : Chalviraj, Kreyolopedia ou le Wiktionnaire. Une carte partagée en image emporte son crédit avec elle. L'étiquette qui surmontait le panneau a disparu, et la place qu'elle prenait revient au texte : le sens, la phrase et les deux crédits tiennent ensemble.",
-            "image": "Screenshots/nouveaute_26.1.0_source_carte.png",
+            "image": "Screenshots/nouveaute_26.1.0_source_carte.gif",
             "image_alt": (
-                "La carte « manjé » ouverte dans Sanblé, devant le ponton de "
-                "la Darse. Sous le mot gravé, le panneau donne « manger, la "
-                "nourriture », puis la phrase « An kay òwganizé on bwè é "
-                "manjé bòdlanmè », créditée « Corpus Potomitan », et en pied "
-                "la source du sens : Kreyolopedia, son adresse et sa licence "
-                "CC BY-SA 4.0."
+                "Animation en deux temps, au pied du panneau d'une carte de "
+                "Sanblé. 1. La carte « manjé » (manger, la nourriture), "
+                "devant le ponton de la Darse : sous la phrase « An kay "
+                "òwganizé on bwè é manjé bòdlanmè » créditée « Corpus "
+                "Potomitan », la ligne de source se surligne : Kreyolopedia, "
+                "son adresse et sa licence CC BY-SA 4.0. 2. Un glissé amène "
+                "la carte suivante du paquet, « linèt » (lunettes), au cadre "
+                "doré et aux guirlandes de décembre : sa ligne à elle se "
+                "surligne, Chalviraj Kréyòl Gwadloupéyen, son adresse et sa "
+                "licence CC BY-NC-SA 4.0."
             ),
         },
     ],
