@@ -1245,16 +1245,26 @@ class ScenePochette(context: Context) : FrameLayout(context) {
  * Le dos d'une carte.
  *
  * Volontairement identique pour toutes les cartes d'une même pochette : un dos
- * qui trahirait la carte supprimerait le seul instant que la pochette fabrique.
- * Ce qu'il dit, c'est **le jeu** — sa couleur et son emoji — et non le mot
- * caché dessous : on sait d'où vient le paquet, jamais ce qu'il contient.
+ * qui trahirait **le mot** supprimerait le seul instant que la pochette
+ * fabrique. Ce qu'il dit, c'est le jeu, par sa couleur et son emoji, et le
+ * palier, par son métal : on sait d'où vient le paquet et ce qu'il vaut,
+ * jamais ce qu'il contient.
  *
- * Le motif ne change donc pas avec [rarete] : seul le liseré s'allume. Le mot
- * reste secret, mais le paquet a le droit de faire savoir qu'il tient quelque
- * chose — c'est ce que fait n'importe quel joueur qui hésite avant de
- * retourner une carte, et ce que le halo derrière le dos raconte déjà.
- */
-class DosDeCarte(
+ * **Le métal du palier encadre le dos** (repris de LuxKeyb 42.1.0) : étain, bronze, argent, or, les mêmes quatre alliages que la face
+ * ([Ornement.metal]), et un halo du palier derrière le médaillon. Avant, le
+ * palier ne tenait qu'à un liséré plus ou moins allumé, que personne ne
+ * lisait à la volée. On sait maintenant ce qu'on va retourner avant de
+ * l'avoir retourné, ce qui est la promesse, et la carte reste le paiement.
+ *
+ * Deux défauts corrigés au passage, tous deux du même portage :
+ *
+ * - **le dos a la proportion de la face.** Il était carré dès que la scène
+ *   était plus large que haute, et sautait donc de forme au retournement ;
+ * - **il se lit dans les deux sens.** L'emoji du jeu trônait au centre, et
+ *   disait donc par quel bout on tenait la carte. Il passe dans deux coins
+ *   opposés, l'un droit et l'autre retourné, comme les indices d'un vrai jeu
+ *   de cartes : le dos est désormais symétrique par demi-tour.
+ */class DosDeCarte(
     context: Context,
     private val jeu: JeuCarte,
     private val rarete: Rarete = Rarete.COMMUN
@@ -1273,14 +1283,23 @@ class DosDeCarte(
     private var fond: LinearGradient? = null
 
     /**
-     * 44 % de la hauteur de l'écran, sans dépasser la scène, et jamais plus
-     * large que haut : à l'italienne, la largeur de la scène en faisait un
-     * bandeau qui débordait en bas. En portrait, rien ne change.
+     * 44 % de la hauteur de l'écran, sans dépasser la scène, et **à la
+     * proportion de la face**.
+     *
+     * `minOf(measuredWidth, h)` rendait le dos carré dès que la scène était
+     * plus large que haute, et la carte changeait donc de forme en se
+     * retournant. La largeur se déduit maintenant de la hauteur, et si la
+     * scène est trop étroite pour elle c'est la hauteur qui cède.
      */
     override fun onMeasure(largeurSpec: Int, hauteurSpec: Int) {
         super.onMeasure(largeurSpec, hauteurSpec)
-        val h = minOf(measuredHeight, (resources.displayMetrics.heightPixels * 0.44f).toInt())
-        setMeasuredDimension(minOf(measuredWidth, h), h)
+        var h = minOf(measuredHeight, (resources.displayMetrics.heightPixels * 0.44f).toInt())
+        var w = (h * Ornement.LARGEUR / Ornement.HAUTEUR).toInt()
+        if (w > measuredWidth) {
+            w = measuredWidth
+            h = (w * Ornement.HAUTEUR / Ornement.LARGEUR).toInt()
+        }
+        setMeasuredDimension(w, h)
     }
 
     override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
@@ -1299,55 +1318,90 @@ class DosDeCarte(
         if (w <= 0f || h <= 0f) return
         val d = resources.displayMetrics.density
         val r = 14f * d
+        val metal = Ornement.metal(rarete)
 
+        // Le champ : la couleur du jeu, qui dit d'où vient le paquet.
         pinceau.shader = fond
         pinceau.alpha = 255
         canvas.drawRoundRect(0f, 0f, w, h, r, r, pinceau)
         pinceau.shader = null
 
-        // Le liseré, comme sur la face — et allumé quand la carte est rare.
+        // Le cadre, dans le métal du palier : étain, bronze, argent, or. C'est
+        // lui qui dit la valeur, et il se lit d'un coup d'œil là où un liséré
+        // plus ou moins allumé ne se lisait pas. Deux traits, le clair en
+        // dehors et le sourd en dedans, pour que le métal ait une épaisseur.
+        val cadre = 5f * d
         pinceau.style = Paint.Style.STROKE
-        pinceau.strokeWidth = 3f * d
-        pinceau.color = if (rarete.distinguee)
-            eclaircir(rarete.couleur, 0.55f) else Color.WHITE
-        pinceau.alpha = if (rarete == Rarete.TRES_RARE) 190
-        else if (rarete == Rarete.RARE) 130
-        else 60
-        canvas.drawRoundRect(
-            2f * d, 2f * d, w - 2f * d, h - 2f * d, r, r, pinceau
-        )
+        pinceau.strokeWidth = cadre
+        pinceau.color = metal.mid
+        pinceau.alpha = 255
+        canvas.drawRoundRect(cadre / 2f, cadre / 2f, w - cadre / 2f, h - cadre / 2f, r, r, pinceau)
+        pinceau.strokeWidth = 1.5f * d
+        pinceau.color = metal.hi
+        canvas.drawRoundRect(1f * d, 1f * d, w - 1f * d, h - 1f * d, r, r, pinceau)
+        pinceau.color = metal.trait
+        canvas.drawRoundRect(cadre, cadre, w - cadre, h - cadre, r * 0.8f, r * 0.8f, pinceau)
 
         // Des anneaux concentriques, très effacés : de la matière, pas un motif
         // qu'on cherche à lire.
         pinceau.strokeWidth = 1.5f * d
+        pinceau.color = Color.WHITE
         pinceau.alpha = 26
         for (i in 1..5) {
             canvas.drawCircle(w / 2f, h / 2f, h * 0.10f * i, pinceau)
         }
         pinceau.style = Paint.Style.FILL
 
-        // Quatre cases, comme une grille, et l'emoji du jeu au centre : le
-        // motif est le même pour les sept, la marque change.
-        val cote = h * 0.075f
-        val ecart = cote * 2.6f
-        val gx = w / 2f - cote - ecart / 2f
-        val gy = h / 2f - cote - ecart / 2f
-        pinceau.color = Color.WHITE
-        for (l in 0..1) for (c in 0..1) {
-            pinceau.alpha = if ((l + c) % 2 == 0) 200 else 96
-            val x = gx + c * (cote + ecart)
-            val y = gy + l * (cote + ecart)
-            canvas.drawRoundRect(
-                RectF(x, y, x + cote, y + cote), 4f * d, 4f * d, pinceau
+        // Le halo du palier, **sous** le médaillon : par-dessus, l'or d'une
+        // très rare écraserait ce qu'il est censé mettre en valeur.
+        if (rarete.distinguee) {
+            val vif = eclaircir(rarete.couleur, 0.30f)
+            pinceau.shader = RadialGradient(
+                w / 2f, h / 2f, h * 0.26f,
+                intArrayOf(
+                    Color.argb(if (rarete == Rarete.TRES_RARE) 120 else 78,
+                        Color.red(vif), Color.green(vif), Color.blue(vif)),
+                    Color.TRANSPARENT
+                ),
+                floatArrayOf(0f, 1f), Shader.TileMode.CLAMP
             )
+            canvas.drawCircle(w / 2f, h / 2f, h * 0.26f, pinceau)
+            pinceau.shader = null
         }
 
-        pinceauTexte.textSize = h * 0.10f
+        // Le médaillon : un disque du métal du palier, cerclé de son trait.
+        // Rond et centré, donc inchangé par un demi-tour.
+        val rayon = h * 0.105f
+        pinceau.color = metal.mid
+        pinceau.alpha = 255
+        canvas.drawCircle(w / 2f, h / 2f, rayon, pinceau)
+        pinceau.color = metal.hi
+        canvas.drawCircle(w / 2f, h / 2f - rayon * 0.12f, rayon * 0.78f, pinceau)
+        pinceau.style = Paint.Style.STROKE
+        pinceau.strokeWidth = 1.6f * d
+        pinceau.color = metal.trait
+        canvas.drawCircle(w / 2f, h / 2f, rayon, pinceau)
+        pinceau.style = Paint.Style.FILL
+
+        // Le joyau du palier au cœur du médaillon : la même pierre que porte
+        // la face, et la seule touche de couleur du dos.
+        pinceau.color = metal.joyau
+        canvas.drawCircle(w / 2f, h / 2f, rayon * 0.34f, pinceau)
+
+        // L'emoji du jeu dans deux coins opposés, l'un droit et l'autre
+        // retourné : c'est ainsi qu'un jeu de cartes pose ses indices, et
+        // c'est ce qui rend le dos symétrique par demi-tour. Au centre, il
+        // disait par quel bout on tenait la carte.
+        pinceauTexte.textSize = h * 0.085f
         val mesure = Paint.FontMetrics().also { pinceauTexte.getFontMetrics(it) }
-        canvas.drawText(
-            jeu.emoji, w / 2f, h / 2f - (mesure.ascent + mesure.descent) / 2f,
-            pinceauTexte
-        )
+        val base = -(mesure.ascent + mesure.descent) / 2f
+        val marge = h * 0.115f
+        for (demiTour in 0..1) {
+            canvas.save()
+            if (demiTour == 1) canvas.rotate(180f, w / 2f, h / 2f)
+            canvas.drawText(jeu.emoji, marge * Ornement.LARGEUR / Ornement.HAUTEUR, marge + base, pinceauTexte)
+            canvas.restore()
+        }
     }
 }
 
