@@ -125,7 +125,7 @@ footer a{color:var(--sea);}
 <header>
   <p class="eyebrow">Klavyé Kréyòl Karukera · nouveautés</p>
   <h1>À découvrir en exclusivité 🎁</h1>
-  <p class="lead">Le clavier évolue chaque semaine. Les fonctionnalités listées ici sont déjà dans la dernière version publiée sur GitHub, en attendant leur arrivée sur le Play Store.</p>
+  <p class="lead" id="ef-lead">Le clavier évolue chaque semaine. Les fonctionnalités listées ici sont déjà dans la dernière version publiée sur GitHub, en attendant leur arrivée sur le Play Store.</p>
 </header>
 
 <div class="card status-card">
@@ -138,7 +138,21 @@ footer a{color:var(--sea);}
   <div class="card"><p style="color:var(--ink-soft);">Chargement des nouveautés…</p></div>
 </section>
 
-<section>
+<!--
+  Les nouveautés déjà arrivées sur le Play Store. Elles comptent surtout le
+  jour où le Store rattrape GitHub : la liste du dessus tombe alors à zéro,
+  et sans celle-ci la page n'aurait plus rien à montrer. Elles se dévoilent
+  par lots, parce qu'il y en a une centaine et que la moitié porte une
+  capture.
+-->
+<section id="ef-passees-section" hidden>
+  <h2>Ce qui est arrivé avant</h2>
+  <p class="lead" style="font-size:14.5px;">Les nouveautés des versions précédentes, de la plus récente à la première.</p>
+  <div id="ef-passees"></div>
+  <div class="actions"><button type="button" class="btn" id="ef-plus">Voir les nouveautés plus anciennes</button></div>
+</section>
+
+<section id="ef-essayer">
   <h2>Comment les essayer maintenant ?</h2>
   <p class="lead" style="font-size:14.5px;">Ces fonctionnalités sont déjà dans l'application, mais la mise à jour du Play Store demande une validation qui prend un peu de temps. En attendant, deux options :</p>
   <div class="actions">
@@ -182,9 +196,56 @@ function animerChiffres(racine){
     });
   }, {threshold: 0.6});
   Array.prototype.forEach.call(racine.querySelectorAll('.chiffres'), function(bloc){
+    // Les lots suivants rappellent cette fonction sur le même hôte : un bloc
+    // déjà pris en charge ne doit pas être remis à zéro sous les yeux.
+    if (bloc.dataset.anime) return;
+    bloc.dataset.anime = '1';
     bloc.querySelectorAll('strong[data-valeur]').forEach(function(el){ el.textContent = '0'; });
     obs.observe(bloc);
   });
+}
+
+function carteNouveaute(f){
+  return '<div class="card feature">' +
+    '<span class="emoji">' + f.emoji + '</span>' +
+    '<div>' +
+      '<h3>' + f.title + '</h3>' +
+      '<p>' + f.description + '</p>' +
+      (f.chiffres && f.chiffres.length ? '<div class="chiffres">' + f.chiffres.map(function(c){
+        return '<div class="chiffre"><strong data-valeur="' + c.valeur + '">' + c.valeur + '</strong><span>' + c.libelle + '</span></div>';
+      }).join('') + '</div>' : '') +
+      (f.image ? '<img class="shot" src="' + f.image + '" alt="' + (f.image_alt || f.title).replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">' : '') +
+      (f.images_suite || []).map(function(i){
+        return '<img class="shot" src="' + i.image + '" alt="' + (i.image_alt || f.title).replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">';
+      }).join('') +
+      '<div class="meta">Depuis v' + f.version + (f.release_url ? ' · <a href="' + f.release_url + '" target="_blank" rel="noopener">voir la release →</a>' : '') + '</div>' +
+    '</div>' +
+  '</div>';
+}
+
+// Les nouveautés déjà sur le Play Store, par lots : une centaine d'entrées
+// dont la moitié porte une capture, tout rendre d'un coup allongerait la
+// page sans que personne l'ait demandé.
+function afficherPassees(passees){
+  if (!passees.length) return;
+  var section = document.getElementById('ef-passees-section');
+  var hote = document.getElementById('ef-passees');
+  var bouton = document.getElementById('ef-plus');
+  var PAS = 6, montrees = 0;
+
+  function lotSuivant(){
+    var lot = passees.slice(montrees, montrees + PAS);
+    hote.insertAdjacentHTML('beforeend', lot.map(carteNouveaute).join(''));
+    montrees += lot.length;
+    animerChiffres(hote);
+    var reste = passees.length - montrees;
+    bouton.hidden = reste <= 0;
+    bouton.textContent = 'Voir ' + Math.min(PAS, reste) + ' nouveauté' + (Math.min(PAS, reste) > 1 ? 's' : '') + ' de plus (' + reste + ' restantes)';
+  }
+
+  section.hidden = false;
+  lotSuivant();
+  bouton.addEventListener('click', lotSuivant);
 }
 
 fetch('stats/exclusive_features.json').then(function(r){ return r.json(); }).then(function(d){
@@ -193,28 +254,18 @@ fetch('stats/exclusive_features.json').then(function(r){ return r.json(); }).the
   document.getElementById('ef-asof').textContent = 'MAJ ' + d.as_of;
 
   var list = document.getElementById('ef-list');
-  if (!d.features || !d.features.length) {
+  var features = d.features || [];
+  if (!features.length) {
+    // Le Store a rattrapé : la page cesse de promettre une exclusivité et
+    // devient l'histoire du clavier, que la section suivante raconte.
     list.innerHTML = '<div class="card"><p style="color:var(--ink-soft);">Rien de nouveau à signaler pour le moment : le Play Store est à jour !</p></div>';
-    return;
+    document.getElementById('ef-lead').textContent = 'Le Play Store est à jour : tout ce que le clavier sait faire y est déjà. Voici ce qui est arrivé au fil des versions, de la plus récente à la première.';
+    document.getElementById('ef-essayer').hidden = true;
+  } else {
+    list.innerHTML = features.map(carteNouveaute).join('');
+    animerChiffres(list);
   }
-  list.innerHTML = d.features.map(function(f){
-    return '<div class="card feature">' +
-      '<span class="emoji">' + f.emoji + '</span>' +
-      '<div>' +
-        '<h3>' + f.title + '</h3>' +
-        '<p>' + f.description + '</p>' +
-        (f.chiffres && f.chiffres.length ? '<div class="chiffres">' + f.chiffres.map(function(c){
-          return '<div class="chiffre"><strong data-valeur="' + c.valeur + '">' + c.valeur + '</strong><span>' + c.libelle + '</span></div>';
-        }).join('') + '</div>' : '') +
-        (f.image ? '<img class="shot" src="' + f.image + '" alt="' + (f.image_alt || f.title).replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">' : '') +
-        (f.images_suite || []).map(function(i){
-          return '<img class="shot" src="' + i.image + '" alt="' + (i.image_alt || f.title).replace(/"/g, '&quot;') + '" loading="lazy" decoding="async">';
-        }).join('') +
-        '<div class="meta">Depuis v' + f.version + (f.release_url ? ' · <a href="' + f.release_url + '" target="_blank" rel="noopener">voir la release →</a>' : '') + '</div>' +
-      '</div>' +
-    '</div>';
-  }).join('');
-  animerChiffres(list);
+  afficherPassees(d.passees || []);
 }).catch(function(){
   document.getElementById('ef-list').innerHTML = '<div class="card"><p style="color:var(--ink-soft);">Impossible de charger les nouveautés pour le moment.</p></div>';
 });

@@ -1449,11 +1449,26 @@ def pick_description(bullets: list[str], limit: int = 220) -> str:
 
 
 def build_features(
-    versions: dict[str, list[dict[str, str]]], production_version: str
+    versions: dict[str, list[dict[str, str]]],
+    production_version: str,
+    passees: bool = False,
 ) -> list[dict[str, object]]:
+    """Les nouveautés d'un côté ou de l'autre de la version du Play Store.
+
+    `passees=False` rend celles qui sont en avance sur le Store, c'est-à-dire
+    ce que la page annonce en exclusivité ; `passees=True` rend tout le reste,
+    de la plus récente à la plus ancienne. Le jour où le Store rattrape, la
+    première liste tombe à zéro : sans la seconde, la page n'aurait plus rien
+    à montrer alors que l'historique, lui, raconte toujours quelque chose.
+    """
     cutoff = version_tuple(production_version)
+    garder = (
+        (lambda v: version_tuple(v) <= cutoff)
+        if passees
+        else (lambda v: version_tuple(v) > cutoff)
+    )
     eligible = sorted(
-        (v for v in versions if version_tuple(v) > cutoff),
+        (v for v in versions if garder(v)),
         key=version_tuple,
         reverse=True,
     )
@@ -1522,17 +1537,22 @@ def main() -> None:
         production_version = latest_version
 
     features = build_features(versions, production_version)
+    passees = build_features(versions, production_version, passees=True)
 
     data = {
         "production_version": production_version,
         "latest_version": latest_version,
         "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "features": features,
+        "passees": passees,
     }
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(features)} fonctionnalité(s) au-delà de v{production_version} -> {OUTPUT}")
+    print(
+        f"{len(features)} fonctionnalité(s) au-delà de v{production_version}, "
+        f"{len(passees)} déjà sur le Play Store -> {OUTPUT}"
+    )
 
 
 if __name__ == "__main__":
