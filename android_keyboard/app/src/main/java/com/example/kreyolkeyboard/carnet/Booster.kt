@@ -4,6 +4,7 @@ import com.example.kreyolkeyboard.KeyFeedback
 import com.example.kreyolkeyboard.R
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
@@ -1276,11 +1277,13 @@ class ScenePochette(context: Context) : FrameLayout(context) {
      */
     var retourne = false
 
-    private val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val pinceauTexte = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER
-    }
-    private var fond: LinearGradient? = null
+    /**
+     * Le logo Potomitan, chargé une fois : il va au cœur du médaillon et ne
+     * change ni avec le jeu ni avec le palier.
+     */
+    private val logo: Bitmap? = runCatching {
+        android.graphics.BitmapFactory.decodeResource(resources, R.drawable.logo_potomitan)
+    }.getOrNull()
 
     /**
      * 44 % de la hauteur de l'écran, sans dépasser la scène, et **à la
@@ -1302,106 +1305,21 @@ class ScenePochette(context: Context) : FrameLayout(context) {
         setMeasuredDimension(w, h)
     }
 
-    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
-        super.onSizeChanged(w, h, ow, oh)
-        if (w <= 0 || h <= 0) return
-        fond = LinearGradient(
-            0f, 0f, w * 0.4f, h.toFloat(),
-            eclaircir(jeu.couleur, 0.22f), assombrir(jeu.couleur, 0.45f),
-            Shader.TileMode.CLAMP
-        )
-    }
-
+    /**
+     * Le dos se dessine en unités de carte, comme la face : le canevas est
+     * mis à l'échelle une fois, et [Ornement.dosOrne] travaille ensuite dans
+     * le même repère de 300 × 440 que tout le reste de l'ornement. C'est ce
+     * qui permet d'y réutiliser le plateau, la ferronnerie et les joyaux
+     * sans retoucher une seule cote.
+     */
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
-        val d = resources.displayMetrics.density
-        val r = 14f * d
-        val metal = Ornement.metal(rarete)
-
-        // Le champ : la couleur du jeu, qui dit d'où vient le paquet.
-        pinceau.shader = fond
-        pinceau.alpha = 255
-        canvas.drawRoundRect(0f, 0f, w, h, r, r, pinceau)
-        pinceau.shader = null
-
-        // Le cadre, dans le métal du palier : étain, bronze, argent, or. C'est
-        // lui qui dit la valeur, et il se lit d'un coup d'œil là où un liséré
-        // plus ou moins allumé ne se lisait pas. Deux traits, le clair en
-        // dehors et le sourd en dedans, pour que le métal ait une épaisseur.
-        val cadre = 5f * d
-        pinceau.style = Paint.Style.STROKE
-        pinceau.strokeWidth = cadre
-        pinceau.color = metal.mid
-        pinceau.alpha = 255
-        canvas.drawRoundRect(cadre / 2f, cadre / 2f, w - cadre / 2f, h - cadre / 2f, r, r, pinceau)
-        pinceau.strokeWidth = 1.5f * d
-        pinceau.color = metal.hi
-        canvas.drawRoundRect(1f * d, 1f * d, w - 1f * d, h - 1f * d, r, r, pinceau)
-        pinceau.color = metal.trait
-        canvas.drawRoundRect(cadre, cadre, w - cadre, h - cadre, r * 0.8f, r * 0.8f, pinceau)
-
-        // Des anneaux concentriques, très effacés : de la matière, pas un motif
-        // qu'on cherche à lire.
-        pinceau.strokeWidth = 1.5f * d
-        pinceau.color = Color.WHITE
-        pinceau.alpha = 26
-        for (i in 1..5) {
-            canvas.drawCircle(w / 2f, h / 2f, h * 0.10f * i, pinceau)
-        }
-        pinceau.style = Paint.Style.FILL
-
-        // Le halo du palier, **sous** le médaillon : par-dessus, l'or d'une
-        // très rare écraserait ce qu'il est censé mettre en valeur.
-        if (rarete.distinguee) {
-            val vif = eclaircir(rarete.couleur, 0.30f)
-            pinceau.shader = RadialGradient(
-                w / 2f, h / 2f, h * 0.26f,
-                intArrayOf(
-                    Color.argb(if (rarete == Rarete.TRES_RARE) 120 else 78,
-                        Color.red(vif), Color.green(vif), Color.blue(vif)),
-                    Color.TRANSPARENT
-                ),
-                floatArrayOf(0f, 1f), Shader.TileMode.CLAMP
-            )
-            canvas.drawCircle(w / 2f, h / 2f, h * 0.26f, pinceau)
-            pinceau.shader = null
-        }
-
-        // Le médaillon : un disque du métal du palier, cerclé de son trait.
-        // Rond et centré, donc inchangé par un demi-tour.
-        val rayon = h * 0.105f
-        pinceau.color = metal.mid
-        pinceau.alpha = 255
-        canvas.drawCircle(w / 2f, h / 2f, rayon, pinceau)
-        pinceau.color = metal.hi
-        canvas.drawCircle(w / 2f, h / 2f - rayon * 0.12f, rayon * 0.78f, pinceau)
-        pinceau.style = Paint.Style.STROKE
-        pinceau.strokeWidth = 1.6f * d
-        pinceau.color = metal.trait
-        canvas.drawCircle(w / 2f, h / 2f, rayon, pinceau)
-        pinceau.style = Paint.Style.FILL
-
-        // Le joyau du palier au cœur du médaillon : la même pierre que porte
-        // la face, et la seule touche de couleur du dos.
-        pinceau.color = metal.joyau
-        canvas.drawCircle(w / 2f, h / 2f, rayon * 0.34f, pinceau)
-
-        // L'emoji du jeu dans deux coins opposés, l'un droit et l'autre
-        // retourné : c'est ainsi qu'un jeu de cartes pose ses indices, et
-        // c'est ce qui rend le dos symétrique par demi-tour. Au centre, il
-        // disait par quel bout on tenait la carte.
-        pinceauTexte.textSize = h * 0.085f
-        val mesure = Paint.FontMetrics().also { pinceauTexte.getFontMetrics(it) }
-        val base = -(mesure.ascent + mesure.descent) / 2f
-        val marge = h * 0.115f
-        for (demiTour in 0..1) {
-            canvas.save()
-            if (demiTour == 1) canvas.rotate(180f, w / 2f, h / 2f)
-            canvas.drawText(jeu.emoji, marge * Ornement.LARGEUR / Ornement.HAUTEUR, marge + base, pinceauTexte)
-            canvas.restore()
-        }
+        canvas.save()
+        canvas.scale(w / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+        Ornement.dosOrne(canvas, rarete, jeu.couleur, jeu.nom, logo)
+        canvas.restore()
     }
 }
 

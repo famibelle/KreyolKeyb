@@ -1234,6 +1234,244 @@ object Ornement {
      * Tout tient dans le bitmap mis en cache par palier et par taille : le
      * calcul au pixel est payé une fois, pas à chaque trame.
      */
+    // ----- Le dos de carte, dans l'habit du dos orné ---------------------
+    //
+    // Porté de LuxKeyb 42.1.0, à la demande du propriétaire (2026-12-06) :
+    // « peux-tu faire le dos des cartes comme celui des cartes du luxkeyb avec
+    // le logo potomitan ». On en reprend la composition entière — nuit
+    // gravée, cadre du palier, ferronnerie aux angles, médaillon à grènetis
+    // sur cœur ivoire, anneau au nom, joyaux de flanc — et c'est **le logo
+    // Potomitan** qui prend la place de l'emblème, là où le dos luxembourgeois
+    // met sa touche « Ë ».
+
+    private const val NUIT_CENTRE = 0xFF22356F.toInt()
+    private const val NUIT_BORD = 0xFF0B1333.toInt()
+    private const val GRAVURE = 0xFF8C7A4C.toInt()
+    private const val GRAVURE_FINE = 0xFF5D5640.toInt()
+    private const val CREME = 0xFFF6EFDD.toInt()
+    private const val CREME_OMBRE = 0xFFE3D6B2.toInt()
+    private const val GUILLOCHE_CREME = 0xFFC9A84C.toInt()
+
+    /**
+     * Un guilloché : [brins] courbes r(t) = r + a·cos(lobes·t), déphasées.
+     *
+     * Le pas est volontairement grossier, 240 segments par brin : une finesse
+     * d'imprimeur moire sur un dos de quelques centaines de pixels qui suit la
+     * lumière quand on penche la carte.
+     */
+    private fun rosace(
+        c: Canvas, p: Paint, cx: Float, cy: Float, r: Float,
+        amplitude: Float, lobes: Int, brins: Int, couleur: Int, epaisseur: Float
+    ) {
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = epaisseur
+        p.color = couleur
+        p.shader = null
+        val n = 240
+        val chemin = Path()
+        for (k in 0 until brins) {
+            val phase = k.toFloat() / brins * 2f * Math.PI.toFloat() / lobes
+            chemin.reset()
+            for (i in 0..n) {
+                val tt = i.toFloat() / n * 2f * Math.PI.toFloat()
+                val rr = r + amplitude * cos(lobes * (tt + phase))
+                val x = cx + rr * cos(tt)
+                val y = cy + rr * sin(tt)
+                if (i == 0) chemin.moveTo(x, y) else chemin.lineTo(x, y)
+            }
+            chemin.close()
+            c.drawPath(chemin, p)
+        }
+    }
+
+    /** Un texte centré sur un arc, au-dessus du médaillon. */
+    private fun texteArc(
+        c: Canvas, p: Paint, cx: Float, cy: Float, r: Float,
+        texte: String, taille: Float, couleur: Int
+    ) {
+        val arc = Path()
+        arc.addArc(RectF(cx - r, cy - r, cx + r, cy + r), 180f, 180f)
+        p.style = Paint.Style.FILL
+        p.shader = null
+        p.color = couleur
+        p.textSize = taille
+        p.textAlign = Paint.Align.CENTER
+        p.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        c.drawTextOnPath(texte, arc, 0f, -taille * 0.28f, p)
+        p.textAlign = Paint.Align.LEFT
+        p.typeface = Typeface.DEFAULT
+    }
+
+    /**
+     * Le dos d'une carte, dans l'habit du dos orné.
+     *
+     * ## Ce qu'il dit, et ce qu'il ne dit pas
+     *
+     * Rien n'y trahit **le mot** : c'est la règle de la pochette, et un dos
+     * qui laisserait deviner sa carte supprimerait le seul instant qu'elle
+     * fabrique. Seuls le jeu, par son nom sur l'anneau et sa couleur en
+     * liséré, et le palier, par son métal, sont dits : le joueur les connaît
+     * déjà au moment où la pochette s'ouvre, et savoir ce qu'on va retourner
+     * avant de l'avoir retourné est la promesse, pas la réponse.
+     *
+     * **Tout y est symétrique par demi-tour** : la ferronnerie des quatre
+     * angles, les deux joyaux de flanc, le nom écrit deux fois sur l'anneau,
+     * l'un en haut et l'autre tourné. La carte ne dit donc pas par quel bout
+     * on la tient.
+     *
+     * [logo] est le logo Potomitan, posé tel quel au cœur du médaillon : il
+     * ne se retouche jamais, il se pose. Null le laisse vide plutôt que de
+     * dessiner autre chose à sa place.
+     *
+     * Dessine en unités de carte ([LARGEUR] × [haut]) : l'appelant met le
+     * canevas à l'échelle, comme la face.
+     */
+    fun dosOrne(
+        c: Canvas, rarete: Rarete, couleurDuJeu: Int, nomDuJeu: String,
+        logo: Bitmap?, haut: Float = HAUTEUR
+    ) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val palier = rarete.ordinal
+        val m = metal(rarete)
+        val bord = 12f + palier * 2f
+        val cx = LARGEUR / 2f
+        val cy = haut / 2f
+
+        // 1. La nuit, et son guilloché gravé.
+        val dedans = RectF(bord, bord, LARGEUR - bord, haut - bord)
+        p.style = Paint.Style.FILL
+        p.shader = RadialGradient(cx, cy, haut * 0.57f, NUIT_CENTRE, NUIT_BORD, Shader.TileMode.CLAMP)
+        c.drawRoundRect(dedans, 11f, 11f, p)
+        p.shader = null
+        c.save()
+        c.clipPath(Path().apply { addRoundRect(dedans, 11f, 11f, Path.Direction.CW) })
+        rosace(c, p, cx, cy, haut * 0.268f, 14f, 18, 6, GRAVURE_FINE, 0.5f)
+        rosace(c, p, cx, cy, haut * 0.209f, 9f, 24, 5, GRAVURE, 0.55f)
+        rosace(c, p, cx, cy, haut * 0.364f, 10f, 30, 3, GRAVURE_FINE, 0.45f)
+        c.restore()
+
+        // 2. Le cadre du palier : le même métal que la face.
+        val plateau = Path()
+        plateau.addRoundRect(RectF(0f, 0f, LARGEUR, haut), 18f, 18f, Path.Direction.CW)
+        plateau.op(Path().apply { addRoundRect(dedans, 11f, 11f, Path.Direction.CW) }, Path.Op.DIFFERENCE)
+        reliefDuPlateau(c, p, plateau, bord, haut, m, palier, vignette = false)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 2.5f
+        p.color = m.trait
+        c.drawRoundRect(RectF(1.2f, 1.2f, LARGEUR - 1.2f, haut - 1.2f), RAYON, RAYON, p)
+
+        // 3. Le liséré du jeu, juste en dedans du cadre : un rappel, pas une
+        //    information, puisque l'anneau porte déjà son nom.
+        p.strokeWidth = 2.2f
+        p.color = couleurDuJeu
+        p.alpha = 200
+        c.drawRoundRect(
+            RectF(bord + 2.6f, bord + 2.6f, LARGEUR - bord - 2.6f, haut - bord - 2.6f), 9f, 9f, p
+        )
+        p.alpha = 255
+
+        // 4. La ferronnerie aux quatre angles, par symétrie d'un demi-tour.
+        if (palier >= 1) {
+            for (sx in intArrayOf(1, -1)) for (sy in intArrayOf(1, -1)) {
+                c.save()
+                c.translate(if (sx < 0) LARGEUR else 0f, if (sy < 0) haut else 0f)
+                c.scale(sx.toFloat(), sy.toFloat())
+                ferronnerie(c, p, palier, m)
+                c.restore()
+            }
+        }
+
+        // 5. Le halo du palier, derrière le médaillon et **sous** l'anneau du
+        //    nom : posé par-dessus, l'or d'une très rare écraserait le texte.
+        if (rarete.distinguee) {
+            val teinte = eclaircir(rarete.couleur, 0.25f)
+            val force = if (rarete == Rarete.TRES_RARE) 1f else 0.72f
+            p.style = Paint.Style.FILL
+            p.shader = RadialGradient(
+                cx, cy, 110f,
+                intArrayOf(
+                    teinte and 0x00FFFFFF,
+                    (teinte and 0x00FFFFFF) or ((150 * force).toInt() shl 24),
+                    teinte and 0x00FFFFFF
+                ),
+                floatArrayOf(0.52f, 0.68f, 1f), Shader.TileMode.CLAMP
+            )
+            c.drawCircle(cx, cy, 110f, p)
+            p.shader = null
+        }
+
+        // 6. Le nom du jeu sur l'anneau, en haut, puis la même chose tournée
+        //    d'un demi-tour. Un arc inversé en bas donnerait deux textes
+        //    lisibles dans le même sens, et la carte dirait alors par quel
+        //    bout on la tient.
+        val encreDuNom = melange(m.hi, Color.WHITE, 0.45f)
+        texteArc(c, p, cx, cy, 75f, nomDuJeu, 15f, encreDuNom)
+        c.save()
+        c.rotate(180f, cx, cy)
+        texteArc(c, p, cx, cy, 75f, nomDuJeu, 15f, encreDuNom)
+        c.restore()
+
+        // 7. Le médaillon : anneau de métal à grènetis, cœur ivoire.
+        p.style = Paint.Style.FILL
+        p.color = melange(NUIT_BORD, Color.BLACK, 0.3f)
+        c.drawCircle(cx, cy, 68f, p)
+        p.shader = LinearGradient(0f, cy - 66f, 0f, cy + 66f, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 66f, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.4f
+        p.color = m.trait
+        c.drawCircle(cx, cy, 66f, p)
+        p.style = Paint.Style.FILL
+        p.shader = LinearGradient(0f, cy + 60f, 0f, cy - 60f, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 56f, p)
+        p.shader = null
+        // Le grènetis : quarante perles, teintées par le palier.
+        p.color = if (rarete.distinguee) eclaircir(rarete.couleur, 0.5f) else m.hi
+        for (i in 0 until 40) {
+            val a = i / 40f * 2f * Math.PI.toFloat()
+            c.drawCircle(cx + cos(a) * 61f, cy + sin(a) * 61f, 1.25f, p)
+        }
+        p.shader = RadialGradient(cx, cy - 15f, 70f, CREME, CREME_OMBRE, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 52f, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.6f
+        p.color = m.trait
+        c.drawCircle(cx, cy, 52f, p)
+        rosace(c, p, cx, cy, 44f, 3.5f, 16, 5, GUILLOCHE_CREME, 0.4f)
+
+        // Le logo Potomitan au cœur, à la place que le dos luxembourgeois
+        // donne à sa touche. **Posé tel quel**, sans teinte, sans détourage et
+        // sans recadrage : il ne se retouche pas.
+        //
+        // Son fichier est opaque et de fond blanc. Le canevas est donc rogné
+        // sur un disque avant de le poser, pour que les quatre coins blancs
+        // ne fassent pas un timbre carré au milieu du médaillon. Le disque
+        // passe à l'extérieur du cercle bleu du logo, qui tient de 18 à 182
+        // sur ses 200 pixels : rien du dessin n'est coupé, seule la marge
+        // disparaît, et le blanc qui reste devient le cœur du médaillon,
+        // cerclé d'un jonc d'ivoire.
+        if (logo != null) {
+            val r = 50f
+            c.save()
+            c.clipPath(Path().apply { addCircle(cx, cy, 46f, Path.Direction.CW) })
+            c.drawBitmap(logo, null, RectF(cx - r, cy - r, cx + r, cy + r),
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { isFilterBitmap = true })
+            c.restore()
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = 1.2f
+            p.color = melange(m.trait, CREME, 0.45f)
+            c.drawCircle(cx, cy, 46f, p)
+            p.style = Paint.Style.FILL
+        }
+
+        // 8. Les deux joyaux qui flanquent le médaillon.
+        joyau(c, p, cx - 82f, cy, 3f, m.joyau, 8)
+        joyau(c, p, cx + 82f, cy, 3f, m.joyau, 8)
+    }
+
     private fun reliefDuPlateau(
         c: Canvas, p: Paint, plateau: Path, bord: Float, haut: Float,
         m: Metal, palier: Int, vignette: Boolean
