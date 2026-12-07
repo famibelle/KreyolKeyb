@@ -48,6 +48,28 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "26.3.0": [
+        {
+            "emoji": "\U0001f3b4",
+            "title": "Un dos de carte orn\u00e9, qui dit ce que vous allez retourner",
+            "description": "Quand une pochette s'ouvre, le dos de la carte est une nuit grav\u00e9e, encadr\u00e9e du m\u00e9tal de son palier, avec le logo Potomitan au c\u0153ur d'un m\u00e9daillon \u00e0 perles et le nom du jeu tout autour. \u00c9tain pour une carte commune, bronze pour une peu commune, argent pour une rare, or et halo lumineux pour une tr\u00e8s rare : vous savez ce que vous tenez avant de l'avoir retourn\u00e9. Les cartes rares portent en plus une ferronnerie aux quatre angles. Le dos a maintenant la forme de la carte, et il se lit dans les deux sens, comme un vrai jeu : rien n'y dit par quel bout on le tient.",
+            "image": "Screenshots/nouveaute_26.3.0_dos_orne.png",
+            "image_alt": (
+                "Les quatre dos de carte c\u00f4te \u00e0 c\u00f4te, un par palier. Un fond "
+                "bleu nuit grav\u00e9 de rosaces, un cadre de m\u00e9tal qui va de "
+                "l'\u00e9tain gris \u00e0 l'or, un m\u00e9daillon central \u00e0 bordure de perles "
+                "o\u00f9 le logo Potomitan est pos\u00e9 sur un rond blanc, et le nom "
+                "\u00ab Mots M\u00eal\u00e9s \u00bb \u00e9crit deux fois en rond, une fois \u00e0 l'endroit et "
+                "une fois \u00e0 l'envers. Les trois derniers portent une "
+                "ferronnerie dor\u00e9e ou argent\u00e9e aux quatre angles."
+            ),
+        },
+        {
+            "emoji": "\u26a1",
+            "title": "Les cartes s'ouvrent sans attendre",
+            "description": "La premi\u00e8re carte touch\u00e9e restait un instant derri\u00e8re le voile avant de se retourner, le temps que son paysage se peigne : ses plans se pr\u00e9parent maintenant \u00e0 plusieurs \u00e0 la fois. Passer d'une carte \u00e0 la suivante d'un gliss\u00e9 du doigt se fait sans temps d'arr\u00eat, le d\u00e9cor de la carte qui arrive attendant d'\u00eatre pos\u00e9 pour reprendre vie. Et la carte penche d'un seul mouvement : l'image avan\u00e7ait \u00e0 deux cadences m\u00eal\u00e9es, ce qui donnait un battement.",
+        },
+    ],
     "26.2.0": [
         {
             "emoji": "\U0001f5e3\ufe0f",

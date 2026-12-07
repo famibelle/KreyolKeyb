@@ -1,8 +1,26 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "26.2.0",
-  "as_of": "2026-12-06",
+  "latest_version": "26.3.0",
+  "as_of": "2026-12-07",
   "features": [
+    {
+      "version": "26.3.0",
+      "emoji": "🎴",
+      "title": "Un dos de carte orné, qui dit ce que vous allez retourner",
+      "description": "Quand une pochette s'ouvre, le dos de la carte est une nuit gravée, encadrée du métal de son palier, avec le logo Potomitan au cœur d'un médaillon à perles et le nom du jeu tout autour. Étain pour une carte commune, bronze pour une peu commune, argent pour une rare, or et halo lumineux pour une très rare : vous savez ce que vous tenez avant de l'avoir retourné. Les cartes rares portent en plus une ferronnerie aux quatre angles. Le dos a maintenant la forme de la carte, et il se lit dans les deux sens, comme un vrai jeu : rien n'y dit par quel bout on le tient.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v26.3.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_26.3.0_dos_orne.png",
+      "image_alt": "Les quatre dos de carte côte à côte, un par palier. Un fond bleu nuit gravé de rosaces, un cadre de métal qui va de l'étain gris à l'or, un médaillon central à bordure de perles où le logo Potomitan est posé sur un rond blanc, et le nom « Mots Mêlés » écrit deux fois en rond, une fois à l'endroit et une fois à l'envers. Les trois derniers portent une ferronnerie dorée ou argentée aux quatre angles."
+    },
+    {
+      "version": "26.3.0",
+      "emoji": "⚡",
+      "title": "Les cartes s'ouvrent sans attendre",
+      "description": "La première carte touchée restait un instant derrière le voile avant de se retourner, le temps que son paysage se peigne : ses plans se préparent maintenant à plusieurs à la fois. Passer d'une carte à la suivante d'un glissé du doigt se fait sans temps d'arrêt, le décor de la carte qui arrive attendant d'être posé pour reprendre vie. Et la carte penche d'un seul mouvement : l'image avançait à deux cadences mêlées, ce qui donnait un battement.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v26.3.0",
+      "curated": true
+    },
     {
       "version": "26.2.0",
       "emoji": "🗣️",

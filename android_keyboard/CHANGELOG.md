@@ -5,6 +5,37 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.3.0] - 2026-12-07
+
+Les cartes s'ouvrent sans attendre, et leur dos dit ce qu'elles valent.
+
+### ✨ Ajouté
+
+- **Un dos de carte orné** : quand une pochette s'ouvre, le dos de la carte
+  est une nuit gravée, encadrée du métal de son palier, avec le logo
+  Potomitan au cœur d'un médaillon et le nom du jeu tout autour. Les cartes
+  rares portent une ferronnerie aux quatre angles.
+- **Le dos dit ce que vous allez retourner** : étain pour une carte commune,
+  bronze pour une peu commune, argent pour une rare, or et halo pour une très
+  rare. Vous le savez avant de l'avoir retournée.
+
+### ⚡ Rapidité
+
+- **Les cartes s'ouvrent sans attendre** : la première carte touchée restait
+  un instant derrière le voile avant de se retourner, le temps que son
+  paysage se peigne. Ses plans se préparent maintenant à plusieurs à la fois.
+- **Des cartes plus fluides** : passer d'une carte à la suivante d'un glissé
+  du doigt se fait sans temps d'arrêt, et le décor de la carte qui arrive
+  attend d'être posé pour reprendre vie.
+- **La carte penche d'un seul mouvement** : l'image avançait à deux cadences
+  mêlées, ce qui donnait un battement. Elle n'en a plus qu'une.
+
+### 🔧 Modifié
+
+- **Le dos a la forme de la carte** : il devenait carré sur un écran large et
+  changeait donc de proportion en se retournant. Et il se lit dans les deux
+  sens, comme un vrai jeu de cartes : rien n'y dit par quel bout on le tient.
+
 ## [26.2.0] - 2026-12-06
 
 Le Dictionnaire montre les mots au travail, et dit vers quoi ils voisinent.
