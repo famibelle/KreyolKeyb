@@ -95,10 +95,12 @@ Article dédié : [« Si le créole guadeloupéen n'existe pas, petit à petit, 
 ## 🌟 Fonctionnalités
 
 ### 🎯 **Suggestions Intelligentes**
-- **5 284 mots** créoles dans le dictionnaire (+ 662 mots français en fallback)
+- **5 296 mots** créoles dans le dictionnaire (+ 662 mots français en secours)
 - Suggestions contextuelles en temps réel
 - Prédiction de texte adaptée au kréyòl
-- **N-grams linguistiques** : 4 601 mots-pivots construits à partir de textes authentiques créoles
+- **N-grams linguistiques** : 8 852 contextes construits à partir de textes authentiques créoles, 4 601 à un mot et 4 251 à deux
+- **Correction de frappe** : lettres voisines sur le clavier, lettres interverties, mots collés qui se séparent
+- **Restauration des accents** : `manje` devient `manjé` à l'espace, et un retour arrière annule la correction
 
 #### 📚 **Corpus Littéraire des Suggestions**
 Les suggestions de mots sont générées grâce à des **N-grams** (séquences de mots) extraits des œuvres d'éminents auteurs et contributeurs de la littérature créole guadeloupéenne :
@@ -121,19 +123,48 @@ Les suggestions de mots sont générées grâce à des **N-grams** (séquences d
 Cette approche garantit des suggestions **authentiques** et **culturellement appropriées**, respectant les nuances et la richesse du **kréyòl Guadeloupéen** contemporain.
 
 
+### 📖 **Un dictionnaire consultable**
+- **3 353 mots traduits** en français, dont 2 850 des mots que le clavier propose, soit 86 % de ce qui s'écrit dans le corpus
+- La recherche marche **dans les deux sens**, du kréyòl au français et l'inverse
+- Chaque fiche dit **d'où vient son sens** et renvoie à l'article d'origine : [Chalviraj](https://chalviraj.com) (CC BY-NC-SA 4.0), [Kreyolopedia](https://kreyolopedia.org) et le Wiktionnaire (CC BY-SA 4.0)
+- Des **phrases d'exemple** sur 548 mots : des extraits d'auteurs guadeloupéens avec leur crédit, et des phrases de Chalviraj avec leur traduction
+- Les **mots voisins** s'ouvrent d'un toucher
+
+### 🎮 **Six jeux de mots**
+*Mots Mêlés*, *Mots Mélangés*, *Mo an Karénaj*, *Fraz a twou* (389 phrases à trous),
+*Mokwaré* (180 grilles de mots croisés) et *Mo an plas* (180 grilles). Ils ne tirent
+que dans des mots qui ont une traduction à montrer : un jeu qui ne sait pas dire ce que
+son mot veut dire n'apprend que l'orthographe.
+
+### 🗂️ **Un carnet de cartes, et de quoi les revoir**
+Un mot gagné dans un jeu devient une carte : son sens, une phrase qui l'emploie avec sa
+source, sa rareté, et un **paysage de Guadeloupe peint en papier découpé**. Trente-deux
+lieux, dessinés d'après photos, qui suivent l'heure du jour, le carême et l'hivernage,
+le calendrier guadeloupéen et leur faune. Une carte se partage en image ou se cède de la
+main à la main par deux codes QR, sans serveur. La révision espacée reprend les cartes
+dues, et le clavier lui-même fait office d'examen : un mot que vous avez écrit monte
+d'un cran sans qu'on vous pose de question.
+
+### 🔒 **Hors ligne, et rien ne sort**
+L'application **ne demande pas la permission Internet**. Le dictionnaire, les
+suggestions, les jeux et le carnet vivent sur le téléphone. Le manifeste n'en
+déclare que trois : l'appareil photo, demandée au premier scan d'un code QR
+d'échange, la vibration et les notifications.
+
 ### 🎨 Design
 - Palette inspirée (Bleu Caraïbe / Jaune Soleil / Vert Canne / Rouge Hibiscus)
 - Touches arrondies, animations 100–120 ms, haptique légère
 - Watermark discret Potomitan™
 
-## 🆕 Quoi de neuf — v10.4.1
+## 🆕 Quoi de neuf : v26.3.0
 
-- 😀 **Panneau emoji exhaustif** : ~1900 emojis (Unicode 16.0) répartis en 9 catégories, onglets + swipe latéral pour naviguer, défilement vertical dans chaque catégorie — accessible en un tap direct depuis le clavier alphabétique ou le mode 123
-- 🎨 Tons de peau : les emojis gestuels s'affichent par défaut au ton foncé, avec un vrai sélecteur (4 autres tons + neutre) en appui long
-- 🐛 *(v10.1.2)* Jeu de recherche de mots cachés : la notification "mot trouvé" ne recouvre plus la liste des mots (repositionnée en haut de l'écran)
-- 🐛 *(v10.1.1)* Correction des onglets tronqués en "…" sur écran étroit (Galaxy A21s)
-- ⌨️ *(v10.0.0)* Rangée 4 réorganisée : l'apostrophe (quasi jamais utilisée en kréyòl) passe en appui long sur `,`, libérant la place pour la touche emoji
-- 🏗️ *(v9.0.0)* Migration vers Android Gradle Plugin 9.3.1 / Gradle 9.6.1 (Kotlin compilé nativement)
+- 🎴 **Un dos de carte orné** : quand une pochette s'ouvre, le dos est une nuit gravée, encadrée du métal de son palier, avec le logo Potomitan au cœur d'un médaillon et le nom du jeu tout autour. Étain, bronze, argent ou or : vous savez ce que vous allez retourner avant de l'avoir retourné
+- ⚡ **Les cartes s'ouvrent sans attendre** : les plans du paysage se préparent à plusieurs à la fois, le feuilletage ne marque plus d'arrêt, et la carte penche d'un seul mouvement
+- 🗣️ *(v26.2.0)* **Les mots se montrent à l'œuvre** : la fiche d'un mot porte des phrases qui l'emploient, 548 mots en ont, et les mots voisins s'ouvrent d'un toucher
+- 🔍 *(v26.2.0)* **La recherche en français trouve 350 mots de plus** : tapez « véranda », elle vous donne *galri*
+- 📖 *(v26.1.0)* **Quatre fois plus de mots traduits** : le Dictionnaire donne le sens de 3 353 mots au lieu de 1 145, grâce à [Chalviraj](https://chalviraj.com), dont l'auteur a ouvert l'accès de son export au clavier. Chaque carte cite en pied la source de son sens, son adresse et sa licence
+- 🎨 *(v24.0.0)* **Les paysages des cartes en papier découpé** : les lieux de Guadeloupe redessinés d'après photos, en feuilles de papier empilées dont les ombres glissent quand on penche le téléphone. La Datcha et les Mamelles les ont portés à trente-deux en v25.0.0
+- 🧭 *(v23.3.0)* **Une visite guidée** de l'application et des cartes, reprise chapitre par chapitre en v23.3.1 et ouverte d'un « ? » en haut de l'écran en v23.4.0
 
 📖 Détails complets dans le [CHANGELOG](android_keyboard/CHANGELOG.md)
 
@@ -286,7 +317,11 @@ Le dictionnaire contient **5 296 mots créoles** extraits de :
 | `creole_ngrams.json` | 8 852 contextes (4 601 à un mot, 4 251 à deux mots) | ~1,3 Mo |
 | `french_simple_dict.json` | 662 mots français (fallback) | ~16 Ko |
 | `creole_cloze.json` | 389 phrases à trous du jeu *Fraz a twou* | ~72 Ko |
-| `creole_translations.json` | 1 145 formes traduites en français (CC BY-SA) | ~67 Ko |
+| `creole_translations.json` | 1 145 formes traduites en français (Kreyolopedia et Wiktionnaire, CC BY-SA 4.0) | ~67 Ko |
+| `creole_gloses_chalviraj.json` | 2 208 formes de plus, leurs phrases traduites, leurs mots voisins et leurs autres graphies (Chalviraj, CC BY-NC-SA 4.0) | ~315 Ko |
+| `creole_exemples.json` | 1 149 phrases d'auteurs sur 479 mots, avec leur crédit | ~187 Ko |
+| `creole_crossword.json` | 180 grilles de mots croisés du jeu *Mokwaré* | ~96 Ko |
+| `creole_chassecroise.json` | 180 grilles du jeu *Mo an plas* | ~96 Ko |
 
 ### Mots les Plus Fréquents
 ```
