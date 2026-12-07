@@ -4,6 +4,7 @@ import com.example.kreyolkeyboard.KeyFeedback
 import com.example.kreyolkeyboard.R
 import android.animation.ValueAnimator
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.LinearGradient
@@ -1245,16 +1246,26 @@ class ScenePochette(context: Context) : FrameLayout(context) {
  * Le dos d'une carte.
  *
  * Volontairement identique pour toutes les cartes d'une même pochette : un dos
- * qui trahirait la carte supprimerait le seul instant que la pochette fabrique.
- * Ce qu'il dit, c'est **le jeu** — sa couleur et son emoji — et non le mot
- * caché dessous : on sait d'où vient le paquet, jamais ce qu'il contient.
+ * qui trahirait **le mot** supprimerait le seul instant que la pochette
+ * fabrique. Ce qu'il dit, c'est le jeu, par sa couleur et son emoji, et le
+ * palier, par son métal : on sait d'où vient le paquet et ce qu'il vaut,
+ * jamais ce qu'il contient.
  *
- * Le motif ne change donc pas avec [rarete] : seul le liseré s'allume. Le mot
- * reste secret, mais le paquet a le droit de faire savoir qu'il tient quelque
- * chose — c'est ce que fait n'importe quel joueur qui hésite avant de
- * retourner une carte, et ce que le halo derrière le dos raconte déjà.
- */
-class DosDeCarte(
+ * **Le métal du palier encadre le dos** (repris de LuxKeyb 42.1.0) : étain, bronze, argent, or, les mêmes quatre alliages que la face
+ * ([Ornement.metal]), et un halo du palier derrière le médaillon. Avant, le
+ * palier ne tenait qu'à un liséré plus ou moins allumé, que personne ne
+ * lisait à la volée. On sait maintenant ce qu'on va retourner avant de
+ * l'avoir retourné, ce qui est la promesse, et la carte reste le paiement.
+ *
+ * Deux défauts corrigés au passage, tous deux du même portage :
+ *
+ * - **le dos a la proportion de la face.** Il était carré dès que la scène
+ *   était plus large que haute, et sautait donc de forme au retournement ;
+ * - **il se lit dans les deux sens.** L'emoji du jeu trônait au centre, et
+ *   disait donc par quel bout on tenait la carte. Il passe dans deux coins
+ *   opposés, l'un droit et l'autre retourné, comme les indices d'un vrai jeu
+ *   de cartes : le dos est désormais symétrique par demi-tour.
+ */class DosDeCarte(
     context: Context,
     private val jeu: JeuCarte,
     private val rarete: Rarete = Rarete.COMMUN
@@ -1266,88 +1277,49 @@ class DosDeCarte(
      */
     var retourne = false
 
-    private val pinceau = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val pinceauTexte = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        textAlign = Paint.Align.CENTER
-    }
-    private var fond: LinearGradient? = null
+    /**
+     * Le logo Potomitan, chargé une fois : il va au cœur du médaillon et ne
+     * change ni avec le jeu ni avec le palier.
+     */
+    private val logo: Bitmap? = runCatching {
+        android.graphics.BitmapFactory.decodeResource(resources, R.drawable.logo_potomitan)
+    }.getOrNull()
 
     /**
-     * 44 % de la hauteur de l'écran, sans dépasser la scène, et jamais plus
-     * large que haut : à l'italienne, la largeur de la scène en faisait un
-     * bandeau qui débordait en bas. En portrait, rien ne change.
+     * 44 % de la hauteur de l'écran, sans dépasser la scène, et **à la
+     * proportion de la face**.
+     *
+     * `minOf(measuredWidth, h)` rendait le dos carré dès que la scène était
+     * plus large que haute, et la carte changeait donc de forme en se
+     * retournant. La largeur se déduit maintenant de la hauteur, et si la
+     * scène est trop étroite pour elle c'est la hauteur qui cède.
      */
     override fun onMeasure(largeurSpec: Int, hauteurSpec: Int) {
         super.onMeasure(largeurSpec, hauteurSpec)
-        val h = minOf(measuredHeight, (resources.displayMetrics.heightPixels * 0.44f).toInt())
-        setMeasuredDimension(minOf(measuredWidth, h), h)
+        var h = minOf(measuredHeight, (resources.displayMetrics.heightPixels * 0.44f).toInt())
+        var w = (h * Ornement.LARGEUR / Ornement.HAUTEUR).toInt()
+        if (w > measuredWidth) {
+            w = measuredWidth
+            h = (w * Ornement.HAUTEUR / Ornement.LARGEUR).toInt()
+        }
+        setMeasuredDimension(w, h)
     }
 
-    override fun onSizeChanged(w: Int, h: Int, ow: Int, oh: Int) {
-        super.onSizeChanged(w, h, ow, oh)
-        if (w <= 0 || h <= 0) return
-        fond = LinearGradient(
-            0f, 0f, w * 0.4f, h.toFloat(),
-            eclaircir(jeu.couleur, 0.22f), assombrir(jeu.couleur, 0.45f),
-            Shader.TileMode.CLAMP
-        )
-    }
-
+    /**
+     * Le dos se dessine en unités de carte, comme la face : le canevas est
+     * mis à l'échelle une fois, et [Ornement.dosOrne] travaille ensuite dans
+     * le même repère de 300 × 440 que tout le reste de l'ornement. C'est ce
+     * qui permet d'y réutiliser le plateau, la ferronnerie et les joyaux
+     * sans retoucher une seule cote.
+     */
     override fun onDraw(canvas: Canvas) {
         val w = width.toFloat()
         val h = height.toFloat()
         if (w <= 0f || h <= 0f) return
-        val d = resources.displayMetrics.density
-        val r = 14f * d
-
-        pinceau.shader = fond
-        pinceau.alpha = 255
-        canvas.drawRoundRect(0f, 0f, w, h, r, r, pinceau)
-        pinceau.shader = null
-
-        // Le liseré, comme sur la face — et allumé quand la carte est rare.
-        pinceau.style = Paint.Style.STROKE
-        pinceau.strokeWidth = 3f * d
-        pinceau.color = if (rarete.distinguee)
-            eclaircir(rarete.couleur, 0.55f) else Color.WHITE
-        pinceau.alpha = if (rarete == Rarete.TRES_RARE) 190
-        else if (rarete == Rarete.RARE) 130
-        else 60
-        canvas.drawRoundRect(
-            2f * d, 2f * d, w - 2f * d, h - 2f * d, r, r, pinceau
-        )
-
-        // Des anneaux concentriques, très effacés : de la matière, pas un motif
-        // qu'on cherche à lire.
-        pinceau.strokeWidth = 1.5f * d
-        pinceau.alpha = 26
-        for (i in 1..5) {
-            canvas.drawCircle(w / 2f, h / 2f, h * 0.10f * i, pinceau)
-        }
-        pinceau.style = Paint.Style.FILL
-
-        // Quatre cases, comme une grille, et l'emoji du jeu au centre : le
-        // motif est le même pour les sept, la marque change.
-        val cote = h * 0.075f
-        val ecart = cote * 2.6f
-        val gx = w / 2f - cote - ecart / 2f
-        val gy = h / 2f - cote - ecart / 2f
-        pinceau.color = Color.WHITE
-        for (l in 0..1) for (c in 0..1) {
-            pinceau.alpha = if ((l + c) % 2 == 0) 200 else 96
-            val x = gx + c * (cote + ecart)
-            val y = gy + l * (cote + ecart)
-            canvas.drawRoundRect(
-                RectF(x, y, x + cote, y + cote), 4f * d, 4f * d, pinceau
-            )
-        }
-
-        pinceauTexte.textSize = h * 0.10f
-        val mesure = Paint.FontMetrics().also { pinceauTexte.getFontMetrics(it) }
-        canvas.drawText(
-            jeu.emoji, w / 2f, h / 2f - (mesure.ascent + mesure.descent) / 2f,
-            pinceauTexte
-        )
+        canvas.save()
+        canvas.scale(w / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+        Ornement.dosOrne(canvas, rarete, jeu.couleur, jeu.nom, logo)
+        canvas.restore()
     }
 }
 
