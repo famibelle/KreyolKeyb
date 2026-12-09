@@ -37,7 +37,11 @@ jobs:
     
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
-      
+      # Clé de l'API Chalviraj, accordée par l'auteur du site. Absente, la
+      # seconde table de gloses n'est pas régénérée et l'actif versionné part
+      # tel quel dans l'APK : le build reste vert.
+      CHALVIRAJ_API_KEY: ${{ secrets.CHALVIRAJ_API_KEY }}
+
     outputs:
       dict-count: ${{ steps.stats.outputs.dict-count }}
       ngrams-count: ${{ steps.stats.outputs.ngrams-count }}
@@ -92,6 +96,22 @@ jobs:
         # c'est le garde-fou de volume plus bas qui arrête le build.
         echo "📖 Génération de la table de traductions..."
         python generate_translations.py
+
+        # La seconde table de gloses, celle de Chalviraj, comble les trous de
+        # la première : elle la consomme et passe donc après elle. Elle vit
+        # dans son propre actif parce que sa licence, CC BY-NC-SA 4.0, ne se
+        # mélange pas à la CC BY-SA de la première.
+        #
+        # Deux raisons de ne pas faire échouer le build ici. Sa source demande
+        # une clé, et sans le secret CHALVIRAJ_API_KEY le script s'arrête
+        # proprement sans rien réécrire : l'actif versionné reste alors celui
+        # qui part dans l'APK. Et son export est limité à deux appels par
+        # heure, donc une rafale de builds peut légitimement se le voir
+        # refuser. Le garde-fou de volume plus bas vérifie l'actif, régénéré
+        # ou versionné, et c'est lui qui arrête le build s'il est tronqué.
+        echo "📘 Génération des gloses Chalviraj..."
+        python generate_gloses_chalviraj.py || \
+          echo "⚠️  gloses Chalviraj non régénérées, l'actif versionné est conservé"
 
         # Mokwaré, le jeu de mots croisés, se dérive des DEUX actifs précédents :
         # les mots viennent du dictionnaire de fréquences, les définitions de la
@@ -226,6 +246,28 @@ jobs:
           exit 1
         fi
 
+        # La seconde table de gloses fournit à elle seule 2 248 des 2 870 mots
+        # du clavier glosés, donc la quasi-totalité de ce que les jeux font
+        # chercher et de ce qui peut devenir une carte. Elle est vérifiée même
+        # quand elle n'a pas été régénérée : l'actif versionné est celui qui
+        # part dans l'APK, et c'est lui qui compte.
+        CHALV_COUNT=$(jq '.translations | length' android_keyboard/app/src/main/assets/creole_gloses_chalviraj.json)
+        echo "📘 Formes glosées par Chalviraj : $CHALV_COUNT"
+        if [ "$CHALV_COUNT" -lt 2000 ]; then
+          echo "::error::Seulement $CHALV_COUNT formes dans creole_gloses_chalviraj.json (2 208 mesurées) — export tronqué. Lancez Dictionnaires/generate_gloses_chalviraj.py"
+          exit 1
+        fi
+
+        # Sa licence demande que la mention paraisse là où la donnée s'affiche,
+        # et l'actif est ce qui la transporte jusqu'à l'écran. Le nom et la
+        # licence sont vérifiés tous les deux : une attribution présente mais
+        # annonçant CC BY-SA serait pire qu'absente.
+        if ! jq -e '[.attribution[]] | join(" ") | test("Chalviraj") and test("CC BY-NC-SA")' \
+             android_keyboard/app/src/main/assets/creole_gloses_chalviraj.json > /dev/null; then
+          echo "::error::creole_gloses_chalviraj.json ne cite pas Chalviraj sous sa licence CC BY-NC-SA 4.0 — ses conditions l'exigent."
+          exit 1
+        fi
+
         # Mokwaré n'a pas de repli codé en dur non plus : sans son actif,
         # CrosswordFragment affiche un écran qui le dit. Une grille dont un mot
         # a quitté le dictionnaire, dont une définition contient sa réponse ou
@@ -341,6 +383,7 @@ jobs:
           android_keyboard/app/src/main/assets/creole_ngrams.json
           android_keyboard/app/src/main/assets/creole_cloze.json
           android_keyboard/app/src/main/assets/creole_translations.json
+          android_keyboard/app/src/main/assets/creole_gloses_chalviraj.json
           android_keyboard/app/src/main/assets/creole_crossword.json
           android_keyboard/app/src/main/assets/creole_chassecroise.json
         retention-days: 1

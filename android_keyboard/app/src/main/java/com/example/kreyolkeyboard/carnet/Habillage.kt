@@ -103,19 +103,30 @@ internal object Habillage {
         val graine = lieu.ordinal * 1009 + s.saison.ordinal * 101 + heure.rang
         val alea = Paysages.Alea(graine)
         val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        for (i in couches.indices) {
+        fun unite(i: Int) = ks[i][0] / PIXELS_MAQUETTE_PAR_UNITE
+        fun passe(i: Int): FloatArray {
             val b = couches[i]
             val w = b.width
             val h = b.height
-            val u = ks[i][0] / PIXELS_MAQUETTE_PAR_UNITE
             val mk = IntArray(w * h)
             masques[i]?.getPixels(mk, 0, w, 0, 0, w, h)
             val px = IntArray(w * h)
             b.getPixels(px, 0, w, 0, 0, w, h)
-            val fleurs = fond(px, mk, w, h, u, heure, s.saison, alea, lire(releves[i], w, h))
+            val fleurs = fond(px, mk, w, h, unite(i), heure, s.saison, alea, lire(releves[i], w, h))
             b.setPixels(px, 0, w, 0, 0, w, h)
-            fleurir(Canvas(b), p, u, alea, fleurs)
+            return fleurs
         }
+        // Les calques passent de front : [fond] ne tire **aucun** hasard, il ne
+        // fait que relire et réécrire les pixels de son propre calque, si bien
+        // que l'ordre n'y change rien. C'est ce qui nous distingue du projet
+        // frère, d'où vient cette passe (LuxKeyb 41.1.5) : son printemps semè
+        // des fleurs et son hiver de la neige pixel par pixel, calque après
+        // calque, et il doit donc garder l'ordre pour ces deux saisons-là.
+        // Nous n'avons que le carême et l'hivernage, et ni l'un ni l'autre ne
+        // tire. [fleurir], lui, tire : il reste en série, après.
+        val fleurs = arrayOfNulls<FloatArray>(couches.size)
+        Paysages.deFront(*Array(couches.size) { i -> { fleurs[i] = passe(i) } })
+        for (i in couches.indices) fleurir(Canvas(couches[i]), p, unite(i), alea, fleurs[i]!!)
         val devant = couches.last()
         // Sans les oiseaux : sur la carte en plans, ils volent (voir Ambiance).
         dessus(Canvas(devant), devant.width.toFloat(), devant.height.toFloat(), ks.last()[0] / PIXELS_MAQUETTE_PAR_UNITE,

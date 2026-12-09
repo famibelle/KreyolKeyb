@@ -5,6 +5,115 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.3.0] - 2026-12-07
+
+Les cartes s'ouvrent sans attendre, et leur dos dit ce qu'elles valent.
+
+### ✨ Ajouté
+
+- **Un dos de carte orné** : quand une pochette s'ouvre, le dos de la carte
+  est une nuit gravée, encadrée du métal de son palier, avec le logo
+  Potomitan au cœur d'un médaillon et le nom du jeu tout autour. Les cartes
+  rares portent une ferronnerie aux quatre angles.
+- **Le dos dit ce que vous allez retourner** : étain pour une carte commune,
+  bronze pour une peu commune, argent pour une rare, or et halo pour une très
+  rare. Vous le savez avant de l'avoir retournée.
+
+### ⚡ Rapidité
+
+- **Les cartes s'ouvrent sans attendre** : la première carte touchée restait
+  un instant derrière le voile avant de se retourner, le temps que son
+  paysage se peigne. Ses plans se préparent maintenant à plusieurs à la fois.
+- **Des cartes plus fluides** : passer d'une carte à la suivante d'un glissé
+  du doigt se fait sans temps d'arrêt, et le décor de la carte qui arrive
+  attend d'être posé pour reprendre vie.
+- **La carte penche d'un seul mouvement** : l'image avançait à deux cadences
+  mêlées, ce qui donnait un battement. Elle n'en a plus qu'une.
+
+### 🔧 Modifié
+
+- **Le dos a la forme de la carte** : il devenait carré sur un écran large et
+  changeait donc de proportion en se retournant. Et il se lit dans les deux
+  sens, comme un vrai jeu de cartes : rien n'y dit par quel bout on le tient.
+
+## [26.2.0] - 2026-12-06
+
+Le Dictionnaire montre les mots au travail, et dit vers quoi ils voisinent.
+
+### ✨ Ajouté
+
+- **Des phrases d'exemple sur 548 mots** : la fiche d'un mot montre maintenant
+  des phrases qui l'emploient. Les unes sont des extraits d'auteurs
+  guadeloupéens, avec le nom de l'auteur ou de l'œuvre ; les autres viennent
+  du dictionnaire Chalviraj **avec leur traduction en français**, et se lisent
+  donc même quand la phrase résiste.
+- **Les mots voisins** : au bas d'une fiche, les mots du même domaine se
+  touchent du doigt et ouvrent la leur. De *kou* on passe à *gaté*, et de
+  *gaté* on revient à *kou*.
+- **La nature du mot** quand le dictionnaire la donne : nom, verbe, adjectif,
+  sous le mot.
+- **Les autres graphies** d'un même mot, quand il s'en écrit plusieurs.
+- **La recherche en français trouve 350 mots de plus** : tapez « véranda »,
+  elle vous donne *galri*. Ces mots-là n'étaient écrits nulle part à l'écran,
+  et la recherche ne pouvait donc pas les voir.
+- **62 cartes de Sanblé gagnent leur phrase** : des mots qui n'avaient que
+  leur sens à montrer portent maintenant une phrase qui les emploie, avec le
+  nom du dictionnaire qui l'a écrite.
+
+### 🔧 Modifié
+
+- **La fiche d'un mot ne répète plus deux fois la même phrase** : le corpus en
+  livre parfois deux qui ne diffèrent que par leur fin, et elles se suivaient.
+
+## [26.1.0] - 2026-12-06
+
+La carte dit d'où vient son sens, et Mots Mélangés se termine jusqu'au bout.
+
+### 🔧 Modifié
+
+- **La carte cite sa source en entier** : au pied du panneau, sous le sens et
+  la phrase, la carte nomme le dictionnaire d'où vient sa traduction, avec son
+  adresse et sa licence. Une carte partagée en image emporte donc son crédit
+  avec elle.
+- **Le panneau du sens est plus grand** : l'étiquette qui surmontait le
+  panneau a disparu, et la place qu'elle occupait revient au texte. Le sens,
+  la phrase d'auteur et les deux crédits tiennent ensemble.
+- **La visite des cartes suit le nouvel ordre de lecture** : l'étape « Son
+  sens » décrit le panneau tel qu'il se lit maintenant, du sens à la source.
+
+### 🐛 Corrigé
+
+- **L'indice de Mots Mélangés fonctionne sur les mots à lettre double** : sur
+  `manyòkann` ou `kabodas`, le bouton 💡 ne plaçait plus rien et la manche
+  restait bloquée. Il place désormais la bonne lettre jusqu'au dernier mot.
+- **Retirer une lettre d'un mot en cours remet les suivantes en place** :
+  toucher une case déjà remplie décalait les lettres d'un cran et pouvait
+  emporter la dernière lettre du mot. Les cases et les lettres disponibles
+  restent maintenant en vis-à-vis.
+
+## [26.0.0] - 2026-12-05
+
+Le dictionnaire traduit quatre fois plus de mots, et les jeux ont enfin de quoi
+puiser.
+
+### ✨ Ajouté
+
+- **2 208 mots kréyòl de plus avec leur sens en français** : l'onglet
+  Dictionnaire en traduit 3 353 au lieu de 1 145. Sur les mots du clavier, la
+  traduction passe de 622 à 2 870 formes, soit 86 % de ce qui s'écrit vraiment
+  en kréyòl contre 42 % avant.
+- **Les mots les plus courants de la langue sont traduits** : `sé`, `on`,
+  `pou`, `ou`, `ki`, `la`, `ni`, `fè`, `sa`, `mwen`, `di`. Ce sont ceux qu'on
+  rencontre à chaque phrase, et ils n'avaient aucun sens affiché.
+- **Plusieurs sens par mot** : la fiche d'un mot montre ses acceptions l'une
+  après l'autre. `kou` en a dix, du coup du sort au cours d'école.
+- **Une troisième source, Chalviraj** : un dictionnaire kréyòl gwadloupéyen de
+  11 560 mots, dont l'auteur a ouvert l'accès au clavier. Chaque fiche dit d'où
+  vient son sens et renvoie à l'article d'origine.
+- **Plus de mots dans les jeux et dans le carnet** : Mots Mêlés et Mo an
+  Karénaj tirent dans tout ce qui est traduit, et un mot gagné devient une
+  carte dès qu'il a un sens à montrer.
+
 ## [25.1.0] - 2026-11-30
 
 Des lagons où l'on voit le fond, une raie qui y nage, et le mot de la carte

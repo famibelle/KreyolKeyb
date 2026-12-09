@@ -17,10 +17,17 @@
      la palette de communication, version claire, écrites en dur. -->
 </head>
 <body style="margin:0; padding:0; background:#F5F2EA;">
+<!-- Le bouton de copie : hors du tableau de la lettre, et non sélectionnable,
+     pour qu'il ne parte ni dans le presse-papier ni dans un Ctrl+A. Un outil
+     d'e-mailing qui importerait ce fichier entier le reprendrait, lui, comme
+     une ligne de texte : dans ce cas n'importer que le tableau #lettre. -->
+<div style="position:fixed; top:14px; right:14px; z-index:9; -webkit-user-select:none; user-select:none;">
+  <button type="button" id="copier-lettre" style="font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; color:#ffffff; background:#0E6E76; border:0; border-radius:24px; padding:13px 22px; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.18);">&#128203; Copier la lettre</button>
+</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F2EA;">
 <tr><td align="center" style="padding:24px 12px;">
 
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #DCDAD3; border-collapse:separate;">
+<table role="presentation" id="lettre" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #DCDAD3; border-collapse:separate;">
 
 <!-- bande mer / soleil / hibiscus -->
 <tr><td style="padding:0; font-size:0; line-height:0;">
@@ -181,5 +188,6 @@
 
 </td></tr>
 </table>
+<script src="copier-mail.js" defer></script>
 </body>
 </html>

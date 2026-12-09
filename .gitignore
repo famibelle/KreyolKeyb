@@ -199,3 +199,6 @@ Utilitaire/AdapationPourHuggingFace.py
 Corpus/
 NETTOYAGE_SYSTEMES_NIVEAUX.md
 scripts/banc-clavier/__pycache__/
+
+# Répertoire de session du compilateur Kotlin 2.x, créé par toute compilation locale
+android_keyboard/.kotlin/

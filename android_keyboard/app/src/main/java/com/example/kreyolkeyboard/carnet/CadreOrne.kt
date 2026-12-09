@@ -63,9 +63,8 @@ import kotlin.math.sqrt
  * - **Peu commun** — bronze, **plaque de parchemin**, rivets sertis, filet
  *   clair sur l'ouverture.
  * - **Rare** — argent, **plaque d'argent à filet réglé**, ouverture **en
- *   arche**, rayons en éventail, volutes aux quatre angles, pastilles de type
- *   à filet clair, couronne de griffes autour de la gemme de coût, double
- *   filet.
+ *   arche**, rayons en éventail, volutes aux quatre angles, couronne de
+ *   griffes autour de la gemme de coût, double filet.
  * - **Très rare** — or, **plaque d'or aux pans repliés**, clef de voûte
  *   sertie, griffes à l'agrafe, huit volutes, feuilles d'acanthe sur les
  *   flancs, joyaux satellites, semis d'étincelles, et un reflet spéculaire qui
@@ -324,32 +323,6 @@ object Ornement {
     private const val TAILLE_LEGENDE = 5.6f
     private const val INTERLETTRAGE = 0.06f
     /**
-     * Ce qu'est le mot : un **onglet** posé sur le bord haut du panneau, sur
-     * l'axe de la carte.
-     *
-     * Une seule bande portait « Substantif · le jeu », deux informations
-     * qui n'ont ni la même source ni la même durée de vie — la nature vient du
-     * mot, la provenance de la partie qui l'a donné — séparées par un point
-     * médian qui ne disait pas laquelle est laquelle. Deux capsules le disent
-     * sans ponctuation, et elles ont fini par se séparer aussi dans l'espace :
-     * la nature est une propriété du mot, elle reste sous lui ; la provenance
-     * est une mention d'inventaire, elle est descendue entre les écus, avec le
-     * reste de ce que le carnet sait de la partie. Voir [PROVENANCE].
-     *
-     * Centrée, donc, et non plus calée à gauche d'une rangée : elle prolonge
-     * l'aplomb de la clef de voûte et de la plaque. Ses 92 unités de texte
-     * tiennent « Kreyolopedia », le plus large des libellés de source une fois
-     * les trois genres composés abrégés.
-     *
-     * Elle mord de 10 unités sur le panneau, comme le médaillon mord sur son
-     * bord bas : le panneau est tenu par deux pièces, l'une en haut qui dit ce
-     * qu'est le mot, l'autre en bas qui dit d'où il vient. Elle flottait
-     * auparavant à 26 unités de la plaque et 6 du panneau, dans la bande que
-     * la gemme avait quittée ; le panneau a remonté d'autant, et gagné 21
-     * unités de texte.
-     */
-    val NATURE = RectF(96f, 244f, 204f, 272f)
-    /**
      * Où le mot a été gagné : un **médaillon** dans le bas de carte, entre les
      * écus.
      *
@@ -372,16 +345,30 @@ object Ornement {
      */
     val PROVENANCE = RectF(127f, 369f, 173f, 415f)
 
-    /** Le texte de la nature, en retrait des bouts ronds de la capsule. */
-    val NATURE_TEXTE = RectF(104f, 244f, 196f, 272f)
-    val PANNEAU = RectF(38f, 262f, 262f, 384f)
+    /**
+     * Le panneau de texte, qui commence là où l'onglet commençait.
+     *
+     * Un onglet le mordait par le haut, sur l'axe de la carte : il portait la
+     * nature du mot dans le carnet luxembourgeois, et ici la source de la
+     * glose, faute d'une nature que le kréyòl donne. C'est cette place qui
+     * disait la mauvaise chose — un emplacement qui annonce une propriété du
+     * mot, occupé par une provenance (propriétaire, 2026-12-06) — alors la
+     * source est descendue dans le panneau, citée en entier, et l'onglet a
+     * disparu faute de contenu.
+     *
+     * Le panneau prend donc ses 244, et les 18 unités gagnées sont exactement
+     * ce que la citation demande : voir [CarteCarnet.panneau]. Il n'est plus
+     * tenu que par le médaillon qui mord son bord bas, ce qui va bien à une
+     * carte où le haut est une plaque et le bas un inventaire.
+     */
+    val PANNEAU = RectF(38f, 244f, 262f, 384f)
     /**
      * Le texte, en retrait du panneau : le double filet passe entre les deux.
-     * Il commence sous l'onglet de nature (bas à 272), à 5 unités de lui ; sur
-     * le dos de révision, où l'ardoise réutilise ce rectangle, l'onglet n'existe
-     * pas et le texte s'y centre simplement.
+     * Six unités en haut comme en bas, dix sur les flancs, et plus de décalage
+     * à calculer depuis un onglet qui n'existe plus. Le dos de révision
+     * réutilise ce rectangle pour son ardoise.
      */
-    val PANNEAU_TEXTE = RectF(48f, 277f, 252f, 378f)
+    val PANNEAU_TEXTE = RectF(48f, 250f, 252f, 378f)
     /**
      * Les écus, alignés sur les bords de la plaque (28 et 272) : à 26 et 274,
      * deux unités de décalage se lisaient comme une erreur plutôt que comme un
@@ -991,38 +978,6 @@ object Ornement {
     }
 
     /**
-     * Une pastille : la capsule des deux étiquettes de la ligne de type.
-     *
-     * Elle n'a pas de pointes, et ce n'est pas un oubli : deux pastilles
-     * séparées de huit unités se toucheraient par leurs pointes dès que le
-     * palier les fait pousser. L'échelle passe donc ici par le filet clair,
-     * celui que l'ouverture reçoit déjà à *Peu commun*.
-     */
-    private fun pastille(c: Canvas, p: Paint, r: RectF, filet: Boolean, m: Metal) {
-        val rayon = r.height() / 2f
-        p.style = Paint.Style.FILL
-        // Opaque d'abord : les griffes de la sertissure précédente ont laissé
-        // leur liseré à 55 % dans le pinceau.
-        p.color = Color.BLACK
-        p.shader = LinearGradient(
-            0f, r.top, 0f, r.bottom,
-            intArrayOf(m.hi, m.mid, m.lo), floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
-        )
-        c.drawRoundRect(r, rayon, rayon, p)
-        p.shader = null
-        p.style = Paint.Style.STROKE
-        p.strokeWidth = 1.2f
-        p.color = m.trait
-        c.drawRoundRect(r, rayon, rayon, p)
-        if (filet) {
-            p.strokeWidth = 0.9f
-            p.color = 0x8CFFFFFF.toInt()
-            val dedans = RectF(r.left + 2.5f, r.top + 2.5f, r.right - 2.5f, r.bottom - 2.5f)
-            c.drawRoundRect(dedans, rayon - 2.5f, rayon - 2.5f, p)
-        }
-    }
-
-    /**
      * La sertissure d'une pierre : le chaton de métal qui la tient.
      *
      * Elle est tracée avec le cadre et non avec la pierre, parce qu'elle ne
@@ -1279,6 +1234,244 @@ object Ornement {
      * Tout tient dans le bitmap mis en cache par palier et par taille : le
      * calcul au pixel est payé une fois, pas à chaque trame.
      */
+    // ----- Le dos de carte, dans l'habit du dos orné ---------------------
+    //
+    // Porté de LuxKeyb 42.1.0, à la demande du propriétaire (2026-12-06) :
+    // « peux-tu faire le dos des cartes comme celui des cartes du luxkeyb avec
+    // le logo potomitan ». On en reprend la composition entière — nuit
+    // gravée, cadre du palier, ferronnerie aux angles, médaillon à grènetis
+    // sur cœur ivoire, anneau au nom, joyaux de flanc — et c'est **le logo
+    // Potomitan** qui prend la place de l'emblème, là où le dos luxembourgeois
+    // met sa touche « Ë ».
+
+    private const val NUIT_CENTRE = 0xFF22356F.toInt()
+    private const val NUIT_BORD = 0xFF0B1333.toInt()
+    private const val GRAVURE = 0xFF8C7A4C.toInt()
+    private const val GRAVURE_FINE = 0xFF5D5640.toInt()
+    private const val CREME = 0xFFF6EFDD.toInt()
+    private const val CREME_OMBRE = 0xFFE3D6B2.toInt()
+    private const val GUILLOCHE_CREME = 0xFFC9A84C.toInt()
+
+    /**
+     * Un guilloché : [brins] courbes r(t) = r + a·cos(lobes·t), déphasées.
+     *
+     * Le pas est volontairement grossier, 240 segments par brin : une finesse
+     * d'imprimeur moire sur un dos de quelques centaines de pixels qui suit la
+     * lumière quand on penche la carte.
+     */
+    private fun rosace(
+        c: Canvas, p: Paint, cx: Float, cy: Float, r: Float,
+        amplitude: Float, lobes: Int, brins: Int, couleur: Int, epaisseur: Float
+    ) {
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = epaisseur
+        p.color = couleur
+        p.shader = null
+        val n = 240
+        val chemin = Path()
+        for (k in 0 until brins) {
+            val phase = k.toFloat() / brins * 2f * Math.PI.toFloat() / lobes
+            chemin.reset()
+            for (i in 0..n) {
+                val tt = i.toFloat() / n * 2f * Math.PI.toFloat()
+                val rr = r + amplitude * cos(lobes * (tt + phase))
+                val x = cx + rr * cos(tt)
+                val y = cy + rr * sin(tt)
+                if (i == 0) chemin.moveTo(x, y) else chemin.lineTo(x, y)
+            }
+            chemin.close()
+            c.drawPath(chemin, p)
+        }
+    }
+
+    /** Un texte centré sur un arc, au-dessus du médaillon. */
+    private fun texteArc(
+        c: Canvas, p: Paint, cx: Float, cy: Float, r: Float,
+        texte: String, taille: Float, couleur: Int
+    ) {
+        val arc = Path()
+        arc.addArc(RectF(cx - r, cy - r, cx + r, cy + r), 180f, 180f)
+        p.style = Paint.Style.FILL
+        p.shader = null
+        p.color = couleur
+        p.textSize = taille
+        p.textAlign = Paint.Align.CENTER
+        p.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+        c.drawTextOnPath(texte, arc, 0f, -taille * 0.28f, p)
+        p.textAlign = Paint.Align.LEFT
+        p.typeface = Typeface.DEFAULT
+    }
+
+    /**
+     * Le dos d'une carte, dans l'habit du dos orné.
+     *
+     * ## Ce qu'il dit, et ce qu'il ne dit pas
+     *
+     * Rien n'y trahit **le mot** : c'est la règle de la pochette, et un dos
+     * qui laisserait deviner sa carte supprimerait le seul instant qu'elle
+     * fabrique. Seuls le jeu, par son nom sur l'anneau et sa couleur en
+     * liséré, et le palier, par son métal, sont dits : le joueur les connaît
+     * déjà au moment où la pochette s'ouvre, et savoir ce qu'on va retourner
+     * avant de l'avoir retourné est la promesse, pas la réponse.
+     *
+     * **Tout y est symétrique par demi-tour** : la ferronnerie des quatre
+     * angles, les deux joyaux de flanc, le nom écrit deux fois sur l'anneau,
+     * l'un en haut et l'autre tourné. La carte ne dit donc pas par quel bout
+     * on la tient.
+     *
+     * [logo] est le logo Potomitan, posé tel quel au cœur du médaillon : il
+     * ne se retouche jamais, il se pose. Null le laisse vide plutôt que de
+     * dessiner autre chose à sa place.
+     *
+     * Dessine en unités de carte ([LARGEUR] × [haut]) : l'appelant met le
+     * canevas à l'échelle, comme la face.
+     */
+    fun dosOrne(
+        c: Canvas, rarete: Rarete, couleurDuJeu: Int, nomDuJeu: String,
+        logo: Bitmap?, haut: Float = HAUTEUR
+    ) {
+        val p = Paint(Paint.ANTI_ALIAS_FLAG)
+        val palier = rarete.ordinal
+        val m = metal(rarete)
+        val bord = 12f + palier * 2f
+        val cx = LARGEUR / 2f
+        val cy = haut / 2f
+
+        // 1. La nuit, et son guilloché gravé.
+        val dedans = RectF(bord, bord, LARGEUR - bord, haut - bord)
+        p.style = Paint.Style.FILL
+        p.shader = RadialGradient(cx, cy, haut * 0.57f, NUIT_CENTRE, NUIT_BORD, Shader.TileMode.CLAMP)
+        c.drawRoundRect(dedans, 11f, 11f, p)
+        p.shader = null
+        c.save()
+        c.clipPath(Path().apply { addRoundRect(dedans, 11f, 11f, Path.Direction.CW) })
+        rosace(c, p, cx, cy, haut * 0.268f, 14f, 18, 6, GRAVURE_FINE, 0.5f)
+        rosace(c, p, cx, cy, haut * 0.209f, 9f, 24, 5, GRAVURE, 0.55f)
+        rosace(c, p, cx, cy, haut * 0.364f, 10f, 30, 3, GRAVURE_FINE, 0.45f)
+        c.restore()
+
+        // 2. Le cadre du palier : le même métal que la face.
+        val plateau = Path()
+        plateau.addRoundRect(RectF(0f, 0f, LARGEUR, haut), 18f, 18f, Path.Direction.CW)
+        plateau.op(Path().apply { addRoundRect(dedans, 11f, 11f, Path.Direction.CW) }, Path.Op.DIFFERENCE)
+        reliefDuPlateau(c, p, plateau, bord, haut, m, palier, vignette = false)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 2.5f
+        p.color = m.trait
+        c.drawRoundRect(RectF(1.2f, 1.2f, LARGEUR - 1.2f, haut - 1.2f), RAYON, RAYON, p)
+
+        // 3. Le liséré du jeu, juste en dedans du cadre : un rappel, pas une
+        //    information, puisque l'anneau porte déjà son nom.
+        p.strokeWidth = 2.2f
+        p.color = couleurDuJeu
+        p.alpha = 200
+        c.drawRoundRect(
+            RectF(bord + 2.6f, bord + 2.6f, LARGEUR - bord - 2.6f, haut - bord - 2.6f), 9f, 9f, p
+        )
+        p.alpha = 255
+
+        // 4. La ferronnerie aux quatre angles, par symétrie d'un demi-tour.
+        if (palier >= 1) {
+            for (sx in intArrayOf(1, -1)) for (sy in intArrayOf(1, -1)) {
+                c.save()
+                c.translate(if (sx < 0) LARGEUR else 0f, if (sy < 0) haut else 0f)
+                c.scale(sx.toFloat(), sy.toFloat())
+                ferronnerie(c, p, palier, m)
+                c.restore()
+            }
+        }
+
+        // 5. Le halo du palier, derrière le médaillon et **sous** l'anneau du
+        //    nom : posé par-dessus, l'or d'une très rare écraserait le texte.
+        if (rarete.distinguee) {
+            val teinte = eclaircir(rarete.couleur, 0.25f)
+            val force = if (rarete == Rarete.TRES_RARE) 1f else 0.72f
+            p.style = Paint.Style.FILL
+            p.shader = RadialGradient(
+                cx, cy, 110f,
+                intArrayOf(
+                    teinte and 0x00FFFFFF,
+                    (teinte and 0x00FFFFFF) or ((150 * force).toInt() shl 24),
+                    teinte and 0x00FFFFFF
+                ),
+                floatArrayOf(0.52f, 0.68f, 1f), Shader.TileMode.CLAMP
+            )
+            c.drawCircle(cx, cy, 110f, p)
+            p.shader = null
+        }
+
+        // 6. Le nom du jeu sur l'anneau, en haut, puis la même chose tournée
+        //    d'un demi-tour. Un arc inversé en bas donnerait deux textes
+        //    lisibles dans le même sens, et la carte dirait alors par quel
+        //    bout on la tient.
+        val encreDuNom = melange(m.hi, Color.WHITE, 0.45f)
+        texteArc(c, p, cx, cy, 75f, nomDuJeu, 15f, encreDuNom)
+        c.save()
+        c.rotate(180f, cx, cy)
+        texteArc(c, p, cx, cy, 75f, nomDuJeu, 15f, encreDuNom)
+        c.restore()
+
+        // 7. Le médaillon : anneau de métal à grènetis, cœur ivoire.
+        p.style = Paint.Style.FILL
+        p.color = melange(NUIT_BORD, Color.BLACK, 0.3f)
+        c.drawCircle(cx, cy, 68f, p)
+        p.shader = LinearGradient(0f, cy - 66f, 0f, cy + 66f, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 66f, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.4f
+        p.color = m.trait
+        c.drawCircle(cx, cy, 66f, p)
+        p.style = Paint.Style.FILL
+        p.shader = LinearGradient(0f, cy + 60f, 0f, cy - 60f, m.hi, m.lo, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 56f, p)
+        p.shader = null
+        // Le grènetis : quarante perles, teintées par le palier.
+        p.color = if (rarete.distinguee) eclaircir(rarete.couleur, 0.5f) else m.hi
+        for (i in 0 until 40) {
+            val a = i / 40f * 2f * Math.PI.toFloat()
+            c.drawCircle(cx + cos(a) * 61f, cy + sin(a) * 61f, 1.25f, p)
+        }
+        p.shader = RadialGradient(cx, cy - 15f, 70f, CREME, CREME_OMBRE, Shader.TileMode.CLAMP)
+        c.drawCircle(cx, cy, 52f, p)
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.6f
+        p.color = m.trait
+        c.drawCircle(cx, cy, 52f, p)
+        rosace(c, p, cx, cy, 44f, 3.5f, 16, 5, GUILLOCHE_CREME, 0.4f)
+
+        // Le logo Potomitan au cœur, à la place que le dos luxembourgeois
+        // donne à sa touche. **Posé tel quel**, sans teinte, sans détourage et
+        // sans recadrage : il ne se retouche pas.
+        //
+        // Son fichier est opaque et de fond blanc. Le canevas est donc rogné
+        // sur un disque avant de le poser, pour que les quatre coins blancs
+        // ne fassent pas un timbre carré au milieu du médaillon. Le disque
+        // passe à l'extérieur du cercle bleu du logo, qui tient de 18 à 182
+        // sur ses 200 pixels : rien du dessin n'est coupé, seule la marge
+        // disparaît, et le blanc qui reste devient le cœur du médaillon,
+        // cerclé d'un jonc d'ivoire.
+        if (logo != null) {
+            val r = 50f
+            c.save()
+            c.clipPath(Path().apply { addCircle(cx, cy, 46f, Path.Direction.CW) })
+            c.drawBitmap(logo, null, RectF(cx - r, cy - r, cx + r, cy + r),
+                Paint(Paint.ANTI_ALIAS_FLAG).apply { isFilterBitmap = true })
+            c.restore()
+            p.style = Paint.Style.STROKE
+            p.strokeWidth = 1.2f
+            p.color = melange(m.trait, CREME, 0.45f)
+            c.drawCircle(cx, cy, 46f, p)
+            p.style = Paint.Style.FILL
+        }
+
+        // 8. Les deux joyaux qui flanquent le médaillon.
+        joyau(c, p, cx - 82f, cy, 3f, m.joyau, 8)
+        joyau(c, p, cx + 82f, cy, 3f, m.joyau, 8)
+    }
+
     private fun reliefDuPlateau(
         c: Canvas, p: Paint, plateau: Path, bord: Float, haut: Float,
         m: Metal, palier: Int, vignette: Boolean
@@ -1582,7 +1775,7 @@ object Ornement {
 
     /**
      * Tout ce qui ne dépend que du palier : le plateau, la sertissure de
-     * l'ouverture, les volutes, la plaque, les pastilles, les écus.
+     * l'ouverture, les volutes, la plaque, les écus.
      *
      * Le centre reste transparent — la face teintée et l'illustration sont
      * peintes dessous, en direct, par [CarteOrnee].
@@ -1739,9 +1932,6 @@ object Ornement {
                 5f, 5f, p
             )
         }
-
-        // 10. L'onglet de nature, par-dessus le bord haut du panneau qu'il mord.
-        pastille(c, p, NATURE, palier >= 2, m)
 
         // 11. Les deux écus, et leur libellé gravé.
         //
@@ -2246,7 +2436,7 @@ object Ornement {
         // passe pour un défaut d'impression. On retire, au même générateur.
         val interdits = if (vignette) arrayOf(NOM_VIGNETTE, GLOSE_VIGNETTE, BOITE_VIGNETTE)
         else arrayOf(
-            GEMME, PLAQUE, GEMME_CENTRE, NATURE, PANNEAU,
+            GEMME, PLAQUE, GEMME_CENTRE, PANNEAU,
             if (imprime) ECU_G_IMPRIME else ECU_G, if (imprime) ECU_D_IMPRIME else ECU_D, PROVENANCE
         )
         var poses = 0
@@ -2306,7 +2496,7 @@ object Ornement {
     }
 
     /**
-     * Les pièces en volume : la pastille de nature, les deux écus, le disque
+     * Les pièces en volume : les deux écus, le disque
      * du médaillon, les deux sertissures, et la plaque quand elle est de
      * métal (argent, or ; le bois et le parchemin des deux paliers bas ne
      * brillent pas).
@@ -2363,13 +2553,11 @@ object Ornement {
         Array(4) { palier ->
             fun ovale(r: RectF) = Piece(Path().apply { addOval(r, Path.Direction.CW) }, r)
             val ecus = listOf(ECU_G, ECU_D).map { Piece(cheminEcu(it), it) }
-            val rayon = NATURE.height() / 2f
-            val pastille = Piece(Path().apply { addRoundRect(NATURE, rayon, rayon, Path.Direction.CW) }, NATURE)
             val plaque = if (palier >= 2) {
                 val q = if (palier >= 3) panDePlaque(PLAQUE) else 0f
                 listOf(Piece(cheminPlaque(PLAQUE, palier >= 3), RectF(PLAQUE.left - q, PLAQUE.top, PLAQUE.right + q, PLAQUE.bottom)))
             } else emptyList()
-            plaque + pastille + ecus + ovale(PROVENANCE) + ovale(GEMME) + ovale(GEMME_CENTRE)
+            plaque + ecus + ovale(PROVENANCE) + ovale(GEMME) + ovale(GEMME_CENTRE)
         }
     }
 
@@ -2495,7 +2683,6 @@ object Ornement {
     private const val Z_OUVERTURE = 0.4f
     const val Z_FACE = 1f
     private const val Z_PANNEAU = 1.1f
-    private const val Z_PASTILLE = 1.6f
     private const val Z_PLAQUE = 2.2f
     private const val Z_MEDAILLON = 1.8f
     private const val Z_ECU = 2f
@@ -2592,7 +2779,6 @@ object Ornement {
             )
         ) return Z_MEDAILLON
         if (ECU_G.contains(x, y) || ECU_D.contains(x, y)) return Z_ECU
-        if (NATURE.contains(x, y)) return Z_PASTILLE
         if (PLAQUE.contains(x, y)) return Z_PLAQUE
         val bord = 12f + rarete.ordinal * 2f
         if (x < bord || x > LARGEUR - bord || y < bord || y > HAUTEUR - bord) return Z_PLATEAU
@@ -3526,12 +3712,62 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * l'effet voulu : une carte, ça a du poids. Le seuil évite de rejouer
      * trois cents ordres de tracé pour un dixième de degré.
      */
+    /**
+     * Redemande une image, au plus [IMAGES_PAR_SECONDE] par seconde. Une sur
+     * deux : trente par seconde suffisent à des oiseaux lents et à des nuages
+     * qui passent, et la batterie tient deux fois mieux qu'à soixante.
+     *
+     * Le limiteur vit ici, dans [Carton], et non dans [CarteOrnee] : le
+     * capteur et l'ambiance doivent partager **une seule** cadence. Tant que
+     * le capteur appelait `invalidate()` de son côté, il arrivait à la cadence
+     * de l'interface (~60 Hz) pendant que l'ambiance peignait à trente, et les
+     * deux mêlés donnaient un battement : l'histogramme de `gfxinfo` montrait
+     * deux bosses, à 19 et à 32 ms. Ce qui se voyait en penchant la carte
+     * n'était pas une cadence basse, c'était une cadence irrégulière.
+     *
+     * Mesuré chez le projet frère sur son Galaxy A21s, même modèle que le
+     * nôtre : même geste, 3 288 → 2 941 trames, 66 % → 54 % de trames
+     * ratées (LuxKeyb 40.0.0).
+     */
+    protected fun relancer() {
+        if (enPause) return
+        if (!relancePrevue) {
+            relancePrevue = true
+            postOnAnimationDelayed(relance, 1000L / IMAGES_PAR_SECONDE - 8)
+        }
+    }
+
+    /**
+     * Vrai pendant que la carte arrive (retournement, feuilletage) : ce qui
+     * vit dans la fenêtre s'arrête, et la carte ne se redessine plus qu'à la
+     * demande. Elle tourne alors d'un bloc dans sa couche matérielle, sans
+     * être repeinte à chaque image.
+     *
+     * Mesuré chez le projet frère sur son Galaxy A21s (LuxKeyb 41.1.4) : le
+     * glissement de la carte voisine coûtait 15 ms de travail graphique par
+     * image, et 4 ms une fois la carte en pause. Remis à faux, la carte
+     * repart d'elle-même.
+     */
+    var enPause = false
+        set(valeur) {
+            if (field == valeur) return
+            field = valeur
+            if (!valeur) invalidate()
+        }
+
+    protected var relancePrevue = false
+    protected val relance = Runnable {
+        relancePrevue = false
+        invalidate()
+    }
+
     override fun onSensorChanged(evenement: SensorEvent) {
         posture.echantillon(evenement.values)
         if (abs(posture.roulis - pesanteur) < SEUIL && abs(posture.tangage - tangage) < SEUIL) return
         pesanteur = posture.roulis
         tangage = posture.tangage
-        invalidate()
+        // Par le limiteur, comme l'ambiance : voir [relancer].
+        relancer()
     }
 
     /**
@@ -3757,6 +3993,9 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
     }
 
     private companion object {
+        /** La cadence de toute la carte, capteur compris : voir [relancer]. */
+        const val IMAGES_PAR_SECONDE = 30
+
         /** Le lissage du roulis du capteur, et le seuil sous lequel on l'ignore. */
         const val LISSAGE = 0.20f
         // Sur le roulis déjà lissé, qui avance d'un cinquième de l'écart par
@@ -4278,24 +4517,6 @@ class CarteOrnee(
         relancer()
     }
 
-    /**
-     * Redemande une image. Une sur deux : trente par seconde suffisent à des
-     * flocons lents et à des nuages qui passent, et la batterie tient deux
-     * fois mieux qu'à soixante.
-     */
-    private fun relancer() {
-        if (!relancePrevue) {
-            relancePrevue = true
-            postOnAnimationDelayed(relance, 1000L / IMAGES_PAR_SECONDE - 8)
-        }
-    }
-
-    private var relancePrevue = false
-    private val relance = Runnable {
-        relancePrevue = false
-        invalidate()
-    }
-
     /** La face, les rayons et le motif : tout ce que le métal recouvre. */
     private fun dessous(
         canvas: Canvas, u: Float, avecIris: Boolean, avecSujet: Boolean = true,
@@ -4505,9 +4726,6 @@ class CarteOrnee(
      * été vérifié ailleurs qu'à l'œil sur le papier.
      */
     private companion object {
-        /** La cadence de l'ambiance : voir [animer]. */
-        const val IMAGES_PAR_SECONDE = 30
-
         /**
          * L'accélération, sans la pesanteur, au-delà de laquelle on secoue,
          * en m/s² : nettement au-dessus d'une marche ou d'un téléphone qu'on
@@ -4542,7 +4760,8 @@ class CarteOrnee(
  *
  * - le lieu dit le champ par une forme et plus seulement par une teinte, ce
  *   qui était justement le service que la partition rendait ; la nature, elle,
- *   reste écrite en toutes lettres dans la pastille sous la plaque ;
+ *   n'est pas une donnée que le kréyòl livre, et la carte ne l'affiche nulle
+ *   part ;
  * - l'heure dit la rareté d'un coup d'œil : matin, après-midi, soir, nuit ;
  * - la saison dit le jour où la carte a été gagnée ([Souvenir], [Habillage]) :
  *   neige, fleurs, chaleur ou feuilles, et la fête du jour s'il y en avait une.

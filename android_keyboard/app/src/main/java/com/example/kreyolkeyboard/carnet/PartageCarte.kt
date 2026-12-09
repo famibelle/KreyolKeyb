@@ -22,8 +22,10 @@ import java.io.FileOutputStream
  *
  * C'est la seule chose du carnet qui sorte de l'appareil, et elle n'en sort
  * que sur un geste du joueur. L'image ne porte que des données de
- * dictionnaire : le mot, sa glose (Kreyolopedia ou Wiktionnaire, CC BY-SA 4.0,
- * dont la source est sur la carte), la phrase du corpus et son crédit, le
+ * dictionnaire : le mot, sa glose (Chalviraj en CC BY-NC-SA 4.0,
+ * Kreyolopedia ou le Wiktionnaire en CC BY-SA 4.0, la source étant nommée sur
+ * la carte même, ce que la licence de la première exige), la phrase du corpus
+ * et son crédit, le
  * numéro de la carte. Rien de ce qui a été tapé. Repris de LuxKeyb 35.0.0
  * (v23.0.0).
  *

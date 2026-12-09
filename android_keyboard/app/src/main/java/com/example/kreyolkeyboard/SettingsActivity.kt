@@ -6333,29 +6333,45 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         
+        /**
+         * Rend au vivier la lettre d'une case touchée.
+         *
+         * Les cases 0 et dernière portent la première et la dernière lettre du
+         * mot, données d'avance : elles ne viennent d'aucune tuile et ne se
+         * reprennent pas. Pour les autres, la correspondance est celle que
+         * [addLetterToAnswer] installe en remplissant toujours le premier
+         * trou : la k-ième tuile consommée occupe la k-ième case intérieure,
+         * et les lettres placées forment donc un bloc collé à gauche.
+         *
+         * C'est cette correspondance que l'ancienne version perdait, deux fois
+         * dans la même méthode : elle lisait `selectedPositions` avec l'indice
+         * de la case, décalé de un puisque la case 0 ne vient d'aucune tuile,
+         * et elle tassait ensuite vers la gauche *toutes* les lettres non
+         * vides, dernière lettre du mot comprise, qui se retrouvait au milieu
+         * de la réponse, le mot devenant impossible à reconstituer.
+         */
         private fun removeLetterFromAnswer(position: Int) {
-            if (position < currentAnswer.size && currentAnswer[position] != null) {
-                currentAnswer[position] = null
-                
-                if (position < selectedPositions.size) {
-                    selectedPositions.removeAt(position)
-                }
-                
-                val nonNullLetters = currentAnswer.filterNotNull().toMutableList()
-                currentAnswer.clear()
-                currentAnswer.addAll(nonNullLetters)
-                repeat(currentWord.length - nonNullLetters.size) { currentAnswer.add(null) }
-                
-                scrambledAdapter?.clearSelections()
-                selectedPositions.forEachIndexed { index, pos ->
-                    if (index < selectedPositions.size) {
-                        scrambledAdapter?.markAsSelected(pos)
-                    }
-                }
-                
-                answerAdapter?.updateLetters(currentAnswer)
-                btnValidate.isEnabled = false
+            val derniere = currentWord.length - 1
+            if (position <= 0 || position >= derniere) return
+            if (currentAnswer[position] == null) return
+
+            val rangInterieur = position - 1
+            val interieur = currentAnswer.subList(1, derniere).filterNotNull().toMutableList()
+            if (rangInterieur >= interieur.size || rangInterieur >= selectedPositions.size) return
+
+            // Retirer la k-ième lettre ramène les suivantes d'un cran, des
+            // deux côtés à la fois : les cases et les tuiles consommées
+            // restent en vis-à-vis.
+            interieur.removeAt(rangInterieur)
+            selectedPositions.removeAt(rangInterieur)
+            for (case in 1 until derniere) {
+                currentAnswer[case] = interieur.getOrNull(case - 1)
             }
+
+            scrambledAdapter?.clearSelections()
+            selectedPositions.forEach { scrambledAdapter?.markAsSelected(it) }
+            answerAdapter?.updateLetters(currentAnswer)
+            btnValidate.isEnabled = false
         }
         
         private fun validateAnswer() {
@@ -6399,10 +6415,16 @@ class SettingsActivity : AppCompatActivity() {
             if (firstEmpty != -1) {
                 val correctLetter = currentWord[firstEmpty]
                 
-                val posInScrambled = scrambledLetters.indexOfFirst { 
-                    it == correctLetter && !selectedPositions.contains(scrambledLetters.indexOf(it))
-                }
-                
+                // La tuile se cherche par son **rang**, jamais par sa lettre.
+                // `indexOf(it)` dans le test rendait toujours la position de
+                // la *première* tuile portant cette lettre : une fois celle-ci
+                // placée, toutes ses jumelles étaient déclarées prises et
+                // l'indice ne remplissait plus rien. Un mot à lettre double
+                // (`manyòkann`, deux N) bloquait donc la partie, sans message.
+                val posInScrambled = scrambledLetters.indices.firstOrNull { rang ->
+                    scrambledLetters[rang] == correctLetter && rang !in selectedPositions
+                } ?: -1
+
                 if (posInScrambled != -1) {
                     addLetterToAnswer(posInScrambled)
                     score -= 20
@@ -10364,6 +10386,14 @@ class SettingsActivity : AppCompatActivity() {
         ): View {
             val activity = requireActivity() as SettingsActivity
 
+            // La fiche montre désormais les phrases du corpus, qui vivent dans
+            // un actif de 188 Ko. Le charger ici, sur un fil à part, évite que
+            // le premier mot touché paie l'analyse sur le fil principal ; le
+            // carnet fait de même en ouvrant sa collection. L'appel est
+            // idempotent et porte son propre verrou.
+            val ctxExemples = activity.applicationContext
+            Thread { TranslationDictionary.chargerExemples(ctxExemples) }.start()
+
             val racine = ScrollView(activity).apply {
                 setBackgroundColor(Color.parseColor("#F5F5F5"))
                 isFillViewport = true
@@ -10446,10 +10476,14 @@ class SettingsActivity : AppCompatActivity() {
             }
             colonne.addView(conteneurResultats)
 
-            // Les deux sources sont en CC BY-SA : la citation n'est pas une
+            // Les trois sources demandent leur citation : ce n'est pas une
             // politesse, c'est la condition de la réutilisation. C'est aussi ce
             // qui dit d'où sort la traduction qu'on lit, et donc jusqu'où on
-            // peut lui faire confiance. Le texte vient de l'actif lui-même.
+            // peut lui faire confiance. Le texte vient des actifs eux-mêmes, et
+            // chaque ligne porte sa propre licence : elles ne sont pas toutes
+            // les mêmes. Chalviraj vient en tête, elle fournit quatre gloses
+            // sur cinq. Les trois demandent en revanche le même partage à
+            // l'identique, d'où la dernière ligne, qui reste au singulier.
             colonne.addView(TextView(activity).apply {
                 text = "Traductions issues de :\n" +
                         TranslationDictionary.attribution(activity) +
@@ -10686,6 +10720,23 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
+            // La nature du mot et son registre, quand la source les donne.
+            // L'export les écrit en kréyòl (`non`, `vèb`) et le générateur les
+            // rend en français : un « non » posé sous un mot se lirait comme
+            // une négation. Rare, 5 % des mots glosés, mais gratuit.
+            val etiquettes = listOfNotNull(
+                entree.complement?.nature?.takeIf { it.isNotEmpty() },
+                entree.complement?.registre?.takeIf { it.isNotEmpty() }
+            )
+            if (etiquettes.isNotEmpty()) {
+                colonne.addView(TextView(activity).apply {
+                    text = etiquettes.joinToString(" · ")
+                    textSize = 14f
+                    setTextColor(Color.parseColor("#8A8A8A"))
+                    setPadding(0, 10, 0, 0)
+                })
+            }
+
             colonne.addView(titreSection(activity, "EN FRANÇAIS", 30))
 
             // Le générateur assemble les acceptions avec « , » ; rien ne lui
@@ -10721,21 +10772,62 @@ class SettingsActivity : AppCompatActivity() {
             // Une glose dit ce qu'un mot veut dire, jamais comment il s'emploie :
             // « kaz = maison » ne fait pas deviner « an ka rété adan an ti kaz ».
             // Ces phrases-là sont écrites pour cela.
-            if (entree.exemples.isNotEmpty()) {
+            //
+            // Deux réserves les portent, et la fiche n'en lisait qu'une. Le
+            // champ `x` de la table de gloses n'illustre que **26** des 2 850
+            // mots glosés, si bien que la section ne paraissait presque
+            // jamais ; `creole_exemples.json` en porte 1 149 sur **479** mots,
+            // et seule la carte du carnet les lisait (`CarteCarnet`). Les lire
+            // toutes les deux fait passer la fiche de 26 mots illustrés à 479,
+            // sans un octet d'actif en plus.
+            //
+            // Une phrase du corpus arrive avec son crédit, et il s'affiche :
+            // c'est l'extrait d'un auteur, pas une phrase d'exercice, et la
+            // carte le montre déjà pour la même raison. Les phrases du champ
+            // `x` viennent de la fiche du dictionnaire source, que la ligne
+            // SOURCE nomme plus bas : elles n'ont pas de crédit propre.
+            // Trois réserves désormais, et la fiche n'en lisait qu'une.
+            // Chalviraj passe devant parce qu'elle seule traduit ses phrases :
+            // une phrase qu'on ne comprend pas n'illustre rien.
+            val phrases =
+                (entree.complement?.exemples ?: emptyList()).map {
+                    Triple(it.phrase, it.traduction, entree.libelleSourceComplement)
+                } +
+                entree.exemples.map { Triple(it, "", "") } +
+                TranslationDictionary.exemples(activity, entree.mot)
+                    .map { Triple(it.phrase, "", it.credit) }
+            // Le corpus livre parfois deux fois la même phrase à un mot près :
+            // « An kay òwganizé on bwè é manjé bòdlanmè » et « … bòrivyè »
+            // illustrent `manjé` toutes les deux. La carte n'en montrait qu'une
+            // et ne voyait pas le problème ; la fiche les montre toutes, donc
+            // elle doit trancher. Cinq premiers mots identiques, une fois les
+            // accents et la ponctuation écartés, valent doublon : c'est assez
+            // long pour ne pas confondre deux vraies phrases, assez court pour
+            // attraper celles qui ne diffèrent que par leur fin.
+            val vues = HashSet<String>()
+            val montrees = phrases.filter { (phrase, _, _) ->
+                val cle = AccentTolerantMatcher.normalize(phrase)
+                    .split(Regex("[^\\p{L}\\p{N}]+"))
+                    .filter { it.isNotEmpty() }
+                    .take(5)
+                    .joinToString(" ")
+                cle.isEmpty() || vues.add(cle)
+            }
+                // Trois au plus : au-delà, la fiche devient une anthologie et
+                // la ligne SOURCE, qui est une obligation, sort de l'écran.
+                .take(3)
+            if (montrees.isNotEmpty()) {
                 colonne.addView(titreSection(
                     activity,
-                    if (entree.exemples.size == 1) "EXEMPLE" else "EXEMPLES",
+                    if (montrees.size == 1) "EXEMPLE" else "EXEMPLES",
                     26
                 ))
                 // Chacune sur son fond, séparées d'un vrai intervalle : côte à
                 // côte sur le blanc de la fiche, deux phrases se lisent comme
                 // un seul paragraphe.
-                entree.exemples.forEachIndexed { rang, phrase ->
-                    colonne.addView(TextView(activity).apply {
-                        text = phrase
-                        textSize = 16f
-                        setTextColor(Color.parseColor("#333333"))
-                        setLineSpacing(0f, 1.25f)
+                montrees.forEachIndexed { rang, (phrase, traduction, credit) ->
+                    colonne.addView(LinearLayout(activity).apply {
+                        orientation = LinearLayout.VERTICAL
                         setPadding(24, 20, 24, 20)
                         background = GradientDrawable().apply {
                             cornerRadius = 12f
@@ -10745,15 +10837,106 @@ class SettingsActivity : AppCompatActivity() {
                             LinearLayout.LayoutParams.MATCH_PARENT,
                             LinearLayout.LayoutParams.WRAP_CONTENT
                         ).apply {
-                            if (rang < entree.exemples.size - 1) bottomMargin = 14
+                            if (rang < montrees.size - 1) bottomMargin = 14
+                        }
+                        addView(TextView(activity).apply {
+                            text = phrase
+                            textSize = 16f
+                            setTextColor(Color.parseColor("#333333"))
+                            setLineSpacing(0f, 1.25f)
+                        })
+                        // La traduction sous la phrase, en retrait de ton :
+                        // les deux lignes se répondent sans se disputer.
+                        if (traduction.isNotEmpty()) {
+                            addView(TextView(activity).apply {
+                                text = traduction
+                                textSize = 15f
+                                setTextColor(Color.parseColor("#5A6B63"))
+                                setLineSpacing(0f, 1.25f)
+                                setPadding(0, 6, 0, 0)
+                            })
+                        }
+                        if (credit.isNotEmpty()) {
+                            addView(TextView(activity).apply {
+                                text = credit
+                                textSize = 13f
+                                setTextColor(Color.parseColor("#777777"))
+                                setPadding(0, 8, 0, 0)
+                            })
                         }
                     })
                 }
             }
 
+            // Les mots voisins : ce que la source range comme synonymes,
+            // réduit par le générateur à ceux qui sont eux-mêmes au
+            // dictionnaire, donc qui ouvrent une fiche. « Voisins » et non
+            // « synonymes » : `abiyé` (habiller) y renvoie `lenj` (le linge),
+            // qui est du même domaine sans être le même sens.
+            val voisins = entree.complement?.voisins ?: emptyList()
+            if (voisins.isNotEmpty()) {
+                colonne.addView(titreSection(activity, "MOTS VOISINS", 26))
+                // Les pastilles se touchent : leurs mesures sont donc en dp,
+                // converties ici, et non en pixels bruts comme le reste de ce
+                // fichier. À 440 dpi un `setPadding(26, 16, …)` donne une
+                // pastille de 27 dp de haut, soit un peu plus de la moitié du
+                // minimum tactile d'Android ; c'est la même erreur que le pavé
+                // de Mokwaré avait emportée en 20.0.0.
+                val densite = activity.resources.displayMetrics.density
+                fun dp(valeur: Float) = (valeur * densite).toInt()
+                colonne.addView(FlexLigne(activity).apply {
+                    ecart = dp(8f)
+                    voisins.forEach { voisin ->
+                        addView(TextView(activity).apply {
+                            text = voisin
+                            textSize = 16f
+                            setTextColor(Color.parseColor("#0E6E76"))
+                            setPadding(dp(16f), 0, dp(16f), 0)
+                            minHeight = dp(48f)
+                            minWidth = dp(48f)
+                            gravity = Gravity.CENTER
+                            background = GradientDrawable().apply {
+                                cornerRadius = dp(24f).toFloat()
+                                setColor(Color.parseColor("#EAF3F3"))
+                            }
+                            isClickable = true
+                            setOnClickListener {
+                                val cible = TranslationDictionary.entree(activity, voisin)
+                                if (cible != null) {
+                                    // La fiche d'où l'on part se ferme : sans
+                                    // cela les fenêtres s'empilent et le
+                                    // bouton Retour les défait une à une.
+                                    dialogue?.dismiss()
+                                    ouvrirFiche(activity, cible)
+                                }
+                            }
+                        })
+                    }
+                })
+            }
+
+            // Les autres graphies que la source donne pour la même entrée.
+            // Elles ne disent **rien** de la norme orthographique : sur les
+            // 2 092 couples de l'export, 33 seulement ne diffèrent que par
+            // les accents. Le reste est d'une autre nature (`latansyon` pour
+            // `atansyon`), d'où le libellé neutre.
+            val graphies = entree.complement?.graphies ?: emptyList()
+            if (graphies.isNotEmpty()) {
+                colonne.addView(titreSection(activity, "AUSSI ÉCRIT", 26))
+                colonne.addView(TextView(activity).apply {
+                    text = graphies.joinToString(" · ")
+                    textSize = 16f
+                    setTextColor(Color.parseColor("#333333"))
+                    setLineSpacing(0f, 1.25f)
+                })
+            }
+
             colonne.addView(titreSection(activity, "SOURCE", 26))
             colonne.addView(TextView(activity).apply {
-                text = entree.libelleSource + " · CC BY-SA 4.0"
+                // La licence vient de l'entrée : les trois sources n'ont pas
+                // la même, et l'écrire en dur afficherait CC BY-SA sous une
+                // glose de Chalviraj, qui est en CC BY-NC-SA.
+                text = entree.libelleSource + " · " + entree.licence
                 textSize = 15f
                 setTextColor(Color.parseColor("#555555"))
             })

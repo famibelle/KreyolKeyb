@@ -26,6 +26,14 @@ CHANGELOG = REPO_ROOT / "android_keyboard" / "CHANGELOG.md"
 OUTPUT = REPO_ROOT / "docs" / "stats" / "exclusive_features.json"
 RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
+# Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
+# Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
+# l'actif, jamais recopiée ici : une licence écrite à deux endroits finit par
+# diverger, et c'est la règle que `TranslationDictionary` suit déjà côté
+# Android.
+ASSETS = REPO_ROOT / "android_keyboard" / "app" / "src" / "main" / "assets"
+TABLES_DE_GLOSES = ("creole_gloses_chalviraj.json", "creole_translations.json")
+
 FEATURE_EMOJIS = {"✨", "😀", "🎮", "📤", "🎉"}
 DIAGNOSTIC_PREFIXES = (
     "**Constat**",
@@ -40,6 +48,96 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "26.3.0": [
+        {
+            "emoji": "\U0001f3b4",
+            "title": "Un dos de carte orn\u00e9, qui dit ce que vous allez retourner",
+            "description": "Quand une pochette s'ouvre, le dos de la carte est une nuit grav\u00e9e, encadr\u00e9e du m\u00e9tal de son palier, avec le logo Potomitan au c\u0153ur d'un m\u00e9daillon \u00e0 perles et le nom du jeu tout autour. \u00c9tain pour une carte commune, bronze pour une peu commune, argent pour une rare, or et halo lumineux pour une tr\u00e8s rare : vous savez ce que vous tenez avant de l'avoir retourn\u00e9. Les cartes rares portent en plus une ferronnerie aux quatre angles. Le dos a maintenant la forme de la carte, et il se lit dans les deux sens, comme un vrai jeu : rien n'y dit par quel bout on le tient.",
+            "image": "Screenshots/nouveaute_26.3.0_dos_orne.png",
+            "image_alt": (
+                "Les quatre dos de carte c\u00f4te \u00e0 c\u00f4te, un par palier. Un fond "
+                "bleu nuit grav\u00e9 de rosaces, un cadre de m\u00e9tal qui va de "
+                "l'\u00e9tain gris \u00e0 l'or, un m\u00e9daillon central \u00e0 bordure de perles "
+                "o\u00f9 le logo Potomitan est pos\u00e9 sur un rond blanc, et le nom "
+                "\u00ab Mots M\u00eal\u00e9s \u00bb \u00e9crit deux fois en rond, une fois \u00e0 l'endroit et "
+                "une fois \u00e0 l'envers. Les trois derniers portent une "
+                "ferronnerie dor\u00e9e ou argent\u00e9e aux quatre angles."
+            ),
+        },
+        {
+            "emoji": "\u26a1",
+            "title": "Les cartes s'ouvrent sans attendre",
+            "description": "La premi\u00e8re carte touch\u00e9e restait un instant derri\u00e8re le voile avant de se retourner, le temps que son paysage se peigne : ses plans se pr\u00e9parent maintenant \u00e0 plusieurs \u00e0 la fois. Passer d'une carte \u00e0 la suivante d'un gliss\u00e9 du doigt se fait sans temps d'arr\u00eat, le d\u00e9cor de la carte qui arrive attendant d'\u00eatre pos\u00e9 pour reprendre vie. Et la carte penche d'un seul mouvement : l'image avan\u00e7ait \u00e0 deux cadences m\u00eal\u00e9es, ce qui donnait un battement.",
+        },
+    ],
+    "26.2.0": [
+        {
+            "emoji": "\U0001f5e3\ufe0f",
+            "title": "Les mots se montrent \u00e0 l'\u0153uvre",
+            "description": "La fiche d'un mot, dans l'onglet Dictionnaire, porte maintenant des phrases qui l'emploient : 548 mots en ont. Les unes sont des extraits d'auteurs guadeloup\u00e9ens, avec le nom de l'auteur ou de l'\u0153uvre ; les autres viennent du dictionnaire Chalviraj avec leur traduction en fran\u00e7ais, et se lisent donc m\u00eame quand la phrase r\u00e9siste. Au-dessous, les mots voisins se touchent du doigt et ouvrent leur propre fiche : de kou \u00e0 gat\u00e9, et de gat\u00e9 on revient. La nature du mot et ses autres graphies s'affichent quand le dictionnaire les donne.",
+            "image": "Screenshots/nouveaute_26.2.0_phrases_et_voisins.png",
+            "image_alt": (
+                "La fiche du mot \u00ab vw\u00e8 \u00bb dans l'onglet Dictionnaire. En "
+                "fran\u00e7ais : voir, constater, apercevoir, se rendre compte, "
+                "rep\u00e9rer. Puis deux phrases d'exemple avec leur traduction, "
+                "\u00ab Ou vw\u00e8 ou pa vw\u00e8, ou tann ou pa tann \u00bb, \u00ab Motus et "
+                "bouche cousue \u00bb, et \u00ab I pa ka vw\u00e8 \u00bb, \u00ab Il est aveugle \u00bb. "
+                "Dessous, trois mots voisins en pastilles, ap\u00e9si, av\u00e8g et "
+                "gad\u00e9, et la source du sens, Chalviraj en CC BY-NC-SA 4.0."
+            ),
+        },
+        {
+            "emoji": "\U0001f50d",
+            "title": "La recherche en fran\u00e7ais trouve 350 mots de plus",
+            "description": "Tapez \u00ab v\u00e9randa \u00bb dans l'onglet Dictionnaire : il vous donne galri, la galerie qui fait le tour de la maison. Ces mots fran\u00e7ais-l\u00e0 n'\u00e9taient \u00e9crits nulle part \u00e0 l'\u00e9cran, et la recherche ne pouvait donc pas les voir ; ils viennent de l'index fran\u00e7ais du dictionnaire Chalviraj.",
+        },
+        {
+            "emoji": "\U0001f0cf",
+            "title": "62 cartes gagnent leur phrase",
+            "description": "Dans le carnet Sanbl\u00e9, des mots qui n'avaient que leur sens \u00e0 montrer portent maintenant une phrase qui les emploie, avec le nom du dictionnaire qui l'a \u00e9crite. Le mot y ressort en gras, comme sur les cartes qui en avaient d\u00e9j\u00e0 une.",
+        },
+    ],
+    "26.1.0": [
+        {
+            "emoji": "📜",
+            "title": "La carte dit d'où vient son sens",
+            "description": "Au pied du panneau, sous la traduction et la phrase d'auteur, chaque carte de Sanblé nomme maintenant en entier le dictionnaire qui lui donne son sens, avec son adresse et sa licence : Chalviraj, Kreyolopedia ou le Wiktionnaire. Une carte partagée en image emporte son crédit avec elle. L'étiquette qui surmontait le panneau a disparu, et la place qu'elle prenait revient au texte : le sens, la phrase et les deux crédits tiennent ensemble.",
+            "image": "Screenshots/nouveaute_26.1.0_source_carte.gif",
+            "image_alt": (
+                "Animation en deux temps, au pied du panneau d'une carte de "
+                "Sanblé. 1. La carte « manjé » (manger, la nourriture), "
+                "devant le ponton de la Darse : sous la phrase « An kay "
+                "òwganizé on bwè é manjé bòdlanmè » créditée « Corpus "
+                "Potomitan », la ligne de source se surligne : Kreyolopedia, "
+                "son adresse et sa licence CC BY-SA 4.0. 2. Un glissé amène "
+                "la carte suivante du paquet, « linèt » (lunettes), au cadre "
+                "doré et aux guirlandes de décembre : sa ligne à elle se "
+                "surligne, Chalviraj Kréyòl Gwadloupéyen, son adresse et sa "
+                "licence CC BY-NC-SA 4.0."
+            ),
+        },
+    ],
+    "26.0.0": [
+        {
+            "emoji": "📖",
+            "title": "Quatre fois plus de mots traduits",
+            "description": "L'onglet Dictionnaire donne le sens en français de 3 353 mots kréyòl au lieu de 1 145. Les mots qu'on rencontre à chaque phrase sont enfin traduits : sé, on, pou, ou, ki, la, ni, fè, sa, mwen, di. Un mot qui a plusieurs sens les montre l'un après l'autre. Ce saut ne vient pas de nous : il vient de Chalviraj, un dictionnaire kréyòl gwadloupéyen de 11 560 mots dont l'auteur a accepté d'en ouvrir l'accès au clavier, et que nous remercions. Chaque fiche dit d'où vient sa traduction et renvoie à l'article d'origine. Les jeux et le carnet y puisent aussi : un mot gagné devient une carte dès qu'il a un sens à montrer.",
+            "chiffres": [
+                {"valeur": 3353, "libelle": "mots traduits"},
+                {"valeur": 2208, "libelle": "traductions nouvelles"},
+                {"valeur": 86, "libelle": "% des mots du corpus"},
+            ],
+            "image": "Screenshots/nouveaute_26.0.0_dictionnaire.png",
+            "image_alt": (
+                "L'onglet Dictionnaire ouvert sur la fiche de « sé », le "
+                "troisième mot le plus fréquent du kréyòl, qui n'avait "
+                "aucune traduction. En français : « c'est, ce sont », puis "
+                "les autres sens, « être (copule) précédé d'un nom ou d'un "
+                "pronom », « ces », « les ». Sous la fiche, la source de la "
+                "traduction et le bouton qui ouvre son article."
+            ),
+        },
+    ],
     "25.1.0": [
         {
             "emoji": "🐠",
@@ -1412,11 +1510,26 @@ def pick_description(bullets: list[str], limit: int = 220) -> str:
 
 
 def build_features(
-    versions: dict[str, list[dict[str, str]]], production_version: str
+    versions: dict[str, list[dict[str, str]]],
+    production_version: str,
+    passees: bool = False,
 ) -> list[dict[str, object]]:
+    """Les nouveautés d'un côté ou de l'autre de la version du Play Store.
+
+    `passees=False` rend celles qui sont en avance sur le Store, c'est-à-dire
+    ce que la page annonce en exclusivité ; `passees=True` rend tout le reste,
+    de la plus récente à la plus ancienne. Le jour où le Store rattrape, la
+    première liste tombe à zéro : sans la seconde, la page n'aurait plus rien
+    à montrer alors que l'historique, lui, raconte toujours quelque chose.
+    """
     cutoff = version_tuple(production_version)
+    garder = (
+        (lambda v: version_tuple(v) <= cutoff)
+        if passees
+        else (lambda v: version_tuple(v) > cutoff)
+    )
     eligible = sorted(
-        (v for v in versions if version_tuple(v) > cutoff),
+        (v for v in versions if garder(v)),
         key=version_tuple,
         reverse=True,
     )
@@ -1463,6 +1576,28 @@ def build_features(
     return features
 
 
+def lire_credits() -> list[str]:
+    """Les lignes d'attribution des tables de gloses, telles qu'elles y sont.
+
+    La page les affiche à l'identique : nom, adresse et licence. CC BY-NC-SA
+    demande que la mention paraisse là où la donnée se montre, et une page qui
+    raconte ce que les gloses ont apporté montre bien quelque chose d'elles.
+    """
+    credits: list[str] = []
+    for nom in TABLES_DE_GLOSES:
+        fichier = ASSETS / nom
+        if not fichier.exists():
+            continue
+        attribution = json.loads(fichier.read_text(encoding="utf-8")).get("attribution")
+        if isinstance(attribution, str):
+            attribution = attribution.splitlines()
+        for ligne in attribution or []:
+            ligne = ligne.strip()
+            if ligne and ligne not in credits:
+                credits.append(ligne)
+    return credits
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -1485,17 +1620,23 @@ def main() -> None:
         production_version = latest_version
 
     features = build_features(versions, production_version)
+    passees = build_features(versions, production_version, passees=True)
 
     data = {
         "production_version": production_version,
         "latest_version": latest_version,
         "as_of": datetime.now(timezone.utc).strftime("%Y-%m-%d"),
         "features": features,
+        "passees": passees,
+        "credits": lire_credits(),
     }
 
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"{len(features)} fonctionnalité(s) au-delà de v{production_version} -> {OUTPUT}")
+    print(
+        f"{len(features)} fonctionnalité(s) au-delà de v{production_version}, "
+        f"{len(passees)} déjà sur le Play Store -> {OUTPUT}"
+    )
 
 
 if __name__ == "__main__":

@@ -230,7 +230,7 @@
     <string name="visite_mot_titre">Le mot</string>
     <string name="visite_mot_texte">Gravé sur sa plaque. Le chiffre en haut à gauche donne son nombre de lettres.</string>
     <string name="visite_sens_titre">Son sens</string>
-    <string name="visite_sens_texte">Le sens en français, et d\'où il vient (Kreyolopedia ou Wiktionnaire). Dessous, quand il y en a une, une phrase d\'un auteur où le mot apparaît, avec son nom.</string>
+    <string name="visite_sens_texte">Le sens en français. Dessous, quand il y en a une, une phrase d\'un auteur où le mot apparaît, avec son nom. Et en pied, la source du sens : Chalviraj, Kreyolopedia ou le Wiktionnaire.</string>
     <string name="visite_compteurs_titre">Ses compteurs</string>
     <string name="visite_compteurs_texte">VUES : combien de fois vous avez trouvé ce mot. Au milieu, le jeu qui vous l\'a donné. NIVEAU : sa place dans la révision Sonjé, et un ✓ quand il est appris.</string>
     <string name="visite_numero_titre">Son numéro</string>

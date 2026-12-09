@@ -24,7 +24,7 @@ import java.io.File
  *
  * Ne tourne que sur demande, avec le dossier où poser les images :
  *
- *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheTrames=<n>] [-PplancheCartes]
+ *     ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=/chemin/du/dossier [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheTrames=<n>] [-PplancheCartes] [-PplancheDos]
  *
  * - `fenetres_<lieu>.png` : le lieu à ses quatre heures (une par rareté),
  *   en théâtre de papier (les calques de [Paysages.plans] empilés à plat,
@@ -148,6 +148,42 @@ class PlancheFenetresTest {
         c.drawColor(Color.WHITE)
         cases.forEachIndexed { i, (_, b) -> c.drawBitmap(b, (i % 3) * (l + 8f), (i / 3) * (h + 8f), null) }
         File(dossier, "cartes.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+
+    /**
+     * `dos.png` : le dos d'une pochette aux quatre paliers, pour relire d'un
+     * coup d'œil que le métal se distingue et que le dos reste symétrique par
+     * demi-tour (porté de LuxKeyb 42.1.0). La vue se mesure et se pose
+     * à la main : hors d'une vraie fenêtre, elle n'a aucune taille.
+     */
+    @Test
+    fun dos() {
+        assumeTrue(dossier != null && System.getProperty("planche.dos") != null)
+        dossier!!.mkdirs()
+        val ctx = RuntimeEnvironment.getApplication()
+        val l = 300
+        val h = (l * Ornement.HAUTEUR / Ornement.LARGEUR).toInt()
+        val cases = Rarete.values().map { rarete ->
+            val vue = DosDeCarte(ctx, JeuCarte.values().first(), rarete)
+            vue.measure(
+                android.view.View.MeasureSpec.makeMeasureSpec(l, android.view.View.MeasureSpec.EXACTLY),
+                android.view.View.MeasureSpec.makeMeasureSpec(h, android.view.View.MeasureSpec.EXACTLY)
+            )
+            vue.layout(0, 0, l, h)
+            val b = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888)
+            vue.draw(Canvas(b))
+            rarete.name to b
+        }
+        val out = Bitmap.createBitmap(cases.size * (l + 8), h + 30, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        c.drawColor(Color.WHITE)
+        val p = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 20f; color = Color.BLACK }
+        cases.forEachIndexed { i, (titre, b) ->
+            val x = i * (l + 8f)
+            c.drawText(titre, x + 4f, 22f, p)
+            c.drawBitmap(b, x, 28f, null)
+        }
+        File(dossier, "dos.png").outputStream().use { out.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     private fun planche(cases: List<Pair<String, Bitmap?>>, colonnes: Int, fichier: File) {

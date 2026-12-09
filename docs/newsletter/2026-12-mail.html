@@ -17,10 +17,17 @@
      la palette de communication, version claire, écrites en dur. -->
 </head>
 <body style="margin:0; padding:0; background:#F5F2EA;">
+<!-- Le bouton de copie : hors du tableau de la lettre, et non sélectionnable,
+     pour qu'il ne parte ni dans le presse-papier ni dans un Ctrl+A. Un outil
+     d'e-mailing qui importerait ce fichier entier le reprendrait, lui, comme
+     une ligne de texte : dans ce cas n'importer que le tableau #lettre. -->
+<div style="position:fixed; top:14px; right:14px; z-index:9; -webkit-user-select:none; user-select:none;">
+  <button type="button" id="copier-lettre" style="font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; color:#ffffff; background:#0E6E76; border:0; border-radius:24px; padding:13px 22px; cursor:pointer; box-shadow:0 2px 10px rgba(0,0,0,.18);">&#128203; Copier la lettre</button>
+</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F5F2EA;">
 <tr><td align="center" style="padding:24px 12px;">
 
-<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #DCDAD3; border-collapse:separate;">
+<table role="presentation" id="lettre" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; background:#ffffff; border:1px solid #DCDAD3; border-collapse:separate;">
 
 <!-- bande mer / soleil / hibiscus -->
 <tr><td style="padding:0; font-size:0; line-height:0;">
@@ -39,42 +46,53 @@
 </td></tr>
 
 <tr><td style="padding:14px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:32px; line-height:37px; font-weight:bold; color:#1C2624;">
-  Des cartes de <span style="color:#C94A3B;">Noël</span>, et des lagons clairs
+  Quatre fois plus de mots traduits <span style="color:#C94A3B;">grâce à Chalviraj</span>
 </td></tr>
-<tr><td align="center" style="padding:18px 32px 0;">
-  <img src="https://famibelle.github.io/KreyolKeyb/newsletter/2026-12/mail/nwel.jpg" width="280" alt="La carte « mitan » gagnée en décembre, avec deux guirlandes de lumières au-dessus du paysage" style="display:block; width:280px; max-width:100%; height:auto; border:1px solid #DCDAD3;">
-  <div style="padding-top:6px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#4B5750;">« mitan » (milieu), gagnée pendant les Chanté Nwèl</div>
-</td></tr>
+<tr><td align="center" style="padding:18px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+  <td valign="top" align="center" style="padding:0 4px;"><img src="https://famibelle.github.io/KreyolKeyb/Screenshots/nouveaute_26.1.0_dictionnaire.gif" width="300" alt="Animation : la recherche dans l'onglet Dictionnaire. 1. On a tapé « se » : 40 résultats, dont sé (c'est, ce sont). 2. Le doigt se pose sur sé. 3. Sa fiche monte du bas, avec sa ligne SOURCE, Chalviraj · CC BY-NC-SA 4.0" style="display:block; width:300px; max-width:100%; height:auto; border:1px solid #DCDAD3;"><div style="padding-top:6px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#4B5750;">La recherche de « sé », qui n’avait aucune traduction le mois dernier</div></td>
+  </tr></table></td></tr>
+
 <tr><td style="padding:14px 32px 0; font-family:Georgia, 'Times New Roman', serif; font-size:18px; line-height:28px; color:#4B5750;">
-  <b style="color:#1C2624;">Klavyé Kréyòl</b> est le clavier gratuit pour écrire le kréyòl guadeloupéen sur un téléphone Android : il propose les mots en kréyòl pendant que vous tapez, et il a ses jeux de mots. Ce mois-ci, les cartes fêtent les Chanté Nwèl, l'eau des lagons devient transparente, et le mot de chaque carte se repère d'un coup d'œil. Voici ce que c'est, et où le trouver.
+  <b style="color:#1C2624;">Klavyé Kréyòl</b> est le clavier gratuit pour écrire le kréyòl guadeloupéen sur un téléphone Android : il propose les mots en kréyòl pendant que vous tapez, et il a ses jeux de mots. Ce mois-ci, son dictionnaire triple, grâce à un dictionnaire guadeloupéen qui nous a ouvert sa porte. Voici ce que cela change, et où le trouver.
 </td></tr>
+
+<tr><td style="padding:30px 32px 0;">
+  <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#0E6E76;">Le dictionnaire</div>
+  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">3 353 mots traduits, au lieu de 1 145</div>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Le clavier savait écrire <i>sé</i> depuis le premier jour. C'est le troisième mot le plus fréquent du kréyòl, celui qu'on place dans presque toutes les phrases. Mais si vous le cherchiez dans l'application, elle ne savait pas vous dire ce qu'il voulait dire. Ce mois-ci, c'est réglé, et pas seulement pour lui.</p>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">L'onglet Dictionnaire donne maintenant le sens en français de 3 353 mots kréyòl. Sur les mots que le clavier vous propose pendant que vous tapez, la traduction couvre 2 870 formes au lieu de 622, soit 86 % de ce qui s'écrit vraiment en kréyòl, contre 42 % jusqu'ici.</p>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Ce sont surtout les mots de tous les jours qui sortent du silence : <i>sé</i> (c'est, ce sont), <i>on</i> (un, une), <i>ki</i> (qui), <i>la</i> (le, la, posé après le nom), <i>ni</i> (avoir), <i>sa</i> (ce, cela), <i>di</i> (de, du). Un mot qui a plusieurs sens les montre l'un après l'autre : <i>kou</i> en a dix, du coup du sort au cours d'école.</p>
+</td></tr>
+<tr><td style="padding:16px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#DDEEEE;"><tr><td style="padding:14px 18px;"><div style="font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:bold; color:#0E6E76;">Où le trouver</div><p style="margin:4px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Onglet Dictionnaire, en bas de l'écran. Tapez le mot en kréyòl ou en français, la recherche marche dans les deux sens.</p></td></tr></table></td></tr>
+
+<tr><td style="padding:30px 32px 0;">
+  <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#0E6E76;">La source</div>
+  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">Merci à Chalviraj</div>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Ce saut ne vient pas de nous. Il vient d'un dictionnaire kréyòl gwadloupéyen en ligne, Chalviraj, 11 560 mots et 14 930 sens, patiemment constitué, et dont l'auteur a accepté d'en ouvrir l'accès au clavier. Nous n'aurions pas pu écrire ces milliers de traductions, et nous n'aurions pas voulu les inventer.</p>
+</td></tr>
+<tr><td style="padding:16px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#DDEEEE;"><tr><td style="padding:14px 18px;"><p style="margin:0; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:bold; color:#1C2624; word-break:break-word;">Chalviraj Kréyòl Gwadloupéyen · <a href="https://chalviraj.com" style="color:#0E6E76;">https://chalviraj.com</a> · CC BY-NC-SA 4.0</p><p style="margin:6px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:15px; line-height:23px; color:#4B5750;">La mention que le dictionnaire demande, et que l'application porte partout où elle montre un de ses mots.</p></td></tr></table></td></tr>
+<tr><td style="padding:12px 32px 0;">
+  <p style="margin:0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Chaque fiche du Dictionnaire dit d'où vient son sens et renvoie à l'article d'origine, chez Chalviraj, chez Kreyolopedia ou au Wiktionnaire. Si un mot vous intéresse plus que ce que nous en montrons, le lien vous mène chez ceux qui l'ont écrit.</p>
+</td></tr>
+
+<tr><td style="padding:30px 32px 0;">
+  <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#0E6E76;">Les jeux</div>
+  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">Beaucoup plus de mots à gagner</div>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Dans l'onglet Jé, chaque mot que vous trouvez devient une petite carte illustrée, rangée dans une collection appelée <i>Sanblé</i>. La carte montre le mot, son sens, et un paysage de Guadeloupe peint en papier découpé.</p>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Un mot ne pouvait devenir une carte que s'il avait une traduction à montrer. Comme il y en a quatre fois plus, les jeux tirent désormais dans un vivier passé d'environ 560 à 2 780 mots.</p>
+</td></tr>
+<tr><td style="padding:16px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#DDEEEE;"><tr><td style="padding:14px 18px;"><div style="font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:bold; color:#0E6E76;">Où le trouver</div><p style="margin:4px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Onglet Jé, puis « Ouvrir » sur le bandeau Sanblé en haut de la page.</p></td></tr></table></td></tr>
+
 <tr><td style="padding:30px 32px 0;">
   <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#0E6E76;">Les cartes</div>
-  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">Les cartes de décembre ont leurs guirlandes</div>
-  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Chaque mot trouvé dans les jeux devient une carte de votre collection <i>Sanblé</i>, et chaque carte se souvient du jour où vous l'avez gagnée. Du 1er au 24 décembre, le temps des <i>Chanté Nwèl</i>, les cartes gagnées portent deux guirlandes de lumières dorées, et des lumières scintillent quand on ouvre la carte en grand.</p>
-  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">La carte garde ses guirlandes pour toujours, comme un souvenir de décembre. Et le 1er janvier, les cartes gagnées ce jour-là ont aussi leur décor : une nuit calme, sans feux d'artifice, pour respecter les bruits de la nature.</p>
+  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">Chaque carte dit d'où vient son sens</div>
+  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Une carte se partage en image, par message ou sur les réseaux. Il fallait donc que le crédit voyage avec le dessin, et pas seulement dans un coin de l'application. Au pied de chaque carte, sous la traduction et sous la phrase d'auteur, vous lisez maintenant le nom du dictionnaire d'où vient le sens, son adresse et sa licence, en entier.</p>
 </td></tr>
-<tr><td style="padding:16px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#DDEEEE;"><tr><td style="padding:14px 18px;"><div style="font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:bold; color:#0E6E76;">Où le trouver</div><p style="margin:4px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Jouez à n'importe quel jeu de l'onglet Jé avant le 24 décembre : chaque mot trouvé arrive dans Sanblé avec ses guirlandes.</p></td></tr></table></td></tr>
-<tr><td style="padding:30px 32px 0;">
-  <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#0E6E76;">Les cartes</div>
-  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">Des lagons clairs, et une raie à Petite-Terre</div>
-  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">À l'îlet du Gosier et à Petite-Terre, l'eau des cartes est devenue transparente : près du bord on voit le sable, les herbiers et la lumière qui danse au fond, puis l'eau fonce vers la barrière de corail.</p>
-  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Sous l'eau de Petite-Terre glisse une raie. <b>Secouez doucement le téléphone</b> quand la carte est ouverte : elle file vers le fond, puis revient.</p>
-</td></tr>
-<tr><td align="center" style="padding:16px 32px 0;">
-  <img src="https://famibelle.github.io/KreyolKeyb/Screenshots/nouveaute_25.1.0_lagons_clairs.gif" width="360" alt="Animation : le lagon du Gosier avant puis maintenant, et la raie de Petite-Terre" style="display:block; width:360px; max-width:100%; height:auto; border:1px solid #DCDAD3;">
-  <div style="padding-top:6px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#4B5750;">Le lagon du Gosier avant, puis maintenant, et la raie de Petite-Terre</div>
-</td></tr>
-<tr><td style="padding:30px 32px 0;">
-  <div style="font-family:Arial, Helvetica, sans-serif; font-size:11px; letter-spacing:1.2px; text-transform:uppercase; font-weight:bold; color:#0E6E76;">Les cartes</div>
-  <div style="padding-top:8px; font-family:Arial, Helvetica, sans-serif; font-size:23px; line-height:28px; font-weight:bold; color:#1C2624;">Le mot de la carte, en gras dans sa phrase</div>
-  <p style="margin:10px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Au dos de chaque carte, une phrase d'auteur montre le mot à l'œuvre. Le mot gagné y est maintenant en gras : on le retrouve d'un coup d'œil.</p>
-</td></tr>
-<tr><td align="center" style="padding:16px 32px 0;">
-  <img src="https://famibelle.github.io/KreyolKeyb/Screenshots/nouveaute_25.1.0_mot_en_gras.gif" width="300" alt="Animation : « lanmè », « pyébwa », « mèsi » et « kouté », chacun en gras dans sa phrase" style="display:block; width:300px; max-width:100%; height:auto; border:1px solid #DCDAD3;">
-  <div style="padding-top:6px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#4B5750;">« lanmè », « pyébwa », « mèsi » et « kouté », en gras dans leur phrase</div>
-</td></tr>
-<tr><td style="padding:30px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F6E9D2;"><tr><td style="padding:18px 20px;"><div style="font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:25px; font-weight:bold; color:#1C2624;">Un cadeau qui ne coûte rien</div><p style="margin:8px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Pour les fêtes, offrez le clavier à quelqu'un qui aimerait écrire en kréyòl&nbsp;: ouvrez la <a href="https://famibelle.github.io/KreyolKeyb/" style="color:#0E6E76;">page d'accueil du site</a>, faites-lui scanner le code QR de «&nbsp;Installer en trois étapes&nbsp;», suivez les étapes ensemble, puis donnez-lui une de vos cartes Sanblé, de téléphone à téléphone.</p><p style="margin:8px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Vous êtes déjà plus de 3&nbsp;300 à avoir installé Klavyé Kréyòl. Mèsi&nbsp;!</p></td></tr></table></td></tr>
+<tr><td align="center" style="padding:16px 32px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+  <td valign="top" align="center" style="padding:0 4px;"><img src="https://famibelle.github.io/KreyolKeyb/Screenshots/nouveaute_26.1.0_source_carte.gif" width="480" alt="Animation : la ligne de source au pied de deux cartes. 1. « manjé » (manger, la nourriture) : Kreyolopedia · https://kreyolopedia.org · licence CC BY-SA 4.0. 2. La carte suivante, « linèt » (lunettes) : Chalviraj Kréyòl Gwadloupéyen · https://chalviraj.com · CC BY-NC-SA 4.0" style="display:block; width:480px; max-width:100%; height:auto; border:1px solid #DCDAD3;"><div style="padding-top:6px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:18px; color:#4B5750;">Deux cartes, deux dictionnaires, deux licences : « linèt » n’aurait pas pu devenir une carte le mois dernier</div></td>
+</tr></table></td></tr>
+<tr><td style="padding:16px 32px 0;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#DDEEEE;"><tr><td style="padding:14px 18px;"><div style="font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:bold; color:#0E6E76;">Où le trouver</div><p style="margin:4px 0 0; font-family:Georgia, 'Times New Roman', serif; font-size:17px; line-height:27px; color:#1C2624;">Onglet Jé, « Ouvrir » sur le bandeau Sanblé, puis touchez une carte pour l'ouvrir en grand.</p></td></tr></table></td></tr>
+
 <!-- Appel -->
 <tr><td style="padding:30px 32px 0; font-family:Arial, Helvetica, sans-serif; font-size:20px; line-height:27px; font-weight:bold; color:#1C2624;">
   An kréyòl nou ka palé, an kréyòl nou ka maké.
@@ -87,14 +105,14 @@
   </tr></table>
 </td></tr>
 <tr><td style="padding:14px 32px 0;">
-  <p style="margin:0; font-family:Georgia, 'Times New Roman', serif; font-size:15px; line-height:23px; color:#4B5750;">Ces nouveautés sont déjà dans la dernière version publiée sur <a href="https://github.com/famibelle/KreyolKeyb/releases/latest" style="color:#0E6E76;">GitHub</a>, en attendant leur arrivée sur le Play Store. Toutes les autres sont sur la page <a href="https://famibelle.github.io/KreyolKeyb/nouveautes.html" style="color:#0E6E76;">Nouveautés</a>.</p>
+  <p style="margin:0; font-family:Georgia, 'Times New Roman', serif; font-size:15px; line-height:23px; color:#4B5750;">Tout ce qui est raconté ici est dans la version 26.1.0, envoyée sur le Play Store le 6 décembre 2026. Si le clavier est déjà sur votre téléphone, la mise à jour vient toute seule. Google met quelques heures à la propager : si la fiche affiche encore la version précédente, revenez un peu plus tard, ou prenez-la sur <a href="https://github.com/famibelle/KreyolKeyb/releases/latest" style="color:#0E6E76;">GitHub</a>. Toutes les nouveautés sont sur la page <a href="https://famibelle.github.io/KreyolKeyb/nouveautes.html" style="color:#0E6E76;">Nouveautés</a>.</p>
 </td></tr>
 
 <tr><td style="padding:32px 32px 0;"><div style="border-top:1px solid #DCDAD3; font-size:0; line-height:0;">&nbsp;</div></td></tr>
 
 <!-- Pied -->
 <tr><td style="padding:20px 32px 32px; font-family:Arial, Helvetica, sans-serif; font-size:13px; line-height:20px; color:#4B5750;">
-  Klavyé Kréyòl Karukera, sur Android. Version 25.1.0.<br>
+  Klavyé Kréyòl Karukera, sur Android. Version 26.1.0.<br>
   Gratuit · open source (MIT) · zéro publicité · 100&nbsp;% hors ligne.<br><br>
   Une question, un mot qui manque ? <a href="https://famibelle.github.io/KreyolKeyb/feedbacks_form.html" style="color:#0E6E76;">Écrivez-nous</a>. Le <a href="https://famibelle.github.io/KreyolKeyb/guide.html" style="color:#0E6E76;">guide d'installation</a> reprend tout pas à pas, et le <a href="https://famibelle.github.io/KreyolKeyb/simulateur.html" style="color:#0E6E76;">simulateur</a> permet d'essayer le clavier sans l'installer.<br>
   <a href="https://famibelle.github.io/KreyolKeyb/newsletter/2026-12.html" style="color:#0E6E76;">Lire cette lettre en ligne</a> · <a href="https://famibelle.github.io/KreyolKeyb/newsletter/" style="color:#0E6E76;">Toutes les newsletters</a><br><br>
@@ -105,5 +123,6 @@
 
 </td></tr>
 </table>
+<script src="copier-mail.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Klavyé Kréyòl, le clavier kréyòl : la lettre de décembre 2026</title>
-<meta name="description" content="Klavyé Kréyòl, le clavier pour écrire le kréyòl guadeloupéen sur Android : en décembre, les cartes gagnées se parent de guirlandes pour les Chanté Nwèl, les lagons deviennent clairs, et le mot de chaque carte passe en gras : les nouveautés du mois, et où les trouver.">
+<meta name="description" content="Klavyé Kréyòl, le clavier pour écrire le kréyòl guadeloupéen sur Android : le dictionnaire de l'application traduit 3 353 mots au lieu de 1 145, grâce au dictionnaire guadeloupéen Chalviraj, et chaque carte dit d'où vient son sens : les nouveautés de décembre du clavier créole guadeloupéen, et où les trouver.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/klavye-logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/logo/klavye-logo-192.png">
 <link rel="apple-touch-icon" href="../assets/logo/klavye-logo-192.png">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Klavyé Kréyòl Karukera">
 <meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Klavyé Kréyòl : des cartes de Noël, et des lagons clairs">
-<meta property="og:description" content="Klavyé Kréyòl, le clavier pour écrire le kréyòl guadeloupéen sur Android : en décembre, les cartes gagnées se parent de guirlandes pour les Chanté Nwèl, les lagons deviennent clairs, et le mot de chaque carte passe en gras : les nouveautés du mois, et où les trouver.">
+<meta property="og:title" content="Klavyé Kréyòl : quatre fois plus de mots traduits grâce à Chalviraj">
+<meta property="og:description" content="Klavyé Kréyòl, le clavier pour écrire le kréyòl guadeloupéen sur Android : le dictionnaire de l'application traduit 3 353 mots au lieu de 1 145, grâce au dictionnaire guadeloupéen Chalviraj, et chaque carte dit d'où vient son sens : les nouveautés de décembre du clavier créole guadeloupéen, et où les trouver.">
 <meta property="og:url" content="https://famibelle.github.io/KreyolKeyb/newsletter/2026-12.html">
 <meta property="og:image" content="https://famibelle.github.io/KreyolKeyb/newsletter/2026-12/partage.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Klavyé Kréyòl : des cartes de Noël, et des lagons clairs : la carte « mitan » sous ses guirlandes de Chanté Nwèl.">
+<meta property="og:image:alt" content="Klavyé Kréyòl : quatre fois plus de mots traduits grâce à Chalviraj : la carte « manjé », qui cite la source de son sens.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Klavyé Kréyòl : des cartes de Noël, et des lagons clairs">
-<meta name="twitter:description" content="Klavyé Kréyòl, le clavier pour écrire le kréyòl guadeloupéen sur Android : en décembre, les cartes gagnées se parent de guirlandes pour les Chanté Nwèl, les lagons deviennent clairs, et le mot de chaque carte passe en gras : les nouveautés du mois, et où les trouver.">
+<meta name="twitter:title" content="Klavyé Kréyòl : quatre fois plus de mots traduits grâce à Chalviraj">
+<meta name="twitter:description" content="Klavyé Kréyòl, le clavier pour écrire le kréyòl guadeloupéen sur Android : le dictionnaire de l'application traduit 3 353 mots au lieu de 1 145, grâce au dictionnaire guadeloupéen Chalviraj, et chaque carte dit d'où vient son sens : les nouveautés de décembre du clavier créole guadeloupéen, et où les trouver.">
 <meta name="twitter:image" content="https://famibelle.github.io/KreyolKeyb/newsletter/2026-12/partage.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
@@ -69,9 +69,29 @@ figure{margin:4px 0 0; display:grid; gap:8px; justify-items:center}
 figure img{height:auto; border-radius:10px; border:1px solid var(--line); display:block; background:#fff}
 figcaption{font-size:14px; line-height:1.45; color:var(--ink-soft); text-align:center; max-width:52ch}
 .ecran{max-width:min(100%,360px)}
+/* Une animation est stockée plus large que son affichage (à peu près une fois
+   et demie) : un écran dense la rend alors nette, et le texte fin des captures
+   reste lisible. .haute pour un téléphone entier, .pano pour un recadrage. */
+.haute{max-width:min(100%,300px)}
+.pano{max-width:min(100%,420px)}
 .large{max-width:100%}
 .paire{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr)); gap:14px; width:100%; align-items:start}
 .paire img{width:100%}
+
+/* La citation de la source : elle doit se lire telle quelle, adresse
+   comprise, parce que c'est la forme que son auteur a demandée. */
+/* Le saut du mois est une affaire de nombres : les trois qui comptent se
+   lisent d'un coup d'œil, avant les paragraphes qui les expliquent.
+   Les valeurs viennent de CURATED (scripts/generate_exclusive_features.py). */
+.chiffres{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center}
+.chiffres div{background:var(--sun-soft); border-radius:10px; padding:14px 6px; display:grid; gap:4px}
+.chiffres b{font:700 27px/1 "Fredoka",sans-serif; color:var(--hibiscus)}
+.chiffres span{font:600 13px/1.3 "Fredoka",sans-serif; color:var(--ink-soft)}
+@media (max-width:420px){.chiffres b{font-size:22px}}
+
+.credit{background:var(--sea-soft); border-radius:10px; padding:16px 20px; display:grid; gap:6px}
+.credit p{font:600 17px/1.45 "Fredoka",sans-serif; word-break:break-word}
+.credit span{font-size:14px; color:var(--ink-soft)}
 
 .avis{background:var(--sea-soft); border-radius:10px; padding:16px 20px; font-style:italic}
 .ou{background:var(--sea-soft); border-radius:10px; padding:14px 18px; display:grid; gap:4px}
@@ -101,22 +121,55 @@ footer a{color:var(--sea)}
 
     <header>
       <div class="marque"><img src="../assets/logo/klavye-logo-192.png" alt="" width="56" height="56"><div><strong>Klavyé Kréyòl</strong><span>La lettre de décembre 2026</span></div></div>
-      <h1>Des cartes de <em>Noël</em>, et des lagons clairs</h1>
+      <h1>Quatre fois plus de mots traduits <em>grâce à Chalviraj</em></h1>
       <figure>
-        <img class="ecran" src="2026-12/nwel.png" alt="La carte « mitan » (milieu, centre) gagnée en décembre : deux guirlandes de lumières dorées sont tendues au-dessus du paysage, une mer verte et un petit voilier" width="334" height="334">
-        <figcaption>«&nbsp;mitan&nbsp;» (milieu), gagnée pendant les Chanté Nwèl&nbsp;: les guirlandes restent sur la carte.</figcaption>
+        <img class="haute" src="../Screenshots/nouveaute_26.1.0_dictionnaire.gif" alt="Animation en trois temps dans l'onglet Dictionnaire. 1. On a tapé « se » : 40 résultats, sè (sœur), sé (c'est, ce sont), sen (saint, sainte), sèk (sec, sèche), sèl (seul, isolé). 2. Le doigt se pose sur sé. 3. Sa fiche monte du bas, avec ses deux sens, sa définition, et sa ligne SOURCE surlignée, Chalviraj · CC BY-NC-SA 4.0" width="480" height="587">
+        <figcaption>La recherche de <span class="mot">sé</span>, le troisième mot le plus fréquent du kréyòl, qui n'avait aucune traduction le mois dernier.</figcaption>
       </figure>
-      <p class="chapo"><strong>Klavyé Kréyòl</strong> est le clavier gratuit pour écrire le kréyòl guadeloupéen sur un téléphone Android : il propose les mots en kréyòl pendant que vous tapez, et il a ses jeux de mots. Ce mois-ci, les cartes fêtent les Chanté Nwèl, l'eau des lagons devient transparente, et le mot de chaque carte se repère d'un coup d'œil. Voici ce que c'est, et où le trouver.</p>
+      <p class="chapo"><strong>Klavyé Kréyòl</strong> est le clavier gratuit pour écrire le kréyòl guadeloupéen sur un téléphone Android : il propose les mots en kréyòl pendant que vous tapez, et il a ses jeux de mots. Ce mois-ci, son dictionnaire triple, grâce à un dictionnaire guadeloupéen qui nous a ouvert sa porte. Voici ce que cela change, et où le trouver.</p>
     </header>
 
     <section>
-      <span class="etiquette">Les cartes</span>
-      <h2>Les cartes de décembre ont leurs guirlandes</h2>
-      <p>Chaque mot trouvé dans les jeux devient une carte de votre collection <span class="mot">Sanblé</span>, et chaque carte se souvient du jour où vous l'avez gagnée. Du 1er au 24 décembre, le temps des <span class="mot">Chanté Nwèl</span>, les cartes gagnées portent deux guirlandes de lumières dorées au-dessus de leur paysage, et des lumières scintillent quand on ouvre la carte en grand.</p>
-      <p>Ces guirlandes ne s'en vont pas après Noël : la carte les garde pour toujours, comme un souvenir de décembre dans votre collection. Et le 1er janvier, les cartes gagnées ce jour-là ont aussi leur décor : une nuit calme, sans feux d'artifice, pour respecter les bruits de la nature.</p>
+      <span class="etiquette">Le dictionnaire</span>
+      <h2>3 353 mots traduits, au lieu de 1 145</h2>
+      <p>Le clavier savait écrire <span class="mot">sé</span> depuis le premier jour. C'est le troisième mot le plus fréquent du kréyòl, celui qu'on place dans presque toutes les phrases. Mais si vous le cherchiez dans l'application, elle ne savait pas vous dire ce qu'il voulait dire. Ce mois-ci, c'est réglé, et pas seulement pour lui.</p>
+      <p>L'onglet Dictionnaire donne maintenant le sens en français de 3 353 mots kréyòl. Sur les mots que le clavier vous propose pendant que vous tapez, la traduction couvre 2 870 formes au lieu de 622, soit 86&nbsp;% de ce qui s'écrit vraiment en kréyòl, contre 42&nbsp;% jusqu'ici.</p>
+      <div class="chiffres">
+        <div><b>3&nbsp;353</b><span>mots traduits</span></div>
+        <div><b>2&nbsp;208</b><span>venus de Chalviraj</span></div>
+        <div><b>86&nbsp;%</b><span>des mots du corpus</span></div>
+      </div>
+      <p>Ce sont surtout les mots de tous les jours qui sortent du silence&nbsp;: <span class="mot">sé</span> (c'est, ce sont), <span class="mot">on</span> (un, une), <span class="mot">ki</span> (qui), <span class="mot">la</span> (le, la, posé après le nom), <span class="mot">ni</span> (avoir), <span class="mot">sa</span> (ce, cela), <span class="mot">di</span> (de, du). Aucun n'avait de sens affiché, alors qu'on les rencontre à chaque phrase.</p>
+      <p>Un mot qui a plusieurs sens les montre désormais l'un après l'autre. <span class="mot">Kou</span> en a dix, du coup du sort au cours d'école, en passant par le cou.</p>
       <div class="ou">
         <strong>Où le trouver</strong>
-        <p>Jouez à n'importe quel jeu de l'onglet Jé avant le 24 décembre : chaque mot trouvé arrive dans Sanblé avec ses guirlandes. Pour voir votre collection, touchez «&nbsp;Ouvrir&nbsp;» sur le bandeau Sanblé en haut de l'onglet Jé.</p>
+        <p>Onglet Dictionnaire, en bas de l'écran. Tapez le mot en kréyòl ou en français, la recherche marche dans les deux sens.</p>
+      </div>
+    </section>
+
+    <hr>
+
+    <section>
+      <span class="etiquette">La source</span>
+      <h2>Merci à Chalviraj</h2>
+      <p>Ce saut ne vient pas de nous. Il vient d'un dictionnaire kréyòl gwadloupéyen en ligne, Chalviraj, 11&nbsp;560 mots et 14&nbsp;930 sens, patiemment constitué, et dont l'auteur a accepté d'en ouvrir l'accès au clavier. Nous n'aurions pas pu écrire ces milliers de traductions, et nous n'aurions pas voulu les inventer.</p>
+      <div class="credit">
+        <p>Chalviraj Kréyòl Gwadloupéyen · <a href="https://chalviraj.com">https://chalviraj.com</a> · CC BY-NC-SA 4.0</p>
+        <span>La mention que le dictionnaire demande, et que l'application porte partout où elle montre un de ses mots.</span>
+      </div>
+      <p>Cette ligne n'est pas une formalité de bas de page. Chaque fiche du Dictionnaire dit d'où vient son sens et renvoie à l'article d'origine, chez Chalviraj, chez Kreyolopedia ou au Wiktionnaire. Si un mot vous intéresse plus que ce que nous en montrons, le lien vous mène chez ceux qui l'ont écrit.</p>
+    </section>
+
+    <hr>
+
+    <section>
+      <span class="etiquette">Les jeux</span>
+      <h2>Beaucoup plus de mots à gagner</h2>
+      <p>Dans l'onglet Jé, chaque mot que vous trouvez devient une petite carte illustrée, rangée dans une collection appelée <span class="mot">Sanblé</span>. La carte montre le mot, son sens, et un paysage de Guadeloupe peint en papier découpé.</p>
+      <p>Un mot ne pouvait devenir une carte que s'il avait une traduction à montrer. Comme il y en a quatre fois plus, il y a beaucoup plus de mots à gagner&nbsp;: les jeux tirent désormais dans un vivier passé d'environ 560 à 2&nbsp;780 mots.</p>
+      <div class="ou">
+        <strong>Où le trouver</strong>
+        <p>Onglet Jé, puis «&nbsp;Ouvrir&nbsp;» sur le bandeau Sanblé en haut de la page.</p>
       </div>
     </section>
 
@@ -124,44 +177,34 @@ footer a{color:var(--sea)}
 
     <section>
       <span class="etiquette">Les cartes</span>
-      <h2>Des lagons clairs, et une raie à Petite-Terre</h2>
-      <p>À l'îlet du Gosier et à Petite-Terre, l'eau des cartes est devenue transparente. Près du bord, on voit le sable, les herbiers et la lumière qui danse au fond, puis l'eau fonce vers la barrière de corail.</p>
-      <p>Sous l'eau de Petite-Terre glisse maintenant une raie, qui ondule le bord de ses ailes au-dessus du sable. Secouez doucement le téléphone quand la carte est ouverte : elle file vers le fond, puis revient.</p>
+      <h2>Chaque carte dit d'où vient son sens</h2>
+      <p>Une carte se partage en image, par message ou sur les réseaux. Il fallait donc que le crédit voyage avec le dessin, et pas seulement dans un coin de l'application. Au pied de chaque carte, sous la traduction et sous la phrase d'auteur, vous lisez maintenant le nom du dictionnaire d'où vient le sens, son adresse et sa licence, en entier.</p>
+      <p>L'étiquette qui occupait le haut du panneau a disparu, et la place qu'elle prenait est revenue au texte.</p>
       <figure>
-        <img class="large" src="../Screenshots/nouveaute_25.1.0_lagons_clairs.gif" alt="Animation : le lagon de l'îlet du Gosier avant, fait de bandes de papier turquoise opaques, puis maintenant, une seule eau claire où l'on voit le sable, des herbiers et des reflets de lumière. Puis le lagon de Petite-Terre, avec son phare et son iguane, où une raie glisse lentement sous l'eau" width="360" height="238" loading="lazy">
-        <figcaption>Le lagon de l'îlet du Gosier avant, puis maintenant, et la raie de Petite-Terre.</figcaption>
+        <img class="pano" src="../Screenshots/nouveaute_26.1.0_source_carte.gif" alt="Animation en deux temps, au pied du panneau d'une carte. 1. La carte « manjé » (manger, la nourriture) : sous la phrase d'auteur, la ligne de source se surligne, Kreyolopedia · https://kreyolopedia.org · licence CC BY-SA 4.0. 2. Un glissé amène la carte suivante du paquet, « linèt » (lunettes), au cadre doré et aux guirlandes de décembre : sa ligne à elle se surligne, Chalviraj Kréyòl Gwadloupéyen · https://chalviraj.com · CC BY-NC-SA 4.0" width="544" height="414" loading="lazy">
+        <figcaption>Deux cartes, deux dictionnaires, deux licences. <span class="mot">linèt</span> (lunettes) n'aurait pas pu devenir une carte le mois dernier : son sens n'existait pas dans l'application.</figcaption>
       </figure>
-    </section>
-
-    <hr>
-
-    <section>
-      <span class="etiquette">Les cartes</span>
-      <h2>Le mot de la carte, en gras dans sa phrase</h2>
-      <p>Au dos de chaque carte, une phrase d'auteur montre le mot à l'œuvre. Le mot gagné y est maintenant écrit en gras : on le retrouve d'un coup d'œil, sans relire toute la ligne.</p>
-      <figure>
-        <img class="ecran" src="../Screenshots/nouveaute_25.1.0_mot_en_gras.gif" alt="Animation : quatre cartes l'une après l'autre. « lanmè » (mer), avec « Dèyè dènyé lizyè a on lanm a lanmè », « pyébwa » (arbre), avec « Désèwten ti pyébwa ni plizyè wòl », « mèsi » (merci) et « kouté » (écouter) : dans chaque phrase, le mot de la carte est en gras" width="360" height="393" loading="lazy">
-        <figcaption>«&nbsp;lanmè&nbsp;», «&nbsp;pyébwa&nbsp;», «&nbsp;mèsi&nbsp;» et «&nbsp;kouté&nbsp;», chacun en gras dans sa phrase.</figcaption>
-      </figure>
+      <div class="ou">
+        <strong>Où le trouver</strong>
+        <p>Onglet Jé, «&nbsp;Ouvrir&nbsp;» sur le bandeau Sanblé, puis touchez une carte pour l'ouvrir en grand.</p>
+      </div>
     </section>
 
     <hr>
 
     <section class="gestes">
-      <h2>Un cadeau qui ne coûte rien</h2>
-      <p>Vous connaissez quelqu'un qui aimerait écrire en kréyòl sur son téléphone&nbsp;? Pour les fêtes, offrez-lui le clavier&nbsp;:</p>
+      <h2>Le clavier en trois gestes</h2>
       <ol>
-        <li>Ouvrez la <a href="../">page d'accueil du site</a> : on y voit le clavier écrire tout seul, et le code QR de la rubrique «&nbsp;Installer en trois étapes&nbsp;» mène droit à Google Play.</li>
-        <li>Faites-le scanner avec l'appareil photo de son téléphone, puis suivez les trois étapes ensemble.</li>
-        <li>Pour finir, donnez-lui une de vos cartes Sanblé, de téléphone à téléphone : sa collection commence avec un souvenir de vous.</li>
+        <li><strong>Toucher une suggestion.</strong> Les mots proposés au-dessus des touches s'écrivent d'un seul toucher. Les verts sont kréyòl, les bleus français.</li>
+        <li><strong>Appui long sur une lettre.</strong> Gardez le doigt sur une lettre : ses versions accentuées apparaissent, et vous glissez vers celle qu'il faut.</li>
+        <li><strong>Glisser sur la barre d'espace.</strong> Posez le doigt dessus et déplacez-le : le curseur avance lettre par lettre dans le texte, sans viser.</li>
       </ol>
-      <p>Vous êtes déjà plus de 3&nbsp;300 à avoir installé Klavyé Kréyòl. Mèsi&nbsp;!</p>
     </section>
 
     <div class="appel">
       <p class="slogan" lang="gcf">An kréyòl nou ka palé, an kréyòl nou ka maké.</p>
       <a class="bouton" href="https://play.google.com/store/apps/details?id=com.potomitan.kreyolkeyboard&amp;referrer=utm_source%3Dnewsletter%26utm_campaign%3D2026-12">Installer sur Google Play</a>
-      <p class="note">Ces nouveautés sont déjà dans la dernière version publiée sur <a href="https://github.com/famibelle/KreyolKeyb/releases/latest">GitHub</a>, en attendant leur arrivée sur le Play Store. Toutes les autres sont sur la page <a href="../nouveautes.html">Nouveautés</a>.</p>
+      <p class="note">Tout ce qui est raconté ici est dans la version 26.1.0, envoyée sur le Play Store le 6 décembre 2026. Si le clavier est déjà sur votre téléphone, la mise à jour vient toute seule. Google met quelques heures à la propager : si la fiche affiche encore la version précédente, revenez un peu plus tard, ou prenez-la sur <a href="https://github.com/famibelle/KreyolKeyb/releases/latest">GitHub</a>. Toutes les nouveautés, édition après édition, sont sur la page <a href="../nouveautes.html">Nouveautés</a>.</p>
     </div>
 
     <div class="inscription-lettre"></div>
@@ -170,7 +213,7 @@ footer a{color:var(--sea)}
     <hr>
 
     <footer>
-      <p>Klavyé Kréyòl Karukera, sur Android. Version 25.1.0.</p>
+      <p>Klavyé Kréyòl Karukera, sur Android. Version 26.1.0.</p>
       <p>Gratuit · open source (MIT) · zéro publicité · 100&nbsp;% hors ligne.</p>
       <p>Une question, un mot qui manque ? <a href="../feedbacks_form.html">Écrivez-nous</a>. Le <a href="../guide.html">guide d'installation</a> reprend tout pas à pas, et le <a href="../simulateur.html">simulateur</a> permet d'essayer le clavier sans l'installer.</p>
       <p><a href="./">Toutes les newsletters</a></p>

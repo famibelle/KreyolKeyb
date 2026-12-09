@@ -9,31 +9,54 @@ import java.io.InputStreamReader
 /**
  * 📖 TranslationDictionary — glose française des mots kréyòl
  *
- * L'actif `creole_translations.json` est produit par
- * `Dictionnaires/generate_translations.py` à partir de deux sources en
- * CC BY-SA 4.0 : Kreyolopedia et le Wiktionnaire francophone. Rien n'est
- * traduit ici : ce fichier ne fait que lire et chercher.
+ * Deux actifs, trois sources, deux licences. `creole_translations.json` vient
+ * de `generate_translations.py` et de deux sources en CC BY-SA 4.0,
+ * Kreyolopedia et le Wiktionnaire francophone ;
+ * `creole_gloses_chalviraj.json` vient de `generate_gloses_chalviraj.py` et de
+ * Chalviraj, en CC BY-NC-SA 4.0. Les deux fichiers partagent ce lecteur et le
+ * même schéma d'entrée, mais pas leur licence : CC BY-SA interdit d'ajouter
+ * une restriction à un dérivé, donc ils ne seront jamais fusionnés. Rien
+ * n'est traduit ici : ce fichier ne fait que lire et chercher.
  *
  * **Le clavier lui-même ne s'en sert pas.** Un dictionnaire de traduction n'a
  * rien à faire dans le service de saisie, où il coûterait de la mémoire à
  * chaque ouverture du clavier pour un usage nul. Il n'est chargé que par
  * l'onglet Dictionnaire, l'onglet « Kréyòl an mwen » et les quatre jeux.
  *
- * La table glose 1 145 formes. Elles couvrent 622 des 5 296 mots du
- * dictionnaire de fréquences, soit 42 % des occurrences du corpus : le repli
- * d'accents de [parFormePliee] en rattrape 109 que les clés exactes ratent,
- * `kòlè` trouvant `kolé` et `evè` trouvant `èvè`. Le reste ne sert qu'à la
- * recherche, les jeux ne tirant que dans le dictionnaire.
+ * Les deux tables glosent 3 353 formes, dont 2 208 viennent de Chalviraj.
+ * Elles couvrent 2 870 des 5 296 mots du dictionnaire de fréquences, soit
+ * 86 % des occurrences du corpus, contre 622 mots et 42 % avant que la
+ * troisième source arrive. Le repli d'accents de [parFormePliee] rattrape des
+ * formes que les clés exactes ratent, `kòlè` trouvant `kolé` et `evè`
+ * trouvant `èvè` ; le reste ne sert qu'à la recherche, les jeux ne tirant que
+ * dans le dictionnaire.
  *
- * Ce qui reste sans glose n'est pas du bruit. `sé`, troisième mot le plus
- * fréquent du kréyòl, n'est glosé par aucune des deux sources. La couverture
- * montera quand les sources grandiront, pas quand ce fichier changera.
+ * `sé`, troisième mot le plus fréquent du kréyòl, n'était glosé par aucune des
+ * deux premières sources et recevait au repli la glose de `sè`, « sœur ».
+ * Chalviraj le traite, et [entree] cherche l'exact avant de plier : c'est ce
+ * couple-là qui règle le cas, pas le repli seul.
+ *
+ * Ce qui reste sans glose n'est pas du bruit, et la couverture montera quand
+ * les sources grandiront, pas quand ce fichier changera.
  *
  * @author Médhi Famibelle - Potomitan™
  */
 object TranslationDictionary {
 
     private const val ASSET = "creole_translations.json"
+
+    /**
+     * La seconde table, celle de Chalviraj, lue **en complément** de la
+     * première et avec le même analyseur.
+     *
+     * Deux fichiers et non un, et ce n'est pas un choix d'architecture :
+     * `creole_translations.json` est un dérivé CC BY-SA 4.0, Chalviraj est en
+     * CC BY-NC-SA 4.0, et CC BY-SA interdit d'ajouter une restriction à un
+     * dérivé. Les réunir annoncerait une licence fausse sur l'une des deux
+     * moitiés. Chaque fichier porte donc sa licence et son attribution, et
+     * c'est [attribution] qui recompose les trois lignes de crédit.
+     */
+    private const val ASSET_CHALVIRAJ = "creole_gloses_chalviraj.json"
     private const val ASSET_EXEMPLES = "creole_exemples.json"
     private const val TAG = "TranslationDictionary"
 
@@ -41,6 +64,7 @@ object TranslationDictionary {
     private const val SOURCE_KREYOLOPEDIA = "K"
     private const val SOURCE_WIKTIONNAIRE = "W"
     private const val SOURCE_TRADUCTION = "T"
+    private const val SOURCE_CHALVIRAJ = "C"
 
     /**
      * Corrections faites à la main, qui ne dépendent pas de la table générée.
@@ -58,11 +82,56 @@ object TranslationDictionary {
     )
 
     /**
+     * Une phrase d'exemple **avec sa traduction**, venue de Chalviraj.
+     *
+     * Les phrases du corpus (`creole_exemples.json`) sont des extraits
+     * d'auteurs : elles ont un crédit mais jamais de traduction, parce que
+     * personne ne les a traduites. Celles-ci sont écrites et traduites par le
+     * dictionnaire source, qui est donc leur crédit à lui seul.
+     */
+    data class ExempleBilingue(val phrase: String, val traduction: String)
+
+    /**
+     * Ce que Chalviraj dit d'un mot **en plus de sa glose**.
+     *
+     * Repris le 2026-12-06, quand l'auteur a confirmé que son accord couvrait
+     * tout l'export. Un complément peut rejoindre une entrée que Chalviraj
+     * glose, ou une entrée glosée en CC BY-SA : `manjé` est glosé par
+     * Kreyolopedia et illustré par Chalviraj, et c'est le cas le plus
+     * fréquent. [source] dit donc d'où vient le complément, qui n'est pas
+     * forcément d'où vient la glose, et l'écran doit nommer les deux.
+     */
+    data class Complement(
+        val source: String = SOURCE_CHALVIRAJ,
+        val nature: String = "",
+        val registre: String = "",
+        val exemples: List<ExempleBilingue> = emptyList(),
+        val voisins: List<String> = emptyList(),
+        val graphies: List<String> = emptyList(),
+        /** Mots français que la fiche n'écrit pas : ils servent à trouver, pas à lire. */
+        val clesFrancaises: List<String> = emptyList(),
+        val reference: String = ""
+    ) {
+        val vide: Boolean
+            get() = nature.isEmpty() && registre.isEmpty() && exemples.isEmpty() &&
+                voisins.isEmpty() && graphies.isEmpty() && clesFrancaises.isEmpty()
+
+        /** Le nom de la source, tel qu'il crédite une phrase sur une carte. */
+        val libelleSource: String
+            get() = when (source) {
+                SOURCE_KREYOLOPEDIA -> "Kreyolopedia"
+                SOURCE_CHALVIRAJ -> "Chalviraj"
+                else -> "Wiktionnaire"
+            }
+    }
+
+    /**
      * Une entrée de la table, telle qu'elle est livrée.
      *
      * [glose] tient sur une ligne sous le mot ; [definition] est vide quand
      * elle n'aurait rien dit de plus. [exemples] et [phonetique] ne viennent
      * que de Kreyolopedia, dont les fiches sont écrites à la main.
+     * [complement] est ce que Chalviraj ajoute, qu'il glose le mot ou non.
      */
     data class Entree(
         val mot: String,
@@ -71,14 +140,63 @@ object TranslationDictionary {
         val definition: String = "",
         val phonetique: String = "",
         val exemples: List<String> = emptyList(),
-        val reference: String = ""
+        val reference: String = "",
+        val complement: Complement? = null
     ) {
+        /**
+         * Le nom de la source du complément, quand elle diffère de celle de
+         * la glose. Vide sinon : répéter « Chalviraj » sous une glose de
+         * Chalviraj n'apprendrait rien.
+         */
+        val libelleSourceComplement: String
+            get() {
+                val c = complement ?: return ""
+                if (c.source.isEmpty() || c.source == source) return ""
+                return when (c.source) {
+                    SOURCE_KREYOLOPEDIA -> "Kreyolopedia"
+                    SOURCE_CHALVIRAJ -> "Chalviraj"
+                    else -> "Wiktionnaire"
+                }
+            }
+
         /** Le nom de la source, tel qu'il s'affiche sous une fiche. */
         val libelleSource: String
             get() = when (source) {
                 SOURCE_KREYOLOPEDIA -> "Kreyolopedia"
+                SOURCE_CHALVIRAJ -> "Chalviraj"
                 else -> "Wiktionnaire"
             }
+
+        /**
+         * La licence de **cette** glose, à afficher avec son libellé.
+         *
+         * Elle était écrite en dur à côté du libellé, ce qui était vrai tant
+         * que les deux sources partageaient CC BY-SA. Une glose de Chalviraj
+         * s'y afficherait sous une licence qui n'est pas la sienne, ce qui est
+         * exactement ce que l'attribution est censée empêcher.
+         */
+        val licence: String
+            get() = when (source) {
+                SOURCE_CHALVIRAJ -> "CC BY-NC-SA 4.0"
+                else -> "CC BY-SA 4.0"
+            }
+
+        /**
+         * La citation entière de la source : le nom, le lien, la licence.
+         *
+         * C'est ce qu'affiche une carte du carnet, où la mention doit voyager
+         * avec l'image partagée plutôt que de vivre dans une page de crédits.
+         * Elle n'est pas réécrite ici : elle est **lue dans l'actif**, parmi
+         * les lignes d'`attribution` que le générateur y a mises. Une licence
+         * recopiée dans le Kotlin serait une seconde vérité, qui cesserait de
+         * l'être le jour où une source changerait la sienne.
+         *
+         * Le rattrapage ne sert que si un actif perd son attribution : il dit
+         * alors le peu qui est sûr, le nom et la licence, plutôt que rien.
+         */
+        val citation: String
+            get() = lignesCredit.firstOrNull { it.startsWith(libelleSource) }
+                ?: "$libelleSource · licence $licence"
 
         /**
          * L'adresse de l'article qui a fourni la glose, ou chaîne vide.
@@ -90,10 +208,14 @@ object TranslationDictionary {
          * son article est la page française qui le cite. Envoyer ce
          * troisième cas sur `wiktionary.org/wiki/<mot>` mènerait à une page
          * qui n'existe pas, ou pire, à un homographe d'une autre langue.
+         *
+         * Chalviraj est le cas facile : son export livre l'adresse par mot,
+         * et c'est heureux, car aucune règle ne devinerait que la seconde
+         * fiche d'un homographe s'appelle `/mo/se-3`.
          */
         val url: String
             get() = when (source) {
-                SOURCE_KREYOLOPEDIA -> reference
+                SOURCE_KREYOLOPEDIA, SOURCE_CHALVIRAJ -> reference
                 SOURCE_WIKTIONNAIRE -> "https://fr.wiktionary.org/wiki/" + encoder(mot)
                 SOURCE_TRADUCTION ->
                     if (reference.isEmpty()) ""
@@ -120,6 +242,17 @@ object TranslationDictionary {
     private var parFormePliee: Map<String, Entree> = emptyMap()
 
     private var attribution: String = ""
+
+    /**
+     * Les lignes de crédit des deux actifs, gardées telles quelles.
+     *
+     * [attribution] les assemble pour l'écran des réglages ; [Entree.citation]
+     * y retrouve celle de sa propre source. Les garder séparées est ce qui
+     * permet à une carte de ne citer que ce qu'elle montre : une glose de
+     * Chalviraj sous la ligne du Wiktionnaire serait une fausse attribution,
+     * et deux licences différentes rendent la confusion coûteuse.
+     */
+    private var lignesCredit: List<String> = emptyList()
     private var estCharge = false
 
     /**
@@ -140,15 +273,64 @@ object TranslationDictionary {
         if (estCharge) return
         estCharge = true
 
+        val exactes = HashMap<String, Entree>(4096)
+        val pliees = HashMap<String, Entree>(4096)
+
+        // La table CC BY-SA d'abord, et cet ordre est porteur. À clé repliée
+        // identique le premier arrivé l'emporte : charger Chalviraj d'abord
+        // changerait, pour une forme que seul le repli atteint, la glose que
+        // l'application sert aujourd'hui. L'ordre inverse n'ajoute que des
+        // clés qui n'existaient pas.
+        //
+        // Cela ne prive de rien les 58 formes que Chalviraj glose
+        // *exactement* alors que la première ne les atteignait qu'au repli :
+        // [entree] cherche l'exact avant de plier, et `sé` cesse donc
+        // d'afficher la glose de `sè`.
+        // Les entrées d'appoint de Chalviraj : des mots glosés ailleurs dont
+        // elle apporte la phrase, les voisins ou la nature. Récoltées pendant
+        // la lecture, appliquées une fois les deux tables en place, parce
+        // qu'elles enrichissent une entrée que la première a pu poser.
+        val appoints = HashMap<String, Complement>(512)
+        val creditsBySa = lireTable(context, ASSET, exactes, pliees, appoints)
+        val creditsChalviraj = lireTable(context, ASSET_CHALVIRAJ, exactes, pliees, appoints)
+        appliquerAppoints(appoints, exactes, pliees)
+
+        entrees = exactes
+        parFormePliee = pliees
+        proposables = pliees.keys.toSet()
+
+        // Chalviraj en tête, par contribution et non par ancienneté : elle
+        // apporte 2 248 des 2 870 mots du clavier glosés. La citer en dernier
+        // serait exact sur la liste et faux sur la proportion.
+        lignesCredit = creditsChalviraj + creditsBySa
+        attribution = lignesCredit.joinToString("\n")
+
+        Log.d(TAG, "${exactes.size} gloses chargées")
+    }
+
+    /**
+     * Verse une table dans les deux index et rend ses lignes de crédit.
+     *
+     * Un actif illisible n'est pas fatal et ne doit pas emporter l'autre :
+     * une glose manquante dégrade l'affichage, elle ne casse aucun jeu, les
+     * mots restent jouables et ne sont simplement plus traduits. C'est aussi
+     * ce qui permet de livrer les deux fichiers séparément, ou de retirer le
+     * second sans toucher au code.
+     */
+    private fun lireTable(
+        context: Context,
+        actif: String,
+        exactes: MutableMap<String, Entree>,
+        pliees: MutableMap<String, Entree>,
+        appoints: MutableMap<String, Complement>
+    ): List<String> {
         try {
             val contenu = BufferedReader(
-                InputStreamReader(context.assets.open(ASSET))
+                InputStreamReader(context.assets.open(actif))
             ).use { it.readText() }
 
             val racine = JSONObject(contenu)
             val table = racine.getJSONObject("translations")
-            val exactes = HashMap<String, Entree>(table.length())
-            val pliees = HashMap<String, Entree>(table.length())
 
             val cles = table.keys()
             while (cles.hasNext()) {
@@ -163,10 +345,13 @@ object TranslationDictionary {
                     phonetique = brut.optString("p", ""),
                     exemples = if (exemples == null) emptyList() else
                         (0 until exemples.length()).map { exemples.getString(it) },
-                    reference = brut.optString("u", "")
+                    reference = brut.optString("u", ""),
+                    complement = lireComplement(brut).takeIf { !it.vide }
                 )
-                exactes[mot] = entree
-                // Premier arrivé, premier servi : le fichier est trié par
+                // La première table garde ses formes : elle est la mieux
+                // relue, et Chalviraj ne vient que combler les trous.
+                if (!exactes.containsKey(mot)) exactes[mot] = entree
+                // Premier arrivé, premier servi : chaque fichier est trié par
                 // fréquence décroissante, donc à graphie repliée identique
                 // (« sé » et « se ») c'est la forme la plus courante qui sert.
                 // (putIfAbsent est API 24, minSdk vaut 21)
@@ -174,22 +359,74 @@ object TranslationDictionary {
                 if (!pliees.containsKey(cle)) pliees[cle] = entree
             }
 
-            entrees = exactes
-            parFormePliee = pliees
-            proposables = pliees.keys.toSet()
+            // La section d'appoint, si l'actif en a une : des mots glosés
+            // par l'autre table, dont celle-ci apporte le reste.
+            val appoint = racine.optJSONObject("complements")
+            if (appoint != null) {
+                val motsAppoint = appoint.keys()
+                while (motsAppoint.hasNext()) {
+                    val mot = motsAppoint.next()
+                    val lu = lireComplement(appoint.getJSONObject(mot))
+                    if (!lu.vide) appoints[mot] = lu
+                }
+            }
 
             val sources = racine.optJSONArray("attribution")
-            attribution = if (sources == null) "" else
-                (0 until sources.length()).joinToString("\n") { sources.getString(it) }
-
-            Log.d(TAG, "${exactes.size} gloses chargées")
+            return if (sources == null) emptyList() else
+                (0 until sources.length()).map { sources.getString(it) }
         } catch (e: Exception) {
-            // Une glose manquante dégrade l'affichage, elle ne casse aucun jeu :
-            // les mots restent jouables, ils ne sont simplement plus traduits.
-            Log.e(TAG, "Actif $ASSET illisible: ${e.message}", e)
-            entrees = emptyMap()
-            parFormePliee = emptyMap()
-            proposables = emptySet()
+            Log.e(TAG, "Actif $actif illisible: ${e.message}", e)
+            return emptyList()
+        }
+    }
+
+    /** Les champs d'appoint d'une entrée brute, vides par défaut. */
+    private fun lireComplement(brut: JSONObject): Complement {
+        fun liste(cle: String): List<String> {
+            val tableau = brut.optJSONArray(cle) ?: return emptyList()
+            return (0 until tableau.length()).map { tableau.getString(it) }
+        }
+        val phrases = brut.optJSONArray("ex")
+        return Complement(
+            source = brut.optString("s", SOURCE_CHALVIRAJ),
+            nature = brut.optString("n", ""),
+            registre = brut.optString("ul", ""),
+            exemples = if (phrases == null) emptyList() else
+                (0 until phrases.length()).mapNotNull {
+                    val o = phrases.getJSONObject(it)
+                    val phrase = o.optString("p")
+                    val traduction = o.optString("f")
+                    if (phrase.isEmpty()) null else ExempleBilingue(phrase, traduction)
+                },
+            voisins = liste("v"),
+            graphies = liste("va"),
+            clesFrancaises = liste("fr"),
+            reference = brut.optString("u", "")
+        )
+    }
+
+    /**
+     * Pose les compléments sur les entrées déjà chargées.
+     *
+     * Une même instance d'[Entree] figure dans les deux index, sous sa graphie
+     * et sous sa graphie pliée ; `copy` en fabrique une autre, donc les deux
+     * cases sont réécrites, et seulement si elles portaient bien l'originale.
+     * Une clé pliée peut appartenir à un autre mot (`sé` et `se`), et l'écraser
+     * donnerait à celui-ci la phrase du voisin.
+     */
+    private fun appliquerAppoints(
+        appoints: Map<String, Complement>,
+        exactes: MutableMap<String, Entree>,
+        pliees: MutableMap<String, Entree>
+    ) {
+        for ((mot, appoint) in appoints) {
+            val cle = AccentTolerantMatcher.normalize(mot)
+            val existante = exactes[mot] ?: pliees[cle] ?: continue
+            // Une entrée que Chalviraj glose porte déjà le sien, plus complet.
+            if (existante.complement != null) continue
+            val enrichie = existante.copy(complement = appoint)
+            if (exactes[mot] === existante) exactes[mot] = enrichie
+            if (pliees[cle] === existante) pliees[cle] = enrichie
         }
     }
 
@@ -418,21 +655,36 @@ object TranslationDictionary {
         return requete.substring(debut, fin).replace(Regex("\\s+"), " ")
     }
 
+    /** Une entrée et ses textes repliés, calculés une fois par recherche. */
+    private data class Indexee(
+        val entree: Entree,
+        val formePliee: String,
+        val glosePliee: String,
+        val clesPliees: List<String>
+    )
+
     fun rechercher(context: Context, requete: String, maximum: Int = 40): List<Entree> {
         charger(context)
         val pliee = AccentTolerantMatcher.normalize(nettoyerRequete(requete))
         if (pliee.isEmpty()) return emptyList()
 
         // Repliés une fois par recherche, pas une fois par entrée et par rang.
+        // Les clés françaises de Chalviraj entrent ici : ce sont des mots que
+        // la fiche n'écrit pas (« abattoir », « accueil », « agouti ») et que
+        // la recherche ne pouvait donc pas trouver, puisqu'elle ne lisait que
+        // le texte affiché.
         val index = entrees.values.map {
-            Triple(it, AccentTolerantMatcher.normalize(it.mot),
-                AccentTolerantMatcher.normalize(it.glose))
+            Indexee(it, AccentTolerantMatcher.normalize(it.mot),
+                AccentTolerantMatcher.normalize(it.glose),
+                it.complement?.clesFrancaises
+                    ?.map { cle -> AccentTolerantMatcher.normalize(cle) }
+                    ?: emptyList())
         }
 
         fun sensExact(glosePliee: String) =
             glosePliee.split(",").any { it.trim() == pliee }
 
-        val requeteFrancaise = index.any { sensExact(it.third) }
+        val requeteFrancaise = index.any { sensExact(it.glosePliee) }
         val rangFormeExacte = if (requeteFrancaise) 1 else 0
 
         val prioritaire = FORMES_PRIORITAIRES.entries
@@ -440,15 +692,22 @@ object TranslationDictionary {
             ?.let { AccentTolerantMatcher.normalize(it.value) }
 
         val trouves = ArrayList<Pair<Int, Entree>>()
-        for ((entree, formePliee, glosePliee) in index) {
+        for ((entree, formePliee, glosePliee, clesPliees) in index) {
             val rang = when {
                 // N'arrive que si la requête est française : sinon aucune glose
                 // ne lui est exactement égale.
                 sensExact(glosePliee) -> 0
                 formePliee == pliee -> rangFormeExacte
+                // Un terme français de la source, pris en entier, vaut un sens
+                // exact : « abattoir » ne désigne qu'un mot.
+                clesPliees.any { it == pliee } -> 1
                 formePliee.startsWith(pliee) -> 2
                 debuteUnMot(glosePliee, pliee) -> 3
                 glosePliee.contains(pliee) -> 4
+                // Un début de terme français passe après le texte affiché :
+                // ce qu'on lit à l'écran explique mieux un résultat que ce
+                // qu'on ne lit pas.
+                clesPliees.any { debuteUnMot(it, pliee) } -> 5
                 else -> continue
             }
             trouves.add(rang to entree)
@@ -486,11 +745,14 @@ object TranslationDictionary {
     }
 
     /**
-     * Crédits des deux sources, tels qu'ils voyagent dans l'actif lui-même.
+     * Crédits des trois sources, tels qu'ils voyagent dans les actifs
+     * eux-mêmes, Chalviraj en tête et chaque ligne portant sa licence.
      *
-     * Kreyolopedia et le Wiktionnaire sont en CC BY-SA 4.0 : citer la source
-     * n'est pas une politesse, c'est la condition de la réutilisation. Ce texte
-     * s'affiche en pied de l'onglet Dictionnaire ; ne pas le retirer.
+     * Citer la source n'est pas une politesse, c'est la condition de la
+     * réutilisation, et la clause 3 de Chalviraj demande en outre que la
+     * mention paraisse là où la donnée s'affiche. Ce texte s'affiche en pied
+     * de l'onglet Dictionnaire et dans les règles des deux jeux de grilles ;
+     * ne pas le retirer.
      */
     fun attribution(context: Context): String {
         charger(context)
