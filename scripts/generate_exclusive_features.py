@@ -48,6 +48,102 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.0.0": [
+        {
+            "emoji": "\U0001f0cf",
+            "title": "La carte ouverte se tient en main",
+            "description": "Gardez le doigt sur une carte ouverte, ou faites-le glisser lentement, et elle se tourne vers vous : la lumi\u00e8re balaie l'or du cadre, la tranche appara\u00eet, le d\u00e9cor prend de la profondeur. Un geste vif passe \u00e0 la carte suivante, comme avant. Pos\u00e9e, la carte flotte sur cinq mouvements lents qui ne reviennent jamais ensemble, si bien qu'elle ne reste jamais tout \u00e0 fait immobile. Les trois premi\u00e8res fois, une phrase sous la carte dit les deux gestes, puis elle s'efface.",
+            "image": "Screenshots/nouveaute_27.0.0_carte_en_main.png",
+            "image_alt": (
+                "La carte tr\u00e8s rare du mot kr\u00e9y\u00f2l plizanpli, inclin\u00e9e sous le "
+                "doigt : le cadre dor\u00e9 fuit vers la droite, la lumi\u00e8re glisse sur "
+                "le m\u00e9tal et la tranche du carton se voit sur le bord gauche."
+            ),
+        },
+        {
+            "emoji": "\U0001f54a\ufe0f",
+            "title": "Chaque carte dit d'o\u00f9 elle vient et depuis quand",
+            "description": "Sous la carte ouverte, une ligne rappelle ce que le carnet savait sans le dire : \u00ab Gagn\u00e9e le 16 d\u00e9cembre 2026 dans Mo an plas \u00bb, ou offerte en bienvenue, ou re\u00e7ue en cadeau d'un autre t\u00e9l\u00e9phone. Derri\u00e8re la carte, un halo de la couleur de son palier dit sa raret\u00e9 d'un coup d'\u0153il, du commun au tr\u00e8s rare.",
+            "image": "Screenshots/nouveaute_27.0.0_aide_et_provenance.png",
+            "image_alt": (
+                "La carte du mot kr\u00e9y\u00f2l plizanpli, \u00ab de plus en plus, davantage \u00bb, "
+                "dans un halo violet. Sous elle, en italique, \u00ab Gardez le doigt sur la "
+                "carte pour l'incliner. Glissez de c\u00f4t\u00e9 pour la suivante. \u00bb, puis "
+                "\u00ab Gagn\u00e9e le 16 d\u00e9cembre 2026 dans Mo an plas \u00bb."
+            ),
+        },
+        {
+            "emoji": "\U0001f512",
+            "title": "Verrouiller une carte pour ne pas la c\u00e9der par erreur",
+            "description": "C\u00e9der une carte la retire du carnet : c'est le seul geste qui fasse perdre quelque chose. Un bouton \u00e0 c\u00f4t\u00e9 de \u00ab C\u00e9der \u00bb pose un verrou sur la carte \u00e0 laquelle vous tenez. Tant qu'il est l\u00e0, \u00ab C\u00e9der \u00bb p\u00e2lit et refuse, et il faut lever le verrou d'un geste d\u00e9lib\u00e9r\u00e9 avant de pouvoir la donner.",
+            "image": "Screenshots/nouveaute_27.0.0_carte_verrouillee.png",
+            "image_alt": (
+                "La carte du mot kr\u00e9y\u00f2l plizanpli. En bas, le bouton \u00ab Partager \u00bb "
+                "en violet, le bouton \u00ab C\u00e9der \u00bb p\u00e2li, et un cadenas ferm\u00e9 sur un "
+                "rond dor\u00e9."
+            ),
+        },
+        {
+            "emoji": "\U0001f50d",
+            "title": "Chercher un mot dans la collection",
+            "description": "Un champ en t\u00eate du carnet cherche par le mot, par ses autres fa\u00e7ons de l'\u00e9crire, ou par son sens en fran\u00e7ais, sans se soucier des accents. Il conna\u00eet aussi des mots fran\u00e7ais qui n'apparaissent nulle part sur les cartes : taper \u00ab v\u00e9randa \u00bb trouve la carte de galri. Le compte en t\u00eate suit ce que vous cherchez.",
+            "image": "Screenshots/nouveaute_27.0.0_chercher_un_mot.png",
+            "image_alt": (
+                "Le carnet Sanbl\u00e9 avec \u00ab eau \u00bb dans le champ de recherche et deux "
+                "cartes en r\u00e9ponse : dlo, \u00ab eau \u00bb, et ank\u00f2, \u00ab de nouveau, encore "
+                "une fois \u00bb."
+            ),
+        },
+        {
+            "emoji": "\U0001f5d3\ufe0f",
+            "title": "Un th\u00e8me du jour, et les cartes \u00e0 une r\u00e9vision du sceau",
+            "description": "Deux lignes en t\u00eate du carnet. L'une met en avant une s\u00e9rie commenc\u00e9e, la m\u00eame toute la journ\u00e9e, une autre demain : une suggestion, sans r\u00e9compense ni jours de suite \u00e0 tenir. L'autre compte les cartes \u00e0 une seule r\u00e9vision r\u00e9ussie d'\u00eatre acquises, et la toucher ouvre l'\u00e9tag\u00e8re sur ces cartes-l\u00e0.",
+            "image": "Screenshots/nouveaute_27.0.0_theme_du_jour.png",
+            "image_alt": (
+                "Le haut du carnet Sanbl\u00e9 : \u00ab 3 cartes \u00e0 une r\u00e9vision d'\u00eatre "
+                "acquises \u00bb sur fond vert p\u00e2le, puis \u00ab Th\u00e8me du jour : Les six jeux "
+                "\u00b7 5/6 \u00bb sur fond cr\u00e8me."
+            ),
+        },
+        {
+            "emoji": "\U0001f3f7\ufe0f",
+            "title": "Les s\u00e9ries se filtrent",
+            "description": "La vue S\u00e9ries montrait tout \u00e0 la file. Trois filtres la rangent : toutes, les plus avanc\u00e9es, ou seulement les compl\u00e8tes. \u00ab Les plus avanc\u00e9es \u00bb remonte celles o\u00f9 il vous manque le moins de cartes, et chaque filtre dit ce qu'il en est quand il ne rend rien.",
+            "image": "Screenshots/nouveaute_27.0.0_filtres_series.png",
+            "image_alt": (
+                "La vue S\u00e9ries du carnet avec trois boutons, Toutes, Les plus "
+                "avanc\u00e9es et Compl\u00e8tes, au-dessus de la s\u00e9rie \u00ab Les paysages \u00bb "
+                "marqu\u00e9e 6 sur 128."
+            ),
+        },
+        {
+            "emoji": "\U0001f3c5",
+            "title": "Neuf titres gagn\u00e9s en jouant",
+            "description": "Premi\u00e8re carte, main heureuse, les quatre raret\u00e9s, trois paliers de collection, s\u00e9rie compl\u00e8te, tour des jeux, cadeau re\u00e7u. Les titres \u00e0 venir se montrent avec ce qu'il faut faire : rien de cach\u00e9, rien \u00e0 deviner. Un titre gagn\u00e9 reste \u00e0 vous, m\u00eame si la carte qui l'a valu a \u00e9t\u00e9 c\u00e9d\u00e9e depuis.",
+            "image": "Screenshots/nouveaute_27.0.0_mes_titres.png",
+            "image_alt": (
+                "La section \u00ab Mes titres (3 sur 9) \u00bb de l'onglet Kr\u00e9y\u00f2l an mwen : "
+                "Premi\u00e8re carte, Main heureuse et Les quatre raret\u00e9s sur fond dor\u00e9, "
+                "les six autres gris\u00e9s avec un cadenas et leur condition."
+            ),
+        },
+        {
+            "emoji": "\u270d\ufe0f",
+            "title": "Le correcteur dit dans quelle langue il travaille",
+            "description": "Dans les r\u00e9glages d'Android, les trois langues du correcteur portaient le m\u00eame nom et rien ne les distinguait. Elles s'appellent maintenant par leur nom : fran\u00e7ais, kr\u00e9y\u00f2l gwadloup\u00e9yen, cr\u00e9ole ha\u00eftien. Et l'\u00e9cran qui installe le correcteur dit les trois gestes \u00e0 faire, dans l'ordre, jusqu'\u00e0 l'avertissement d'Android.",
+            "image": "Screenshots/nouveaute_27.0.0_correcteur_langues.png",
+            "image_alt": (
+                "La bo\u00eete \u00ab Langues \u00bb des r\u00e9glages Android du correcteur, avec "
+                "Correcteur Krey\u00f2l (fran\u00e7ais), Correcteur Krey\u00f2l (kr\u00e9y\u00f2l "
+                "gwadloup\u00e9yen) et Correcteur Krey\u00f2l (cr\u00e9ole ha\u00eftien)."
+            ),
+        },
+        {
+            "emoji": "\u2328\ufe0f",
+            "title": "Le clavier tient toute la place qu'on lui donne",
+            "description": "Sur Android 13 et suivants, la derni\u00e8re rang\u00e9e du clavier passait en partie sous la barre de navigation du syst\u00e8me, qui se pose dans la fen\u00eatre du clavier lui-m\u00eame. Les touches du bas sont de nouveau enti\u00e8res, et rien ne bouge sur les t\u00e9l\u00e9phones o\u00f9 le probl\u00e8me ne se posait pas.",
+        },
+    ],
     "26.3.0": [
         {
             "emoji": "\U0001f3b4",
