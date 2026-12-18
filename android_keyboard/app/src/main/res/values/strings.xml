@@ -30,6 +30,29 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="dos_voir">Retourner la carte</string>
+    <string name="dos_revenir">Touchez pour revenir à la carte</string>
+    <string name="dos_en_francais">EN FRANÇAIS</string>
+    <string name="fiche_voir_tout">Voir toute la fiche</string>
+    <string name="dos_niveau">Révision : niveau %1$d sur %2$d</string>
+    <string name="dos_case_carte">VOTRE CARTE</string>
+    <string name="dos_case_revision">RÉVISION</string>
+    <string name="dos_case_niveau">Niveau %1$d sur %2$d</string>
+    <string name="dos_case_acquise">Carte acquise</string>
+    <string name="dos_prochaine_aujourdhui">Prochaine révision : aujourd\'hui</string>
+    <string name="dos_prochaine_demain">Prochaine révision : demain</string>
+    <string name="dos_rarete_0">On le lit tous les jours.</string>
+    <string name="dos_rarete_1">On le lit souvent.</string>
+    <string name="dos_rarete_2">On le lit de temps en temps.</string>
+    <string name="dos_rarete_3">On le lit rarement : une belle prise !</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Rencontré une fois dans les jeux</item>
+        <item quantity="other">Rencontré %d fois dans les jeux</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Prochaine révision : dans %d jour</item>
+        <item quantity="other">Prochaine révision : dans %d jours</item>
+    </plurals>
     <string name="titres_titre">🏅 Mes titres (%1$d sur %2$d)</string>
     <string name="titres_legende">Un titre gagné reste à vous, pour toujours.</string>
     <string name="titre_premiere_carte">Première carte</string>

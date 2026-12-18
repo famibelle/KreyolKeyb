@@ -70,12 +70,28 @@ d'appui long qu'elle faisait gagner.
 
 ## B. La fiche du mot
 
-15. **Le dos de la carte qui tient sans défiler** (LuxKeyb 44.1.0,
-    `FicheDuMot`, 347 l.). Notre dos coupe par le bas exactement comme le leur
-    coupait.
-16. **Le retournement en un seul demi-tour** (44.1.0, `angleDemiTour`) : 80 ms
-    jusqu'au profil en accélérant, puis 330 ms de glissade, caméra rapprochée
-    de 9 000 à 3 000 dp pendant le geste seulement. Purement géométrique.
+15. ✅ **Le dos de la carte, qui tient sans défiler.** *Fait le 2026-12-19*,
+    `27.15.0`, d'après LuxKeyb `d45e959e` puis `6f1bd5fe` (`FicheDuMot`). Un
+    appui bref sur la carte ouverte la retourne : le palier et le numéro, le
+    mot en grand, sa nature, sa rareté **en une phrase sans chiffre**, son
+    premier sens, puis deux cases, d'où vient la carte et où en est sa
+    révision avec une jauge d'un cran par niveau. Trois écarts avec LuxKeyb :
+    la nature vient du champ `n` de Chalviraj et non du LOD, donc elle manque
+    souvent et la pastille disparaît alors ; le bouton **lod.lu** n'a pas
+    d'équivalent kréyòl et n'est pas porté ; et la rareté est dite sans son
+    rang, parce que la courbe n'a pas été remesurée depuis Chalviraj (voir
+    le point bloquant plus bas) et qu'une phrase vieillit mieux qu'un nombre.
+    L'espace libre au milieu du dos est la place du bouton « Voir toute la
+    fiche », qui attend l'idée 17. Capture
+    `reports/portage-luxkeyb/27.15.0_dos_de_la_carte.png`.
+16. ✅ **Le retournement en un seul demi-tour.** *Fait le 2026-12-19*,
+    `27.16.0`, même commit que l'idée 15 : le dos ne se voit pas sans lui.
+    80 ms jusqu'au profil en accélérant (carré du temps), puis 330 ms de
+    glissade qui ralentit (quartique inversée), caméra rapprochée de 9 000 à
+    3 000 dp pendant le geste seulement, et à plat la caméra n'a aucun effet,
+    donc elle revient sans saut. `DemiTourTest` verrouille **l'asymétrie** du
+    geste et non ses durées : un interpolateur symétrique rendrait le
+    retournement mou sans que rien d'autre échoue.
 17. **La carte branchée sur la fiche du Dictionnaire.** Leur 45.0.0 donne au
     dictionnaire la fiche de la carte ; ici c'est l'inverse qui manque, la
     fiche du Dictionnaire (`DictionaryFragment.contenuFiche`, 26.2.0) étant
