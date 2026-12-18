@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Votre chemin avec un mot** : la fiche d'un mot déjà révisé trace sa courbe,
+  son niveau jour après jour, les réussites en vert et les chutes en rouge. Ce
+  journal ne quitte jamais le téléphone, pas même vers un nouveau.
 - **« Ce mot et vous »** : au bas de chaque fiche, si le mot est courant dans
   les textes, combien de fois vous l'avez tapé, et quand vous avez gagné sa
   carte. Rien de tout cela ne quitte le téléphone.

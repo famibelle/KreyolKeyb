@@ -73,6 +73,9 @@ class BackupRulesTest {
         // Les codes de cession appartiennent au téléphone qui les a tirés
         assertTrue("carnet_cession.xml" in exclus)
         assertTrue("carnet_chauffe.xml" in exclus)
+        // Le journal des révisions est la seule chose datée que l'application
+        // garde de ce que le joueur a fait : le carnet voyage, lui non.
+        assertTrue("carnet_revisions.xml" in exclus)
     }
 
     @Test

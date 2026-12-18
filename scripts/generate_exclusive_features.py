@@ -50,6 +50,17 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f4c8",
+            "title": "Votre chemin avec un mot",
+            "description": "La fiche d'un mot d\u00e9j\u00e0 r\u00e9vis\u00e9 trace sa courbe : son niveau jour apr\u00e8s jour, en marches, un point vert quand vous l'avez retrouv\u00e9, un rouge quand la carte est repartie du d\u00e9but. Ce journal est la seule chose dat\u00e9e que l'application garde, et il ne quitte jamais le t\u00e9l\u00e9phone, pas m\u00eame vers un nouveau.",
+            "image": "Screenshots/nouveaute_27.0.0_courbe_revisions.png",
+            "image_alt": (
+                "La fiche du mot plizanpli et sa courbe VOTRE CHEMIN AVEC CE MOT : "
+                "six r\u00e9visions en marches d'escalier depuis le 14 novembre 2026, "
+                "dont une chute en rouge du niveau 3 au niveau 0."
+            ),
+        },
+        {
             "emoji": "\U0001f4cb",
             "title": "Ce mot et vous",
             "description": "Trois lignes au bas de chaque fiche, et seulement celles qui ont quelque chose \u00e0 dire : si le mot est courant dans les textes cr\u00e9oles, combien de fois vous l'avez tap\u00e9 au clavier, et quand vous avez gagn\u00e9 sa carte. Le compte des frappes ne quitte jamais le t\u00e9l\u00e9phone.",

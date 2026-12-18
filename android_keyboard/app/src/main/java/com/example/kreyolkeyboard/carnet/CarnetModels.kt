@@ -347,6 +347,9 @@ object Carnet {
             boite = boite,
             jourEcheance = Sonje.echeance(aujourdHui, boite)
         )
+        // Le chemin de la carte, pour sa courbe : voir [HistoriqueRevision],
+        // rangé à part parce qu'il ne voyage pas avec le carnet.
+        HistoriqueRevision.noter(context, forme, HistoriqueRevision.Pas(aujourdHui, c.boite, boite))
         enregistrer(context)
     }
 
@@ -399,6 +402,8 @@ object Carnet {
         // Le cache des rangs se reconnaît à la taille du carnet : un retrait
         // suivi d'un gain la rendrait identique pour un autre jeu de formes.
         rangsPour = -1
+        // Une carte cédée puis regagnée repart de zéro, courbe comprise.
+        HistoriqueRevision.oublier(context, forme)
         enregistrer(context)
         return true
     }

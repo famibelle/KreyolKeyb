@@ -126,11 +126,30 @@ d'appui long qu'elle faisait gagner.
     large : deux grilles sur 180 se trouvent quand même, et une barre de zéro
     pixel dirait le contraire. Capture
     `reports/portage-luxkeyb/27.18.0_ou_le_gagner.png`.
-19. **La courbe des révisions dans le temps** (`HistoriqueRevision`,
-    `CourbeRevision`). Seule idée du lot qui **crée un historique daté** de ce
-    que l'utilisateur a fait : à exclure explicitement des deux fichiers de
-    règles de sauvegarde, et à couvrir par `BackupRulesTest`, sinon on expédie
-    un journal d'apprentissage.
+19. ✅ **La courbe des révisions dans le temps.** *Fait le 2026-12-19*,
+    `27.19.0`, d'après LuxKeyb 45.1.0 (`HistoriqueRevision`,
+    `CourbeRevision`). Le niveau d'une carte, de 0 à « acquise », jour après
+    jour, en marches d'escalier : un niveau ne change qu'à une révision et
+    tient jusqu'à la suivante. Point vert pour une réussite, rouge pour une
+    carte qui repart du début, pointillé qui tient le dernier niveau jusqu'à
+    aujourd'hui.
+
+    **C'est la seule chose datée que l'application garde de ce que le joueur
+    a fait.** `carnet_revisions.xml` a donc son propre fichier, exclu des
+    deux fichiers de règles de sauvegarde, cloud **et** transfert d'appareil,
+    et `BackupRulesTest` le vérifie : le carnet suit le joueur sur un nouveau
+    téléphone, son journal d'apprentissage non. Ne pas le replier dans
+    `kreyol_carnet_prefs`, qui voyage, lui.
+
+    Un écart avec LuxKeyb : la courbe vit dans la **fiche du Dictionnaire**
+    et non au dos de la carte. Le dos tient dans la hauteur de la carte sans
+    défiler (idée 15) et il reste à peu près 95 dp de libre : une courbe de
+    150 dp l'en ferait sortir, ou obligerait à la réduire au point que les
+    six niveaux ne se lisent plus. La fiche, elle, défile. `Carnet.noter`
+    journalise, `Carnet.retirer` oublie (une carte cédée puis regagnée repart
+    de zéro). `HistoriqueRevisionTest` verrouille l'encodage, le saut d'un
+    morceau illisible et les trois cas du point de départ. Capture
+    `reports/portage-luxkeyb/27.19.0_courbe_des_revisions.png`.
 20. ✅ **Le tableau d'identité, très réduit.** *Fait le 2026-12-19*,
     `27.20.0`, d'après LuxKeyb `IdentiteMot`. Le LOD leur donne genre,
     pluriel, conjugaison, API phonétique, niveaux A1/A2 ; le kréyòl n'a rien

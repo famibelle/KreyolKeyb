@@ -14,7 +14,10 @@
    Les codes de cession de cartes (carnet_cession.xml) appartiennent au
    téléphone qui les a tirés : recopiés, un code de remise pourrait faire
    entrer deux fois la même carte. Le préchauffage des cartes (carnet_chauffe.xml)
-   dépend du matériel. Exclus tous les deux. BackupRulesTest vérifie les deux
+   dépend du matériel. Exclus tous les deux. Le journal des révisions
+   (carnet_revisions.xml) est la seule chose datée que l'application garde de ce
+   que le joueur a fait : le carnet le suit sur un nouveau téléphone, son
+   journal d'apprentissage non. Exclu aussi. BackupRulesTest vérifie les deux
    sections.
 -->
 <data-extraction-rules xmlns:tools="http://schemas.android.com/tools">
@@ -32,6 +35,7 @@
         <exclude domain="sharedpref" path="kreyol_accueil_prefs.xml"/>
         <exclude domain="sharedpref" path="carnet_cession.xml"/>
         <exclude domain="sharedpref" path="carnet_chauffe.xml"/>
+        <exclude domain="sharedpref" path="carnet_revisions.xml"/>
         <exclude domain="file" path="creole_dict_with_usage.json"
             tools:ignore="FullBackupContent"/>
         <exclude domain="file" path="carnet_vu.json"

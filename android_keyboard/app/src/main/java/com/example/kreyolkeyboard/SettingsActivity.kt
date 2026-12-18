@@ -10964,15 +10964,40 @@ class SettingsActivity : AppCompatActivity() {
                 visibility = View.GONE
             }
             colonne.addView(identite)
+
+            // VOTRE CHEMIN AVEC CE MOT : la courbe des révisions. Idée 19 de
+            // `IDEES-A-EXPLORER.md`. Elle vit ici et non au dos de la carte,
+            // qui tient dans sa hauteur sans défiler (idée 15) : une courbe
+            // de 150 dp l'en ferait sortir. La fiche, elle, défile.
+            val chemin = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            colonne.addView(chemin)
+
             Thread {
                 val lignes = runCatching { lignesIdentite(activity, entree.mot) }.getOrNull()
+                val courbe = runCatching { donneesCourbe(activity, entree.mot) }.getOrNull()
                 identite.post {
-                    if (lignes.isNullOrEmpty()) return@post
-                    identite.addView(titreSection(activity, activity.getString(R.string.identite_titre), 30))
-                    lignes.forEach { (nom, valeur) ->
-                        identite.addView(ligneIdentite(activity, nom, valeur))
+                    if (!lignes.isNullOrEmpty()) {
+                        identite.addView(titreSection(activity, activity.getString(R.string.identite_titre), 30))
+                        lignes.forEach { (nom, valeur) ->
+                            identite.addView(ligneIdentite(activity, nom, valeur))
+                        }
+                        identite.visibility = View.VISIBLE
                     }
-                    identite.visibility = View.VISIBLE
+                    if (courbe != null) {
+                        val (pas, points, accent) = courbe
+                        chemin.addView(titreSection(activity, activity.getString(R.string.fiche_revisions_titre), 30))
+                        chemin.addView(
+                            com.example.kreyolkeyboard.carnet.CourbeRevision(
+                                activity, points, pas,
+                                com.example.kreyolkeyboard.carnet.Sonje.aujourdHui(), accent
+                            ),
+                            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, -2)
+                        )
+                        chemin.visibility = View.VISIBLE
+                    }
                 }
             }.start()
 
@@ -11108,6 +11133,28 @@ class SettingsActivity : AppCompatActivity() {
                         ?.let { lignes += activity.getString(R.string.identite_carnet) to it }
                 }
             return lignes
+        }
+
+        /**
+         * Les révisions de [mot] pour [CourbeRevision], ou `null` quand il
+         * n'y en a aucune : une carte gagnée hier n'a pas de chemin, et une
+         * courbe à un point ne dirait rien.
+         *
+         * **Lit les préférences : hors du fil principal.**
+         */
+        private fun donneesCourbe(
+            activity: SettingsActivity, mot: String
+        ): Triple<List<com.example.kreyolkeyboard.carnet.HistoriqueRevision.Pas>, List<Pair<Int, Int>>, Int>? {
+            val carte = com.example.kreyolkeyboard.carnet.Carnet.cartes(activity)
+                .firstOrNull { it.forme == mot } ?: return null
+            val pas = com.example.kreyolkeyboard.carnet.HistoriqueRevision.lire(activity, mot)
+            if (pas.isEmpty()) return null
+            val gagnee = com.example.kreyolkeyboard.carnet.Sonje.aujourdHui(carte.premiereFois)
+            val points = com.example.kreyolkeyboard.carnet.HistoriqueRevision.points(pas, gagnee)
+            val accent = com.example.kreyolkeyboard.carnet.Rarete.pourRang(
+                com.example.kreyolkeyboard.carnet.Carnet.rang(activity, mot)
+            ).couleur
+            return Triple(pas, points, accent)
         }
 
         /** Une ligne de CE MOT ET VOUS : l'intitulé à gauche, le fait à droite. */

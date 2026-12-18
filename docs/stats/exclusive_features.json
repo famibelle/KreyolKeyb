@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "📈",
+      "title": "Votre chemin avec un mot",
+      "description": "La fiche d'un mot déjà révisé trace sa courbe : son niveau jour après jour, en marches, un point vert quand vous l'avez retrouvé, un rouge quand la carte est repartie du début. Ce journal est la seule chose datée que l'application garde, et il ne quitte jamais le téléphone, pas même vers un nouveau.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_courbe_revisions.png",
+      "image_alt": "La fiche du mot plizanpli et sa courbe VOTRE CHEMIN AVEC CE MOT : six révisions en marches d'escalier depuis le 14 novembre 2026, dont une chute en rouge du niveau 3 au niveau 0."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "📋",
       "title": "Ce mot et vous",
       "description": "Trois lignes au bas de chaque fiche, et seulement celles qui ont quelque chose à dire : si le mot est courant dans les textes créoles, combien de fois vous l'avez tapé au clavier, et quand vous avez gagné sa carte. Le compte des frappes ne quitte jamais le téléphone.",

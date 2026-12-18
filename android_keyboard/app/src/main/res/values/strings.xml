@@ -30,6 +30,9 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="fiche_revisions_titre">VOTRE CHEMIN AVEC CE MOT</string>
+    <string name="fiche_revisions_acquise">acquise</string>
+    <string name="fiche_revisions_aujourdhui">aujourd\'hui</string>
     <string name="identite_titre">CE MOT ET VOUS</string>
     <string name="identite_corpus">Dans les textes</string>
     <string name="identite_clavier">Au clavier</string>
