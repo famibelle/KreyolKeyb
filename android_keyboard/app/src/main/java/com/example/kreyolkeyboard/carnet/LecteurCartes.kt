@@ -49,6 +49,8 @@ internal class LecteurCartes(
     private var voile: VoileGlissable? = null
     private var porte: FrameLayout? = null
     private var provenance: TextView? = null
+    /** La phrase d'aide des gestes, les premières fois : voir [aide]. */
+    private var aideGestes: TextView? = null
     private var flechePrecedente: View? = null
     private var flecheSuivante: View? = null
 
@@ -101,6 +103,8 @@ internal class LecteurCartes(
                 Gravity.BOTTOM
             ).apply { bottomMargin = (22 * d).toInt() }
         }
+        // « Gardez le doigt sur la carte… » : voir [aide].
+        aide(marge)?.also { pied.addView(it) }
         // « Gagnée le 3 novembre 2026 dans Wuertplaz » : voir
         // [CarteCarnet.provenance]. Remplie à chaque carte par [poser].
         provenance = TextView(ctx).apply {
@@ -397,7 +401,46 @@ internal class LecteurCartes(
         surFermeture()
     }
 
+    /**
+     * La phrase d'aide sous la carte : « Gardez le doigt sur la carte pour
+     * l'incliner. Glissez de côté pour la suivante. » Les deux gestes
+     * existent depuis le portage du théâtre de papier et rien ne les
+     * annonçait. Montrée aux [FOIS_AIDE] premières ouvertures du lecteur
+     * seulement. Rien quand le téléphone demande des animations réduites,
+     * puisque la carte ne s'y incline pas.
+     *
+     * Le texte de LuxKeyb parle d'abord du retournement sur la fiche du mot,
+     * que le carnet créole n'a pas encore : on ne promet ici que ce que la
+     * carte sait faire.
+     */
+    private fun aide(marge: Int): TextView? {
+        if (Pochette.animationsReduites(ctx)) return null
+        val prefs = ctx.getSharedPreferences(PREFS, android.content.Context.MODE_PRIVATE)
+        val vues = prefs.getInt(CLE_AIDE, 0)
+        if (vues >= FOIS_AIDE) return null
+        prefs.edit().putInt(CLE_AIDE, vues + 1).apply()
+        return TextView(ctx).apply {
+            text = ctx.getString(R.string.carte_aide_gestes)
+            textSize = 12f
+            setTypeface(typeface, android.graphics.Typeface.ITALIC)
+            setTextColor(0xCCFFFFFF.toInt())
+            setShadowLayer(6f * d, 0f, 1f * d, 0xE6000000.toInt())
+            gravity = Gravity.CENTER
+            maxLines = 2
+            setPadding(marge, 0, marge, (6 * d).toInt())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            aideGestes = this
+        }
+    }
+
     companion object {
+        private const val PREFS = "lecteur_cartes"
+        private const val CLE_AIDE = "aide_gestes_vue"
+        /** Le nombre d'ouvertures du lecteur qui montrent la phrase d'aide. */
+        const val FOIS_AIDE = 3
+
         /** Une carte complète a-t-elle déjà été dessinée dans ce processus ? */
         @Volatile
         private var chaud = false

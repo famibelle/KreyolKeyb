@@ -149,7 +149,17 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
    `reports/portage-luxkeyb/27.6.0_provenance_sous_la_carte.png`.
 7. **Verrouiller une carte** pour ne pas la céder par erreur (`Verrous`,
    36 lignes, et la cession est irréversible).
-8. **Une phrase d'aide sous la carte**, les trois premières fois.
+8. ✅ **Une phrase d'aide sous la carte, les trois premières fois.**
+   *Fait le 2026-12-18*, `27.8.0`, d'après LuxKeyb `5521bbe8`
+   (`LecteurCartes.aide`, `carte_aide_gestes`). Comptée dans son propre
+   fichier de préférences, `lecteur_cartes`, et jamais montrée quand le
+   téléphone demande des animations réduites, puisque la carte ne s'y
+   incline pas. **Le texte n'est pas celui de LuxKeyb** : le leur annonce
+   d'abord le retournement sur la fiche du mot, que le carnet créole n'a pas
+   encore (idée 15). Ici la phrase ne promet que ce que la carte sait faire,
+   l'inclinaison (idée 9) et le glissé vers la voisine. À réécrire le jour
+   où la fiche arrive. Capture
+   `reports/portage-luxkeyb/27.8.0_phrase_aide_gestes.png`.
 9. ✅ **Incliner la carte avec le doigt.** *Fait le 2026-12-18*, `27.9.0`,
    d'après LuxKeyb `ea54cd2a` puis `d52be646` (`Carton.prendreEnMain`,
    `VoileGlissable.lentSurLaCarte`, `Inclinaison.figer`). Jusqu'ici le doigt

@@ -30,6 +30,7 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="carte_aide_gestes">Gardez le doigt sur la carte pour l\'incliner. Glissez de côté pour la suivante.</string>
     <string name="carte_provenance_jeu">Gagnée le %1$s dans %2$s</string>
     <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
     <string name="carte_provenance_cadeau">Reçue en cadeau le %1$s</string>
