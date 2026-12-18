@@ -3559,8 +3559,31 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * tranche, et le poignet n'en donne jamais qu'un quart ou un tiers. Sans
      * gain, les plans ne glissaient que d'un pour cent.
      */
-    protected val regardX: Float get() = (-pesanteur * GAIN_REGARD).coerceIn(-1f, 1f)
-    protected val regardY: Float get() = (tangage * GAIN_REGARD).coerceIn(-1f, 1f)
+    protected val regardX: Float get() = (-(pesanteur + balanceRoulis) * GAIN_REGARD).coerceIn(-1f, 1f)
+    protected val regardY: Float get() = ((tangage + balanceTangage) * GAIN_REGARD).coerceIn(-1f, 1f)
+
+    /**
+     * Le balancement de la carte posée, dans les unités de [pesanteur] :
+     * voir [Inclinaison.balancer]. Il fait vraiment tourner la carte, donc il
+     * compte partout où compte la pesanteur : la lumière, la tranche, le
+     * regard dans la fenêtre.
+     */
+    private var balanceRoulis = 0f
+    private var balanceTangage = 0f
+
+    /**
+     * Reçoit le balancement, et ne redessine que s'il a bougé d'un [SEUIL] :
+     * à deux degrés et demi sur cinq secondes, cela fait une quinzaine
+     * d'images par seconde au plus, sous la cadence de l'ambiance.
+     */
+    internal fun balancer(roulis: Float, tangage: Float) {
+        if (abs(roulis - balanceRoulis) < SEUIL && abs(tangage - balanceTangage) < SEUIL &&
+            (roulis != 0f || balanceRoulis == 0f)
+        ) return
+        balanceRoulis = roulis
+        balanceTangage = tangage
+        relancer()
+    }
 
     /** La même posture que celle qui fait pivoter la carte, voir [Posture]. */
     private val posture = Posture(this, LISSAGE)
@@ -3642,7 +3665,11 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * seconde environ : une lumière qui sauterait au relâchement dirait que
      * le pouce était un mode, pas une main.
      */
-    protected val roulis: Float get() = pesanteur + (doigt - pesanteur) * main
+    protected val roulis: Float
+        get() {
+            val pose = pesanteur + balanceRoulis
+            return pose + (doigt - pose) * main
+        }
 
     /**
      * La lumière du dessin du mot, dans [-1, 1] : le [roulis], amplifié comme
@@ -3660,7 +3687,7 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * qui ramène des degrés à un roulis.
      */
     protected val assiette: Float
-        get() = pesanteur + profondeur * appuiY / Inclinaison.AMPLITUDE
+        get() = pesanteur + balanceRoulis + profondeur * appuiY / Inclinaison.AMPLITUDE
 
     /**
      * Le relief de ce carton-là à la hauteur [y], en unités de carte.

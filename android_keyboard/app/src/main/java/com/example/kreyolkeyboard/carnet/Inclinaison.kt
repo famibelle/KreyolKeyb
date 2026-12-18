@@ -12,6 +12,7 @@ import java.util.WeakHashMap
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.atan2
+import kotlin.math.sin
 
 /**
  * L'inclinaison du téléphone, rendue à la carte ouverte.
@@ -42,12 +43,19 @@ import kotlin.math.atan2
  *   joue que l'écart. Un [RAPPEL] très lent ramène ce repos vers la
  *   posture courante, sans quoi la carte resterait de travers dès que le
  *   joueur s'allonge ou change de main.
- * - **[AMPLITUDE] vaut vingt degrés.** Elle en valait dix, par crainte que
- *   les filets d'or d'un pixel scintillent et que le bord fuyant devienne
- *   illisible. Sur l'appareil, dix degrés ne se voyaient presque pas : le
- *   capteur n'atteint jamais le bout de sa course dans une main, et la carte
- *   restait sous les deux degrés. Doublée à la demande du propriétaire
- *   (2026-09-15).
+ * - **Deux amplitudes, parce que les deux gestes ne se valent pas.** La
+ *   pesanteur est subie, le doigt est voulu : une carte qui mime le
+ *   téléphone ne tient pas en place en voiture ou dans un bus, alors
+ *   qu'un pouce posé attend une réponse franche. [AMPLITUDE_PESANTEUR]
+ *   vaut donc **six degrés** et [AMPLITUDE], celle du doigt, en garde
+ *   vingt (propriétaire, 2026-12-14).
+ *
+ *   Histoire de ce chiffre : dix au départ, par crainte que les filets d'or
+ *   d'un pixel scintillent et que le bord fuyant devienne illisible ; mais
+ *   sur l'appareil dix degrés ne se voyaient presque pas, le capteur
+ *   n'atteignant jamais le bout de sa course dans une main, et la carte
+ *   restait sous les deux degrés. Doublé le 2026-09-15, puis ramené à six
+ *   pour la seule pesanteur.
  * - **La carte contre-pivote.** Quand le bord droit du téléphone descend,
  *   le bord droit de la carte vient vers le joueur. La carte résiste au
  *   geste au lieu de le suivre, comme un objet posé qui garderait son
@@ -81,6 +89,16 @@ object Inclinaison {
      * propre inclinaison.
      */
     const val AMPLITUDE = 20f
+
+    /**
+     * Le débattement de la **pesanteur**, en degrés.
+     *
+     * Beaucoup plus modéré que celui du doigt : la carte accuse l'inclinaison
+     * du téléphone, elle ne la mime plus. Tout ce qui lit le roulis pour en
+     * tirer une lumière ou une épaisseur continue de se rapporter à
+     * [AMPLITUDE] ; la pesanteur occupe simplement moins de sa course.
+     */
+    const val AMPLITUDE_PESANTEUR = 6f
 
     /**
      * Le lissage du suivi.
@@ -134,7 +152,7 @@ object Inclinaison {
 
     /**
      * Ce qui incline chaque vue, en degrés : `[pesanteurX, pesanteurY,
-     * appuiX, appuiY]`.
+     * appuiX, appuiY, balancementX, balancementY]`.
      *
      * ## Pourquoi une somme, et pas deux écrivains
      *
@@ -151,7 +169,7 @@ object Inclinaison {
      * le pouce sur une carte tenue en main.
      *
      * Un `FloatArray` en valeur, et non le suiveur : une [WeakHashMap] dont
-     * la valeur référencerait sa clé retiendrait la vue pour toujours. Quatre
+     * la valeur référencerait sa clé retiendrait la vue pour toujours. Six
      * flottants ne référencent rien.
      */
     private val etats = WeakHashMap<View, FloatArray>()
@@ -174,11 +192,18 @@ object Inclinaison {
     }
 
     private fun etat(vue: View): FloatArray =
-        etats.getOrPut(vue) { FloatArray(4) }
+        etats.getOrPut(vue) { FloatArray(6) }
 
+    /**
+     * La somme des sources. Une pesanteur à `NaN` est celle que [figer] vient
+     * de rendre : elle ne vaut rien tant que le capteur n'a pas reparlé, et
+     * l'écrire telle quelle laisserait la carte sans angle pendant une image.
+     */
     private fun appliquer(vue: View, e: FloatArray) {
-        vue.rotationX = e[0] + e[2]
-        vue.rotationY = e[1] + e[3]
+        val gx = if (e[0].isNaN()) 0f else e[0]
+        val gy = if (e[1].isNaN()) 0f else e[1]
+        vue.rotationX = gx + e[2] + e[4]
+        vue.rotationY = gy + e[3] + e[5]
     }
 
     /**
@@ -241,6 +266,160 @@ object Inclinaison {
     }
 
     /**
+     * Les vues qui se balancent déjà : voir [balancer]. Un drapeau, pour la
+     * même raison que [suivies].
+     */
+    private val balancees = WeakHashMap<View, Boolean>()
+
+    /**
+     * Fait flotter [vue], la carte ouverte, tant que personne ne la touche.
+     *
+     * ## Pourquoi
+     *
+     * Posée sur une table, une carte du carnet ne bouge plus du tout : le
+     * capteur se tait, et elle se lit comme une image plate. Un balancement
+     * très lent (deux ou trois degrés, une respiration de cinq à sept
+     * secondes) lui rend son poids d'objet, comme une carte qu'on tient à la
+     * main sans y penser. Demandé par le propriétaire le 2026-12-12.
+     *
+     * ## Comment
+     *
+     * Deux sinusoïdes de périodes qui ne se recouvrent pas, une par axe, et
+     * une troisième qui fait monter et descendre la carte de quelques dp :
+     * le mouvement ne se répète jamais tout à fait, et ne se lit pas comme
+     * une animation en boucle. Il s'ajoute à la pesanteur et à l'appui dans
+     * [etats] ; il ne les remplace pas.
+     *
+     * Il se tait dès que la carte est [figée][figer] : en main, la carte
+     * suit le doigt, et pendant le retournement c'est l'animation qui écrit
+     * l'angle. Il reprend ensuite en douceur, sur [MONTEE], sans à-coup.
+     *
+     * Le [Carton] en est prévenu ([Carton.balancer]) : son reflet, sa
+     * tranche et la profondeur du décor suivent l'angle réel de la carte.
+     *
+     * Coupé avec les animations réduites, comme le reste du mouvement.
+     */
+    fun balancer(vue: View) {
+        if (balancees.containsKey(vue)) return
+        if (Pochette.animationsReduites(vue.context)) return
+        perspective(vue)
+        val b = Balancement(vue)
+        balancees[vue] = true
+        vue.addOnAttachStateChangeListener(b)
+        if (vue.isAttachedToWindow) b.armer()
+    }
+
+    /** Le balancement en degrés, de part et d'autre de l'aplomb. */
+    private const val BALANCE_Y = 2.5f
+    private const val BALANCE_X = 1.5f
+
+    /**
+     * Le pivot dans le plan de l'écran, en degrés : la carte tangue comme un
+     * bateau vu de face. C'est le troisième axe du flottement, demandé par le
+     * propriétaire le 2026-12-14 ; il est tenu très bas, parce qu'il fait
+     * pencher le texte, ce que les deux autres rotations ne font pas.
+     */
+    private const val PIVOT = 0.7f
+
+    /** Les périodes, en secondes : premières entre elles, pour ne jamais boucler. */
+    private const val PERIODE_Y = 5.6
+    private const val PERIODE_X = 7.3
+    private const val PERIODE_FLOTTE = 4.6
+    private const val PERIODE_DERIVE = 6.7
+    private const val PERIODE_PIVOT = 8.9
+
+    /** De combien la carte monte et descend, en dp. */
+    private const val FLOTTE_DP = 3f
+
+    /** De combien elle dérive de gauche à droite, en dp. */
+    private const val DERIVE_DP = 2.5f
+
+    /** Le temps que met le balancement à revenir après un geste, en ms. */
+    private const val MONTEE = 1200f
+
+    /**
+     * L'intervalle entre deux écritures, en ms : trente images par seconde,
+     * la cadence du [Carton] (voir `Carton.relancer`), et le même moyen, un
+     * rappel différé plutôt qu'un rappel à chaque image. Une boucle sur le
+     * Choreographer ne s'arrêtait jamais sous Robolectric, dont l'horloge
+     * n'avance pas toute seule.
+     */
+    private const val CADENCE_MS = 1000L / 30 - 8
+
+    private class Balancement(private val vue: View) :
+        Runnable, View.OnAttachStateChangeListener {
+
+        private var arme = false
+        private var debut = -1L
+        private var flotte = 0f
+
+        fun armer() {
+            if (arme) return
+            arme = true
+            debut = -1L
+            vue.postOnAnimationDelayed(this, CADENCE_MS)
+        }
+
+        override fun onViewAttachedToWindow(v: View) = armer()
+
+        override fun onViewDetachedFromWindow(v: View) {
+            if (!arme) return
+            arme = false
+            vue.removeCallbacks(this)
+            val e = etat(vue)
+            e[4] = 0f
+            e[5] = 0f
+            flotte = 0f
+            vue.translationY = 0f
+            vue.translationX = 0f
+            vue.rotation = 0f
+            (vue as? Carton)?.balancer(0f, 0f)
+        }
+
+        override fun run() {
+            if (!arme) return
+            vue.postOnAnimationDelayed(this, CADENCE_MS)
+            val t = android.os.SystemClock.uptimeMillis()
+            val e = etat(vue)
+            val s = t / 1e3
+            val enveloppe = if (figees.containsKey(vue)) {
+                // Quelqu'un d'autre écrit l'angle : on lui laisse, sans rien
+                // écrire, et le balancement repartira de zéro.
+                debut = -1L
+                if (e[4] != 0f || e[5] != 0f) {
+                    e[4] = 0f
+                    e[5] = 0f
+                    (vue as? Carton)?.balancer(0f, 0f)
+                }
+                0f
+            } else {
+                if (debut < 0) debut = t
+                val a = ((t - debut) / MONTEE).coerceIn(0f, 1f)
+                val douce = a * a * (3f - 2f * a)
+                val y = BALANCE_Y * douce * sin(2 * PI * s / PERIODE_Y).toFloat()
+                val x = BALANCE_X * douce * sin(2 * PI * s / PERIODE_X + 1.3).toFloat()
+                e[4] = x
+                e[5] = y
+                appliquer(vue, e)
+                (vue as? Carton)?.balancer(y / AMPLITUDE, x / AMPLITUDE)
+                douce
+            }
+            // Les trois axes du flottement, eux, n'ont pas d'autre écrivain
+            // pendant le balancement : ils rejoignent leur aplomb en douceur
+            // au lieu de sauter quand le doigt se pose. La carte monte et
+            // descend, dérive de côté et pivote un peu dans le plan de
+            // l'écran ; avec le tangage et le roulis plus haut, elle flotte
+            // sur cinq mouvements, tous de périodes différentes, si bien
+            // qu'aucun cycle ne se laisse voir.
+            flotte += (enveloppe - flotte) * 0.2f
+            val d = vue.resources.displayMetrics.density
+            vue.translationY = FLOTTE_DP * d * flotte * sin(2 * PI * s / PERIODE_FLOTTE).toFloat()
+            vue.translationX = DERIVE_DP * d * flotte * sin(2 * PI * s / PERIODE_DERIVE + 0.7).toFloat()
+            vue.rotation = PIVOT * flotte * sin(2 * PI * s / PERIODE_PIVOT + 2.1).toFloat()
+        }
+    }
+
+    /**
      * Le suivi d'une vue : un écouteur de capteur qui ne vit que tant que la
      * vue est à l'écran.
      */
@@ -295,8 +474,8 @@ object Inclinaison {
             // qu'il y ait quelque chose à recomposer : posé sur une table, le
             // capteur ne se tait jamais tout à fait, et chaque écriture coûte
             // une image entière.
-            val x = posture.tangage * AMPLITUDE
-            val y = posture.roulis * AMPLITUDE
+            val x = posture.tangage * AMPLITUDE_PESANTEUR
+            val y = posture.roulis * AMPLITUDE_PESANTEUR
             val e = etat(vue)
             if (abs(x - e[0]) < SEUIL_DEGRES && abs(y - e[1]) < SEUIL_DEGRES) return
             e[0] = x

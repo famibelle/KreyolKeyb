@@ -189,10 +189,21 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
    à la fin du geste, et une capture prise après la levée montre une carte
    déjà revenue d'aplomb, donc un portage qui a l'air mort. Tenir le doigt
    avec `input motionevent DOWN / MOVE / UP`, capturer entre les deux.
-10. **La carte qui flotte au repos**, cinq mouvements aux périodes
-    désynchronisées, et la pesanteur ramenée à 6° quand le doigt garde 20° :
-    subie d'un côté, voulue de l'autre. Leur carte « ne tenait plus en place
-    dans un bus ».
+10. ✅ **La carte qui flotte au repos, et la pesanteur ramenée à 6°.**
+    *Fait le 2026-12-18*, `27.10.0`, d'après LuxKeyb `392e50ab` puis
+    `3dc030cd` (`Inclinaison.flottement`, `AMPLITUDE_PESANTEUR`). Comme pour
+    l'idée 9, les deux versions sont portées d'un coup, la seconde étant la
+    retouche demandée par le propriétaire de LuxKeyb : la pesanteur et le
+    doigt partageaient un seul débattement de vingt degrés, si bien qu'on ne
+    pouvait pas calmer l'une sans amollir l'autre. La pesanteur est subie et
+    le doigt est voulu, donc 6° pour le capteur et 20° pour le doigt. Au
+    repos la carte joue cinq mouvements sur des périodes qui ne bouclent
+    jamais ensemble (4,6 / 6,7 / 8,9 / 7,3 / 5,6 s) : hauteur, dérive, pivot
+    dans le plan, tangage, roulis. Mesuré sur A21s : deux captures à quatre
+    secondes d'écart diffèrent de 390 000 pixels, contre 2 000 avant.
+    Montage `reports/portage-luxkeyb/27.10.0_flottement_quatre_secondes.png`.
+    **Reste à juger en main par le propriétaire** : le pivot dans le plan est
+    le seul des cinq à faire pencher le texte.
 11. ✅ **Le halo du palier derrière la carte ouverte.** *Fait le 2026-12-18*,
     `27.11.0`, cherry-pick de LuxKeyb `74bc1b4e` (`LecteurCartes.halo`,
     `HaloCarte`). Le halo radial de la pochette (`HaloRarete`) est fait pour

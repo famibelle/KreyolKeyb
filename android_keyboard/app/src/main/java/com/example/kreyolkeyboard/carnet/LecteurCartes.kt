@@ -271,10 +271,16 @@ internal class LecteurCartes(
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             val suivre = android.view.ViewTreeObserver.OnPreDrawListener {
                 // Borné : pendant le retournement, rotationY passe par 90°.
-                val x = -(carte.rotationY / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
-                val y = (carte.rotationX / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+                val x = -(carte.rotationY / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course +
+                    carte.translationX
+                // Plus la place de la carte, qui flotte sur trois axes : voir
+                // [Inclinaison.balancer]. Sans cela, le halo restait planté
+                // pendant que la carte dérivait devant lui.
+                val y = (carte.rotationX / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course +
+                    carte.translationY
                 if (translationX != x) translationX = x
                 if (translationY != y) translationY = y
+                if (rotation != carte.rotation) rotation = carte.rotation
                 // Pendant le retournement, la carte vue de profil n'a pas de
                 // halo : il revient avec sa face.
                 val a = (1f - kotlin.math.abs(carte.rotationY) / 90f).coerceIn(0f, 1f)
@@ -348,6 +354,8 @@ internal class LecteurCartes(
             // Une fois posée, la carte suit la main : le suivi ne s'arme qu'ici
             // pour ne pas écrire dans `rotationY` pendant le retournement.
             Inclinaison.suivre(carte)
+            // Et tant que personne ne la touche, elle flotte un peu.
+            Inclinaison.balancer(carte)
             (carte as? Carton)?.sensibleAuDoigt = true
             (carte as? Carton)?.enPause = false
             posee = true
