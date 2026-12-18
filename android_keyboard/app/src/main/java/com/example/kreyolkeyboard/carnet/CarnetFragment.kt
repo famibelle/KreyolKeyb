@@ -156,6 +156,12 @@ class CarnetFragment : DialogFragment() {
 
     /** Le palier touché dans la légende du résumé, `null` pour tous. */
     private var filtreRarete: Rarete? = null
+
+    /**
+     * Ce qu'on cherche dans le carnet, tel que tapé : voir [correspond].
+     * Vide, rien n'est filtré.
+     */
+    private var recherche: String = ""
     private var contenus: List<ContenuCarte> = emptyList()
 
     /**
@@ -183,6 +189,7 @@ class CarnetFragment : DialogFragment() {
     private lateinit var racine: FrameLayout
     private lateinit var conteneurGrille: LinearLayout
     private lateinit var tvResume: TextView
+    private lateinit var champRecherche: android.widget.EditText
     private lateinit var ligneTri: LinearLayout
     private lateinit var ligneJeux: LinearLayout
     private lateinit var defilementJeux: HorizontalScrollView
@@ -375,6 +382,64 @@ class CarnetFragment : DialogFragment() {
             bandeauPresqueAcquises = this
         })
         colonne.addView(tvResume)
+
+        // Chercher un mot dans le carnet : par sa forme, ses autres formes ou
+        // son sens, sans tenir compte des accents. Voir [correspond]. Caché
+        // tant que le carnet est vide, et dans la vue des séries, qui montre
+        // des emplacements et non des cartes.
+        champRecherche = android.widget.EditText(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(16f), dp(2f), dp(16f), dp(8f)) }
+            hint = getString(R.string.carnet_recherche_indice)
+            textSize = 15f
+            maxLines = 1
+            isSingleLine = true
+            setTextColor(Color.parseColor("#212121"))
+            setHintTextColor(Color.parseColor("#8A8A8A"))
+            setPadding(dp(14f), dp(9f), dp(14f), dp(9f))
+            background = GradientDrawable().apply {
+                cornerRadius = 20f * d
+                setColor(Color.WHITE)
+                setStroke(dp(1f), Color.parseColor("#D0D0D0"))
+            }
+            // La loupe du système, ramenée à la taille du texte : à sa taille
+            // propre, elle doublait la hauteur du champ.
+            ctx.getDrawable(android.R.drawable.ic_menu_search)?.mutate()?.let { loupe ->
+                loupe.setBounds(0, 0, dp(20f), dp(20f))
+                loupe.setTint(Color.parseColor("#8A8A8A"))
+                setCompoundDrawablesRelative(loupe, null, null, null)
+            }
+            compoundDrawablePadding = dp(8f)
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            visibility = View.GONE
+            val attente = Handler(Looper.getMainLooper())
+            val appliquer = Runnable {
+                if (!isAdded) return@Runnable
+                remplirGrille()
+                remonterEnHaut()
+            }
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: android.text.Editable?) {
+                    val nouvelle = s?.toString().orEmpty().trim()
+                    if (nouvelle == recherche) return
+                    recherche = nouvelle
+                    // Une lettre tapée ne refait pas la grille : on attend
+                    // que la frappe s'arrête, comme dans le Wierderbuch.
+                    attente.removeCallbacks(appliquer)
+                    attente.postDelayed(appliquer, 200L)
+                }
+            })
+            setOnEditorActionListener { v, _, _ ->
+                (ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                    .hideSoftInputFromWindow(v.windowToken, 0)
+                true
+            }
+        }
+        colonne.addView(champRecherche)
 
 
         // Le filtre par jeu défile : cinq jeux et un « Tous » ne tiennent pas
@@ -806,6 +871,21 @@ class CarnetFragment : DialogFragment() {
 
     private fun avecOpaciteRarete(couleur: Int, alpha: Int) = (couleur and 0x00FFFFFF) or (alpha shl 24)
 
+    /**
+     * La forme comparable d'un texte : en minuscules et sans accents, pour
+     * que « eis » trouve « Eis » et « e » trouve « ë ». Le luxembourgeois a
+     * ses lettres accentuées, et personne ne les tape pour chercher.
+     */
+    private fun cleDeRecherche(texte: String): String =
+        java.text.Normalizer.normalize(texte.trim().lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+
+    /** [c] contient-elle [cle] dans son mot, ses autres formes ou son sens ? */
+    private fun correspond(c: ContenuCarte, cle: String): Boolean =
+        cleDeRecherche(c.carte.forme).contains(cle) ||
+            c.autresFormes.any { cleDeRecherche(it).contains(cle) } ||
+            cleDeRecherche(c.glose).contains(cle)
+
     private fun remplirGrille() {
         val ctx = context ?: return
         val d = resources.displayMetrics.density
@@ -830,11 +910,15 @@ class CarnetFragment : DialogFragment() {
             return
         }
 
-        val parJeu = filtre?.let { jeu -> contenus.filter { jeu in it.carte.jeux } }
+        val parJeuSeul = filtre?.let { jeu -> contenus.filter { jeu in it.carte.jeux } }
             ?: contenus
+        // La recherche passe avant la légende des paliers : « 4 mots » au-dessus
+        // de « 13 très rares » se lirait comme une erreur de compte.
+        val cle = cleDeRecherche(recherche)
+        val parJeu = if (cle.isEmpty()) parJeuSeul else parJeuSeul.filter { correspond(it, cle) }
         val parRarete = parJeu.groupingBy { it.rarete }.eachCount()
         // Un palier vidé par le filtre de jeu ne filtre plus rien.
-        if (filtreRarete != null && (parRarete[filtreRarete] ?: 0) == 0) filtreRarete = null
+        if (filtreRarete != null && (parRarete[filtreRarete] ?: 0) == 0 && cle.isEmpty()) filtreRarete = null
         val visibles = filtreRarete?.let { r -> parJeu.filter { it.rarete == r } } ?: parJeu
 
         tvResume.text = android.text.SpannableStringBuilder().apply {
@@ -859,7 +943,25 @@ class CarnetFragment : DialogFragment() {
         // ôter 24 laissait à droite une bande deux fois plus large qu'à gauche.
         val (colonnes, cote) = grilleDeVignettes()
 
+        if (cle.isNotEmpty() && visibles.isEmpty() && tri != Tri.SERIES) {
+            montrerAlbum(false)
+            champRecherche.visibility = View.VISIBLE
+            conteneurGrille.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = (32 * d).toInt() }
+                text = getString(R.string.carnet_recherche_vide, recherche)
+                textSize = 15f
+                gravity = Gravity.CENTER
+                setTextColor(Color.parseColor("#757575"))
+                setPadding((24 * d).toInt(), 0, (24 * d).toInt(), 0)
+            })
+            return
+        }
+
         if (tri == Tri.ETAGERE) {
+            champRecherche.visibility = View.VISIBLE
             // Le résumé change de sujet avec la disposition : par casiers, ce
             // qui compte n'est plus la rareté mais l'avancement, et le prix à
             // payer pour une carte acquise est ce qu'aucun écran ne disait.
@@ -875,11 +977,14 @@ class CarnetFragment : DialogFragment() {
         if (tri == Tri.SERIES) {
             // Les séries portent sur toute la collection : un filtre par jeu
             // viderait la série des sept jeux de six emplacements sur sept.
+            // La recherche non plus ne s'y applique pas, et son champ se cache.
             montrerAlbum(false)
             defilementJeux.visibility = View.GONE
+            champRecherche.visibility = View.GONE
             remplirSeries(ctx)
             return
         }
+        champRecherche.visibility = View.VISIBLE
         // Le filtre revient en quittant les séries, s'il a lieu d'être.
         if (defilementJeux.visibility == View.GONE && ligneJeux.childCount > 0) {
             defilementJeux.visibility = View.VISIBLE

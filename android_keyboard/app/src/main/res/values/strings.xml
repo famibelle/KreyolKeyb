@@ -30,6 +30,8 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="carnet_recherche_indice">Chercher un mot ou un sens</string>
+    <string name="carnet_recherche_vide">Aucune carte ne correspond à « %1$s ».</string>
     <plurals name="carnet_presque_acquises">
         <item quantity="one">🏅 %d carte à une révision d\'être acquise ›</item>
         <item quantity="other">🏅 %d cartes à une révision d\'être acquises ›</item>

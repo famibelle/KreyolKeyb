@@ -135,8 +135,18 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
 
 Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 
-5. **Chercher un mot dans la collection**, par le mot, ses graphies ou son
-   sens, accents pliés. Le plus utile à mesure que les carnets grossissent.
+5. ✅ **Chercher un mot dans la collection.** *Fait le 2026-12-18*,
+   `27.5.0`, d'après LuxKeyb `6cc59b28` (`CarnetFragment.correspond`,
+   `cleDeRecherche`). Par le mot, ses autres graphies ou son sens, accents
+   pliés, et le compte en tête suit le filtre. **Les « autres formes » ne
+   sont pas les leurs** : LuxKeyb cherche dans la famille de flexions du
+   LOD, que le kréyòl n'a pas. À sa place, les deux champs que Chalviraj
+   donne et que rien ne lisait encore, `va` les autres graphies (386) et
+   `fr` les clés de recherche françaises (1 197). La seconde est la plus
+   utile, parce que 350 de ces clés sont des mots qu'aucun texte affiché ne
+   porte : qui tape « véranda » trouve la carte de `galri`, que la glose
+   seule n'aurait pas rendue. Capture
+   `reports/portage-luxkeyb/27.5.0_chercher_un_mot.png`.
 6. ✅ **« Gagnée le 3 novembre 2026 dans Mokwaré » sous la carte ouverte.**
    *Fait le 2026-12-18*, `27.6.0`, d'après LuxKeyb `8a6d6942`
    (`CarteCarnet.provenance`, `LecteurCartes`, `ProvenanceCarteTest`). Le

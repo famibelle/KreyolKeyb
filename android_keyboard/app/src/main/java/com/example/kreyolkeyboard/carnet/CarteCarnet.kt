@@ -58,7 +58,20 @@ data class ContenuCarte(
      */
     val citationSource: String = "",
     /** Le joueur a écrit ce mot au clavier : la carte porte la plume. */
-    val plume: Boolean = false
+    val plume: Boolean = false,
+    /**
+     * Les autres façons d'écrire ou de chercher ce mot, pour la recherche du
+     * carnet seule : elles ne s'affichent nulle part.
+     *
+     * Le carnet luxembourgeois met ici la famille de flexions du LOD, que le
+     * kréyòl n'a pas (voir `CLAUDE.md`). À sa place, les deux champs que
+     * Chalviraj donne et que rien ne lisait encore : `va`, les autres
+     * graphies, et `fr`, les clés de recherche françaises. La seconde est la
+     * plus utile des deux, parce qu'elle contient 350 mots qu'aucun texte
+     * affiché ne porte : qui tape « véranda » trouve ainsi la carte de
+     * `galri`, que la glose seule n'aurait pas rendue.
+     */
+    val autresFormes: List<String> = emptyList()
 )
 
 /**
@@ -192,7 +205,8 @@ object CarteCarnet {
             blason = Armorial.pour(context, carte.forme, carte.forme),
             creditExemple = creditPhrase,
             citationSource = entree?.citation.orEmpty(),
-            plume = PreuveDeFrappe.aLaPlume(context, carte.forme)
+            plume = PreuveDeFrappe.aLaPlume(context, carte.forme),
+            autresFormes = entree?.complement?.let { it.graphies + it.clesFrancaises }.orEmpty()
         )
     }
 
