@@ -2055,6 +2055,21 @@ class SettingsActivity : AppCompatActivity() {
                 "Android affichera un avertissement, comme pour tout correcteur. " +
                     "Le nôtre ne conserve rien et n'envoie rien.",
                 12f, Color.parseColor("#9E9E9E")).apply { setPadding(0, enDp(6), 0, 0) })
+            // Le bouton ouvre un écran d'Android qui ne dit pas quoi y faire.
+            // Son interrupteur du haut est déjà allumé sur la plupart des
+            // téléphones, et tout se joue sur « Correcteur par défaut », une
+            // ligne du bas qui porte une roue dentée et se lit comme un réglage
+            // du correcteur déjà en place. Le mode d'emploi existait, mais il
+            // était resté dans createSpellCheckerCard(), replié derrière « ⓘ Ce
+            // qu'Android va vous demander », quand cette carte-ci est celle que
+            // l'accueil montre : l'utilisateur arrivait devant l'écran sans
+            // rien pour le guider et repartait sans avoir choisi.
+            if (!coupe) addView(texteAccueil(
+                "Dans l'écran qui s'ouvre :\n" +
+                    "1. touchez « Correcteur par défaut », tout en bas\n" +
+                    "2. choisissez « Correcteur Kreyòl Karukéra »\n" +
+                    "3. confirmez l'avertissement d'Android",
+                13f, gris).apply { setPadding(0, enDp(10), 0, 0) })
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
@@ -2943,7 +2958,7 @@ class SettingsActivity : AppCompatActivity() {
                 "« Utiliser le correcteur orthographique »." else "Dans l'écran qui s'ouvre :\n" +
                 "1. allumez « Utiliser le correcteur orthographique » s'il est éteint\n" +
                 "2. touchez « Correcteur par défaut »\n" +
-                "3. choisissez « Correcteur Kréyòl Karukéra »\n" +
+                "3. choisissez « Correcteur Kreyòl Karukéra »\n" +
                 "4. confirmez l'avertissement d'Android"
             textSize = 14f
             setTextColor(Color.parseColor("#666666"))
@@ -4046,7 +4061,7 @@ class SettingsActivity : AppCompatActivity() {
                 // repli n'est pas celui attendu, la carte de l'étape 4 ne
                 // décrit donc pas ce que l'utilisateur a sous les yeux
                 Toast.makeText(this,
-                    "Dans 'Langues et saisie', ouvrez 'Vérification orthographique' et choisissez 'Correcteur Kréyòl Karukéra'",
+                    "Dans 'Langues et saisie', ouvrez 'Vérification orthographique' et choisissez 'Correcteur Kreyòl Karukéra'",
                     Toast.LENGTH_LONG
                 ).show()
             } catch (ex: Exception) {

@@ -9,6 +9,18 @@
     <string name="subtype_kreyol">Klavyé Kréyòl Karukéra</string>
     <string name="subtype_kreyol_description">Kréyòl Gwadloup</string>
 
+    <!-- Le correcteur déclare trois locales (res/xml/kreyol_spellchecker.xml) :
+         sans le %1$s, qu'Android remplace par la langue du sous-type, l'écran
+         « Correcteur par défaut » affichait trois lignes rigoureusement
+         identiques. Étiquette distincte de subtype_kreyol, qui nomme le clavier
+         dans method.xml et ne doit pas porter de langue entre parenthèses. -->
+    <string name="subtype_correcteur">Correcteur Kreyòl (%1$s)</string>
+
+    <!-- Le globe de la barre d'espace est dessiné, pas tactile : sans cette
+         action, un lecteur d'écran n'a aucun moyen d'atteindre le changement
+         de clavier, que seul l'appui long d'une seconde déclenche. -->
+    <string name="touche_changer_clavier">Changer de clavier</string>
+
     <!-- Carnet Sanblé, révision Sonjé et pochettes (v23.0.0, repris de LuxKeyb
          35.0.0 à 37.4.9, en français : l'application n'a qu'une langue). -->
     <string name="a_remettre_bandeau">📤 « %1$s » attend d\'être scannée par l\'autre téléphone. Touchez ici pour remontrer son code.</string>

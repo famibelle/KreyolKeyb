@@ -1884,12 +1884,53 @@ class KreyolInputMethodServiceRefactored : InputMethodService(),
         val keyboardBottomPx = position[1] + root.height
         val overlapPx = keyboardBottomPx - (displayHeightPx - navBarPx)
 
-        val paddingPx = if (overlapPx > 0) overlapPx else 0
+        // Depuis Android 13, le système ne dessine plus lui-même la barre de
+        // navigation quand un clavier est ouvert : il la confie au clavier
+        // (`mImeDrawsImeNavBar=true`), qui la reçoit sous la forme d'une bande
+        // posée au bas de **notre** fenêtre, avec le chevron de masquage et le
+        // globe de changement de clavier. Elle n'entre dans aucun encart, donc
+        // le calcul ci-dessus ne la voit pas : il rend zéro, et la dernière
+        // rangée descend dessous. Relevé le 2026-12-14 sur le Redmi du
+        // propriétaire, clavier ouvert : bande de 2616 au bas de l'écran,
+        // touches jusqu'à 2684, soit 68 pixels de recouvrement ; le globe
+        // tombait sur les touches emoji et Entrée, et le chevron sur « 123 ».
+        // On mesure donc aussi cette bande-là, dans notre propre arbre de vues.
+        val cadrePx = recouvrementDeLaBandeDeNavigation(keyboardBottomPx)
+        val paddingPx = maxOf(0, overlapPx, cadrePx)
         Log.d(TAG, "📏 Bas du clavier ${keyboardBottomPx}px, barre de navigation à " +
-            "${displayHeightPx - navBarPx}px → recouvrement ${overlapPx}px, padding ${paddingPx}px")
+            "${displayHeightPx - navBarPx}px → recouvrement ${overlapPx}px, " +
+            "bande du cadre ${cadrePx}px, padding ${paddingPx}px")
         if (container.paddingBottom != paddingPx) {
             container.setPadding(0, 0, 0, paddingPx)
         }
+    }
+
+    /**
+     * De combien la dernière rangée descend sous la bande de navigation que le
+     * cadre d'Android dessine dans notre fenêtre, zéro si elle n'y est pas.
+     *
+     * La bande est une vue à nous, trouvée par le nom de sa classe plutôt que
+     * par un identifiant : `android.inputmethodservice.navigationbar` n'expose
+     * rien de public. Si Android la renomme un jour, on ne trouve plus rien et
+     * le clavier retrouve exactement le comportement qu'il avait avant ;
+     * aucune autre vue de la fenêtre ne porte ce nom.
+     */
+    private fun recouvrementDeLaBandeDeNavigation(basDuClavierPx: Int): Int {
+        val racine = window?.window?.decorView ?: return 0
+        val bande = chercherBandeDeNavigation(racine) ?: return 0
+        if (bande.visibility != View.VISIBLE || bande.height <= 0) return 0
+        val position = IntArray(2)
+        bande.getLocationOnScreen(position)
+        return basDuClavierPx - position[1]
+    }
+
+    private fun chercherBandeDeNavigation(vue: View): View? {
+        if (vue.javaClass.simpleName == "NavigationBarFrame") return vue
+        if (vue !is android.view.ViewGroup) return null
+        for (i in 0 until vue.childCount) {
+            chercherBandeDeNavigation(vue.getChildAt(i))?.let { return it }
+        }
+        return null
     }
 
 }
