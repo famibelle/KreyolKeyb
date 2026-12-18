@@ -68,7 +68,7 @@ d'appui long qu'elle faisait gagner.
 
 ---
 
-## B. La fiche du mot
+## B. La fiche du mot : terminée
 
 15. ✅ **Le dos de la carte, qui tient sans défiler.** *Fait le 2026-12-19*,
     `27.15.0`, d'après LuxKeyb `d45e959e` puis `6f1bd5fe` (`FicheDuMot`). Un
