@@ -10948,6 +10948,34 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
+            // CE MOT ET VOUS : la table d'identité, réduite à ce que le
+            // kréyòl donne vraiment. Idée 20 de `IDEES-A-EXPLORER.md`. Le
+            // LOD donne à LuxKeyb le genre, le pluriel, la conjugaison,
+            // l'API phonétique et les niveaux A1/A2 ; ici rien de cela
+            // n'existe, et se le fabriquer serait inventer. Restent trois
+            // faits que l'application tient pour vrais et ne montrait nulle
+            // part ensemble : à quel point le mot est courant dans le corpus,
+            // combien de fois on l'a écrit au clavier, et s'il est au carnet.
+            //
+            // Comme OÙ LE GAGNER, calculée hors du fil principal : elle lit
+            // les rangs du dictionnaire (1,2 Mo) et le fichier d'usage.
+            val identite = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            colonne.addView(identite)
+            Thread {
+                val lignes = runCatching { lignesIdentite(activity, entree.mot) }.getOrNull()
+                identite.post {
+                    if (lignes.isNullOrEmpty()) return@post
+                    identite.addView(titreSection(activity, activity.getString(R.string.identite_titre), 30))
+                    lignes.forEach { (nom, valeur) ->
+                        identite.addView(ligneIdentite(activity, nom, valeur))
+                    }
+                    identite.visibility = View.VISIBLE
+                }
+            }.start()
+
             // OÙ LE GAGNER : les grilles et les phrases livrées qui portent
             // le mot, en barres. Idée 18 de `IDEES-A-EXPLORER.md`. Les trois
             // actifs se lisent hors du fil principal, et la section n'apparaît
@@ -11043,6 +11071,61 @@ class SettingsActivity : AppCompatActivity() {
                     vue.setPadding(0, 0, 0, barres.bottom)
                     insets
                 }
+            }
+        }
+
+        /**
+         * Les lignes de CE MOT ET VOUS, dans l'ordre : ce que le corpus dit
+         * du mot, ce que le clavier en sait, ce que le carnet en garde.
+         * Une ligne absente plutôt qu'une ligne vide : « Tapé 0 fois » se
+         * lirait comme un reproche.
+         *
+         * **Lit des fichiers : hors du fil principal.**
+         */
+        private fun lignesIdentite(
+            activity: SettingsActivity, mot: String
+        ): List<Pair<String, String>> {
+            val lignes = ArrayList<Pair<String, String>>(3)
+
+            // Le mot dans le corpus, en mots et non en rang : la courbe de
+            // rareté n'a pas été remesurée depuis la table Chalviraj (voir
+            // `CLAUDE.md`), et une phrase vieillit mieux qu'un nombre.
+            val rang = com.example.kreyolkeyboard.carnet.Carnet.rang(activity, mot)
+            if (rang != null) {
+                val palier = com.example.kreyolkeyboard.carnet.Rarete.pourRang(rang)
+                lignes += activity.getString(R.string.identite_corpus) to
+                    com.example.kreyolkeyboard.carnet.FicheDuMot.phraseRarete(activity, palier)
+            }
+
+            val fois = com.example.kreyolkeyboard.carnet.PreuveDeFrappe.foisEcrite(activity, mot)
+            if (fois > 0) lignes += activity.getString(R.string.identite_clavier) to
+                activity.resources.getQuantityString(R.plurals.identite_fois, fois, fois)
+
+            com.example.kreyolkeyboard.carnet.Carnet.cartes(activity)
+                .firstOrNull { it.forme == mot }
+                ?.let { carte ->
+                    com.example.kreyolkeyboard.carnet.CarteCarnet.provenance(activity, carte)
+                        ?.let { lignes += activity.getString(R.string.identite_carnet) to it }
+                }
+            return lignes
+        }
+
+        /** Une ligne de CE MOT ET VOUS : l'intitulé à gauche, le fait à droite. */
+        private fun ligneIdentite(activity: SettingsActivity, nom: String, valeur: String): View {
+            val d = activity.resources.displayMetrics.density
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, (5 * d).toInt(), 0, (5 * d).toInt())
+                addView(TextView(activity).apply {
+                    text = nom
+                    textSize = 15f
+                    setTextColor(Color.parseColor("#8A8A8A"))
+                }, LinearLayout.LayoutParams((104 * d).toInt(), -2))
+                addView(TextView(activity).apply {
+                    text = valeur
+                    textSize = 15f
+                    setTextColor(Color.parseColor("#333333"))
+                }, LinearLayout.LayoutParams(0, -2, 1f))
             }
         }
 

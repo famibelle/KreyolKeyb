@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "📋",
+      "title": "Ce mot et vous",
+      "description": "Trois lignes au bas de chaque fiche, et seulement celles qui ont quelque chose à dire : si le mot est courant dans les textes créoles, combien de fois vous l'avez tapé au clavier, et quand vous avez gagné sa carte. Le compte des frappes ne quitte jamais le téléphone.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_ce_mot_et_vous.png",
+      "image_alt": "La fiche du mot plizanpli, sa section CE MOT ET VOUS : Dans les textes, On le lit rarement ; Au clavier, Tapé 14 fois ; Au carnet, Gagnée le 16 décembre 2026 dans Mo an plas."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "🎯",
       "title": "Où gagner un mot, chiffré",
       "description": "La fiche d'un mot dit désormais dans quels jeux il se gagne, et avec quelle chance : « Mokwaré : 7 grilles, 3,9 % sur 180 ». Compté sur les grilles et les phrases vraiment livrées dans l'application, pour les trois jeux qui en ont ; les autres tirent leurs mots au hasard, et rien ne leur est promis.",

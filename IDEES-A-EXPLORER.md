@@ -131,12 +131,26 @@ d'appui long qu'elle faisait gagner.
     que l'utilisateur a fait : à exclure explicitement des deux fichiers de
     règles de sauvegarde, et à couvrir par `BackupRulesTest`, sinon on expédie
     un journal d'apprentissage.
-20. **Le tableau d'identité, très réduit** (`IdentiteMot`). Le LOD leur donne
-    genre, pluriel, conjugaison, API phonétique, niveaux A1/A2 ; le kréyòl n'a
-    rien de cela. Remplissable depuis Chalviraj et Kreyolopedia : nature,
-    autres graphies, sens, phrase, fréquence en tranche, « tapé n fois au
-    clavier », « gagnée le … dans … ». Le reste resterait vide, et ne se
-    comble pas en inventant.
+20. ✅ **Le tableau d'identité, très réduit.** *Fait le 2026-12-19*,
+    `27.20.0`, d'après LuxKeyb `IdentiteMot`. Le LOD leur donne genre,
+    pluriel, conjugaison, API phonétique, niveaux A1/A2 ; le kréyòl n'a rien
+    de cela, et `IdentiteMot` ne se porte donc pas, il se refait.
+
+    Section **CE MOT ET VOUS** dans la fiche du Dictionnaire, trois lignes au
+    plus, et **aucune ligne vide** : « Tapé 0 fois » se lirait comme un
+    reproche. *Dans les textes* dit la fréquence du mot au corpus en une
+    phrase et non en rang, pour la raison déjà donnée à l'idée 15 ; *Au
+    clavier* le nombre de fois qu'on l'a écrit (`PreuveDeFrappe.foisEcrite`,
+    nouvelle) ; *Au carnet* « Gagnée le … dans … » quand il y est. Nature,
+    registre, autres graphies et phrases d'auteurs ne sont pas repris ici :
+    la fiche les montre déjà, chacun à sa place.
+
+    Le compteur du clavier ne sort pas de l'appareil, et l'afficher n'y
+    change rien : il reste exclu des deux fichiers de règles de sauvegarde.
+    Toute idée qui voudrait le **ranger ailleurs** doit refaire ce
+    raisonnement. Calculée hors du fil principal, comme l'idée 18 : elle lit
+    les rangs du dictionnaire (1,2 Mo) et le fichier d'usage. Capture
+    `reports/portage-luxkeyb/27.20.0_ce_mot_et_vous.png`.
 
 **Écartés :** le bouton 🔊 (idée 31 chez eux : il lit `lod.lu`, aucune source
 équivalente en kréyòl, et faire lire du kréyòl par la synthèse française

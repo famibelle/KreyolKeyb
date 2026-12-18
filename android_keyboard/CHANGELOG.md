@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **« Ce mot et vous »** : au bas de chaque fiche, si le mot est courant dans
+  les textes, combien de fois vous l'avez tapé, et quand vous avez gagné sa
+  carte. Rien de tout cela ne quitte le téléphone.
 - **Où gagner un mot, chiffré** : la fiche d'un mot dit dans quels jeux il se
   gagne et avec quelle chance, compté sur les grilles et les phrases livrées.
 - **La carte et le Dictionnaire se répondent** : « Voir toute la fiche » au dos

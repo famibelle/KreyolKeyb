@@ -50,6 +50,17 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f4cb",
+            "title": "Ce mot et vous",
+            "description": "Trois lignes au bas de chaque fiche, et seulement celles qui ont quelque chose \u00e0 dire : si le mot est courant dans les textes cr\u00e9oles, combien de fois vous l'avez tap\u00e9 au clavier, et quand vous avez gagn\u00e9 sa carte. Le compte des frappes ne quitte jamais le t\u00e9l\u00e9phone.",
+            "image": "Screenshots/nouveaute_27.0.0_ce_mot_et_vous.png",
+            "image_alt": (
+                "La fiche du mot plizanpli, sa section CE MOT ET VOUS : "
+                "Dans les textes, On le lit rarement ; Au clavier, Tap\u00e9 14 fois ; "
+                "Au carnet, Gagn\u00e9e le 16 d\u00e9cembre 2026 dans Mo an plas."
+            ),
+        },
+        {
             "emoji": "\U0001f3af",
             "title": "O\u00f9 gagner un mot, chiffr\u00e9",
             "description": "La fiche d'un mot dit d\u00e9sormais dans quels jeux il se gagne, et avec quelle chance : « Mokwar\u00e9 : 7 grilles, 3,9 % sur 180 ». Compt\u00e9 sur les grilles et les phrases vraiment livr\u00e9es dans l'application, pour les trois jeux qui en ont ; les autres tirent leurs mots au hasard, et rien ne leur est promis.",
