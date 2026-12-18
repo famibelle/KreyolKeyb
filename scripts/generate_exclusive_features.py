@@ -50,6 +50,17 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f517",
+            "title": "La carte et le Dictionnaire se r\u00e9pondent",
+            "description": "Du dos d'une carte, « Voir toute la fiche » ouvre le Dictionnaire sur le mot, avec tous ses sens, ses phrases d'auteurs et ses mots voisins. Et depuis le Dictionnaire, « Voir ma carte dans Sanbl\u00e9 » rouvre le carnet droit sur la carte, quand le mot est d\u00e9j\u00e0 gagn\u00e9.",
+            "image": "Screenshots/nouveaute_27.0.0_carte_et_fiche.png",
+            "image_alt": (
+                "La fiche du mot plizanpli dans le Dictionnaire, ses deux sens, "
+                "sa source Chalviraj, et au pied trois boutons dont "
+                "\u00ab Voir ma carte dans Sanbl\u00e9 \u00bb."
+            ),
+        },
+        {
             "emoji": "\U0001f504",
             "title": "La carte se retourne sur sa fiche",
             "description": "Un appui bref sur une carte ouverte la retourne, d'un seul demi-tour sec. Au dos : le mot en grand, sa raret\u00e9 dite en une phrase, son premier sens, puis deux cases, d'o\u00f9 vient la carte et o\u00f9 elle en est de sa r\u00e9vision, avec une jauge d'un cran par niveau. Tout tient dans la carte, rien \u00e0 faire d\u00e9filer, et un second appui la remet \u00e0 l'endroit.",

@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "🔗",
+      "title": "La carte et le Dictionnaire se répondent",
+      "description": "Du dos d'une carte, « Voir toute la fiche » ouvre le Dictionnaire sur le mot, avec tous ses sens, ses phrases d'auteurs et ses mots voisins. Et depuis le Dictionnaire, « Voir ma carte dans Sanblé » rouvre le carnet droit sur la carte, quand le mot est déjà gagné.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_carte_et_fiche.png",
+      "image_alt": "La fiche du mot plizanpli dans le Dictionnaire, ses deux sens, sa source Chalviraj, et au pied trois boutons dont « Voir ma carte dans Sanblé »."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "🔄",
       "title": "La carte se retourne sur sa fiche",
       "description": "Un appui bref sur une carte ouverte la retourne, d'un seul demi-tour sec. Au dos : le mot en grand, sa rareté dite en une phrase, son premier sens, puis deux cases, d'où vient la carte et où elle en est de sa révision, avec une jauge d'un cran par niveau. Tout tient dans la carte, rien à faire défiler, et un second appui la remet à l'endroit.",

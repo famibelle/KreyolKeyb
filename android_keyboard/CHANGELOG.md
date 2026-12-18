@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **La carte et le Dictionnaire se répondent** : « Voir toute la fiche » au dos
+  d'une carte ouvre le Dictionnaire sur le mot ; « Voir ma carte dans Sanblé »
+  au pied d'une fiche rouvre le carnet droit sur la carte.
 - **La carte se retourne sur sa fiche** : un appui bref sur une carte ouverte
   la retourne d'un demi-tour sec. Au dos, le mot en grand, sa rareté en une
   phrase, son premier sens, d'où vient la carte et où en est sa révision.
