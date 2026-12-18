@@ -50,6 +50,18 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f504",
+            "title": "La carte se retourne sur sa fiche",
+            "description": "Un appui bref sur une carte ouverte la retourne, d'un seul demi-tour sec. Au dos : le mot en grand, sa raret\u00e9 dite en une phrase, son premier sens, puis deux cases, d'o\u00f9 vient la carte et o\u00f9 elle en est de sa r\u00e9vision, avec une jauge d'un cran par niveau. Tout tient dans la carte, rien \u00e0 faire d\u00e9filer, et un second appui la remet \u00e0 l'endroit.",
+            "image": "Screenshots/nouveaute_27.0.0_dos_de_la_carte.png",
+            "image_alt": (
+                "Le dos de la carte du mot kr\u00e9y\u00f2l plizanpli : la pastille "
+                "\u00ab Tr\u00e8s rare \u00bb, le num\u00e9ro 004, le mot en grand, \u00ab On le lit "
+                "rarement : une belle prise ! \u00bb, \u00ab de plus en plus \u00bb, et deux "
+                "cases, Votre carte et R\u00e9vision."
+            ),
+        },
+        {
             "emoji": "\U0001f0cf",
             "title": "La carte ouverte se tient en main",
             "description": "Gardez le doigt sur une carte ouverte, ou faites-le glisser lentement, et elle se tourne vers vous : la lumi\u00e8re balaie l'or du cadre, la tranche appara\u00eet, le d\u00e9cor prend de la profondeur. Un geste vif passe \u00e0 la carte suivante, comme avant. Pos\u00e9e, la carte flotte sur cinq mouvements lents qui ne reviennent jamais ensemble, si bien qu'elle ne reste jamais tout \u00e0 fait immobile. Les trois premi\u00e8res fois, une phrase sous la carte dit les deux gestes, puis elle s'efface.",

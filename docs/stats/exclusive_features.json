@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "🔄",
+      "title": "La carte se retourne sur sa fiche",
+      "description": "Un appui bref sur une carte ouverte la retourne, d'un seul demi-tour sec. Au dos : le mot en grand, sa rareté dite en une phrase, son premier sens, puis deux cases, d'où vient la carte et où elle en est de sa révision, avec une jauge d'un cran par niveau. Tout tient dans la carte, rien à faire défiler, et un second appui la remet à l'endroit.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_dos_de_la_carte.png",
+      "image_alt": "Le dos de la carte du mot kréyòl plizanpli : la pastille « Très rare », le numéro 004, le mot en grand, « On le lit rarement : une belle prise ! », « de plus en plus », et deux cases, Votre carte et Révision."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "🃏",
       "title": "La carte ouverte se tient en main",
       "description": "Gardez le doigt sur une carte ouverte, ou faites-le glisser lentement, et elle se tourne vers vous : la lumière balaie l'or du cadre, la tranche apparaît, le décor prend de la profondeur. Un geste vif passe à la carte suivante, comme avant. Posée, la carte flotte sur cinq mouvements lents qui ne reviennent jamais ensemble, si bien qu'elle ne reste jamais tout à fait immobile. Les trois premières fois, une phrase sous la carte dit les deux gestes, puis elle s'efface.",

@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **La carte se retourne sur sa fiche** : un appui bref sur une carte ouverte
+  la retourne d'un demi-tour sec. Au dos, le mot en grand, sa rareté en une
+  phrase, son premier sens, d'où vient la carte et où en est sa révision.
 - **La carte ouverte se tient en main** : gardez le doigt dessus, ou faites-le
   glisser lentement, et la carte se tourne vers vous. Un geste vif passe à la
   carte suivante, comme avant. Les trois premières fois, une phrase sous la
