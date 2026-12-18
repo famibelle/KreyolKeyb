@@ -147,8 +147,18 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
    la langue du téléphone comme chez eux : l'application n'a qu'une langue, et
    suivre la locale donnait « Gagnée le November 3, 2026 ». Capture
    `reports/portage-luxkeyb/27.6.0_provenance_sous_la_carte.png`.
-7. **Verrouiller une carte** pour ne pas la céder par erreur (`Verrous`,
-   36 lignes, et la cession est irréversible).
+7. ✅ **Verrouiller une carte pour ne pas la céder par erreur.**
+   *Fait le 2026-12-18*, `27.7.0`, d'après LuxKeyb `076521a2` (`Verrous`,
+   un bouton rond 🔒 / 🔓 à côté de « Céder »). Céder retire la carte du
+   carnet : c'est le seul geste du carnet qui fasse perdre quelque chose.
+   Verrouillée, « Céder » pâlit sans disparaître et refuse, au lecteur comme
+   au chemin du carnet. Le verrou tient dans son propre fichier de
+   préférences, `carnet_verrous` : c'est une préférence du joueur, pas une
+   propriété de la carte, et il ne suit pas la carte quand elle change de
+   téléphone. **Le message de refus est raccourci** par rapport au leur :
+   un toast Android tient sur deux lignes et le leur était coupé en plein
+   mot sur l'A21s. Capture
+   `reports/portage-luxkeyb/27.7.0_carte_verrouillee.png`.
 8. ✅ **Une phrase d'aide sous la carte, les trois premières fois.**
    *Fait le 2026-12-18*, `27.8.0`, d'après LuxKeyb `5521bbe8`
    (`LecteurCartes.aide`, `carte_aide_gestes`). Comptée dans son propre

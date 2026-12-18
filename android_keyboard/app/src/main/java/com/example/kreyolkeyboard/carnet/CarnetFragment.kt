@@ -1467,6 +1467,11 @@ class CarnetFragment : DialogFragment() {
     /** Explique l'échange, puis ouvre le scanner sur la demande de l'autre téléphone. */
     private fun proposerCession(c: ContenuCarte) {
         val ctx = context ?: return
+        // Le lecteur refuse déjà une carte verrouillée ; tout autre chemin aussi.
+        if (Verrous.est(ctx, c.carte.forme)) {
+            dire(getString(R.string.carte_verrouillee_ceder))
+            return
+        }
         android.app.AlertDialog.Builder(ctx)
             .setTitle(getString(R.string.ceder_titre, c.carte.forme))
             .setMessage(R.string.ceder_message)

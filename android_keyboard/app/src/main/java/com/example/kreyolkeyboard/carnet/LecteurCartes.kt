@@ -65,6 +65,8 @@ internal class LecteurCartes(
         private set
     var boutonCeder: View? = null
         private set
+    var boutonVerrou: TextView? = null
+        private set
 
     fun ouvrir() {
         val v = VoileGlissable(ctx) { sensX, sensY ->
@@ -109,7 +111,10 @@ internal class LecteurCartes(
         // [CarteCarnet.provenance]. Remplie à chaque carte par [poser].
         provenance = TextView(ctx).apply {
             textSize = 13f
-            setTextColor(0xD9FFFFFF.toInt())
+            setTextColor(0xF2FFFFFF.toInt())
+            // Une ombre sous les lettres : la ligne tombe sur la grille
+            // assombrie, à la hauteur des noms des vignettes.
+            setShadowLayer(6f * d, 0f, 1f * d, 0xE6000000.toInt())
             gravity = Gravity.CENTER
             maxLines = 2
             setPadding(marge, 0, marge, (10 * d).toInt())
@@ -133,10 +138,19 @@ internal class LecteurCartes(
             PartageCarte.partager(ctx, cartes[rang])
         }.also { boutonPartager = it })
         surCeder?.let { ceder ->
-            boutons.addView(pastille(ctx.getString(R.string.carte_ceder)) { ceder(cartes[rang]) }.apply {
+            boutons.addView(pastille(ctx.getString(R.string.carte_ceder)) {
+                // Une carte verrouillée ne se cède pas : il faut d'abord lever
+                // le verrou, d'un geste à part. Voir [Verrous].
+                val c = cartes[rang]
+                if (Verrous.est(ctx, c.carte.forme)) {
+                    android.widget.Toast.makeText(ctx, R.string.carte_verrouillee_ceder, android.widget.Toast.LENGTH_LONG).show()
+                } else ceder(c)
+            }.apply {
                 (layoutParams as LinearLayout.LayoutParams).marginStart = (12 * d).toInt()
                 boutonCeder = this
             })
+            // Le verrou n'a de sens que là où l'on peut céder.
+            boutons.addView(verrou().also { boutonVerrou = it })
         }
         pied.addView(boutons)
         v.addView(pied)
@@ -156,6 +170,46 @@ internal class LecteurCartes(
         v.alpha = 0f
         v.animate().alpha(1f).setDuration(160).start()
         poser(0)
+    }
+
+    /**
+     * Le bouton rond du verrou : 🔒 sur une carte verrouillée, 🔓 sinon.
+     * Son état se met à jour à chaque carte, dans [montrerVerrou].
+     */
+    private fun verrou() = TextView(ctx).apply {
+        textSize = 18f
+        gravity = Gravity.CENTER
+        val cote = (46 * d).toInt()
+        layoutParams = LinearLayout.LayoutParams(cote, cote).apply { marginStart = (10 * d).toInt() }
+        isClickable = true
+        isFocusable = true
+        setOnClickListener {
+            val forme = cartes[rang].carte.forme
+            val pose = Verrous.basculer(ctx, forme)
+            montrerVerrou()
+            android.widget.Toast.makeText(
+                ctx, if (pose) R.string.carte_verrou_pose else R.string.carte_verrou_leve,
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+        }
+    }
+
+    /** Le verrou et « Céder » de la carte montrée. */
+    private fun montrerVerrou() {
+        val bouton = boutonVerrou ?: return
+        val verrouillee = Verrous.est(ctx, cartes[rang].carte.forme)
+        bouton.text = if (verrouillee) "🔒" else "🔓"
+        bouton.contentDescription = ctx.getString(
+            if (verrouillee) R.string.carte_deverrouiller else R.string.carte_verrouiller
+        )
+        bouton.background = GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(if (verrouillee) 0xFFB8860B.toInt() else Carnet.COULEUR)
+            setStroke((1.5f * d).toInt(), 0x66FFFFFF)
+        }
+        // « Céder » pâlit sur une carte verrouillée, sans disparaître : on
+        // comprend qu'il existe et pourquoi il ne répond pas.
+        boutonCeder?.alpha = if (verrouillee) 0.45f else 1f
     }
 
     private fun pastille(libelle: String, action: () -> Unit) = TextView(ctx).apply {
@@ -270,6 +324,8 @@ internal class LecteurCartes(
             FrameLayout.LayoutParams.MATCH_PARENT,
             Gravity.CENTER
         ))
+
+        montrerVerrou()
 
         provenance?.let { ligne ->
             val texte = CarteCarnet.provenance(ctx, c.carte)

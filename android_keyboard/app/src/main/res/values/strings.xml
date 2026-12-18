@@ -30,6 +30,11 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="carte_verrouiller">Verrouiller la carte</string>
+    <string name="carte_deverrouiller">Déverrouiller la carte</string>
+    <string name="carte_verrou_pose">Carte verrouillée : elle ne peut plus être cédée par erreur.</string>
+    <string name="carte_verrou_leve">Carte déverrouillée.</string>
+    <string name="carte_verrouillee_ceder">Carte verrouillée. Touchez 🔒 pour la déverrouiller.</string>
     <string name="carte_aide_gestes">Gardez le doigt sur la carte pour l\'incliner. Glissez de côté pour la suivante.</string>
     <string name="carte_provenance_jeu">Gagnée le %1$s dans %2$s</string>
     <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
