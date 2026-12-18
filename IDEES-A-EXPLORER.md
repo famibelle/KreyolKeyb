@@ -203,7 +203,15 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     pas. Capture `reports/portage-luxkeyb/27.11.0_halo_tres_rare.png`.
 12. **Filtres de la vue Séries**, et le thème du jour qui met en avant une
     série commencée.
-13. **« 4 cartes à une révision d'être acquises »**, en tête du carnet.
+13. ✅ **« 3 cartes à une révision d'être acquises », en tête du carnet.**
+    *Fait le 2026-12-18*, `27.13.0`, d'après LuxKeyb `e6985ac1`
+    (`CarnetFragment.presqueAcquises`, `majPresqueAcquises`,
+    `carnet_presque_acquises`). La jauge NIVEAU et le sceau d'une carte
+    acquise le disaient déjà carte par carte ; rien ne le disait en haut du
+    carnet. Une invitation à réviser, sans compte à rebours ni date limite ;
+    le toucher bascule le tri sur Étagère, où le dernier casier avant le
+    sceau montre ces cartes. Caché quand le compte est nul. Capture
+    `reports/portage-luxkeyb/27.13.0_presque_acquises.png`.
 14. **Les titres gagnés en jouant** (`Titres`, onze titres). Le mécanisme se
     porte ; les noms se choisissent parmi des formes attestées, et c'est la
     décision du propriétaire.

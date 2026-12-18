@@ -30,6 +30,10 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <plurals name="carnet_presque_acquises">
+        <item quantity="one">🏅 %d carte à une révision d\'être acquise ›</item>
+        <item quantity="other">🏅 %d cartes à une révision d\'être acquises ›</item>
+    </plurals>
     <string name="carte_verrouiller">Verrouiller la carte</string>
     <string name="carte_deverrouiller">Déverrouiller la carte</string>
     <string name="carte_verrou_pose">Carte verrouillée : elle ne peut plus être cédée par erreur.</string>
