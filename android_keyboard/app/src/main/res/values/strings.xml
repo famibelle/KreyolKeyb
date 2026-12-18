@@ -30,6 +30,26 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="titres_titre">🏅 Mes titres (%1$d sur %2$d)</string>
+    <string name="titres_legende">Un titre gagné reste à vous, pour toujours.</string>
+    <string name="titre_premiere_carte">Première carte</string>
+    <string name="titre_premiere_carte_cond">Gagner une carte</string>
+    <string name="titre_petite_collection">Petite collection</string>
+    <string name="titre_petite_collection_cond">25 cartes réunies</string>
+    <string name="titre_belle_collection">Belle collection</string>
+    <string name="titre_belle_collection_cond">100 cartes réunies</string>
+    <string name="titre_grande_collection">Grande collection</string>
+    <string name="titre_grande_collection_cond">500 cartes réunies</string>
+    <string name="titre_main_heureuse">Main heureuse</string>
+    <string name="titre_main_heureuse_cond">Trouver une carte très rare</string>
+    <string name="titre_quatre_raretes">Les quatre raretés</string>
+    <string name="titre_quatre_raretes_cond">Une carte de chaque rareté</string>
+    <string name="titre_serie_complete">Série complète</string>
+    <string name="titre_serie_complete_cond">Compléter une série</string>
+    <string name="titre_tour_des_jeux">Tour des jeux</string>
+    <string name="titre_tour_des_jeux_cond">Une carte gagnée dans chacun des six jeux</string>
+    <string name="titre_cadeau">Cadeau reçu</string>
+    <string name="titre_cadeau_cond">Recevoir une carte d\'un autre téléphone</string>
     <string name="theme_du_jour_bandeau">🗓️ Thème du jour : %1$s · %2$d/%3$d</string>
     <string name="theme_du_jour_titre">🗓️ Thème du jour : %1$s</string>
     <string name="series_filtre_toutes">Toutes</string>

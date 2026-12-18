@@ -247,9 +247,18 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     le toucher bascule le tri sur Étagère, où le dernier casier avant le
     sceau montre ces cartes. Caché quand le compte est nul. Capture
     `reports/portage-luxkeyb/27.13.0_presque_acquises.png`.
-14. **Les titres gagnés en jouant** (`Titres`, onze titres). Le mécanisme se
-    porte ; les noms se choisissent parmi des formes attestées, et c'est la
-    décision du propriétaire.
+14. ✅ **Les titres gagnés en jouant.** *Fait le 2026-12-19*, `27.14.0`,
+    d'après LuxKeyb `a2588d55` (`Titres`, section au haut de « Kréyòl an
+    mwen »). Les titres à venir se montrent avec ce qu'il faut faire : rien
+    de caché, rien à deviner, et un titre gagné reste même si la carte qui
+    l'a valu a été cédée. **Neuf titres et non onze** : « Carte en papier »
+    et « Calendrier complet » n'ont pas d'objet ici, la carte imprimée et
+    l'Adventskalenner étant restés au clavier luxembourgeois. Les noms sont
+    en français, comme chez eux, donc rien n'est inventé en kréyòl ; si le
+    propriétaire en veut en kréyòl, ils se choisiront parmi des formes
+    attestées et c'est sa décision. Les rangs de fréquence (1,27 Mo) se
+    lisent hors du fil principal, la grille se remplit quand ils arrivent.
+    Capture `reports/portage-luxkeyb/27.14.0_mes_titres.png`.
 
 ---
 

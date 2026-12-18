@@ -212,6 +212,10 @@ object Series {
     private const val PREFS = "carnet_series"
     private const val CLE_FETEES = "fetees"
 
+    /** Combien de séries ont déjà été fêtées complètes : voir [aFeter]. */
+    fun nombreFetees(context: Context): Int =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getStringSet(CLE_FETEES, emptySet()).orEmpty().size
+
     /** Le numéro du jour, à l'heure du téléphone : remplaçable par les tests. */
     internal var aujourdhui: () -> Long = {
         val t = System.currentTimeMillis()
