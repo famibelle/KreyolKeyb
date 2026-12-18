@@ -105,7 +105,12 @@ class WordSearchGridAdapter(
     /**
      * Méthode publique pour gérer les événements tactiles depuis la GridView
      */
-    fun handleTouchEvent(position: Int, event: android.view.MotionEvent): Boolean {
+    fun handleTouchEvent(
+        position: Int,
+        event: android.view.MotionEvent,
+        /** La grille elle-même : voir [Sensations], qui en a besoin pour jouer. */
+        vue: android.view.View? = null
+    ): Boolean {
         when (event.action) {
             android.view.MotionEvent.ACTION_DOWN -> {
                 startSelection(position)
@@ -113,13 +118,19 @@ class WordSearchGridAdapter(
             }
             android.view.MotionEvent.ACTION_MOVE -> {
                 if (isSelecting) {
+                    val avant = selectedCells.size
                     updateSelection(position)
+                    // Un cran et un tic par lettre traversée : le doigt sent
+                    // la grille sous lui, comme l'éventail d'un casier.
+                    if (vue != null && selectedCells.size != avant) {
+                        com.example.kreyolkeyboard.carnet.Sensations.jouer(vue, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE)
+                    }
                 }
                 return true
             }
             android.view.MotionEvent.ACTION_UP -> {
                 if (isSelecting) {
-                    endSelection(position)
+                    endSelection(position, vue)
                 }
                 return true
             }
@@ -148,7 +159,7 @@ class WordSearchGridAdapter(
         notifyDataSetChanged()
     }
     
-    private fun endSelection(position: Int) {
+    private fun endSelection(position: Int, vue: android.view.View? = null) {
         if (!isSelecting) return
         
         isSelecting = false
@@ -158,7 +169,11 @@ class WordSearchGridAdapter(
         if (isValidWord(selectedWord)) {
             // Mot trouvé ! Ajouter seulement les nouvelles cellules
             foundCells.addAll(selectedCells)
+            vue?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE) }
             onWordFoundListener?.invoke(selectedWord)
+        } else if (vue != null && selectedCells.size > 1) {
+            // Un tracé rendu pour rien : la double secousse, et pas un bruit.
+            com.example.kreyolkeyboard.carnet.Sensations.jouer(vue, com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE)
         }
         
         selectedCells.clear()

@@ -190,6 +190,25 @@ class KeyboardSettingsActivity : AppCompatActivity() {
         })
         addView(espacement())
 
+        // Les sons des cartes, séparés du son des touches : quelqu'un peut
+        // vouloir taper en silence et entendre quand même ce qu'il gagne.
+        // Voir [com.example.kreyolkeyboard.carnet.Sensations].
+        addView(carte().apply {
+            addView(titreSection("Cartes et jeux"))
+            addView(interrupteur(
+                "Sons des cartes",
+                KeyboardPreferences.sonsCartes(this@KeyboardSettingsActivity)
+            ) { actif ->
+                KeyboardPreferences.setSonsCartes(this@KeyboardSettingsActivity, actif)
+            })
+            addView(explication(
+                "La carte qu'on retourne, le carillon d'une carte rare, les deux " +
+                        "notes d'une révision réussie. Rien ne sonne quand le téléphone " +
+                        "est en silencieux ou en vibreur, et une erreur ne sonne jamais."
+            ))
+        })
+        addView(espacement())
+
         addView(carte().apply {
             addView(titreSection("Écriture"))
             addView(explication(

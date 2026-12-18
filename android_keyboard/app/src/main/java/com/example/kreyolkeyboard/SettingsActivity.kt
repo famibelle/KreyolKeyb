@@ -5683,7 +5683,7 @@ class SettingsActivity : AppCompatActivity() {
                             
                             if (position != android.widget.AdapterView.INVALID_POSITION) {
                                 val adapter = adapter as? WordSearchGridAdapter
-                                adapter?.handleTouchEvent(position, event)
+                                adapter?.handleTouchEvent(position, event, view)
                             }
                             
                             // Réactiver l'interception après ACTION_UP ou ACTION_CANCEL
@@ -5878,7 +5878,16 @@ class SettingsActivity : AppCompatActivity() {
             }
             bandeauEnHaut(requireView(), message, longue = wordsFound == currentPuzzle?.words?.size)
 
-            if (wordsFound == currentPuzzle?.words?.size) ouvrirPochette()
+            if (wordsFound == currentPuzzle?.words?.size) {
+                view?.let { v ->
+                    for (t in listOf(0L, 85L, 170L)) {
+                        com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.GRILLE_FINIE, delai = t)
+                    }
+                }
+                ouvrirPochette()
+            } else {
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE) }
+            }
         }
 
         /**
@@ -6343,6 +6352,7 @@ class SettingsActivity : AppCompatActivity() {
                 
                 scrambledAdapter?.markAsSelected(position)
                 answerAdapter?.updateLetters(currentAnswer)
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE) }
                 
                 if (currentAnswer.all { it != null }) {
                     btnValidate.isEnabled = true
@@ -6393,7 +6403,14 @@ class SettingsActivity : AppCompatActivity() {
         
         private fun validateAnswer() {
             val answer = currentAnswer.filterNotNull().joinToString("")
-            
+            val juste = answer.equals(currentWord, ignoreCase = true)
+            view?.let {
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(
+                    it,
+                    if (juste) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE
+                )
+            }
+
             if (answer.equals(currentWord, ignoreCase = true)) {
                 score += 100
 
@@ -6881,6 +6898,9 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             if (!MoKarenajData.isValidWord(activity, guess)) {
+                // Le mot reste dans le champ : il a la bonne longueur, une
+                // lettre à changer suffit peut-être.
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE) }
                 showTopMessage("❌ Mo la sa pa adan diktyonè kréyòl")
                 return
             }
@@ -6891,6 +6911,12 @@ class SettingsActivity : AppCompatActivity() {
             updateLegend(guess, states)
 
             val won = states.all { it == LetterState.CORRECT }
+            // Un essai qui ne gagne pas n'est pas une faute : il renseigne. Il
+            // a donc le tic d'une lettre posée, pas la secousse d'un refus ;
+            // seule une saisie que le jeu rejette en reçoit une.
+            view?.let {
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(it, if (won) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE)
+            }
             currentAttempt++
 
             when {
@@ -7475,6 +7501,13 @@ class SettingsActivity : AppCompatActivity() {
             if (answered || round.isEmpty()) return
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
+            val juste = choix == question.answer
+            view?.let {
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(
+                    it,
+                    if (juste) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE
+                )
+            }
             if (choix == question.answer) {
                 score++
                 tvScore.text = "$score / ${round.size}"
@@ -8180,7 +8213,12 @@ class SettingsActivity : AppCompatActivity() {
                 setStroke(dp(1), Color.parseColor("#C4C4C4"))
             }
             isClickable = true
-            setOnClickListener { action() }
+            setOnClickListener {
+                // Le pavé de Mokwaré est le seul endroit des jeux où l'on
+                // écrit : il a le même tic qu'une lettre posée ailleurs.
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(this, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE)
+                action()
+            }
         }
 
         /**
@@ -8418,6 +8456,9 @@ class SettingsActivity : AppCompatActivity() {
             }
             resolus.addAll(nouveaux)
             encarter(nouveaux)
+            if (nouveaux.isNotEmpty()) {
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE) }
+            }
             // Un mot achevé rend la main au suivant : sans cela le pavé continue
             // d'écrire dans un mot déjà juste, et le joueur doit viser une case
             // pour repartir.
@@ -8432,6 +8473,13 @@ class SettingsActivity : AppCompatActivity() {
                         "${grille.words.size} !"
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
+                    // Trois secousses et aucun son : la pochette qui suit a
+                    // les siens (voir [Sensations.Geste.GRILLE_FINIE]).
+                    view?.let { v ->
+                        for (t in listOf(0L, 85L, 170L)) {
+                            com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.GRILLE_FINIE, delai = t)
+                        }
+                    }
                     ouvrirPochette()
                 }
                 nouveaux.isNotEmpty() -> {
@@ -9722,6 +9770,7 @@ class SettingsActivity : AppCompatActivity() {
                     annoncer("Ce mot ne peut pas se poser ici.", couleurFausse)
                     return
                 }
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE) }
                 partie.poser(cible)
                 apresCoup()
                 return
@@ -9951,14 +10000,12 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun retourHaptique(fort: Boolean) {
             val v = rootView ?: return
-            val effet = if (Build.VERSION.SDK_INT >= 30)
-                HapticFeedbackConstants.CONFIRM
-            else
-                HapticFeedbackConstants.LONG_PRESS
-            v.performHapticFeedback(effet)
+            // Un mot verrouillé s'entend ; un coup double se sent plus fort
+            // sans sonner deux fois, deux carillons qui se chevauchent ne font
+            // qu'une bouillie. Voir [Sensations.Geste.GRILLE_FINIE].
+            com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE)
             if (fort) {
-                v.postDelayed({ v.performHapticFeedback(effet) }, 85)
-                v.postDelayed({ v.performHapticFeedback(effet) }, 170)
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.GRILLE_FINIE, delai = 110L)
             }
         }
 

@@ -311,6 +311,8 @@ internal class LecteurCartes(
     private fun poser(sens: Int) {
         val p = porte ?: return
         val c = cartes[rang]
+        // Une carte qu'on fait passer : le même souffle que dans la pochette.
+        if (sens != 0) Sensations.jouer(p, Sensations.Geste.FEUILLETAGE)
 
         p.removeAllViews()
         p.translationX = 0f
@@ -552,6 +554,7 @@ internal class LecteurCartes(
         }
         val (part, vient) = if (retournee) fiche to carte else carte to fiche
         enRetournement = true
+        Sensations.jouer(carte, Sensations.Geste.RETOURNEMENT)
         if (!retournee) Inclinaison.figer(carte, true)
         // Le retournement est appris : la phrase d'aide s'en va pour de bon.
         aideGestes?.let { a ->

@@ -353,6 +353,7 @@ class VueSonje(
                 recto.visibility = View.VISIBLE
                 prete.quandPrete {
                     recto.post {
+                        Sensations.jouer(recto, Sensations.Geste.RETOURNEMENT)
                         recto.animate().rotationY(0f).setDuration(220)
                             .setInterpolator(DecelerateInterpolator())
                             .withEndAction { armer() }
@@ -403,6 +404,14 @@ class VueSonje(
 
     /** Enregistre la réponse, et passe à la carte suivante. */
     private fun noter(q: QuestionRevision, verdict: Verdict) {
+        // Deux notes qui montent, ou une note seule : jamais un buzzer,
+        // jamais une chute. Celui qui révise se trompe la moitié du temps par
+        // construction, le son ne doit pas le lui reprocher.
+        Sensations.jouer(
+            scene,
+            if (verdict == Verdict.EXACT) Sensations.Geste.REVISION_SU
+            else Sensations.Geste.REVISION_MANQUE
+        )
         if (session.repondre(verdict == Verdict.EXACT)) {
             surNotation(q.mot, verdict)
         }
@@ -417,6 +426,8 @@ class VueSonje(
      * était plus court que son arriéré.
      */
     private fun afficherBilan() {
+        // Trois notes qui se résolvent : la session est finie, pas gagnée.
+        Sensations.jouer(scene, Sensations.Geste.FIN_SESSION)
         tvProgres.text = ""
         dos = null
         reponse = null

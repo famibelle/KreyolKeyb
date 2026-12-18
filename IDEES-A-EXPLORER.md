@@ -181,15 +181,41 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
 
 ## C. Le sachet et sa déchirure
 
-21. **`Sensations` : un geste, un son, une vibration, décidés au même
-    endroit** (46.1.0, 172 l.). À porter avant tout le reste du son. Trois
-    matières seulement, rien au-dessus de 400 ms, et **aucun son ne sanctionne
-    jamais une erreur** : « apprendre une langue, c'est se tromper souvent ».
-22. **Un son par palier dans la pochette** (`Carillon`, 420 l.) : souffle,
-    une note, deux notes, étincelle et quinte, carillon. Sons fabriqués par
-    l'appli, jamais d'enregistrement, muet en silencieux et en vibreur.
-    À faire écouter au propriétaire avant intégration, comme eux : un fichier
-    `.wav` par palier. **Voir la mémoire « pas de feux d'artifice ».**
+21. ✅ **`Sensations` : un geste, un son, une vibration, décidés au même
+    endroit.** *Fait le 2026-12-19*, `27.21.0`, d'après LuxKeyb 46.1.0 et
+    46.2.0. Trois matières seulement, le **film** pour ce qu'on froisse, le
+    **métal** pour ce qui se découvre, l'**air** pour ce qui change d'état ;
+    rien au-dessus de 400 ms sauf la très rare, la série et la fin de
+    session ; et **aucun son ne sanctionne jamais une erreur**.
+
+    Dix-sept gestes câblés : la série complétée, le retournement et la montée
+    d'air de la pochette, le carillon du palier, le feuilletage, l'éventail
+    d'un casier, le retournement et le feuilletage du lecteur, les deux
+    réponses et le bilan de Sonjé, et les gestes des six jeux (lettre posée,
+    mot trouvé, essai raté, grille bouclée). La porte de l'Adventskalenner
+    n'est pas portée, faute de calendrier de décembre (idée 33).
+
+22. ✅ **Un son par palier.** *Fait le 2026-12-19*, `27.22.0`, d'après
+    LuxKeyb 46.1.0 (`Carillon`, 400 l. ici). Souffle, une note, deux notes,
+    carillon : tout est synthétisé par l'appli, jamais un enregistrement, et
+    muet dès que le téléphone est en silencieux ou en vibreur.
+
+    **À faire écouter au propriétaire** : les vingt-et-un `.wav` sont dans
+    `reports/sons-carnet/`, produits par
+    `testDebugUnitTest --tests "*CarillonTest" -Pplanche=<dossier>`, dont
+    deux suites bout à bout, la découverte d'une carte et les trois sons du
+    sachet (qui ne sont encore joués nulle part : idées 23 et 24). Rien
+    n'imite un feu d'artifice : c'est du papier, du métal et de l'air.
+    `CarillonTest` verrouille la hiérarchie des volumes, qui est tout
+    l'habillage : la lettre d'un jeu est le son le plus discret de l'appli,
+    « pas su » ne sonne jamais plus fort que « je savais », et une série
+    complétée passe au-dessus du carillon d'une très rare.
+
+    **Pas encore entendu sur un téléphone** : l'A21s était en silencieux
+    pendant la séance et il est partagé avec un autre processus, donc je ne
+    lui ai pas changé son mode sonnerie. Ce qui est vérifié, ce sont les
+    échantillons eux-mêmes et le fait que `Carillon.permis` se taise
+    (`CarillonTest`), pas la sortie audio.
 23. **Le geste de déchirer avant chaque pochette de fin de partie.** Ils
     l'avaient écarté (« le retournement est la récompense »), puis le
     propriétaire l'a demandé le lendemain pour les sept jeux : « la récompense
