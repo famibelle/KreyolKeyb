@@ -50,6 +50,11 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f514",
+            "title": "Les cartes et les jeux s'entendent",
+            "description": "Une carte qui se retourne claque, une carte rare arrive sur un carillon, une r\u00e9vision r\u00e9ussie fait deux notes qui montent. Tout est fabriqu\u00e9 par l'application, rien n'est enregistr\u00e9, rien ne sonne quand le t\u00e9l\u00e9phone est en silencieux, et une erreur ne sonne jamais. Un seul r\u00e9glage, « Sons des cartes », les gouverne tous, s\u00e9par\u00e9ment du son des touches.",
+        },
+        {
             "emoji": "\U0001f4c8",
             "title": "Votre chemin avec un mot",
             "description": "La fiche d'un mot d\u00e9j\u00e0 r\u00e9vis\u00e9 trace sa courbe : son niveau jour apr\u00e8s jour, en marches, un point vert quand vous l'avez retrouv\u00e9, un rouge quand la carte est repartie du d\u00e9but. Ce journal est la seule chose dat\u00e9e que l'application garde, et il ne quitte jamais le t\u00e9l\u00e9phone, pas m\u00eame vers un nouveau.",

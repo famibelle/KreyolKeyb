@@ -5,6 +5,14 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "🔔",
+      "title": "Les cartes et les jeux s'entendent",
+      "description": "Une carte qui se retourne claque, une carte rare arrive sur un carillon, une révision réussie fait deux notes qui montent. Tout est fabriqué par l'application, rien n'est enregistré, rien ne sonne quand le téléphone est en silencieux, et une erreur ne sonne jamais. Un seul réglage, « Sons des cartes », les gouverne tous, séparément du son des touches.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true
+    },
+    {
+      "version": "27.0.0",
       "emoji": "📈",
       "title": "Votre chemin avec un mot",
       "description": "La fiche d'un mot déjà révisé trace sa courbe : son niveau jour après jour, en marches, un point vert quand vous l'avez retrouvé, un rouge quand la carte est repartie du début. Ce journal est la seule chose datée que l'application garde, et il ne quitte jamais le téléphone, pas même vers un nouveau.",

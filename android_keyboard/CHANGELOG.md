@@ -12,6 +12,10 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Les cartes et les jeux s'entendent** : une carte qui se retourne claque,
+  une carte rare arrive sur un carillon, une révision réussie fait deux notes
+  qui montent. Un réglage « Sons des cartes » les gouverne tous, séparément du
+  son des touches, et une erreur ne sonne jamais.
 - **Votre chemin avec un mot** : la fiche d'un mot déjà révisé trace sa courbe,
   son niveau jour après jour, les réussites en vert et les chutes en rouge. Ce
   journal ne quitte jamais le téléphone, pas même vers un nouveau.
