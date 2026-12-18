@@ -212,6 +212,32 @@ object Series {
     private const val PREFS = "carnet_series"
     private const val CLE_FETEES = "fetees"
 
+    /** Le numéro du jour, à l'heure du téléphone : remplaçable par les tests. */
+    internal var aujourdhui: () -> Long = {
+        val t = System.currentTimeMillis()
+        (t + java.util.TimeZone.getDefault().getOffset(t)) / 86_400_000L
+    }
+
+    /**
+     * Le thème du jour : une série encore à compléter, la même toute la
+     * journée, une autre le lendemain. Repris des thèmes quotidiens de Kyara,
+     * sans récompense ni compte des jours : c'est une suggestion, pas un devoir.
+     * `null` quand tout est complet.
+     */
+    fun <C> duJour(toutes: List<Avancement<C>>, jour: Long = aujourdhui()): Avancement<C>? {
+        val restantes = toutes.filter { !it.complete && it.total > 0 }
+        // Une page vide de quarante cases décourage plus qu'elle ne propose :
+        // d'abord les séries commencées et à portée, sinon les commencées,
+        // sinon toutes.
+        val ouvertes = sequenceOf<(Avancement<C>) -> Boolean>(
+            { it.remplis > 0 && it.total - it.remplis <= 30 },
+            { it.remplis > 0 },
+            { true }
+        ).map { f -> restantes.filter(f) }.firstOrNull { it.isNotEmpty() }
+            ?.sortedBy { it.serie.id } ?: return null
+        return ouvertes[kotlin.random.Random(jour).nextInt(ouvertes.size)]
+    }
+
     /** Les séries d'une collection de cartes déjà assemblées. */
     fun toutes(context: Context, contenus: List<ContenuCarte>): List<Avancement<ContenuCarte>> {
         val dessins = enluminures(context)

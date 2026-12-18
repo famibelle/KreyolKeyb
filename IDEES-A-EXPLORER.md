@@ -222,8 +222,22 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     à l'opposé de l'inclinaison et s'efface quand la carte passe de profil.
     Peint une fois en quart de résolution, puis recopié. Une commune n'en a
     pas. Capture `reports/portage-luxkeyb/27.11.0_halo_tres_rare.png`.
-12. **Filtres de la vue Séries**, et le thème du jour qui met en avant une
-    série commencée.
+12. ✅ **Filtres de la vue Séries, et le thème du jour.** *Fait le
+    2026-12-18*, `27.12.0`, d'après LuxKeyb `158e4e1a` et `8e3ad4d3`
+    (`FiltreSeries`, `Series.duJour`, `majTheme`). Trois filtres sous les
+    tris : Toutes, Les plus avancées (la part remplie décide, puis le nombre
+    de cases qui manquent), Complètes, chacun avec sa phrase quand il ne
+    rend rien. Le thème du jour est une série encore à compléter, la même
+    toute la journée, tirée au sort sur le numéro du jour ; un bandeau en
+    tête du carnet l'annonce et le toucher ouvre la vue Séries, où elle
+    passe en premier. Pas de récompense ni de compte des jours de suite :
+    c'est une suggestion, pas un devoir. **Deux choses de LuxKeyb sont
+    écartées** parce qu'elles appartiennent à leur refonte des séries en
+    pages thématiques, que nous n'avons pas : les titres longs
+    (`titreComplet`) et le regroupement `premieresPages`. Le tri stable
+    d'avant le tirage se fait donc sur `serie.id` et non sur `idFete`.
+    Captures `reports/portage-luxkeyb/27.12.0_filtres_series.png` et
+    `27.12.0_theme_du_jour.png`.
 13. ✅ **« 3 cartes à une révision d'être acquises », en tête du carnet.**
     *Fait le 2026-12-18*, `27.13.0`, d'après LuxKeyb `e6985ac1`
     (`CarnetFragment.presqueAcquises`, `majPresqueAcquises`,

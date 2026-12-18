@@ -30,6 +30,13 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="theme_du_jour_bandeau">🗓️ Thème du jour : %1$s · %2$d/%3$d</string>
+    <string name="theme_du_jour_titre">🗓️ Thème du jour : %1$s</string>
+    <string name="series_filtre_toutes">Toutes</string>
+    <string name="series_filtre_en_cours">Les plus avancées</string>
+    <string name="series_filtre_completes">Complètes</string>
+    <string name="series_vide_completes">Aucune série n\'est encore complète. « Les plus avancées » montre celles qui sont les plus proches de la fin.</string>
+    <string name="series_vide_en_cours">Toutes vos séries sont complètes.</string>
     <string name="carnet_recherche_indice">Chercher un mot ou un sens</string>
     <string name="carnet_recherche_vide">Aucune carte ne correspond à « %1$s ».</string>
     <plurals name="carnet_presque_acquises">

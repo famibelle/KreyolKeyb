@@ -161,6 +161,19 @@ class CarnetFragment : DialogFragment() {
      * Ce qu'on cherche dans le carnet, tel que tapé : voir [correspond].
      * Vide, rien n'est filtré.
      */
+    /**
+     * Le filtre de la vue Séries. Idée 18 de `IDEES-A-EXPLORER.md`, reprise
+     * des filtres de Kyara : toutes, les plus avancées d'abord (celles qui
+     * restent à finir, la plus proche de la fin en tête), ou les complètes.
+     */
+    private enum class FiltreSeries(val libelle: Int) {
+        TOUTES(R.string.series_filtre_toutes),
+        EN_COURS(R.string.series_filtre_en_cours),
+        COMPLETES(R.string.series_filtre_completes)
+    }
+
+    private var filtreSeries = FiltreSeries.TOUTES
+
     private var recherche: String = ""
     private var contenus: List<ContenuCarte> = emptyList()
 
@@ -213,6 +226,8 @@ class CarnetFragment : DialogFragment() {
     private var boutonARemettre: TextView? = null
     /** « 🏅 4 cartes à une révision d'être acquises » : voir [majPresqueAcquises]. */
     private var bandeauPresqueAcquises: TextView? = null
+    /** Le thème du jour : voir [Series.duJour] et [majTheme]. */
+    private var bandeauTheme: TextView? = null
 
     private var vueCession: VueCession? = null
 
@@ -359,6 +374,28 @@ class CarnetFragment : DialogFragment() {
             setOnClickListener { montrerRemiseEnAttente() }
             boutonARemettre = this
         })
+        // « 🗓️ Thème du jour : Les paysages · 6/128 » : idée 12 de
+        // `IDEES-A-EXPLORER.md`. Une série commencée, la même toute la
+        // journée, remise devant : le toucher ouvre la vue Séries, où elle
+        // passe en tête. Voir [Series.duJour] et [majTheme].
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(assombrir(Carnet.COULEUR, 0.35f))
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFFFF3D6.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                // La vue Séries montre le thème du jour en tête, quel que soit le filtre.
+                if (filtreSeries == FiltreSeries.COMPLETES) filtreSeries = FiltreSeries.TOUTES
+                tri = Tri.SERIES
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauTheme = this
+        })
         // « 🏅 4 cartes à une révision d'être acquises » : idée 13 de
         // `IDEES-A-EXPLORER.md`. La jauge NIVEAU et le sceau d'une carte
         // acquise le disaient déjà carte par carte, mais rien ne le disait en
@@ -380,6 +417,24 @@ class CarnetFragment : DialogFragment() {
                 remonterEnHaut()
             }
             bandeauPresqueAcquises = this
+        })
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(assombrir(Carnet.COULEUR, 0.35f))
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFFFF3D6.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                // La vue Séries montre le thème du jour en tête, quel que soit le filtre.
+                if (filtreSeries == FiltreSeries.COMPLETES) filtreSeries = FiltreSeries.TOUTES
+                tri = Tri.SERIES
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauTheme = this
         })
         colonne.addView(tvResume)
 
@@ -622,6 +677,7 @@ class CarnetFragment : DialogFragment() {
                 remplirGrille()
                 majARemettre()
                 majPresqueAcquises()
+                majTheme()
                 ouvrir?.let { f -> prets.firstOrNull { it.carte.forme == f }?.let { montrerCarte(it) } }
                 if (ouvrir == null) racine.postDelayed({ proposerVisite() }, 600L)
             }
@@ -1433,13 +1489,42 @@ class CarnetFragment : DialogFragment() {
         val colonnes = ((dispo + gouttiere) / ((LARGEUR_CASE_SERIE_DP * d).toInt() + gouttiere))
             .coerceAtLeast(3)
         val cote = (dispo - (colonnes - 1) * gouttiere) / colonnes
-        val series = Series.toutes(ctx, contenus)
-        val remplis = series.sumOf { it.remplis }
-        val total = series.sumOf { it.total }
+        val toutes = Series.toutes(ctx, contenus)
+        val remplis = toutes.sumOf { it.remplis }
+        val total = toutes.sumOf { it.total }
         tvResume.text = getString(R.string.series_resume, remplis, total)
+        // Les plus avancées : la part remplie décide, puis le nombre de cases
+        // qui manquent (à part égale, celle à qui il manque deux cartes passe
+        // avant celle à qui il en manque vingt).
+        val classees = when (filtreSeries) {
+            FiltreSeries.TOUTES -> toutes
+            FiltreSeries.COMPLETES -> toutes.filter { it.complete }
+            FiltreSeries.EN_COURS -> toutes.filter { !it.complete && it.total > 0 }
+                .sortedWith(compareByDescending<Avancement<ContenuCarte>> { it.remplis.toFloat() / it.total }
+                    .thenBy { it.total - it.remplis })
+        }
+        // Le thème du jour passe en tête, sous son propre titre : voir [Series.duJour].
+        val duJour = if (filtreSeries == FiltreSeries.COMPLETES) null else Series.duJour(toutes)
+        val series = if (duJour == null) classees else listOf(duJour) + classees.filter { it !== duJour }
 
         // Chaque titre et chaque rangée est une étape : voir [poserParEtapes].
         val etapes = mutableListOf<Pair<Int, () -> Unit>>()
+        etapes += (52 * d).toInt() to { conteneurGrille.addView(filtresDeSeries(ctx)) }
+        if (series.isEmpty()) {
+            etapes += (60 * d).toInt() to { conteneurGrille.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins((8 * d).toInt(), (32 * d).toInt(), (8 * d).toInt(), 0) }
+                text = getString(
+                    if (filtreSeries == FiltreSeries.COMPLETES) R.string.series_vide_completes
+                    else R.string.series_vide_en_cours
+                )
+                textSize = 15f
+                gravity = Gravity.CENTER
+                setTextColor(Color.parseColor("#616161"))
+            }) }
+        }
         series.forEach { a ->
             etapes += (40 * d).toInt() to { conteneurGrille.addView(LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -1450,7 +1535,8 @@ class CarnetFragment : DialogFragment() {
                 ).apply { setMargins(0, (16 * d).toInt(), 0, (10 * d).toInt()) }
                 addView(TextView(ctx).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                    text = getString(a.serie.titre)
+                    text = if (a === duJour) getString(R.string.theme_du_jour_titre, getString(a.serie.titre))
+                    else getString(a.serie.titre)
                     textSize = 15f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(accent)
@@ -1500,6 +1586,46 @@ class CarnetFragment : DialogFragment() {
             }
         }
         poserParEtapes(etapes)
+    }
+
+    /** La rangée des trois filtres de la vue Séries, en tête de la page. */
+    private fun filtresDeSeries(ctx: Context): View {
+        val d = resources.displayMetrics.density
+        val ligne = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, (8 * d).toInt(), 0, (4 * d).toInt())
+        }
+        FiltreSeries.values().forEach { f ->
+            val actif = f == filtreSeries
+            ligne.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(0, 0, (8 * d).toInt(), 0) }
+                text = getString(f.libelle)
+                textSize = 13f
+                setTypeface(null, Typeface.BOLD)
+                setPadding((12 * d).toInt(), (7 * d).toInt(), (12 * d).toInt(), (7 * d).toInt())
+                setTextColor(if (actif) Color.WHITE else accent)
+                background = GradientDrawable().apply {
+                    cornerRadius = 20f * d
+                    setColor(if (actif) accent else Color.WHITE)
+                    setStroke((1 * d).toInt(), accent)
+                }
+                isClickable = true
+                isSelected = actif
+                setOnClickListener {
+                    if (filtreSeries == f) return@setOnClickListener
+                    filtreSeries = f
+                    remplirGrille()
+                    remonterEnHaut()
+                }
+            })
+        }
+        return HorizontalScrollView(ctx).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(ligne)
+        }
     }
 
     /**
@@ -1834,6 +1960,16 @@ class CarnetFragment : DialogFragment() {
     private fun montrerRemiseEnAttente() {
         val ctx = context ?: return
         Cession.remisesEnAttente(ctx).firstOrNull()?.let { montrerRemise(it) } ?: majARemettre()
+    }
+
+    private fun majTheme() {
+        val ctx = context ?: return
+        val a = if (contenus.isEmpty()) null
+        else runCatching { Series.duJour(Series.toutes(ctx, contenus)) }.getOrNull()
+        bandeauTheme?.apply {
+            visibility = if (a != null) View.VISIBLE else View.GONE
+            a?.let { text = getString(R.string.theme_du_jour_bandeau, getString(it.serie.titre), it.remplis, it.total) }
+        }
     }
 
     private fun majARemettre() {
