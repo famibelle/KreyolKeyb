@@ -16,15 +16,15 @@
         configurations qui les emploient.
     -->
     <subtype
-        android:label="@string/subtype_correcteur"
+        android:label="@string/subtype_correcteur_fr"
         android:subtypeLocale="fr"
         android:subtypeExtraValue="TrySuppressingImeSwitcher,AsciiCapable,SupportTouchPositionCorrection" />
     <subtype
-        android:label="@string/subtype_correcteur"
+        android:label="@string/subtype_correcteur_gcf"
         android:subtypeLocale="gcf"
         android:subtypeExtraValue="TrySuppressingImeSwitcher,AsciiCapable,SupportTouchPositionCorrection" />
     <subtype
-        android:label="@string/subtype_correcteur"
+        android:label="@string/subtype_correcteur_ht"
         android:subtypeLocale="ht"
         android:subtypeExtraValue="TrySuppressingImeSwitcher,AsciiCapable,SupportTouchPositionCorrection" />
 </spell-checker>

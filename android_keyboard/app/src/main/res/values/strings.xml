@@ -9,12 +9,18 @@
     <string name="subtype_kreyol">Klavyé Kréyòl Karukéra</string>
     <string name="subtype_kreyol_description">Kréyòl Gwadloup</string>
 
-    <!-- Le correcteur déclare trois locales (res/xml/kreyol_spellchecker.xml) :
-         sans le %1$s, qu'Android remplace par la langue du sous-type, l'écran
-         « Correcteur par défaut » affichait trois lignes rigoureusement
-         identiques. Étiquette distincte de subtype_kreyol, qui nomme le clavier
-         dans method.xml et ne doit pas porter de langue entre parenthèses. -->
-    <string name="subtype_correcteur">Correcteur Kreyòl (%1$s)</string>
+    <!-- Le correcteur déclare trois locales (res/xml/kreyol_spellchecker.xml),
+         toutes trois étiquetées subtype_kreyol jusqu'au 2026-12-18 : l'écran
+         « Langues » du correcteur affichait trois lignes rigoureusement
+         identiques. Une étiquette par locale plutôt qu'un %1$s qu'Android
+         remplacerait lui-même : sa table ne connaît pas « gcf » et affichait le
+         code brut, relevé sur l'émulateur Android 16. Le kréyòl gwadloupéyen
+         est la langue de ce clavier, elle s'écrit en toutes lettres.
+         Étiquettes distinctes de subtype_kreyol, qui nomme le clavier dans
+         method.xml et ne doit pas porter de langue entre parenthèses. -->
+    <string name="subtype_correcteur_fr">Correcteur Kreyòl (français)</string>
+    <string name="subtype_correcteur_gcf">Correcteur Kreyòl (kréyòl gwadloupéyen)</string>
+    <string name="subtype_correcteur_ht">Correcteur Kreyòl (créole haïtien)</string>
 
     <!-- Le globe de la barre d'espace est dessiné, pas tactile : sans cette
          action, un lecteur d'écran n'a aucun moyen d'atteindre le changement

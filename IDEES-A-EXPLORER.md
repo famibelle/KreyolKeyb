@@ -1,0 +1,230 @@
+# Idées à explorer : le portage de LuxKeyb 42.1.1 → 46.2.3
+
+Relevé le 2026-12-18. Le dernier point de synchro avec le clavier
+luxembourgeois était sa **v42.1.1**, publiée ici en 26.3.0 ; il en est à la
+**v46.2.3**, soit 175 commits et quatre versions majeures. Ce fichier tient le
+tri idée par idée : ce qui est en place, ce qui attend, ce qu'on écarte et
+pourquoi.
+
+Ce fichier est à la racine, comme `ACCESSIBILITE.md` : `build-apk.yml` ne
+filtre que sur `android_keyboard/`, `Dictionnaires/` et `.github/`, donc une
+note modifiée ici ne déclenche aucun build d'APK.
+
+**Convention.** Chaque idée porte un numéro, fixe une fois attribué. Quand elle
+est en place, elle passe à ✅ avec les fichiers touchés, sa capture d'écran et
+son étiquette `27.<idée>.<correctif>` (reprise de la convention
+`43.<idée>.<correctif>` du dépôt luxembourgeois). Les étiquettes sont aussi des
+tags git locaux, non poussés.
+
+Quand un sujet est tranché, il quitte ce fichier : il devient du code ou une
+ligne de `CLAUDE.md`.
+
+---
+
+## A. Le clavier, hors carnet
+
+1. ✅ **La dernière rangée ne passe plus sous la barre du système.**
+   *Fait le 2026-12-18*, `27.1.0`, cherry-pick de LuxKeyb `78779e58`
+   (`KreyolInputMethodServiceRefactored.adjustForNavigationBarOverlap`,
+   `recouvrementDeLaBandeDeNavigation`). Depuis Android 13 le système confie la
+   barre de navigation au clavier : il la pose dans notre propre fenêtre, hors
+   de tout encart, donc le calcul rendait zéro. Mesuré chez eux sur le même
+   Redmi : 68 pixels, le globe du système sur les touches emoji et Entrée.
+   **Vérifié** sur l'émulateur Android 16, gestes : `mImeDrawsImeNavBar=true`,
+   `NavigationBarFrame` de 126 px dans notre fenêtre, marge passée de 63 à
+   126 px. Captures `reports/portage-luxkeyb/27.1.0_avant_derniere_rangee.png`
+   et `27.1.0_apres_derniere_rangee.png`. Non-régression vérifiée sur le
+   Galaxy A21s (Android 12, trois boutons) : bande du cadre 0 px, marge 0 px,
+   rien ne bouge.
+2. ✅ **Le changement de clavier atteignable au lecteur d'écran.**
+   *Fait le 2026-12-18*, `27.2.0` (`KeyboardLayoutManager`, action
+   d'accessibilité sur la barre d'espace). Le globe est dessiné, pas tactile :
+   seul l'appui long d'une seconde l'ouvrait. Pas de capture : une action
+   d'accessibilité ne se voit pas à l'écran, et la fenêtre du clavier n'entre
+   pas dans un relevé `uiautomator`. À reprendre avec TalkBack.
+3. ✅ **Le correcteur nomme ses langues.**
+   *Fait le 2026-12-18*, `27.3.0` (`kreyol_spellchecker.xml`,
+   `subtype_correcteur`). Les trois locales déclarées (`fr`, `gcf`, `ht`)
+   portaient la même étiquette : l'écran « Correcteur par défaut » affichait
+   trois lignes identiques. `subtype_kreyol` reste au clavier dans
+   `method.xml`, où il ne doit pas porter de parenthèse. Une étiquette par
+   locale plutôt que le `%1$s` qu'Android remplace lui-même : sa table ne
+   connaît pas `gcf` et affichait le code brut, relevé sur l'émulateur. Le
+   kréyòl gwadloupéyen s'écrit donc en toutes lettres. Capture
+   `reports/portage-luxkeyb/27.3.0_correcteur_langues_nommees.png`.
+4. ✅ **La carte d'accueil du correcteur dit quoi faire.**
+   *Fait le 2026-12-18*, `27.4.0` (`SettingsActivity.carteCorrecteurAccueil`).
+   Le mode d'emploi dormait replié derrière « ⓘ Ce qu'Android va vous
+   demander », alors que tout se joue sur « Correcteur par défaut », une ligne
+   du bas qu'on prend pour un réglage du correcteur déjà en place. Au passage,
+   le nom à choisir s'écrivait « Kréyòl » quand le service s'appelle
+   « Correcteur Kreyòl Karukéra », vérifié à l'écran dans la liste d'Android.
+   Capture `reports/portage-luxkeyb/27.4.0_carte_correcteur_trois_etapes.png`.
+
+**Écarté : le globe agrandi et cliquable** (LuxKeyb `d0a6666c`, puis `revert`
+le jour même). Essayé et retiré par le propriétaire : la zone prenait le tiers
+de la barre d'espace, et une espace manquée coûte plus cher que la seconde
+d'appui long qu'elle faisait gagner.
+
+---
+
+## B. La fiche du mot
+
+15. **Le dos de la carte qui tient sans défiler** (LuxKeyb 44.1.0,
+    `FicheDuMot`, 347 l.). Notre dos coupe par le bas exactement comme le leur
+    coupait.
+16. **Le retournement en un seul demi-tour** (44.1.0, `angleDemiTour`) : 80 ms
+    jusqu'au profil en accélérant, puis 330 ms de glissade, caméra rapprochée
+    de 9 000 à 3 000 dp pendant le geste seulement. Purement géométrique.
+17. **La carte branchée sur la fiche du Dictionnaire.** Leur 45.0.0 donne au
+    dictionnaire la fiche de la carte ; ici c'est l'inverse qui manque, la
+    fiche du Dictionnaire (`DictionaryFragment.contenuFiche`, 26.2.0) étant
+    déjà plus riche que le dos de la carte. Les deux liens à poser :
+    « Voir toute la fiche » depuis la carte, « Voir ma carte dans Sanblé »
+    depuis le Dictionnaire.
+18. **« Où retrouver ce mot », en barres par jeu** (`OuTrouver`, 89 l.) : se
+    calcule sur nos grilles livrées, rien à inventer.
+19. **La courbe des révisions dans le temps** (`HistoriqueRevision`,
+    `CourbeRevision`). Seule idée du lot qui **crée un historique daté** de ce
+    que l'utilisateur a fait : à exclure explicitement des deux fichiers de
+    règles de sauvegarde, et à couvrir par `BackupRulesTest`, sinon on expédie
+    un journal d'apprentissage.
+20. **Le tableau d'identité, très réduit** (`IdentiteMot`). Le LOD leur donne
+    genre, pluriel, conjugaison, API phonétique, niveaux A1/A2 ; le kréyòl n'a
+    rien de cela. Remplissable depuis Chalviraj et Kreyolopedia : nature,
+    autres graphies, sens, phrase, fréquence en tranche, « tapé n fois au
+    clavier », « gagnée le … dans … ». Le reste resterait vide, et ne se
+    comble pas en inventant.
+
+**Écartés :** le bouton 🔊 (idée 31 chez eux : il lit `lod.lu`, aucune source
+équivalente en kréyòl, et faire lire du kréyòl par la synthèse française
+serait pire que rien) ; la conjugaison et la déclinaison en onglets (le kréyòl
+fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
+**déjà faits ici** en 26.2.0 sous le nom « mots voisins ».
+
+---
+
+## C. Le sachet et sa déchirure
+
+21. **`Sensations` : un geste, un son, une vibration, décidés au même
+    endroit** (46.1.0, 172 l.). À porter avant tout le reste du son. Trois
+    matières seulement, rien au-dessus de 400 ms, et **aucun son ne sanctionne
+    jamais une erreur** : « apprendre une langue, c'est se tromper souvent ».
+22. **Un son par palier dans la pochette** (`Carillon`, 420 l.) : souffle,
+    une note, deux notes, étincelle et quinte, carillon. Sons fabriqués par
+    l'appli, jamais d'enregistrement, muet en silencieux et en vibreur.
+    À faire écouter au propriétaire avant intégration, comme eux : un fichier
+    `.wav` par palier. **Voir la mémoire « pas de feux d'artifice ».**
+23. **Le geste de déchirer avant chaque pochette de fin de partie.** Ils
+    l'avaient écarté (« le retournement est la récompense »), puis le
+    propriétaire l'a demandé le lendemain pour les sept jeux : « la récompense
+    se prend, elle ne se reçoit pas ».
+24. **Le sachet plastifié** (45.2.0) : film brillant, soudures cannelées,
+    fente de suspension. De la direction artistique : l'objet de kiosque n'a
+    pas ici l'évidence du dos orné Potomitan. Charger `direction-artistique`.
+25. **La lueur sur les pointillés, les éclats, la colonne de lumière** à la
+    couleur du meilleur palier (leurs idées 19, 21, 22).
+26. **Les deux correctifs de performance du sachet** (46.2.1, 46.2.2) : il
+    regravait à chaque image les trois dos de cartes et redécoupait son
+    contour dentelé, et tombait **sous une image par seconde sur un A21s**. À
+    vérifier sur notre `Pochette.kt` et notre dos orné même sans le sachet.
+
+---
+
+## D. Le carnet : confort et navigation
+
+Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
+
+5. **Chercher un mot dans la collection**, par le mot, ses graphies ou son
+   sens, accents pliés. Le plus utile à mesure que les carnets grossissent.
+6. **« Gagnée le 3 novembre 2026 dans Mokwaré »** sous la carte ouverte. Les
+   deux informations sont déjà stockées (`premiereFois`, `origine`) et écrites
+   nulle part en clair.
+7. **Verrouiller une carte** pour ne pas la céder par erreur (`Verrous`,
+   36 lignes, et la cession est irréversible).
+8. **Une phrase d'aide sous la carte**, les trois premières fois.
+9. **Incliner la carte avec le doigt** (`PriseEnMain`). Piège documenté chez
+   eux : le départage « doigt lent incline / geste vif feuillette » doit vivre
+   dans un objet partagé par le lecteur **et** la pochette, sinon la carte
+   s'incline puis défile au relâchement.
+10. **La carte qui flotte au repos**, cinq mouvements aux périodes
+    désynchronisées, et la pesanteur ramenée à 6° quand le doigt garde 20° :
+    subie d'un côté, voulue de l'autre. Leur carte « ne tenait plus en place
+    dans un bus ».
+11. **Le halo du palier derrière la carte ouverte** : on a `HaloRarete` dans
+    la pochette, pas dans le lecteur.
+12. **Filtres de la vue Séries**, et le thème du jour qui met en avant une
+    série commencée.
+13. **« 4 cartes à une révision d'être acquises »**, en tête du carnet.
+14. **Les titres gagnés en jouant** (`Titres`, onze titres). Le mécanisme se
+    porte ; les noms se choisissent parmi des formes attestées, et c'est la
+    décision du propriétaire.
+
+---
+
+## E. Les jeux
+
+27. **Son et vibration dans les six jeux** (46.2.0), avec `Sensations`.
+28. **Un seul réglage « Sons des cartes »** qui les gouverne tous.
+29. **La fiche d'un jeu** (`FicheJeu`, 254 l.) : mots à gagner, déjà au
+    carnet, part de chaque rareté en barres avec symbole **et** couleur.
+    **Gelée**, voir le point G.
+30. **Une promesse vraie, vérifiée par un test** : « chaque grille de Mokwaré
+    contient au moins une carte peu commune », affichée seulement si un test
+    le vérifie sur toutes les grilles, et le test casse le jour où une
+    régénération la rend fausse. **Gelée**, voir le point G.
+
+---
+
+## F. Le rituel quotidien
+
+31. **Le mot du jour dans une pochette à déchirer** (45.1.0). Leur phrase vaut
+    ici mot pour mot : « c'est le seul rituel quotidien qui ne donne rien ».
+32. **Le mot du jour tiré par bandes de fréquence.** Chez eux le tirage
+    uniforme sortait quatre très rares sur cinq. Ici `getWordOfTheDay` tire
+    uniformément sur les clés du fichier d'usage, filtrées par la seule glose :
+    le défaut existe, moins violemment. À chiffrer avant de décider.
+33. **Le calendrier de décembre**, une case par jour qui **reste ouvrable**
+    ensuite, sans compte, sans notification, sans jour de suite compté
+    (`AdventsKalenner`, 307 l.). Le mécanisme et sa doctrine sont bons ; la
+    forme guadeloupéenne reste à trouver, et la branche `carnet/noel-kreyol`
+    ouvre déjà ce chantier côté décor. Les 24 mots doivent sortir de
+    `creole_translations.json`.
+
+**Écartée pour l'instant : la pochette de la semaine.** Non tranchée chez eux,
+et leur analyse s'applique ici en plus dur : une pochette qui verse des cartes
+sans qu'on joue saturerait les casiers de Sonjé. Leur piste `c` est la bonne
+si on la reprend un jour : le mot ne devient une carte que s'il est écrit au
+clavier, ce que `PreuveDeFrappe` sait déjà lire.
+
+---
+
+## G. Ce qui bloque, et qu'il faut trancher avant
+
+**La courbe de rareté n'a pas été remesurée depuis Chalviraj.** Les seuils
+800 / 2 000 / 3 500 ont été mesurés sur 622 mots glosés et donnaient
+42 / 28 / 20 / 10 %. Sur les 2 850 que les deux tables couvrent maintenant, ils
+donnent **23 / 28 / 23 / 26 %**. `CarnetRareteTest` ne passe encore que parce
+qu'il lit la table CC BY-SA seule, c'est-à-dire un vivier où le jeu ne pioche
+plus.
+
+Tant que ce n'est pas tranché, **toute idée qui affiche de la rareté chiffrée
+est gelée** : 29, 30, et les pastilles de rareté d'une fiche. Elles diraient
+des chiffres faux. Restaurer l'ancienne courbe demanderait environ
+1 560 / 3 160 / 4 530, ce qui recalcule la rareté de cartes déjà gagnées : la
+décision revient au propriétaire.
+
+---
+
+## H. Ce qu'on n'emporte pas
+
+- Tout ce qui tient au LOD : audio, conjugaison, déclinaison, niveaux A1/A2,
+  alphabet phonétique, synonymes du dictionnaire officiel.
+- Tout ce qui tient au Wuertduell papier : `ImpressionCarte`, `CartesPapier`,
+  numéro d'édition imprimé, emblème par édition, garantie par boîte.
+- Les refus déjà posés chez eux et qui valent ici : la monnaie, le marché, les
+  ouvertures ×5, les quotas de paquets, les jours de suite, les compteurs
+  « joueurs qui l'ont », la lettre de rareté dans un coin (notre jauge de cinq
+  étoiles se comprend sans l'avoir apprise).
+- `MotsEcartes` : le mécanisme se porte, la liste serait à relever dans
+  `creole_dict.json` et à faire valider. Toujours en attente.
