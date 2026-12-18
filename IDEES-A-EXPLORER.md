@@ -110,8 +110,22 @@ d'appui long qu'elle faisait gagner.
     vient de refermer). Le second bouton n'apparaît que si le mot est au
     carnet : ouvrir une collection où il ne figure pas ne dirait rien de
     vrai. Capture `reports/portage-luxkeyb/27.17.0_les_deux_liens.png`.
-18. **« Où retrouver ce mot », en barres par jeu** (`OuTrouver`, 89 l.) : se
-    calcule sur nos grilles livrées, rien à inventer.
+18. ✅ **« Où le gagner », en barres par jeu.** *Fait le 2026-12-19*,
+    `27.18.0`, d'après LuxKeyb 45.0.0 (`OuTrouver`, `FicheComplete.barre`).
+    Au pied de la fiche du Dictionnaire, juste avant SOURCE : une ligne et
+    une barre par jeu qui porte le mot, « 🧩 Mokwaré : 7 grilles, 3,9 % sur
+    180 ». Trois écarts avec LuxKeyb : la section vit dans la fiche du
+    Dictionnaire et non dans une `FicheComplete` qu'on n'a pas (suite de
+    l'idée 17) ; elle est calculée **hors du fil principal** et n'apparaît
+    qu'une fois comptée, un titre suivi d'un vide se lisant comme une
+    réponse ; et les indices de case de série (`OuTrouver.texte`) ne sont pas
+    portés, c'est une autre idée. Seuls les trois jeux à actif livré sont
+    comptés, Mokwaré, Mo an plas et Fraz a twou : les trois autres tirent au
+    hasard dans le dictionnaire, et leur promettre un mot serait une
+    promesse qu'on ne tient pas. La barre ne descend jamais sous 1,5 % de
+    large : deux grilles sur 180 se trouvent quand même, et une barre de zéro
+    pixel dirait le contraire. Capture
+    `reports/portage-luxkeyb/27.18.0_ou_le_gagner.png`.
 19. **La courbe des révisions dans le temps** (`HistoriqueRevision`,
     `CourbeRevision`). Seule idée du lot qui **crée un historique daté** de ce
     que l'utilisateur a fait : à exclure explicitement des deux fichiers de

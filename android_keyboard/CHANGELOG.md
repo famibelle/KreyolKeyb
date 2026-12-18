@@ -12,6 +12,8 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Où gagner un mot, chiffré** : la fiche d'un mot dit dans quels jeux il se
+  gagne et avec quelle chance, compté sur les grilles et les phrases livrées.
 - **La carte et le Dictionnaire se répondent** : « Voir toute la fiche » au dos
   d'une carte ouvre le Dictionnaire sur le mot ; « Voir ma carte dans Sanblé »
   au pied d'une fiche rouvre le carnet droit sur la carte.

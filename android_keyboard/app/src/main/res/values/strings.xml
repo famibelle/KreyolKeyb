@@ -30,6 +30,17 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="ou_trouver_titre">OÙ LE GAGNER</string>
+    <string name="ou_trouver_aucun">Ce mot n\'est dans aucune grille de Mokwaré ni de Mo an plas, ni dans les phrases de Fraz a twou. Les trois autres jeux tirent leurs mots au hasard : il peut y sortir.</string>
+    <string name="ou_trouver_sur">sur %1$s</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s : %2$d grille</item>
+        <item quantity="other">%1$s : %2$d grilles</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">%1$s : %2$d phrase</item>
+        <item quantity="other">%1$s : %2$d phrases</item>
+    </plurals>
     <string name="dos_voir">Retourner la carte</string>
     <string name="dos_revenir">Touchez pour revenir à la carte</string>
     <string name="dos_en_francais">EN FRANÇAIS</string>

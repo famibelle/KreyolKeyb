@@ -50,6 +50,17 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f3af",
+            "title": "O\u00f9 gagner un mot, chiffr\u00e9",
+            "description": "La fiche d'un mot dit d\u00e9sormais dans quels jeux il se gagne, et avec quelle chance : « Mokwar\u00e9 : 7 grilles, 3,9 % sur 180 ». Compt\u00e9 sur les grilles et les phrases vraiment livr\u00e9es dans l'application, pour les trois jeux qui en ont ; les autres tirent leurs mots au hasard, et rien ne leur est promis.",
+            "image": "Screenshots/nouveaute_27.0.0_ou_le_gagner.png",
+            "image_alt": (
+                "La fiche du mot kay, sa section O\u00d9 LE GAGNER avec deux barres, "
+                "Mokwar\u00e9 7 grilles \u00e0 3,9 % sur 180 et Mo an plas 1 grille \u00e0 "
+                "0,6 % sur 180."
+            ),
+        },
+        {
             "emoji": "\U0001f517",
             "title": "La carte et le Dictionnaire se r\u00e9pondent",
             "description": "Du dos d'une carte, « Voir toute la fiche » ouvre le Dictionnaire sur le mot, avec tous ses sens, ses phrases d'auteurs et ses mots voisins. Et depuis le Dictionnaire, « Voir ma carte dans Sanbl\u00e9 » rouvre le carnet droit sur la carte, quand le mot est d\u00e9j\u00e0 gagn\u00e9.",

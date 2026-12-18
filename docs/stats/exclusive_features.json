@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "🎯",
+      "title": "Où gagner un mot, chiffré",
+      "description": "La fiche d'un mot dit désormais dans quels jeux il se gagne, et avec quelle chance : « Mokwaré : 7 grilles, 3,9 % sur 180 ». Compté sur les grilles et les phrases vraiment livrées dans l'application, pour les trois jeux qui en ont ; les autres tirent leurs mots au hasard, et rien ne leur est promis.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_ou_le_gagner.png",
+      "image_alt": "La fiche du mot kay, sa section OÙ LE GAGNER avec deux barres, Mokwaré 7 grilles à 3,9 % sur 180 et Mo an plas 1 grille à 0,6 % sur 180."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "🔗",
       "title": "La carte et le Dictionnaire se répondent",
       "description": "Du dos d'une carte, « Voir toute la fiche » ouvre le Dictionnaire sur le mot, avec tous ses sens, ses phrases d'auteurs et ses mots voisins. Et depuis le Dictionnaire, « Voir ma carte dans Sanblé » rouvre le carnet droit sur la carte, quand le mot est déjà gagné.",

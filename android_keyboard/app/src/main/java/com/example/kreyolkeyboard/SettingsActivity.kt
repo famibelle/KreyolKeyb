@@ -10948,6 +10948,29 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
+            // OÙ LE GAGNER : les grilles et les phrases livrées qui portent
+            // le mot, en barres. Idée 18 de `IDEES-A-EXPLORER.md`. Les trois
+            // actifs se lisent hors du fil principal, et la section n'apparaît
+            // qu'une fois comptée : un titre suivi d'un vide se lirait comme
+            // une réponse.
+            val ouLeGagner = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            colonne.addView(ouLeGagner)
+            val motCherche = entree.mot
+            Thread {
+                val comptes = runCatching {
+                    com.example.kreyolkeyboard.carnet.OuTrouver.comptesMot(activity, motCherche)
+                }.getOrNull() ?: return@Thread
+                ouLeGagner.post {
+                    if (comptes.isEmpty()) return@post
+                    ouLeGagner.addView(titreSection(activity, activity.getString(R.string.ou_trouver_titre), 30))
+                    comptes.forEach { ouLeGagner.addView(barreOuTrouver(activity, it)) }
+                    ouLeGagner.visibility = View.VISIBLE
+                }
+            }.start()
+
             colonne.addView(titreSection(activity, "SOURCE", 26))
             colonne.addView(TextView(activity).apply {
                 // La licence vient de l'entrée : les trois sources n'ont pas
@@ -11021,6 +11044,68 @@ class SettingsActivity : AppCompatActivity() {
                     insets
                 }
             }
+        }
+
+        /**
+         * La barre d'un jeu : sa ligne (« 🧩 Mokwaré : 2 grilles »), puis la
+         * part du jeu qui porte le mot, en barre et en pourcentage, avec le
+         * total (« sur 180 »). Portée de LuxKeyb `FicheComplete.barre`.
+         *
+         * Une barre minuscule reste visible (1,5 % au moins) : deux grilles
+         * sur cent quatre-vingts, ça se trouve quand même, et une barre de
+         * zéro pixel dirait le contraire.
+         */
+        private fun barreOuTrouver(
+            activity: SettingsActivity, c: com.example.kreyolkeyboard.carnet.OuTrouver.Compte
+        ): View {
+            val d = activity.resources.displayMetrics.density
+            val locale = java.util.Locale.FRANCE
+            val part = if (c.total > 0) c.n.toFloat() / c.total else 0f
+            val pourcent = java.text.NumberFormat.getPercentInstance(locale).apply {
+                maximumFractionDigits = if (part < 0.1f) 1 else 0
+            }.format(part)
+            val bloc = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(0, (2 * d).toInt(), 0, (8 * d).toInt())
+            }
+            bloc.addView(TextView(activity).apply {
+                text = com.example.kreyolkeyboard.carnet.OuTrouver.ligne(activity, c)
+                textSize = 15f
+                setTextColor(Color.parseColor("#333333"))
+            })
+            val vue = part.coerceIn(0.015f, 1f)
+            val fond = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = GradientDrawable().apply {
+                    cornerRadius = 5 * d
+                    setColor(Color.parseColor("#ECE6D8"))
+                }
+                addView(View(activity).apply {
+                    background = GradientDrawable().apply {
+                        cornerRadius = 5 * d
+                        setColor(c.jeu.couleur)
+                    }
+                }, LinearLayout.LayoutParams(0, -1, vue))
+                addView(View(activity), LinearLayout.LayoutParams(0, -1, 1f - vue))
+            }
+            bloc.addView(LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, (4 * d).toInt(), 0, 0)
+                addView(fond, LinearLayout.LayoutParams(0, (10 * d).toInt(), 1f))
+                addView(TextView(activity).apply {
+                    text = pourcent + " " + activity.getString(
+                        R.string.ou_trouver_sur,
+                        java.text.NumberFormat.getIntegerInstance(locale).format(c.total)
+                    )
+                    textSize = 12f
+                    setTextColor(Color.parseColor("#8A8A8A"))
+                    gravity = Gravity.END
+                    maxLines = 1
+                    setPadding((10 * d).toInt(), 0, 0, 0)
+                }, LinearLayout.LayoutParams((112 * d).toInt(), -2))
+            })
+            return bloc
         }
 
         /**
