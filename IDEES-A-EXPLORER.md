@@ -225,10 +225,23 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
     pas ici l'évidence du dos orné Potomitan. Charger `direction-artistique`.
 25. **La lueur sur les pointillés, les éclats, la colonne de lumière** à la
     couleur du meilleur palier (leurs idées 19, 21, 22).
-26. **Les deux correctifs de performance du sachet** (46.2.1, 46.2.2) : il
-    regravait à chaque image les trois dos de cartes et redécoupait son
-    contour dentelé, et tombait **sous une image par seconde sur un A21s**. À
-    vérifier sur notre `Pochette.kt` et notre dos orné même sans le sachet.
+26. ✅ **Les deux correctifs de performance du sachet : rien à porter.**
+    *Vérifié le 2026-12-19*, pas de tag, rien n'a changé dans le code. Leurs
+    46.2.1 et 46.2.2 corrigent `Dechirure.kt`, le sachet, que nous n'avons
+    pas (idées 23 et 24, ouvertes).
+
+    Le danger qu'ils décrivent nous guettait quand même : `Ornement.dosOrne`
+    est le dessin le plus cher de l'appli, 24 ms à la taille d'une carte, et
+    leur sachet le regravait trois fois par image. Chez nous il n'est appelé
+    qu'à un seul endroit, `DosDeCarte.onDraw` dans `Booster.kt`, et la vue
+    reçoit `LAYER_TYPE_HARDWARE` **avant** la moindre animation : le
+    retournement rejoue une couche déjà gravée, il ne redessine rien. Aucun
+    des quatre `invalidate()` de `Booster.kt` ne vise ce dos ; ils
+    appartiennent aux quatre vues d'effets (`EclatCarte`, `RefletCarte`,
+    `FrappePoincon`, `RayonsRarete`), qui ne tracent que des dégradés.
+
+    À refaire si les idées 23 et 24 amènent le sachet : c'est là que leur
+    correctif reprendra tout son sens.
 
 ---
 
