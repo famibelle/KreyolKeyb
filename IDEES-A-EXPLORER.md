@@ -151,8 +151,14 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     désynchronisées, et la pesanteur ramenée à 6° quand le doigt garde 20° :
     subie d'un côté, voulue de l'autre. Leur carte « ne tenait plus en place
     dans un bus ».
-11. **Le halo du palier derrière la carte ouverte** : on a `HaloRarete` dans
-    la pochette, pas dans le lecteur.
+11. ✅ **Le halo du palier derrière la carte ouverte.** *Fait le 2026-12-18*,
+    `27.11.0`, cherry-pick de LuxKeyb `74bc1b4e` (`LecteurCartes.halo`,
+    `HaloCarte`). Le halo radial de la pochette (`HaloRarete`) est fait pour
+    une carte qui arrive au milieu du noir ; derrière une carte ouverte qui
+    prend toute la largeur, il ne dépassait plus. Celui-ci suit le bord, glisse
+    à l'opposé de l'inclinaison et s'efface quand la carte passe de profil.
+    Peint une fois en quart de résolution, puis recopié. Une commune n'en a
+    pas. Capture `reports/portage-luxkeyb/27.11.0_halo_tres_rare.png`.
 12. **Filtres de la vue Séries**, et le thème du jour qui met en avant une
     série commencée.
 13. **« 4 cartes à une révision d'être acquises »**, en tête du carnet.

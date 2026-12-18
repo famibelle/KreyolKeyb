@@ -1,5 +1,6 @@
 package com.example.kreyolkeyboard.carnet
 
+import android.content.Context
 import com.example.kreyolkeyboard.R
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
@@ -172,6 +173,36 @@ internal class LecteurCartes(
      * la carte, et ±1 quand on feuillette, où elle arrive du côté d'où l'on
      * tourne.
      */
+    /**
+     * Le halo de [rarete] autour de [carte], qui glisse à l'opposé de son
+     * inclinaison : la carte penche d'un côté, sa lumière fuit de l'autre,
+     * comme une lampe posée derrière elle. Il ne lit que `rotationX` et
+     * `rotationY`, à chaque image, sans rien redessiner : un déplacement de
+     * couche.
+     */
+    private fun halo(rarete: Rarete, carte: View): View {
+        val course = 18f * d
+        return HaloCarte(ctx, rarete, carte).apply {
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            val suivre = android.view.ViewTreeObserver.OnPreDrawListener {
+                // Borné : pendant le retournement, rotationY passe par 90°.
+                val x = -(carte.rotationY / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+                val y = (carte.rotationX / Inclinaison.AMPLITUDE).coerceIn(-1f, 1f) * course
+                if (translationX != x) translationX = x
+                if (translationY != y) translationY = y
+                // Pendant le retournement, la carte vue de profil n'a pas de
+                // halo : il revient avec sa face.
+                val a = (1f - kotlin.math.abs(carte.rotationY) / 90f).coerceIn(0f, 1f)
+                if (alpha != a) alpha = a
+                true
+            }
+            addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
+                override fun onViewAttachedToWindow(v: View) { v.viewTreeObserver.addOnPreDrawListener(suivre) }
+                override fun onViewDetachedFromWindow(v: View) { v.viewTreeObserver.removeOnPreDrawListener(suivre) }
+            })
+        }
+    }
+
     private fun poser(sens: Int) {
         val p = porte ?: return
         val c = cartes[rang]
@@ -188,6 +219,21 @@ internal class LecteurCartes(
         (carte as? CarteOrnee)?.avecAmbiance()
         // La carte ne ferme pas : on peut la lire.
         carte.isClickable = true
+        // Le halo de son palier, derrière elle, comme dans la pochette.
+        // Idée 11 de `IDEES-A-EXPLORER.md` : la rareté se voit avant
+        // qu'on lise le cadre. Une commune n'en a pas, comme à l'ouverture.
+        // Il déborde de la place de la carte, qu'elle remplit en largeur :
+        // sans cela, il n'aurait de place qu'au-dessus et au-dessous.
+        if (c.rarete.distinguee) {
+            // La porte a des marges intérieures, qui rognaient la lueur.
+            p.clipToPadding = false
+            val deborde = (28 * d).toInt()
+            p.addView(halo(c.rarete, carte), FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                Gravity.CENTER
+            ).apply { setMargins(-deborde, -deborde, -deborde, -deborde) })
+        }
         p.addView(carte, FrameLayout.LayoutParams(
             FrameLayout.LayoutParams.MATCH_PARENT,
             FrameLayout.LayoutParams.MATCH_PARENT,
@@ -363,4 +409,63 @@ internal class LecteurCartes(
 private fun uneImagePlusTard(action: () -> Unit) {
     val ch = android.view.Choreographer.getInstance()
     ch.postFrameCallback { ch.postFrameCallback { action() } }
+}
+
+/**
+ * Une lueur à la couleur du palier, qui épouse le contour de [carte].
+ *
+ * Le halo radial de la pochette ([HaloRarete]) est fait pour une carte qui
+ * arrive au milieu du noir ; derrière une carte ouverte qui prend toute la
+ * largeur, il ne dépassait presque plus. Celle-ci suit le bord : un liseré
+ * flou qui déborde du cadre d'une vingtaine de dp.
+ *
+ * Elle est peinte une fois, en quart de résolution (le flou n'a pas besoin
+ * de plus), puis seulement recopiée : rien ne se recalcule quand la carte
+ * penche, puisque c'est la vue entière qui glisse.
+ */
+class HaloCarte(context: Context, private val rarete: Rarete, private val carte: View) : View(context) {
+
+    private var image: android.graphics.Bitmap? = null
+    private val cadre = android.graphics.Rect()
+    private val cible = android.graphics.RectF()
+    private val pinceau = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG)
+
+    override fun onDraw(canvas: android.graphics.Canvas) {
+        if (carte.width <= 0 || width <= 0) return
+        // La carte est sa voisine : ses coordonnées sont celles du parent.
+        val r = android.graphics.Rect(carte.left - left, carte.top - top, carte.right - left, carte.bottom - top)
+        if (image == null || r != cadre) {
+            cadre.set(r)
+            image = peindre()
+        }
+        val b = image ?: return
+        cible.set(0f, 0f, width.toFloat(), height.toFloat())
+        canvas.drawBitmap(b, null, cible, pinceau)
+    }
+
+    private fun peindre(): android.graphics.Bitmap? {
+        val e = 4f
+        val l = (width / e).toInt().coerceAtLeast(1)
+        val h = (height / e).toInt().coerceAtLeast(1)
+        val b = android.graphics.Bitmap.createBitmap(l, h, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(b)
+        val d = resources.displayMetrics.density / e
+        val tres = rarete == Rarete.TRES_RARE
+        val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = rarete.couleur
+            alpha = if (tres) 235 else 190
+            maskFilter = android.graphics.BlurMaskFilter((if (tres) 26f else 20f) * d, android.graphics.BlurMaskFilter.Blur.NORMAL)
+        }
+        val bord = android.graphics.RectF(cadre.left / e, cadre.top / e, cadre.right / e, cadre.bottom / e)
+        bord.inset(-4f * d, -4f * d)
+        c.drawRoundRect(bord, 18f * d, 18f * d, p)
+        if (tres) {
+            // Un second voile, plus large et plus pâle : l'éclat d'une très rare.
+            p.color = android.graphics.Color.WHITE
+            p.alpha = 70
+            p.maskFilter = android.graphics.BlurMaskFilter(44f * d, android.graphics.BlurMaskFilter.Blur.NORMAL)
+            c.drawRoundRect(bord, 18f * d, 18f * d, p)
+        }
+        return b
+    }
 }
