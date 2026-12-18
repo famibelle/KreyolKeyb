@@ -156,6 +156,23 @@ object Inclinaison {
      */
     private val etats = WeakHashMap<View, FloatArray>()
 
+    /** Les cartes dont le capteur est suspendu : voir [figer]. */
+    private val figees = WeakHashMap<View, Boolean>()
+
+    /**
+     * Suspend ([oui]) ou rend le suivi de [vue]. Le retournement sur la fiche
+     * du mot anime `rotationY` lui-même : le capteur, qui l'écrit à chaque
+     * échantillon, le ferait trembler. Rendu, le suivi reprend dès
+     * l'échantillon suivant, même si le téléphone n'a pas bougé.
+     */
+    fun figer(vue: View, oui: Boolean) {
+        if (oui) figees[vue] = true
+        else {
+            figees.remove(vue)
+            etats[vue]?.let { it[0] = Float.NaN }
+        }
+    }
+
     private fun etat(vue: View): FloatArray =
         etats.getOrPut(vue) { FloatArray(4) }
 
@@ -271,6 +288,7 @@ object Inclinaison {
 
         override fun onSensorChanged(evenement: SensorEvent) {
             posture.echantillon(evenement.values)
+            if (figees.containsKey(vue)) return
 
             // Deux écritures de propriété, pas un seul ordre de tracé : la
             // carte n'est pas redessinée, elle est recomposée. Encore faut-il

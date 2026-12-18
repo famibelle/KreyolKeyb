@@ -24,7 +24,9 @@ import androidx.annotation.StringRes
  * Elle tient entière sur l'écran. On passe à la voisine d'un glissé de côté,
  * des flèches sur tablette ou de celles d'un clavier ([feuilleter]), dans
  * l'ordre de [cartes] ; un glissé vers le haut ou le bas, ou un toucher à côté,
- * la repose. [surChangement] dit à l'appelant quelle carte est montrée, pour
+ * la repose. Sur la carte elle-même, seul un geste vif feuillette ou repose :
+ * un doigt qui glisse lentement l'incline ([VoileGlissable]).
+ * [surChangement] dit à l'appelant quelle carte est montrée, pour
  * que l'éventail de la boîte suive.
  */
 internal class LecteurCartes(

@@ -150,10 +150,25 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 7. **Verrouiller une carte** pour ne pas la céder par erreur (`Verrous`,
    36 lignes, et la cession est irréversible).
 8. **Une phrase d'aide sous la carte**, les trois premières fois.
-9. **Incliner la carte avec le doigt** (`PriseEnMain`). Piège documenté chez
-   eux : le départage « doigt lent incline / geste vif feuillette » doit vivre
-   dans un objet partagé par le lecteur **et** la pochette, sinon la carte
-   s'incline puis défile au relâchement.
+9. ✅ **Incliner la carte avec le doigt.** *Fait le 2026-12-18*, `27.9.0`,
+   d'après LuxKeyb `ea54cd2a` puis `d52be646` (`Carton.prendreEnMain`,
+   `VoileGlissable.lentSurLaCarte`, `Inclinaison.figer`). Jusqu'ici le doigt
+   n'écrivait que dans la lumière : il déplaçait un reflet, jamais l'assiette
+   du carton. Désormais un doigt immobile un quart de seconde, ou qui part
+   sous 500 dp/s, prend la carte en main et la tourne vers lui jusqu'à 20° ;
+   un geste vif feuillette comme avant. Les deux versions de LuxKeyb sont
+   portées d'un coup, la seconde étant le correctif de la première : l'appui
+   long seul faisait changer de carte quand on voulait l'incliner.
+   `Inclinaison.figer` vient de leur `d45e959e` (fiche du mot), et il est
+   indispensable ici : sans lui le capteur de pesanteur réécrit `rotationY`
+   soixante fois par seconde et efface l'inclinaison du doigt avant qu'elle
+   se voie. Capture
+   `reports/portage-luxkeyb/27.9.0_inclinaison_au_doigt.png`.
+
+   **Piège de mesure, pour la suite** : `adb shell input swipe` lève le doigt
+   à la fin du geste, et une capture prise après la levée montre une carte
+   déjà revenue d'aplomb, donc un portage qui a l'air mort. Tenir le doigt
+   avec `input motionevent DOWN / MOVE / UP`, capturer entre les deux.
 10. **La carte qui flotte au repos**, cinq mouvements aux périodes
     désynchronisées, et la pesanteur ramenée à 6° quand le doigt garde 20° :
     subie d'un côté, voulue de l'autre. Leur carte « ne tenait plus en place
