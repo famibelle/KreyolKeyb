@@ -366,7 +366,16 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 ## E. Les jeux
 
 27. **Son et vibration dans les six jeux** (46.2.0), avec `Sensations`.
-28. **Un seul réglage « Sons des cartes »** qui les gouverne tous.
+28. ✅ **Un seul réglage « Sons des cartes »** qui les gouverne tous.
+    *Fait le 2026-12-19*, `27.28.0`, dans le même commit que l'idée 21 : un
+    habillage sonore sans interrupteur ne se livre pas. Carte « Cartes et
+    jeux » dans « Réglages du clavier », au-dessus d'« Écriture ».
+
+    **Séparé du « Son de frappe »**, et c'est le point : quelqu'un peut
+    vouloir taper en silence et entendre quand même ce qu'il gagne, ou
+    l'inverse. La vibration, elle, suit « Vibration à la frappe », puisque
+    tout passe par `KeyFeedback.onRevelation`. Actif par défaut, et de toute
+    façon muet en silencieux et en vibreur.
 29. **La fiche d'un jeu** (`FicheJeu`, 254 l.) : mots à gagner, déjà au
     carnet, part de chaque rareté en barres avec symbole **et** couleur.
     **Gelée**, voir le point G.
