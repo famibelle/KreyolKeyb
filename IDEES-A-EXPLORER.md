@@ -137,9 +137,16 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 
 5. **Chercher un mot dans la collection**, par le mot, ses graphies ou son
    sens, accents pliés. Le plus utile à mesure que les carnets grossissent.
-6. **« Gagnée le 3 novembre 2026 dans Mokwaré »** sous la carte ouverte. Les
-   deux informations sont déjà stockées (`premiereFois`, `origine`) et écrites
-   nulle part en clair.
+6. ✅ **« Gagnée le 3 novembre 2026 dans Mokwaré » sous la carte ouverte.**
+   *Fait le 2026-12-18*, `27.6.0`, d'après LuxKeyb `8a6d6942`
+   (`CarteCarnet.provenance`, `LecteurCartes`, `ProvenanceCarteTest`). Le
+   carnet gardait les deux informations et ne les disait qu'en images, par le
+   médaillon de provenance et la saison du décor. Trois tournures : un jeu, la
+   carte de bienvenue, une carte reçue. Pas la quatrième de LuxKeyb, la carte
+   en papier, qui est à eux. **La date est écrite en français**, et non dans
+   la langue du téléphone comme chez eux : l'application n'a qu'une langue, et
+   suivre la locale donnait « Gagnée le November 3, 2026 ». Capture
+   `reports/portage-luxkeyb/27.6.0_provenance_sous_la_carte.png`.
 7. **Verrouiller une carte** pour ne pas la céder par erreur (`Verrous`,
    36 lignes, et la cession est irréversible).
 8. **Une phrase d'aide sous la carte**, les trois premières fois.

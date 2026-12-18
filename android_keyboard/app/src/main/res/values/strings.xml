@@ -27,6 +27,13 @@
          de clavier, que seul l'appui long d'une seconde déclenche. -->
     <string name="touche_changer_clavier">Changer de clavier</string>
 
+    <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
+         CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
+         LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <string name="carte_provenance_jeu">Gagnée le %1$s dans %2$s</string>
+    <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
+    <string name="carte_provenance_cadeau">Reçue en cadeau le %1$s</string>
+
     <!-- Carnet Sanblé, révision Sonjé et pochettes (v23.0.0, repris de LuxKeyb
          35.0.0 à 37.4.9, en français : l'application n'a qu'une langue). -->
     <string name="a_remettre_bandeau">📤 « %1$s » attend d\'être scannée par l\'autre téléphone. Touchez ici pour remontrer son code.</string>

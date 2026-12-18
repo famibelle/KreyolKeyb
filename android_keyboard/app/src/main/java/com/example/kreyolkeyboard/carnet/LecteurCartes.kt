@@ -46,6 +46,7 @@ internal class LecteurCartes(
 
     private var voile: VoileGlissable? = null
     private var porte: FrameLayout? = null
+    private var provenance: TextView? = null
     private var flechePrecedente: View? = null
     private var flecheSuivante: View? = null
 
@@ -81,11 +82,35 @@ internal class LecteurCartes(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
             )
-            // En bas, la place du bouton de partage : la carte ne passe pas dessous.
-            setPadding(marge, (24 * d).toInt(), marge, (84 * d).toInt())
+            // En bas, la place de la provenance et du bouton de partage : la
+            // carte ne passe pas dessous.
+            setPadding(marge, (24 * d).toInt(), marge, (112 * d).toInt())
         }
         v.addView(p)
         porte = p
+
+        // Le pied : la provenance de la carte montrée, puis ses boutons.
+        val pied = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM
+            ).apply { bottomMargin = (22 * d).toInt() }
+        }
+        // « Gagnée le 3 novembre 2026 dans Wuertplaz » : voir
+        // [CarteCarnet.provenance]. Remplie à chaque carte par [poser].
+        provenance = TextView(ctx).apply {
+            textSize = 13f
+            setTextColor(0xD9FFFFFF.toInt())
+            gravity = Gravity.CENTER
+            maxLines = 2
+            setPadding(marge, 0, marge, (10 * d).toInt())
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }.also { pied.addView(it) }
 
         // Partager la carte montrée : un geste du joueur, la seule sortie du
         // carnet hors de l'appareil avec la cession. Voir [PartageCarte] et
@@ -93,11 +118,10 @@ internal class LecteurCartes(
         val boutons = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
-            layoutParams = FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT,
-                Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL
-            ).apply { bottomMargin = (22 * d).toInt() }
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
         }
         boutons.addView(pastille(ctx.getString(R.string.carte_partager)) {
             PartageCarte.partager(ctx, cartes[rang])
@@ -108,7 +132,8 @@ internal class LecteurCartes(
                 boutonCeder = this
             })
         }
-        v.addView(boutons)
+        pied.addView(boutons)
+        v.addView(pied)
 
         // Les flèches, sur tablette seulement : un téléphone n'a pas la marge
         // pour les poser sans couvrir la carte, et le glissé y suffit.
@@ -239,6 +264,12 @@ internal class LecteurCartes(
             FrameLayout.LayoutParams.MATCH_PARENT,
             Gravity.CENTER
         ))
+
+        provenance?.let { ligne ->
+            val texte = CarteCarnet.provenance(ctx, c.carte)
+            ligne.text = texte
+            ligne.visibility = if (texte == null) View.INVISIBLE else View.VISIBLE
+        }
 
         flechePrecedente?.alpha = if (rang > 0) 1f else 0.25f
         flecheSuivante?.alpha = if (rang < cartes.lastIndex) 1f else 0.25f

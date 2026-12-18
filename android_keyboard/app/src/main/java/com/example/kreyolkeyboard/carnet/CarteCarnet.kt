@@ -126,6 +126,45 @@ object CarteCarnet {
 
     /** Le corps des étiquettes de type, et le plancher où il cesse de céder. */
 
+    /**
+     * D'où vient la carte et depuis quand, en une phrase : « Gagnée le
+     * 3 novembre 2026 dans Wuertplaz ».
+     *
+     * Le carnet gardait les deux depuis longtemps ([CarteMot.premiereFois],
+     * [CarteMot.origine]), mais ne les disait qu'en images : le médaillon de
+     * provenance et la saison du décor ([Souvenir]). Écrites, elles font de
+     * chaque carte un petit souvenir, et c'est ce qu'un joueur relit le plus
+     * volontiers d'une collection (idée 6 de `IDEES-A-EXPLORER.md`).
+     *
+     * Le jeu dit est le **premier**, celui qui a fait entrer la carte au
+     * carnet : les suivants ne l'ont que revue.
+     *
+     * La date est écrite **en français**, et non dans la langue du téléphone
+     * comme chez LuxKeyb, qui est traduit en cinq langues. Ici tous les textes
+     * de l'application sont français : suivre la locale du téléphone donnait
+     * « Gagnée le November 3, 2026 », une phrase française avec une date
+     * anglaise, relevé par `ProvenanceCarteTest` sur un appareil en anglais.
+     *
+     * `null` pour une carte sans date de capture : celle qu'on montre à qui
+     * ne la possède pas.
+     *
+     * Pas de tournure « carte en papier » comme chez LuxKeyb : le jeu de
+     * cartes imprimé est à eux, et `JeuCarte` n'a pas d'entrée `PAPIER`.
+     */
+    fun provenance(context: Context, carte: CarteMot): String? {
+        if (carte.premiereFois <= 0L) return null
+        val langue = Locale.FRENCH
+        val date = java.text.SimpleDateFormat(
+            android.text.format.DateFormat.getBestDateTimePattern(langue, "dMMMMy"),
+            langue
+        ).format(java.util.Date(carte.premiereFois))
+        return when (val jeu = carte.origine) {
+            JeuCarte.ACCUEIL -> context.getString(R.string.carte_provenance_accueil, date)
+            JeuCarte.CADEAU -> context.getString(R.string.carte_provenance_cadeau, date)
+            else -> context.getString(R.string.carte_provenance_jeu, date, jeu.libelle(context))
+        }
+    }
+
     fun contenu(context: Context, carte: CarteMot): ContenuCarte {
         val entree = TranslationDictionary.entree(context, carte.forme)
         // La phrase du corpus d'abord : c'est un extrait d'auteur
