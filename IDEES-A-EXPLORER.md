@@ -92,12 +92,24 @@ d'appui long qu'elle faisait gagner.
     donc elle revient sans saut. `DemiTourTest` verrouille **l'asymétrie** du
     geste et non ses durées : un interpolateur symétrique rendrait le
     retournement mou sans que rien d'autre échoue.
-17. **La carte branchée sur la fiche du Dictionnaire.** Leur 45.0.0 donne au
-    dictionnaire la fiche de la carte ; ici c'est l'inverse qui manque, la
-    fiche du Dictionnaire (`DictionaryFragment.contenuFiche`, 26.2.0) étant
-    déjà plus riche que le dos de la carte. Les deux liens à poser :
-    « Voir toute la fiche » depuis la carte, « Voir ma carte dans Sanblé »
-    depuis le Dictionnaire.
+17. ✅ **La carte branchée sur la fiche du Dictionnaire.** *Fait le
+    2026-12-19*, `27.17.0`. Leur 45.0.0 donne au dictionnaire la fiche de la
+    carte ; ici c'est **l'inverse** qui était utile, la fiche du Dictionnaire
+    (`DictionaryFragment.contenuFiche`, 26.2.0) étant déjà la plus riche des
+    deux, tous les sens, jusqu'à trois phrases du corpus avec leur crédit,
+    les mots voisins, les autres graphies et les sources. La recopier au dos
+    de la carte en ferait deux à tenir d'accord.
+
+    Les deux liens, posés et vérifiés dans les deux sens sur l'A21s :
+    « Voir toute la fiche » au pied du dos de la carte ferme le carnet et
+    ouvre l'onglet Dictionnaire sur le mot (par `rechercheDemandee`, le
+    chemin que l'accueil du jour emprunte déjà pour le mot du jour) ;
+    « Voir ma carte dans Sanblé » au pied de la fiche rouvre le carnet
+    d'emblée sur la carte (`CarnetFragment.surLaCarte`, argument consommé au
+    premier chargement, pour qu'une rotation ne rouvre pas la carte qu'on
+    vient de refermer). Le second bouton n'apparaît que si le mot est au
+    carnet : ouvrir une collection où il ne figure pas ne dirait rien de
+    vrai. Capture `reports/portage-luxkeyb/27.17.0_les_deux_liens.png`.
 18. **« Où retrouver ce mot », en barres par jeu** (`OuTrouver`, 89 l.) : se
     calcule sur nos grilles livrées, rien à inventer.
 19. **La courbe des révisions dans le temps** (`HistoriqueRevision`,

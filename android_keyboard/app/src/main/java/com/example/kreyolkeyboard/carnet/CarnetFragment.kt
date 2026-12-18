@@ -80,6 +80,18 @@ class CarnetFragment : DialogFragment() {
         fun presqueAcquises(boites: List<Int>): Int =
             boites.count { it == Sonje.BOITE_ACQUISE - 1 }
 
+        private const val ARG_CARTE = "carte"
+
+        /**
+         * Le carnet, ouvert d'emblée sur la carte de [forme] : le retour du
+         * lien que le dos de la carte pose vers le Dictionnaire (idée 17).
+         * L'argument est consommé au premier chargement, pour qu'une
+         * rotation ne rouvre pas la carte qu'on vient de refermer.
+         */
+        fun surLaCarte(forme: String) = CarnetFragment().apply {
+            arguments = Bundle().apply { putString(ARG_CARTE, forme) }
+        }
+
         /** Le carnet, ouvert sur la visite à partir de l'étape [cle], faite ou pas. */
         fun avecVisite(cle: String) = CarnetFragment().apply {
             arguments = Bundle().apply { putString(ARG_VISITE, cle) }
@@ -586,7 +598,9 @@ class CarnetFragment : DialogFragment() {
             addView(colonne)
         }
 
-        chargerEnFond()
+        val surLaCarte = arguments?.getString(ARG_CARTE)
+        arguments?.remove(ARG_CARTE)
+        chargerEnFond(ouvrir = surLaCarte)
         return racine
     }
 
@@ -1723,8 +1737,27 @@ class CarnetFragment : DialogFragment() {
         lecteur = LecteurCartes(
             racine, feuillet, feuillet.indexOf(c).coerceAtLeast(0),
             surFermeture = { lecteur = null },
-            surCeder = { proposerCession(it) }
+            surCeder = { proposerCession(it) },
+            surFicheComplete = { ouvrirFicheDictionnaire(it) }
         ).also { it.ouvrir() }
+    }
+
+    /**
+     * « Voir toute la fiche » : le carnet se ferme et l'onglet Dictionnaire
+     * s'ouvre sur le mot. Idée 17 de `IDEES-A-EXPLORER.md`.
+     *
+     * LuxKeyb a fait l'inverse, en donnant à son dictionnaire la fiche de la
+     * carte. Ici la fiche du Dictionnaire est déjà la plus riche des deux
+     * depuis la 26.2.0 : tous les sens, jusqu'à trois phrases du corpus avec
+     * leur crédit, les mots voisins, les autres graphies et les sources. La
+     * recopier au dos de la carte en ferait deux à tenir d'accord.
+     */
+    private fun ouvrirFicheDictionnaire(c: ContenuCarte) {
+        val activite = activity as? com.example.kreyolkeyboard.SettingsActivity ?: return
+        lecteur?.fermer()
+        dismissAllowingStateLoss()
+        activite.rechercheDemandee = c.carte.forme
+        activite.allerAOnglet(com.example.kreyolkeyboard.SettingsActivity.TAB_DICO)
     }
 
     /** Explique l'échange, puis ouvre le scanner sur la demande de l'autre téléphone. */

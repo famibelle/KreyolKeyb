@@ -2220,7 +2220,7 @@ class SettingsActivity : AppCompatActivity() {
      * ViewPager2 s'arrête en chemin, et la barre affichait l'onglet demandé
      * pendant que le contenu était celui d'un autre.
      */
-    private fun allerAOnglet(onglet: Int) {
+    internal fun allerAOnglet(onglet: Int) {
         val position = viewPager.currentItem
         val actuel = position % SettingsPagerAdapter.REAL_COUNT
         val avant = (onglet - actuel + SettingsPagerAdapter.REAL_COUNT) % SettingsPagerAdapter.REAL_COUNT
@@ -10986,6 +10986,26 @@ class SettingsActivity : AppCompatActivity() {
                     ) {
                         ouvrirLien(activity, url)
                         dialogue?.dismiss()
+                    })
+                }
+
+                // Le mot est déjà gagné : la fiche mène à sa carte. Idée 17
+                // de `IDEES-A-EXPLORER.md`, le retour du lien que le dos de
+                // la carte pose vers ici. Rien quand le mot n'est pas au
+                // carnet : un bouton qui ouvrirait une collection où le mot
+                // ne figure pas ne dirait rien de vrai.
+                if (com.example.kreyolkeyboard.carnet.Carnet.contient(activity, entree.mot)) {
+                    addView(boutonFiche(
+                        activity, "📒  Voir ma carte dans Sanblé",
+                        Color.WHITE, Color.parseColor("#5E35B1"),
+                        Color.parseColor("#D1C4E9")
+                    ) {
+                        dialogue?.dismiss()
+                        com.example.kreyolkeyboard.carnet.CarnetFragment
+                            .surLaCarte(entree.mot)
+                            .show(activity.supportFragmentManager, "carnet")
+                    }.apply {
+                        (layoutParams as LinearLayout.LayoutParams).topMargin = 20
                     })
                 }
             })

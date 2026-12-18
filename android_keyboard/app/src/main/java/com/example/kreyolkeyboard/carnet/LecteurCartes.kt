@@ -40,7 +40,14 @@ internal class LecteurCartes(
      * `null` là où la cession n'a pas de sens, comme la boîte de révision :
      * le bouton n'apparaît pas.
      */
-    private val surCeder: ((ContenuCarte) -> Unit)? = null
+    private val surCeder: ((ContenuCarte) -> Unit)? = null,
+    /**
+     * « Voir toute la fiche » au dos de la carte : ouvre la fiche du
+     * Dictionnaire, plus riche que le dos depuis la 26.2.0 (tous les sens,
+     * les phrases du corpus, les mots voisins, les autres graphies, les
+     * sources). `null` pour ne pas proposer le bouton.
+     */
+    private val surFicheComplete: ((ContenuCarte) -> Unit)? = null
 ) {
     private val ctx = hote.context
     private val d = ctx.resources.displayMetrics.density
@@ -534,7 +541,10 @@ internal class LecteurCartes(
         val carte = carteMontree ?: return
         if (enRetournement || carte.width <= 0) return
         val c = cartes[rang]
-        val fiche = dos ?: FicheDuMot.vue(ctx, c, carte.width, carte.height) { retourner() }.also {
+        val fiche = dos ?: FicheDuMot.vue(
+            ctx, c, carte.width, carte.height,
+            surFicheComplete = surFicheComplete?.let { ouvrir -> { ouvrir(c) } }
+        ) { retourner() }.also {
             it.cameraDistance = carte.cameraDistance
             it.visibility = View.GONE
             p.addView(it)
