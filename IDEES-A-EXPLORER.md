@@ -450,10 +450,28 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 
 31. **Le mot du jour dans une pochette à déchirer** (45.1.0). Leur phrase vaut
     ici mot pour mot : « c'est le seul rituel quotidien qui ne donne rien ».
-32. **Le mot du jour tiré par bandes de fréquence.** Chez eux le tirage
-    uniforme sortait quatre très rares sur cinq. Ici `getWordOfTheDay` tire
-    uniformément sur les clés du fichier d'usage, filtrées par la seule glose :
-    le défaut existe, moins violemment. À chiffrer avant de décider.
+32. ✅ **Le mot du jour tiré par bandes de fréquence.** *Chiffré puis fait
+    le 2026-12-19*, `27.32.0`. Mesure sur les 2 850 formes glosées :
+    23,5 / 28,1 / 22,6 / **25,8 %**. Un jour sur quatre tombait donc sur un
+    mot qu'on ne lit presque jamais. Le défaut est bien le leur, mais plat :
+    rien à voir avec leurs quatre très rares sur cinq, le vivier créole
+    n'ayant pas leur immense queue de 38 000 formes.
+
+    Le vivier est coupé en quatre bandes égales dans l'ordre des fréquences
+    et la bande tirée selon des poids 40 / 30 / 20 / 10 (`MotDuJour`). Les
+    bandes sont des **quarts du vivier, pas les seuils de `Rarete`** : ces
+    seuils n'ont pas été remesurés depuis Chalviraj et leur révision est une
+    question ouverte du propriétaire (point G), dont ce tirage ne dépend
+    donc pas. `MotDuJourTest` verrouille la pente, pas les poids.
+
+    Deux choses réparées au passage. Le tirage lisait les clés de
+    `creole_dict_with_usage.json` : `JSONObject.keys()` les rend dans
+    l'ordre d'une table de hachage, ce qui ne se voyait pas tant que le
+    tirage était uniforme mais ne donne aucun rang. Il lit maintenant
+    `creole_dict.json`, rangé par fréquence. Et le compte « écrit n fois »
+    ne lisait pas le bon champ : il prenait l'entier brut de l'entrée là où
+    le format courant est un objet `{"frequency":…,"user_count":…}`, donc il
+    rendait 0 pour tout le monde depuis la migration de ce format.
 33. **Le calendrier de décembre**, une case par jour qui **reste ouvrable**
     ensuite, sans compte, sans notification, sans jour de suite compté
     (`AdventsKalenner`, 307 l.). Le mécanisme et sa doctrine sont bons ; la

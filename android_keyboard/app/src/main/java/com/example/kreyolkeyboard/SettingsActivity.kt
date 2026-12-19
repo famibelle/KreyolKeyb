@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.kreyolkeyboard.gamification.CreoleLevels
 import com.example.kreyolkeyboard.gamification.LevelUpNotifier
+import com.example.kreyolkeyboard.gamification.MotDuJour
 import android.content.Intent
 import android.content.SharedPreferences
 import android.database.ContentObserver
@@ -5392,91 +5393,69 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /**
-     * Tire un mot au hasard, puis avance jusqu'au premier qui porte une glose.
+     * Les mots du dictionnaire, rangés par fréquence décroissante, gardés
+     * une fois pour la session.
      *
-     * Le mot du jour s'affiche avec sa traduction, et 513 des 5 296 mots
-     * seulement en ont une : sans ce parcours, neuf jours sur dix la ligne
-     * « en français » resterait vide sous un mot de quarante-huit points.
-     *
-     * Le parcours plutôt qu'un `filter` : la liste vient du fichier d'usage,
-     * qui grossit à chaque mot tapé, et la filtrer entière allouerait une copie
-     * à chaque ouverture de l'onglet pour n'en garder qu'un mot. Il est
-     * circulaire, et rend le mot tiré si la table est vide — sans glose,
-     * l'onglet montre un mot du jour muet, jamais rien.
+     * Le tirage lisait les clés de `creole_dict_with_usage.json`, et cet
+     * ordre-là n'en est pas un : `JSONObject.keys()` rend les clés dans
+     * l'ordre d'une table de hachage. Tant que le tirage était uniforme ça
+     * ne se voyait pas ; le tirage par bandes ([MotDuJour]) a besoin du
+     * rang, donc de l'ordre du dictionnaire. Le fichier d'usage garde son
+     * rôle : dire combien de fois le mot a été écrit.
      */
-    private fun tirerMotGlose(mots: List<String>, random: Random): String {
-        val depart = random.nextInt(mots.size)
-        for (decalage in mots.indices) {
-            val candidat = mots[(depart + decalage) % mots.size]
-            if (TranslationDictionary.estProposable(this, candidat)) return candidat
-        }
-        return mots[depart]
-    }
+    private var motsParFrequence: List<String>? = null
 
+    private fun motsParFrequence(): List<String> = motsParFrequence ?: try {
+        val json = assets.open("creole_dict.json").bufferedReader().use { it.readText() }
+        val tableau = org.json.JSONArray(json)
+        val mots = ArrayList<String>(tableau.length())
+        for (i in 0 until tableau.length()) mots.add(tableau.getJSONArray(i).getString(0))
+        mots
+    } catch (e: Exception) {
+        Log.e("SettingsActivity", "Dictionnaire illisible pour le mot du jour", e)
+        emptyList()
+    }.also { motsParFrequence = it }
+
+    /**
+     * Le mot du jour et le nombre de fois qu'il a été écrit au clavier.
+     *
+     * Le même toute la journée : la graine est la date. Le tirage passe par
+     * [MotDuJour], qui pondère les bandes de fréquence, et ne garde qu'un
+     * mot glosé — le mot s'affiche avec sa traduction, et sans ce filtre la
+     * ligne « en français » resterait vide sous un mot de quarante-huit
+     * points.
+     */
     private fun getWordOfTheDay(): Pair<String, Int> {
         return try {
-            val usageFile = File(filesDir, "creole_dict_with_usage.json")
-            
-            val allWords: List<String>
-            val usageCount: Int
-            
-            if (usageFile.exists()) {
-                val jsonString = usageFile.readText()
-                val jsonObject = JSONObject(jsonString)
-                
-                allWords = mutableListOf<String>().apply {
-                    jsonObject.keys().forEach { word -> add(word) }
-                }
-                
-                if (allWords.isEmpty()) {
-                    return Pair("Bonjou", 0)
-                }
-                
-                // Utiliser la date comme seed pour avoir le même mot toute la journée
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val dateString = dateFormat.format(Date())
-                val seed = dateString.hashCode().toLong()
-                val random = Random(seed)
-                
-                val selectedWord = tirerMotGlose(allWords, random)
-                // Lire directement l'entier
-                usageCount = jsonObject.optInt(selectedWord, 0)
-                
-                return Pair(selectedWord, usageCount)
-            } else {
-                Log.d("SettingsActivity", "Fichier usage n'existe pas, création depuis assets")
-                // Charger depuis les assets
-                val jsonString = assets.open("creole_dict.json").bufferedReader().use { it.readText() }
-                val jsonArray = org.json.JSONArray(jsonString)
-                Log.d("SettingsActivity", "Dictionnaire chargé: ${jsonArray.length()} mots")
-                
-                allWords = mutableListOf<String>().apply {
-                    for (i in 0 until jsonArray.length()) {
-                        val wordArray = jsonArray.getJSONArray(i)
-                        add(wordArray.getString(0))  // Premier élément = le mot
-                    }
-                }
-                
-                if (allWords.isEmpty()) {
-                    return Pair("Bonjou", 0)
-                }
-                
-                // Utiliser la date comme seed
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val dateString = dateFormat.format(Date())
-                val seed = dateString.hashCode().toLong()
-                val random = Random(seed)
-                
-                val selectedWord = tirerMotGlose(allWords, random)
+            val mots = motsParFrequence()
+            if (mots.isEmpty()) return Pair("Bonjou", 0)
 
-                return Pair(selectedWord, 0)
-            }
+            val dateString = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+            val alea = Random(dateString.hashCode().toLong())
+            val mot = MotDuJour.tirer(mots, alea) { TranslationDictionary.estProposable(this, it) }
+            if (mot.isEmpty()) return Pair("Bonjou", 0)
+
+            Pair(mot, foisEcrit(mot))
         } catch (e: Exception) {
             Log.e("SettingsActivity", "Erreur mot du jour: ${e.message}")
             Pair("Bonjou", 0)
         }
     }
-    
+
+    /** Combien de fois ce mot a été écrit au clavier, 0 si on ne sait pas. */
+    private fun foisEcrit(mot: String): Int = try {
+        val fichier = File(filesDir, "creole_dict_with_usage.json")
+        if (!fichier.exists()) 0 else {
+            when (val brut = JSONObject(fichier.readText()).opt(mot)) {
+                is Int -> brut
+                is JSONObject -> brut.optInt("user_count", 0)
+                else -> 0
+            }
+        }
+    } catch (e: Exception) {
+        0
+    }
+
     /**
      * 🎨 Transformateur personnalisé pour effet Tinder Swipe
      * 
