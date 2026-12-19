@@ -73,6 +73,25 @@ class CarnetFragment : DialogFragment() {
         const val VISITE_COLLECTION = "collection"
         const val VISITE_PARTAGE = "partager"
 
+        /**
+         * Le nombre de cartes à une révision réussie d'être acquises, d'après
+         * leurs [boites] : celles du dernier casier avant le sceau.
+         */
+        fun presqueAcquises(boites: List<Int>): Int =
+            boites.count { it == Sonje.BOITE_ACQUISE - 1 }
+
+        private const val ARG_CARTE = "carte"
+
+        /**
+         * Le carnet, ouvert d'emblée sur la carte de [forme] : le retour du
+         * lien que le dos de la carte pose vers le Dictionnaire (idée 17).
+         * L'argument est consommé au premier chargement, pour qu'une
+         * rotation ne rouvre pas la carte qu'on vient de refermer.
+         */
+        fun surLaCarte(forme: String) = CarnetFragment().apply {
+            arguments = Bundle().apply { putString(ARG_CARTE, forme) }
+        }
+
         /** Le carnet, ouvert sur la visite à partir de l'étape [cle], faite ou pas. */
         fun avecVisite(cle: String) = CarnetFragment().apply {
             arguments = Bundle().apply { putString(ARG_VISITE, cle) }
@@ -149,6 +168,25 @@ class CarnetFragment : DialogFragment() {
 
     /** Le palier touché dans la légende du résumé, `null` pour tous. */
     private var filtreRarete: Rarete? = null
+
+    /**
+     * Ce qu'on cherche dans le carnet, tel que tapé : voir [correspond].
+     * Vide, rien n'est filtré.
+     */
+    /**
+     * Le filtre de la vue Séries. Idée 18 de `IDEES-A-EXPLORER.md`, reprise
+     * des filtres de Kyara : toutes, les plus avancées d'abord (celles qui
+     * restent à finir, la plus proche de la fin en tête), ou les complètes.
+     */
+    private enum class FiltreSeries(val libelle: Int) {
+        TOUTES(R.string.series_filtre_toutes),
+        EN_COURS(R.string.series_filtre_en_cours),
+        COMPLETES(R.string.series_filtre_completes)
+    }
+
+    private var filtreSeries = FiltreSeries.TOUTES
+
+    private var recherche: String = ""
     private var contenus: List<ContenuCarte> = emptyList()
 
     /**
@@ -176,6 +214,7 @@ class CarnetFragment : DialogFragment() {
     private lateinit var racine: FrameLayout
     private lateinit var conteneurGrille: LinearLayout
     private lateinit var tvResume: TextView
+    private lateinit var champRecherche: android.widget.EditText
     private lateinit var ligneTri: LinearLayout
     private lateinit var ligneJeux: LinearLayout
     private lateinit var defilementJeux: HorizontalScrollView
@@ -197,6 +236,10 @@ class CarnetFragment : DialogFragment() {
 
     /** « À remettre » : visible tant qu'une carte cédée n'a pas été dite arrivée. */
     private var boutonARemettre: TextView? = null
+    /** « 🏅 4 cartes à une révision d'être acquises » : voir [majPresqueAcquises]. */
+    private var bandeauPresqueAcquises: TextView? = null
+    /** Le thème du jour : voir [Series.duJour] et [majTheme]. */
+    private var bandeauTheme: TextView? = null
 
     private var vueCession: VueCession? = null
 
@@ -343,7 +386,127 @@ class CarnetFragment : DialogFragment() {
             setOnClickListener { montrerRemiseEnAttente() }
             boutonARemettre = this
         })
+        // « 🗓️ Thème du jour : Les paysages · 6/128 » : idée 12 de
+        // `IDEES-A-EXPLORER.md`. Une série commencée, la même toute la
+        // journée, remise devant : le toucher ouvre la vue Séries, où elle
+        // passe en tête. Voir [Series.duJour] et [majTheme].
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(assombrir(Carnet.COULEUR, 0.35f))
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFFFF3D6.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                // La vue Séries montre le thème du jour en tête, quel que soit le filtre.
+                if (filtreSeries == FiltreSeries.COMPLETES) filtreSeries = FiltreSeries.TOUTES
+                tri = Tri.SERIES
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauTheme = this
+        })
+        // « 🏅 4 cartes à une révision d'être acquises » : idée 13 de
+        // `IDEES-A-EXPLORER.md`. La jauge NIVEAU et le sceau d'une carte
+        // acquise le disaient déjà carte par carte, mais rien ne le disait en
+        // haut du carnet. Une invitation à réviser, sans compte à rebours ni
+        // date limite ; le toucher ouvre l'étagère, où le dernier casier
+        // montre ces cartes. Voir [majPresqueAcquises].
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(0xFF5D4037.toInt())
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFF1F8E9.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                tri = Tri.ETAGERE
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauPresqueAcquises = this
+        })
+        colonne.addView(TextView(ctx).apply {
+            textSize = 14f
+            setTextColor(assombrir(Carnet.COULEUR, 0.35f))
+            setTypeface(null, Typeface.BOLD)
+            setBackgroundColor(0xFFFFF3D6.toInt())
+            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            isClickable = true
+            visibility = View.GONE
+            setOnClickListener {
+                // La vue Séries montre le thème du jour en tête, quel que soit le filtre.
+                if (filtreSeries == FiltreSeries.COMPLETES) filtreSeries = FiltreSeries.TOUTES
+                tri = Tri.SERIES
+                surlignerTri()
+                remplirGrille()
+                remonterEnHaut()
+            }
+            bandeauTheme = this
+        })
         colonne.addView(tvResume)
+
+        // Chercher un mot dans le carnet : par sa forme, ses autres formes ou
+        // son sens, sans tenir compte des accents. Voir [correspond]. Caché
+        // tant que le carnet est vide, et dans la vue des séries, qui montre
+        // des emplacements et non des cartes.
+        champRecherche = android.widget.EditText(ctx).apply {
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(16f), dp(2f), dp(16f), dp(8f)) }
+            hint = getString(R.string.carnet_recherche_indice)
+            textSize = 15f
+            maxLines = 1
+            isSingleLine = true
+            setTextColor(Color.parseColor("#212121"))
+            setHintTextColor(Color.parseColor("#8A8A8A"))
+            setPadding(dp(14f), dp(9f), dp(14f), dp(9f))
+            background = GradientDrawable().apply {
+                cornerRadius = 20f * d
+                setColor(Color.WHITE)
+                setStroke(dp(1f), Color.parseColor("#D0D0D0"))
+            }
+            // La loupe du système, ramenée à la taille du texte : à sa taille
+            // propre, elle doublait la hauteur du champ.
+            ctx.getDrawable(android.R.drawable.ic_menu_search)?.mutate()?.let { loupe ->
+                loupe.setBounds(0, 0, dp(20f), dp(20f))
+                loupe.setTint(Color.parseColor("#8A8A8A"))
+                setCompoundDrawablesRelative(loupe, null, null, null)
+            }
+            compoundDrawablePadding = dp(8f)
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
+            visibility = View.GONE
+            val attente = Handler(Looper.getMainLooper())
+            val appliquer = Runnable {
+                if (!isAdded) return@Runnable
+                remplirGrille()
+                remonterEnHaut()
+            }
+            addTextChangedListener(object : android.text.TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: android.text.Editable?) {
+                    val nouvelle = s?.toString().orEmpty().trim()
+                    if (nouvelle == recherche) return
+                    recherche = nouvelle
+                    // Une lettre tapée ne refait pas la grille : on attend
+                    // que la frappe s'arrête, comme dans le Wierderbuch.
+                    attente.removeCallbacks(appliquer)
+                    attente.postDelayed(appliquer, 200L)
+                }
+            })
+            setOnEditorActionListener { v, _, _ ->
+                (ctx.getSystemService(Context.INPUT_METHOD_SERVICE) as android.view.inputmethod.InputMethodManager)
+                    .hideSoftInputFromWindow(v.windowToken, 0)
+                true
+            }
+        }
+        colonne.addView(champRecherche)
 
 
         // Le filtre par jeu défile : cinq jeux et un « Tous » ne tiennent pas
@@ -435,7 +598,9 @@ class CarnetFragment : DialogFragment() {
             addView(colonne)
         }
 
-        chargerEnFond()
+        val surLaCarte = arguments?.getString(ARG_CARTE)
+        arguments?.remove(ARG_CARTE)
+        chargerEnFond(ouvrir = surLaCarte)
         return racine
     }
 
@@ -525,6 +690,8 @@ class CarnetFragment : DialogFragment() {
                 surlignerTri()
                 remplirGrille()
                 majARemettre()
+                majPresqueAcquises()
+                majTheme()
                 ouvrir?.let { f -> prets.firstOrNull { it.carte.forme == f }?.let { montrerCarte(it) } }
                 if (ouvrir == null) racine.postDelayed({ proposerVisite() }, 600L)
             }
@@ -774,6 +941,21 @@ class CarnetFragment : DialogFragment() {
 
     private fun avecOpaciteRarete(couleur: Int, alpha: Int) = (couleur and 0x00FFFFFF) or (alpha shl 24)
 
+    /**
+     * La forme comparable d'un texte : en minuscules et sans accents, pour
+     * que « eis » trouve « Eis » et « e » trouve « ë ». Le luxembourgeois a
+     * ses lettres accentuées, et personne ne les tape pour chercher.
+     */
+    private fun cleDeRecherche(texte: String): String =
+        java.text.Normalizer.normalize(texte.trim().lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "")
+
+    /** [c] contient-elle [cle] dans son mot, ses autres formes ou son sens ? */
+    private fun correspond(c: ContenuCarte, cle: String): Boolean =
+        cleDeRecherche(c.carte.forme).contains(cle) ||
+            c.autresFormes.any { cleDeRecherche(it).contains(cle) } ||
+            cleDeRecherche(c.glose).contains(cle)
+
     private fun remplirGrille() {
         val ctx = context ?: return
         val d = resources.displayMetrics.density
@@ -798,11 +980,15 @@ class CarnetFragment : DialogFragment() {
             return
         }
 
-        val parJeu = filtre?.let { jeu -> contenus.filter { jeu in it.carte.jeux } }
+        val parJeuSeul = filtre?.let { jeu -> contenus.filter { jeu in it.carte.jeux } }
             ?: contenus
+        // La recherche passe avant la légende des paliers : « 4 mots » au-dessus
+        // de « 13 très rares » se lirait comme une erreur de compte.
+        val cle = cleDeRecherche(recherche)
+        val parJeu = if (cle.isEmpty()) parJeuSeul else parJeuSeul.filter { correspond(it, cle) }
         val parRarete = parJeu.groupingBy { it.rarete }.eachCount()
         // Un palier vidé par le filtre de jeu ne filtre plus rien.
-        if (filtreRarete != null && (parRarete[filtreRarete] ?: 0) == 0) filtreRarete = null
+        if (filtreRarete != null && (parRarete[filtreRarete] ?: 0) == 0 && cle.isEmpty()) filtreRarete = null
         val visibles = filtreRarete?.let { r -> parJeu.filter { it.rarete == r } } ?: parJeu
 
         tvResume.text = android.text.SpannableStringBuilder().apply {
@@ -827,7 +1013,25 @@ class CarnetFragment : DialogFragment() {
         // ôter 24 laissait à droite une bande deux fois plus large qu'à gauche.
         val (colonnes, cote) = grilleDeVignettes()
 
+        if (cle.isNotEmpty() && visibles.isEmpty() && tri != Tri.SERIES) {
+            montrerAlbum(false)
+            champRecherche.visibility = View.VISIBLE
+            conteneurGrille.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = (32 * d).toInt() }
+                text = getString(R.string.carnet_recherche_vide, recherche)
+                textSize = 15f
+                gravity = Gravity.CENTER
+                setTextColor(Color.parseColor("#757575"))
+                setPadding((24 * d).toInt(), 0, (24 * d).toInt(), 0)
+            })
+            return
+        }
+
         if (tri == Tri.ETAGERE) {
+            champRecherche.visibility = View.VISIBLE
             // Le résumé change de sujet avec la disposition : par casiers, ce
             // qui compte n'est plus la rareté mais l'avancement, et le prix à
             // payer pour une carte acquise est ce qu'aucun écran ne disait.
@@ -843,11 +1047,14 @@ class CarnetFragment : DialogFragment() {
         if (tri == Tri.SERIES) {
             // Les séries portent sur toute la collection : un filtre par jeu
             // viderait la série des sept jeux de six emplacements sur sept.
+            // La recherche non plus ne s'y applique pas, et son champ se cache.
             montrerAlbum(false)
             defilementJeux.visibility = View.GONE
+            champRecherche.visibility = View.GONE
             remplirSeries(ctx)
             return
         }
+        champRecherche.visibility = View.VISIBLE
         // Le filtre revient en quittant les séries, s'il a lieu d'être.
         if (defilementJeux.visibility == View.GONE && ligneJeux.childCount > 0) {
             defilementJeux.visibility = View.VISIBLE
@@ -1296,13 +1503,42 @@ class CarnetFragment : DialogFragment() {
         val colonnes = ((dispo + gouttiere) / ((LARGEUR_CASE_SERIE_DP * d).toInt() + gouttiere))
             .coerceAtLeast(3)
         val cote = (dispo - (colonnes - 1) * gouttiere) / colonnes
-        val series = Series.toutes(ctx, contenus)
-        val remplis = series.sumOf { it.remplis }
-        val total = series.sumOf { it.total }
+        val toutes = Series.toutes(ctx, contenus)
+        val remplis = toutes.sumOf { it.remplis }
+        val total = toutes.sumOf { it.total }
         tvResume.text = getString(R.string.series_resume, remplis, total)
+        // Les plus avancées : la part remplie décide, puis le nombre de cases
+        // qui manquent (à part égale, celle à qui il manque deux cartes passe
+        // avant celle à qui il en manque vingt).
+        val classees = when (filtreSeries) {
+            FiltreSeries.TOUTES -> toutes
+            FiltreSeries.COMPLETES -> toutes.filter { it.complete }
+            FiltreSeries.EN_COURS -> toutes.filter { !it.complete && it.total > 0 }
+                .sortedWith(compareByDescending<Avancement<ContenuCarte>> { it.remplis.toFloat() / it.total }
+                    .thenBy { it.total - it.remplis })
+        }
+        // Le thème du jour passe en tête, sous son propre titre : voir [Series.duJour].
+        val duJour = if (filtreSeries == FiltreSeries.COMPLETES) null else Series.duJour(toutes)
+        val series = if (duJour == null) classees else listOf(duJour) + classees.filter { it !== duJour }
 
         // Chaque titre et chaque rangée est une étape : voir [poserParEtapes].
         val etapes = mutableListOf<Pair<Int, () -> Unit>>()
+        etapes += (52 * d).toInt() to { conteneurGrille.addView(filtresDeSeries(ctx)) }
+        if (series.isEmpty()) {
+            etapes += (60 * d).toInt() to { conteneurGrille.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins((8 * d).toInt(), (32 * d).toInt(), (8 * d).toInt(), 0) }
+                text = getString(
+                    if (filtreSeries == FiltreSeries.COMPLETES) R.string.series_vide_completes
+                    else R.string.series_vide_en_cours
+                )
+                textSize = 15f
+                gravity = Gravity.CENTER
+                setTextColor(Color.parseColor("#616161"))
+            }) }
+        }
         series.forEach { a ->
             etapes += (40 * d).toInt() to { conteneurGrille.addView(LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -1313,7 +1549,8 @@ class CarnetFragment : DialogFragment() {
                 ).apply { setMargins(0, (16 * d).toInt(), 0, (10 * d).toInt()) }
                 addView(TextView(ctx).apply {
                     layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                    text = getString(a.serie.titre)
+                    text = if (a === duJour) getString(R.string.theme_du_jour_titre, getString(a.serie.titre))
+                    else getString(a.serie.titre)
                     textSize = 15f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(accent)
@@ -1363,6 +1600,46 @@ class CarnetFragment : DialogFragment() {
             }
         }
         poserParEtapes(etapes)
+    }
+
+    /** La rangée des trois filtres de la vue Séries, en tête de la page. */
+    private fun filtresDeSeries(ctx: Context): View {
+        val d = resources.displayMetrics.density
+        val ligne = LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, (8 * d).toInt(), 0, (4 * d).toInt())
+        }
+        FiltreSeries.values().forEach { f ->
+            val actif = f == filtreSeries
+            ligne.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(0, 0, (8 * d).toInt(), 0) }
+                text = getString(f.libelle)
+                textSize = 13f
+                setTypeface(null, Typeface.BOLD)
+                setPadding((12 * d).toInt(), (7 * d).toInt(), (12 * d).toInt(), (7 * d).toInt())
+                setTextColor(if (actif) Color.WHITE else accent)
+                background = GradientDrawable().apply {
+                    cornerRadius = 20f * d
+                    setColor(if (actif) accent else Color.WHITE)
+                    setStroke((1 * d).toInt(), accent)
+                }
+                isClickable = true
+                isSelected = actif
+                setOnClickListener {
+                    if (filtreSeries == f) return@setOnClickListener
+                    filtreSeries = f
+                    remplirGrille()
+                    remonterEnHaut()
+                }
+            })
+        }
+        return HorizontalScrollView(ctx).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(ligne)
+        }
     }
 
     /**
@@ -1460,13 +1737,37 @@ class CarnetFragment : DialogFragment() {
         lecteur = LecteurCartes(
             racine, feuillet, feuillet.indexOf(c).coerceAtLeast(0),
             surFermeture = { lecteur = null },
-            surCeder = { proposerCession(it) }
+            surCeder = { proposerCession(it) },
+            surFicheComplete = { ouvrirFicheDictionnaire(it) }
         ).also { it.ouvrir() }
+    }
+
+    /**
+     * « Voir toute la fiche » : le carnet se ferme et l'onglet Dictionnaire
+     * s'ouvre sur le mot. Idée 17 de `IDEES-A-EXPLORER.md`.
+     *
+     * LuxKeyb a fait l'inverse, en donnant à son dictionnaire la fiche de la
+     * carte. Ici la fiche du Dictionnaire est déjà la plus riche des deux
+     * depuis la 26.2.0 : tous les sens, jusqu'à trois phrases du corpus avec
+     * leur crédit, les mots voisins, les autres graphies et les sources. La
+     * recopier au dos de la carte en ferait deux à tenir d'accord.
+     */
+    private fun ouvrirFicheDictionnaire(c: ContenuCarte) {
+        val activite = activity as? com.example.kreyolkeyboard.SettingsActivity ?: return
+        lecteur?.fermer()
+        dismissAllowingStateLoss()
+        activite.rechercheDemandee = c.carte.forme
+        activite.allerAOnglet(com.example.kreyolkeyboard.SettingsActivity.TAB_DICO)
     }
 
     /** Explique l'échange, puis ouvre le scanner sur la demande de l'autre téléphone. */
     private fun proposerCession(c: ContenuCarte) {
         val ctx = context ?: return
+        // Le lecteur refuse déjà une carte verrouillée ; tout autre chemin aussi.
+        if (Verrous.est(ctx, c.carte.forme)) {
+            dire(getString(R.string.carte_verrouillee_ceder))
+            return
+        }
         android.app.AlertDialog.Builder(ctx)
             .setTitle(getString(R.string.ceder_titre, c.carte.forme))
             .setMessage(R.string.ceder_message)
@@ -1694,12 +1995,30 @@ class CarnetFragment : DialogFragment() {
         Cession.remisesEnAttente(ctx).firstOrNull()?.let { montrerRemise(it) } ?: majARemettre()
     }
 
+    private fun majTheme() {
+        val ctx = context ?: return
+        val a = if (contenus.isEmpty()) null
+        else runCatching { Series.duJour(Series.toutes(ctx, contenus)) }.getOrNull()
+        bandeauTheme?.apply {
+            visibility = if (a != null) View.VISIBLE else View.GONE
+            a?.let { text = getString(R.string.theme_du_jour_bandeau, getString(it.serie.titre), it.remplis, it.total) }
+        }
+    }
+
     private fun majARemettre() {
         val ctx = context ?: return
         val premiere = Cession.remisesEnAttente(ctx).firstOrNull()
         boutonARemettre?.apply {
             visibility = if (premiere != null) View.VISIBLE else View.GONE
             premiere?.let { text = getString(R.string.a_remettre_bandeau, it.forme) }
+        }
+    }
+
+    private fun majPresqueAcquises() {
+        val n = presqueAcquises(contenus.map { it.carte.boite })
+        bandeauPresqueAcquises?.apply {
+            visibility = if (n > 0) View.VISIBLE else View.GONE
+            if (n > 0) text = resources.getQuantityString(R.plurals.carnet_presque_acquises, n, n)
         }
     }
 

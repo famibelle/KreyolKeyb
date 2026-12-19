@@ -5,6 +5,87 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.0.0] - 2026-12-19
+
+La carte se tient en main, le carnet se cherche et se range, et le clavier
+tient toute la place qu'on lui donne.
+
+### ✨ Ajouté
+
+- **Les cartes de décembre fleurissent** : une carte gagnée pendant les Chanté
+  Nwèl montre par sa fenêtre les plantes de la saison, anthurium, balisier et
+  pois d'Angole, qui se récolte en décembre et fait le plat de la fête.
+- **Le calendrier de Chanté Nwèl** : du 1er au 24 décembre, une case par jour,
+  et derrière chacune un mot de la saison à ajouter au carnet. Une case
+  oubliée vous attend jusqu'au 6 janvier.
+- **Le mode vibreur ne coupe plus les sons des cartes** : la sonnerie
+  gouverne les appels, pas un carillon qui répond à votre geste. Le
+  silencieux, lui, reste respecté.
+- **Les sons des cartes s'entendent vraiment** : les niveaux étaient réglés
+  vingt décibels trop bas, et les gestes les plus fréquents passaient sous le
+  seuil audible d'un haut-parleur de téléphone.
+- **Chaque jeu dit ce qu'on peut y gagner** : Mokwaré, Mo an plas et Fraz a
+  twou montrent leurs mots à gagner, ceux déjà au carnet et la part de chaque
+  rareté, calculés sur les grilles livrées.
+- **Le mot du jour arrive dans une pochette** : on la déchire pour le
+  découvrir, et une pochette oubliée attend le jour suivant.
+- **Un mot du jour qui se lit vraiment** : il est tiré par bandes de fréquence,
+  là où un jour sur quatre tombait sur un mot presque jamais écrit.
+- **La pochette arrive scellée** : chaque partie gagnée ouvre d'abord une
+  pochette de papier qu'on déchire du doigt, la bande s'envole en éclats et une
+  colonne de lumière monte à la couleur de la plus belle carte.
+- **Les cartes et les jeux s'entendent** : une carte qui se retourne claque,
+  une carte rare arrive sur un carillon, une révision réussie fait deux notes
+  qui montent. Un réglage « Sons des cartes » les gouverne tous, séparément du
+  son des touches, et une erreur ne sonne jamais.
+- **Votre chemin avec un mot** : la fiche d'un mot déjà révisé trace sa courbe,
+  son niveau jour après jour, les réussites en vert et les chutes en rouge. Ce
+  journal ne quitte jamais le téléphone, pas même vers un nouveau.
+- **« Ce mot et vous »** : au bas de chaque fiche, si le mot est courant dans
+  les textes, combien de fois vous l'avez tapé, et quand vous avez gagné sa
+  carte. Rien de tout cela ne quitte le téléphone.
+- **Où gagner un mot, chiffré** : la fiche d'un mot dit dans quels jeux il se
+  gagne et avec quelle chance, compté sur les grilles et les phrases livrées.
+- **La carte et le Dictionnaire se répondent** : « Voir toute la fiche » au dos
+  d'une carte ouvre le Dictionnaire sur le mot ; « Voir ma carte dans Sanblé »
+  au pied d'une fiche rouvre le carnet droit sur la carte.
+- **La carte se retourne sur sa fiche** : un appui bref sur une carte ouverte
+  la retourne d'un demi-tour sec. Au dos, le mot en grand, sa rareté en une
+  phrase, son premier sens, d'où vient la carte et où en est sa révision.
+- **La carte ouverte se tient en main** : gardez le doigt dessus, ou faites-le
+  glisser lentement, et la carte se tourne vers vous. Un geste vif passe à la
+  carte suivante, comme avant. Les trois premières fois, une phrase sous la
+  carte dit les deux gestes.
+- **La carte respire** : posée, elle flotte sur cinq mouvements lents qui ne
+  reviennent jamais ensemble, et le reflet suit. L'inclinaison du téléphone,
+  elle, est devenue plus discrète : c'est la main qui mène.
+- **Un halo de la couleur du palier** derrière la carte ouverte, du commun au
+  très rare.
+- **La carte dit d'où elle vient** : « Gagnée le 16 décembre 2026 dans Mo an
+  plas », ou offerte en bienvenue, ou reçue en cadeau.
+- **Verrouiller une carte** pour ne pas la céder par erreur : un bouton à côté
+  de « Céder », et la carte refuse tant que le verrou est posé.
+- **Chercher un mot dans la collection**, par le mot, ses autres graphies ou
+  son sens. Taper « véranda » trouve la carte de `galri`.
+- **Le carnet dit ce qui est à une révision du sceau** : « 3 cartes à une
+  révision d'être acquises », et le toucher ouvre l'étagère.
+- **Un thème du jour** : une série commencée passe devant, la même toute la
+  journée. Pas de récompense ni de jours de suite à tenir.
+- **Les séries se filtrent** : toutes, les plus avancées, ou seulement les
+  complètes.
+- **Neuf titres gagnés en jouant**, en tête de « Kréyòl an mwen ». Les titres à
+  venir se montrent avec ce qu'il faut faire, et un titre gagné reste.
+- **Le correcteur dit dans quelle langue il travaille** : français, kréyòl
+  gwadloupéyen, créole haïtien. L'écran qui l'installe dit les trois gestes à
+  faire, dans l'ordre.
+- **Le changement de clavier au lecteur d'écran** : le globe de la barre
+  d'espace était dessiné sans être annonçable.
+
+### 🔧 Modifié
+
+- **Le clavier tient toute la place** : sa dernière rangée passait sous la
+  barre de navigation du système sur Android 13 et suivants.
+
 ## [26.3.0] - 2026-12-07
 
 Les cartes s'ouvrent sans attendre, et leur dos dit ce qu'elles valent.

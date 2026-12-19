@@ -66,6 +66,14 @@ object Pochette {
         formes: List<String>,
         neuves: Set<String>,
         delai: Long = DELAI,
+        /**
+         * Le nom gravé sur le sachet scellé. Par défaut celui de la
+         * collection : une pochette de fin de partie ne vient d'aucun jeu en
+         * particulier, les six y mènent. Une case du calendrier passe le sien
+         * ([ChanteNwel]), comme le mot du jour passe le sien, parce que là il
+         * dit ce qu'on vient d'ouvrir.
+         */
+        titre: String? = null,
         encoreValide: () -> Boolean = { true },
         surVue: (View?) -> Unit = {},
         surFin: () -> Unit = {}
@@ -103,17 +111,36 @@ object Pochette {
                     surFin()
                     return@postDelayed
                 }
-                surVue(
-                    Booster.ouvrir(
-                        hote, jeu, contenus, neuves, anime,
-                        seriesCompletees = completees,
-                        etape = etape,
-                        surCarnet = { montrerLeCarnet(fragment) },
-                        surFin = {
-                            surVue(null)
-                            surFin()
-                        }
+                val cartes = {
+                    surVue(
+                        Booster.ouvrir(
+                            hote, jeu, contenus, neuves, anime,
+                            seriesCompletees = completees,
+                            etape = etape,
+                            surCarnet = { montrerLeCarnet(fragment) },
+                            surFin = {
+                                surVue(null)
+                                surFin()
+                            }
+                        )
                     )
+                }
+                // La pochette arrive scellée : on la déchire avant de voir ce
+                // qu'elle contient. Idée 23 de `IDEES-A-EXPLORER.md` : LuxKeyb
+                // l'avait écartée, le retournement étant déjà la récompense,
+                // puis le propriétaire l'a demandée le lendemain pour tous les
+                // jeux. La récompense se prend, elle ne se reçoit pas.
+                //
+                // La carte d'accueil ne passe pas par ici : elle est offerte,
+                // pas gagnée, et va droit au [Booster].
+                surVue(
+                    Dechirure.poser(
+                        hote, contenus.size, anime,
+                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
+                        titre ?: Dechirure.TITRE_PAR_DEFAUT
+                    ) {
+                        if (fragment.isAdded && encoreValide()) cartes() else surFin()
+                    }
                 )
             }, reste.coerceAtLeast(0L))
         }.start()

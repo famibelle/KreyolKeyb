@@ -41,7 +41,16 @@ enum class JeuCarte(
     ACCUEIL("ac", "Bienvenue", "👋", 0xFF27864D.toInt()),
 
     /** Pas un jeu : une carte cédée par un autre téléphone. Voir [Cession]. */
-    CADEAU("cd", "Cadeau", "🎁", 0xFFB8860B.toInt());
+    CADEAU("cd", "Cadeau", "🎁", 0xFFB8860B.toInt()),
+
+    /**
+     * Pas un jeu : une case du calendrier de Chanté Nwèl. Voir [ChanteNwel].
+     *
+     * Ajouté en fin d'énumération, et son `id` est neuf : les cartes déjà
+     * gagnées stockent ces identifiants, donc insérer au milieu ou réutiliser
+     * un code changerait la provenance de cartes existantes.
+     */
+    NWEL("nw", "Chanté Nwèl", "✨", 0xFF1C7A4F.toInt());
 
     /** Le nom affiché : celui du jeu, ou de la provenance qui n'en est pas un. */
     @Suppress("UNUSED_PARAMETER")
@@ -52,7 +61,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU }
+        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU && it != NWEL }
     }
 }
 
@@ -347,6 +356,9 @@ object Carnet {
             boite = boite,
             jourEcheance = Sonje.echeance(aujourdHui, boite)
         )
+        // Le chemin de la carte, pour sa courbe : voir [HistoriqueRevision],
+        // rangé à part parce qu'il ne voyage pas avec le carnet.
+        HistoriqueRevision.noter(context, forme, HistoriqueRevision.Pas(aujourdHui, c.boite, boite))
         enregistrer(context)
     }
 
@@ -381,6 +393,19 @@ object Carnet {
     }
 
     /**
+     * Les rangs de formes **quelconques**, lus dans le dictionnaire.
+     *
+     * Ne passe surtout pas par [rang] : la table `rangs` ne contient que les
+     * mots que le carnet possède déjà ([assurerRangs] ne lit que ceux-là).
+     * Interrogée sur les 391 mots de Mokwaré, elle rendait `null` pour les
+     * 384 qui ne sont pas encore des cartes, et [Rarete.pourRang] compte un
+     * rang inconnu comme très rare : la fiche du jeu affichait « 98 % de très
+     * rares » et une garantie fausse. Vu sur l'A21s le 2026-12-19.
+     */
+    fun rangsDe(context: Context, formes: Set<String>): Map<String, Int> =
+        lireRangs(context, formes).rangs
+
+    /**
      * Retire une carte du carnet : elle a été cédée à un autre téléphone.
      *
      * Le carnet ne faisait que grandir ; la cession, décidée par le
@@ -399,6 +424,8 @@ object Carnet {
         // Le cache des rangs se reconnaît à la taille du carnet : un retrait
         // suivi d'un gain la rendrait identique pour un autre jeu de formes.
         rangsPour = -1
+        // Une carte cédée puis regagnée repart de zéro, courbe comprise.
+        HistoriqueRevision.oublier(context, forme)
         enregistrer(context)
         return true
     }

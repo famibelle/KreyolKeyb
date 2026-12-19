@@ -2214,6 +2214,18 @@ object Ornement {
                 c.drawOval(cx - 5f, cy - 8f, cx - 0.3f, cy - 4.5f, p)
                 c.drawOval(cx + 0.3f, cy - 8f, cx + 5f, cy - 4.5f, p)
             }
+            // Une étoile à huit branches : celle de Chanté Nwèl, et le mot
+            // `zétwal` est la troisième case du calendrier. Des traits depuis
+            // le centre plutôt qu'un contour étoilé, qui à ce diamètre ne
+            // rendait qu'une tache.
+            JeuCarte.NWEL -> {
+                p.strokeWidth = 1.2f
+                for (i in 0 until 8) {
+                    val a = i * Math.PI.toFloat() / 4f
+                    val r = if (i % 2 == 0) 7f else 4.2f
+                    trait(0f, 0f, cos(a) * r, sin(a) * r)
+                }
+            }
         }
         p.style = Paint.Style.FILL
     }
@@ -3385,11 +3397,30 @@ object Ornement {
  * ## Deux roulis, et pourquoi ils ne peuvent pas n'en faire qu'un
  *
  * [roulis] dit **où tombe la lumière**, [orientation] dit **comment le carton
- * est tourné**. Le doigt n'a le droit d'écrire que dans le premier : un pouce
- * posé au bord droit déplace un reflet, il ne fait pas pivoter la carte de
- * quarante degrés. Les confondre donnerait une tranche de cinq unités sur un
- * carton parfaitement à plat, c'est-à-dire l'exact contraire de l'effet
- * cherché.
+ * est tourné**. Un appui bref n'écrit que dans le premier : un pouce posé au
+ * bord droit déplace un reflet et enfonce à peine ce bord-là ([APPUI]), il
+ * ne fait pas pivoter la carte. Les confondre donnerait une tranche de cinq
+ * unités sur un carton parfaitement à plat, c'est-à-dire l'exact contraire
+ * de l'effet cherché.
+ *
+ * ## La carte en main
+ *
+ * Changement de règle décidé par le propriétaire le 2026-12-12
+ * (`IDEES-A-EXPLORER.md`, « Décidé : incliner la carte avec le doigt »,
+ * repris de Kyara) : **un appui maintenu** ([PRISE_EN_MAIN], un quart de
+ * seconde sans bouger) met la carte « en main », et le doigt écrit alors
+ * aussi dans son orientation. Le bord qu'on presse s'éloigne, jusqu'à
+ * [Inclinaison.AMPLITUDE] au bord de la carte, comme un carton qu'on
+ * presse à un coin ; le capteur se tait tant que le doigt tient la carte,
+ * et au lâcher elle revient avec le même dépassement que l'appui.
+ *
+ * La pause départage les gestes déjà pris : un glissé franc, sans pause,
+ * feuillette ou repose la carte comme avant ([VoileGlissable], la
+ * pochette) ; une fois en main, la carte retient le geste
+ * (`requestDisallowInterceptTouchEvent`) et on ne change plus de carte en
+ * voulant l'incliner. Départager à la vitesse a été écarté : un enfant lent
+ * ne pourrait plus feuilleter. Rien de tout cela avec des animations
+ * réduites.
  *
  * ## Ce que la main n'a pas le droit de faire
  *
@@ -3540,8 +3571,31 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * tranche, et le poignet n'en donne jamais qu'un quart ou un tiers. Sans
      * gain, les plans ne glissaient que d'un pour cent.
      */
-    protected val regardX: Float get() = (-pesanteur * GAIN_REGARD).coerceIn(-1f, 1f)
-    protected val regardY: Float get() = (tangage * GAIN_REGARD).coerceIn(-1f, 1f)
+    protected val regardX: Float get() = (-(pesanteur + balanceRoulis) * GAIN_REGARD).coerceIn(-1f, 1f)
+    protected val regardY: Float get() = ((tangage + balanceTangage) * GAIN_REGARD).coerceIn(-1f, 1f)
+
+    /**
+     * Le balancement de la carte posée, dans les unités de [pesanteur] :
+     * voir [Inclinaison.balancer]. Il fait vraiment tourner la carte, donc il
+     * compte partout où compte la pesanteur : la lumière, la tranche, le
+     * regard dans la fenêtre.
+     */
+    private var balanceRoulis = 0f
+    private var balanceTangage = 0f
+
+    /**
+     * Reçoit le balancement, et ne redessine que s'il a bougé d'un [SEUIL] :
+     * à deux degrés et demi sur cinq secondes, cela fait une quinzaine
+     * d'images par seconde au plus, sous la cadence de l'ambiance.
+     */
+    internal fun balancer(roulis: Float, tangage: Float) {
+        if (abs(roulis - balanceRoulis) < SEUIL && abs(tangage - balanceTangage) < SEUIL &&
+            (roulis != 0f || balanceRoulis == 0f)
+        ) return
+        balanceRoulis = roulis
+        balanceTangage = tangage
+        relancer()
+    }
 
     /** La même posture que celle qui fait pivoter la carte, voir [Posture]. */
     private val posture = Posture(this, LISSAGE)
@@ -3563,6 +3617,14 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
 
     private var fonduMain: ValueAnimator? = null
     private var fonduAppui: ValueAnimator? = null
+
+    /** Vrai pendant que la carte est en main : voir « La carte en main ». */
+    private var enMain = false
+    private var departBrutX = 0f
+    private var departBrutY = 0f
+    private var dernierX = 0f
+    private var dernierY = 0f
+    private val prise = Runnable { prendreEnMain() }
 
     /**
      * Les crans de la rangée où passe le doigt, en unités de carte.
@@ -3615,7 +3677,11 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * seconde environ : une lumière qui sauterait au relâchement dirait que
      * le pouce était un mode, pas une main.
      */
-    protected val roulis: Float get() = pesanteur + (doigt - pesanteur) * main
+    protected val roulis: Float
+        get() {
+            val pose = pesanteur + balanceRoulis
+            return pose + (doigt - pose) * main
+        }
 
     /**
      * La lumière du dessin du mot, dans [-1, 1] : le [roulis], amplifié comme
@@ -3633,7 +3699,7 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
      * qui ramène des degrés à un roulis.
      */
     protected val assiette: Float
-        get() = pesanteur + profondeur * appuiY / Inclinaison.AMPLITUDE
+        get() = pesanteur + balanceRoulis + profondeur * appuiY / Inclinaison.AMPLITUDE
 
     /**
      * Le relief de ce carton-là à la hauteur [y], en unités de carte.
@@ -3790,10 +3856,26 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
         if (!sensibleAuDoigt) return herite
         when (event.actionMasked) {
             MotionEvent.ACTION_DOWN -> {
+                departBrutX = event.rawX
+                departBrutY = event.rawY
+                dernierX = event.x
+                dernierY = event.y
                 saisir(event.x, event.y)
+                if (!Pochette.animationsReduites(context)) {
+                    removeCallbacks(prise)
+                    postDelayed(prise, PRISE_EN_MAIN)
+                }
                 return true
             }
             MotionEvent.ACTION_MOVE -> {
+                dernierX = event.x
+                dernierY = event.y
+                if (!enMain) {
+                    val ecart = android.view.ViewConfiguration.get(context).scaledTouchSlop
+                    if (abs(event.rawX - departBrutX) > ecart || abs(event.rawY - departBrutY) > ecart) {
+                        removeCallbacks(prise)
+                    }
+                } else incliner(event.x, event.y)
                 glisser(event.x, event.y)
                 return true
             }
@@ -3939,7 +4021,41 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
         KeyFeedback.onCardRidge(this, if (abs(total) < Ornement.DENIVELE_MIN) franchi else total)
     }
 
+    /**
+     * Le quart de seconde est passé sans que le doigt bouge, ou le doigt
+     * glisse lentement sur la carte ([VoileGlissable] en juge) : la carte
+     * est en main. Plus personne d'autre ne prend le geste, le capteur se
+     * tait, et la carte se tourne tout de suite vers le doigt.
+     */
+    internal fun prendreEnMain() {
+        removeCallbacks(prise)
+        if (!sensibleAuDoigt || width <= 0 || enMain) return
+        enMain = true
+        parent?.requestDisallowInterceptTouchEvent(true)
+        Inclinaison.figer(this, true)
+        fonduAppui?.cancel()
+        KeyFeedback.onCardRidge(this)
+        incliner(dernierX, dernierY)
+    }
+
+    /** La carte en main pivote vers le doigt posé en ([x], [y]). */
+    private fun incliner(x: Float, y: Float) {
+        val demiL = width / 2f
+        val demiH = height / 2f
+        if (demiL <= 0f || demiH <= 0f) return
+        appuiY = Inclinaison.AMPLITUDE * ((x - demiL) / demiL).coerceIn(-1f, 1f)
+        appuiX = -Inclinaison.AMPLITUDE * ((y - demiH) / demiH).coerceIn(-1f, 1f)
+        profondeur = 1f
+        Inclinaison.appui(this, appuiX, appuiY)
+        invalidate()
+    }
+
     private fun lacher() {
+        removeCallbacks(prise)
+        if (enMain) {
+            enMain = false
+            Inclinaison.figer(this, false)
+        }
         relief = Ornement.Relief.LISSE
         colonne = Ornement.Relief.LISSE
         report = 0f
@@ -4007,6 +4123,9 @@ abstract class Carton(context: Context) : ViewGroup(context), SensorEventListene
 
         /** L'enfoncement maximum, en degrés, au bord du carton. */
         const val APPUI = 2.6f
+
+        /** L'appui immobile qui met la carte en main, en millisecondes. */
+        const val PRISE_EN_MAIN = 250L
 
         /** Ce que le carton perd en taille quand on appuie dessus. */
         const val CREUX = 0.015f

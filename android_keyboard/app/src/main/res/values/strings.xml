@@ -9,6 +9,128 @@
     <string name="subtype_kreyol">Klavyé Kréyòl Karukéra</string>
     <string name="subtype_kreyol_description">Kréyòl Gwadloup</string>
 
+    <!-- Le correcteur déclare trois locales (res/xml/kreyol_spellchecker.xml),
+         toutes trois étiquetées subtype_kreyol jusqu'au 2026-12-18 : l'écran
+         « Langues » du correcteur affichait trois lignes rigoureusement
+         identiques. Une étiquette par locale plutôt qu'un %1$s qu'Android
+         remplacerait lui-même : sa table ne connaît pas « gcf » et affichait le
+         code brut, relevé sur l'émulateur Android 16. Le kréyòl gwadloupéyen
+         est la langue de ce clavier, elle s'écrit en toutes lettres.
+         Étiquettes distinctes de subtype_kreyol, qui nomme le clavier dans
+         method.xml et ne doit pas porter de langue entre parenthèses. -->
+    <string name="subtype_correcteur_fr">Correcteur Kreyòl (français)</string>
+    <string name="subtype_correcteur_gcf">Correcteur Kreyòl (kréyòl gwadloupéyen)</string>
+    <string name="subtype_correcteur_ht">Correcteur Kreyòl (créole haïtien)</string>
+
+    <!-- Le globe de la barre d'espace est dessiné, pas tactile : sans cette
+         action, un lecteur d'écran n'a aucun moyen d'atteindre le changement
+         de clavier, que seul l'appui long d'une seconde déclenche. -->
+    <string name="touche_changer_clavier">Changer de clavier</string>
+
+    <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
+         CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
+         LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d carte</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
+    <!-- La fiche d'un jeu (idées 29 et 30) : ce qu'on peut y gagner. -->
+    <string name="jeu_fiche_titre">Ce qu\'on y gagne</string>
+    <string name="jeu_fiche_mots">mots à gagner</string>
+    <string name="jeu_fiche_possedes">déjà au carnet</string>
+    <string name="jeu_fiche_par_grille">cartes par grille</string>
+    <string name="jeu_fiche_plus_rare">la plus rare</string>
+    <string name="jeu_fiche_repartition">Ce que le jeu contient</string>
+    <string name="jeu_fiche_garantie">Chaque grille contient au moins une carte %1$s</string>
+    <string name="dechirer_consigne">Glissez le doigt le long des pointillés pour ouvrir la pochette</string>
+    <string name="fiche_revisions_titre">VOTRE CHEMIN AVEC CE MOT</string>
+    <string name="fiche_revisions_acquise">acquise</string>
+    <string name="fiche_revisions_aujourdhui">aujourd\'hui</string>
+    <string name="identite_titre">CE MOT ET VOUS</string>
+    <string name="identite_corpus">Dans les textes</string>
+    <string name="identite_clavier">Au clavier</string>
+    <string name="identite_carnet">Au carnet</string>
+    <plurals name="identite_fois">
+        <item quantity="one">Tapé une fois</item>
+        <item quantity="other">Tapé %d fois</item>
+    </plurals>
+    <string name="ou_trouver_titre">OÙ LE GAGNER</string>
+    <string name="ou_trouver_aucun">Ce mot n\'est dans aucune grille de Mokwaré ni de Mo an plas, ni dans les phrases de Fraz a twou. Les trois autres jeux tirent leurs mots au hasard : il peut y sortir.</string>
+    <string name="ou_trouver_sur">sur %1$s</string>
+    <plurals name="ou_trouver_grilles">
+        <item quantity="one">%1$s : %2$d grille</item>
+        <item quantity="other">%1$s : %2$d grilles</item>
+    </plurals>
+    <plurals name="ou_trouver_phrases">
+        <item quantity="one">%1$s : %2$d phrase</item>
+        <item quantity="other">%1$s : %2$d phrases</item>
+    </plurals>
+    <string name="dos_voir">Retourner la carte</string>
+    <string name="dos_revenir">Touchez pour revenir à la carte</string>
+    <string name="dos_en_francais">EN FRANÇAIS</string>
+    <string name="fiche_voir_tout">Voir toute la fiche</string>
+    <string name="dos_niveau">Révision : niveau %1$d sur %2$d</string>
+    <string name="dos_case_carte">VOTRE CARTE</string>
+    <string name="dos_case_revision">RÉVISION</string>
+    <string name="dos_case_niveau">Niveau %1$d sur %2$d</string>
+    <string name="dos_case_acquise">Carte acquise</string>
+    <string name="dos_prochaine_aujourdhui">Prochaine révision : aujourd\'hui</string>
+    <string name="dos_prochaine_demain">Prochaine révision : demain</string>
+    <string name="dos_rarete_0">On le lit tous les jours.</string>
+    <string name="dos_rarete_1">On le lit souvent.</string>
+    <string name="dos_rarete_2">On le lit de temps en temps.</string>
+    <string name="dos_rarete_3">On le lit rarement : une belle prise !</string>
+    <plurals name="dos_rencontres">
+        <item quantity="one">Rencontré une fois dans les jeux</item>
+        <item quantity="other">Rencontré %d fois dans les jeux</item>
+    </plurals>
+    <plurals name="dos_prochaine_dans">
+        <item quantity="one">Prochaine révision : dans %d jour</item>
+        <item quantity="other">Prochaine révision : dans %d jours</item>
+    </plurals>
+    <string name="titres_titre">🏅 Mes titres (%1$d sur %2$d)</string>
+    <string name="titres_legende">Un titre gagné reste à vous, pour toujours.</string>
+    <string name="titre_premiere_carte">Première carte</string>
+    <string name="titre_premiere_carte_cond">Gagner une carte</string>
+    <string name="titre_petite_collection">Petite collection</string>
+    <string name="titre_petite_collection_cond">25 cartes réunies</string>
+    <string name="titre_belle_collection">Belle collection</string>
+    <string name="titre_belle_collection_cond">100 cartes réunies</string>
+    <string name="titre_grande_collection">Grande collection</string>
+    <string name="titre_grande_collection_cond">500 cartes réunies</string>
+    <string name="titre_main_heureuse">Main heureuse</string>
+    <string name="titre_main_heureuse_cond">Trouver une carte très rare</string>
+    <string name="titre_quatre_raretes">Les quatre raretés</string>
+    <string name="titre_quatre_raretes_cond">Une carte de chaque rareté</string>
+    <string name="titre_serie_complete">Série complète</string>
+    <string name="titre_serie_complete_cond">Compléter une série</string>
+    <string name="titre_tour_des_jeux">Tour des jeux</string>
+    <string name="titre_tour_des_jeux_cond">Une carte gagnée dans chacun des six jeux</string>
+    <string name="titre_cadeau">Cadeau reçu</string>
+    <string name="titre_cadeau_cond">Recevoir une carte d\'un autre téléphone</string>
+    <string name="theme_du_jour_bandeau">🗓️ Thème du jour : %1$s · %2$d/%3$d</string>
+    <string name="theme_du_jour_titre">🗓️ Thème du jour : %1$s</string>
+    <string name="series_filtre_toutes">Toutes</string>
+    <string name="series_filtre_en_cours">Les plus avancées</string>
+    <string name="series_filtre_completes">Complètes</string>
+    <string name="series_vide_completes">Aucune série n\'est encore complète. « Les plus avancées » montre celles qui sont les plus proches de la fin.</string>
+    <string name="series_vide_en_cours">Toutes vos séries sont complètes.</string>
+    <string name="carnet_recherche_indice">Chercher un mot ou un sens</string>
+    <string name="carnet_recherche_vide">Aucune carte ne correspond à « %1$s ».</string>
+    <plurals name="carnet_presque_acquises">
+        <item quantity="one">🏅 %d carte à une révision d\'être acquise ›</item>
+        <item quantity="other">🏅 %d cartes à une révision d\'être acquises ›</item>
+    </plurals>
+    <string name="carte_verrouiller">Verrouiller la carte</string>
+    <string name="carte_deverrouiller">Déverrouiller la carte</string>
+    <string name="carte_verrou_pose">Carte verrouillée : elle ne peut plus être cédée par erreur.</string>
+    <string name="carte_verrou_leve">Carte déverrouillée.</string>
+    <string name="carte_verrouillee_ceder">Carte verrouillée. Touchez 🔒 pour la déverrouiller.</string>
+    <string name="carte_aide_gestes">Gardez le doigt sur la carte pour l\'incliner. Glissez de côté pour la suivante.</string>
+    <string name="carte_provenance_jeu">Gagnée le %1$s dans %2$s</string>
+    <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
+    <string name="carte_provenance_cadeau">Reçue en cadeau le %1$s</string>
+
     <!-- Carnet Sanblé, révision Sonjé et pochettes (v23.0.0, repris de LuxKeyb
          35.0.0 à 37.4.9, en français : l'application n'a qu'une langue). -->
     <string name="a_remettre_bandeau">📤 « %1$s » attend d\'être scannée par l\'autre téléphone. Touchez ici pour remontrer son code.</string>
@@ -91,6 +213,17 @@
     <string name="eventail_ranger">Touchez ailleurs pour ranger</string>
     <string name="eventail_refermer">Touchez pour refermer</string>
     <string name="fermer">Fermer</string>
+
+    <!-- Le calendrier de Chanté Nwèl : voir carnet/ChanteNwel.kt -->
+    <string name="nwel_titre">✨ Chanté Nwèl</string>
+    <string name="nwel_pochette">Chanté Nwèl</string>
+    <string name="nwel_explication">Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu\'au 6 janvier : rien ne se perd.</string>
+    <string name="nwel_bandeau_tout">Chanté Nwèl · %1$d cases ouvertes</string>
+    <string name="nwel_pas_encore">La case %1$d s\'ouvrira le %1$d décembre.</string>
+    <plurals name="nwel_bandeau">
+        <item quantity="one">Chanté Nwèl · %1$d case à ouvrir</item>
+        <item quantity="other">Chanté Nwèl · %1$d cases à ouvrir</item>
+    </plurals>
     <string name="heure_0">le matin</string>
     <string name="heure_1">l\'après-midi</string>
     <string name="heure_2">le soir</string>

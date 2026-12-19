@@ -48,6 +48,246 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.0.0": [
+        {
+            "emoji": "\U0001f33a",
+            "title": "Les cartes de d\u00e9cembre fleurissent",
+            "description": (
+                "Une carte gagn\u00e9e pendant les Chant\u00e9 Nw\u00e8l montre par sa fen\u00eatre "
+                "les plantes de la saison : l\'anthurium, le balisier embl\u00e8me de la "
+                "Guadeloupe, et le pois d\'Angole, qui se r\u00e9colte en d\u00e9cembre et fait "
+                "le plat de la f\u00eate. Jusqu\'\u00e0 la pluie d\'hivernage qui tombe dessus."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_fleurs_de_saison.png",
+            "image_alt": (
+                "Une carte tr\u00e8s rare de nuit : dans la fen\u00eatre cintr\u00e9e, des "
+                "anthuriums rouges \u00e0 gauche et un balisier \u00e0 droite, sous la pluie."
+            ),
+        },
+        {
+            "emoji": "\u2728",
+            "title": "Le calendrier de Chant\u00e9 Nw\u00e8l",
+            "description": (
+                "Du 1er au 24 d\u00e9cembre, une case par jour, et derri\u00e8re chacune un "
+                "mot de la saison \u00e0 ajouter \u00e0 votre carnet. Une case oubli\u00e9e vous "
+                "attend jusqu\'au 6 janvier : rien ne se perd, rien ne se compte, et "
+                "aucune notification ne vous rappelle \u00e0 l\'ordre."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_chante_nwel.png",
+            "image_alt": (
+                "Le calendrier de Chant\u00e9 Nw\u00e8l : vingt-quatre portes de papier kraft "
+                "aux num\u00e9ros grav\u00e9s en or sur un fond vert nuit, et la carte "
+                "\u00ab wonm \u00bb, rhum, sortie de la case du jour."
+            ),
+        },
+        {
+            "emoji": "\U0001f4ca",
+            "title": "Ce qu\'on gagne dans un jeu, avant d\'y jouer",
+            "description": (
+                "Mokwar\u00e9, Mo an plas et Fraz a twou disent ce qu\'ils contiennent : "
+                "combien de mots \u00e0 gagner, combien sont d\u00e9j\u00e0 dans votre carnet, "
+                "la carte la plus rare, et la part de chaque palier en barres. Des chiffres "
+                "calcul\u00e9s sur les grilles livr\u00e9es, rien d\'invent\u00e9."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_fiche_du_jeu.png",
+            "image_alt": (
+                "Deux fiches de jeu : Mo an plas, 439 mots \u00e0 gagner, 11 d\u00e9j\u00e0 au "
+                "carnet, 7,9 cartes par grille ; et Fraz a twou, 240 mots, avec dans les deux "
+                "cas la part de chaque palier de raret\u00e9 en barres color\u00e9es."
+            ),
+        },
+        {
+            "emoji": "\U0001f4c5",
+            "title": "Le mot du jour arrive dans une pochette",
+            "description": (
+                "Le mot du jour ne s'affiche plus tout seul : il est dans un sachet "
+                "qu'on d\u00e9chire du doigt. Une pochette oubli\u00e9e attend le "
+                "jour suivant, sans jours de suite compt\u00e9s ni notification."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_mot_du_jour_pochette.png",
+            "image_alt": (
+                "\u00c0 gauche la pochette kraft du mot du jour, une carte, son "
+                "titre \u00ab Mot du jour \u00bb grav\u00e9 en or au-dessus du logo "
+                "Potomitan ; \u00e0 droite la carte ouverte sur le mot pann et sa "
+                "traduction."
+            ),
+        },
+        {
+            "emoji": "\U0001f3af",
+            "title": "Un mot du jour qui se lit vraiment",
+            "description": (
+                "Le mot du jour est tir\u00e9 par bandes de fr\u00e9quence. Un jour "
+                "sur quatre tombait sur un mot presque jamais \u00e9crit ; d\u00e9sormais "
+                "trois jours sur quatre il se lit vraiment, sans que les mots rares disparaissent."
+            ),
+        },
+        {
+            "emoji": "\u2702\ufe0f",
+            "title": "La pochette arrive scell\u00e9e",
+            "description": "Chaque partie gagn\u00e9e ouvre d'abord une pochette de papier kraft. On glisse le doigt le long des pointill\u00e9s, la bande se d\u00e9tache puis s'envole en \u00e9clats, une colonne de lumi\u00e8re monte du sachet \u00e0 la couleur de la plus belle carte, et la premi\u00e8re carte en sort. Un simple appui l'ouvre aussi, pour qui ne glisse pas.",
+            "image": "Screenshots/nouveaute_27.0.0_pochette_scellee.png",
+            "image_alt": (
+                "Deux \u00e9tats de la pochette kraft \u00ab Sanbl\u00e9 \u00bb, 3 cartes : "
+                "ferm\u00e9e avec ses pointill\u00e9s, puis ouverte, la bande envol\u00e9e "
+                "et le dos d'une carte qui monte dans une colonne de lumi\u00e8re."
+            ),
+        },
+        {
+            "emoji": "\U0001f514",
+            "title": "Les cartes et les jeux s'entendent",
+            "description": "Une carte qui se retourne claque, une carte rare arrive sur un carillon, une r\u00e9vision r\u00e9ussie fait deux notes qui montent. Tout est fabriqu\u00e9 par l'application, rien n'est enregistr\u00e9, rien ne sonne quand le t\u00e9l\u00e9phone est en silencieux, et une erreur ne sonne jamais. Un seul r\u00e9glage, « Sons des cartes », les gouverne tous, s\u00e9par\u00e9ment du son des touches.",
+        },
+        {
+            "emoji": "\U0001f4c8",
+            "title": "Votre chemin avec un mot",
+            "description": "La fiche d'un mot d\u00e9j\u00e0 r\u00e9vis\u00e9 trace sa courbe : son niveau jour apr\u00e8s jour, en marches, un point vert quand vous l'avez retrouv\u00e9, un rouge quand la carte est repartie du d\u00e9but. Ce journal est la seule chose dat\u00e9e que l'application garde, et il ne quitte jamais le t\u00e9l\u00e9phone, pas m\u00eame vers un nouveau.",
+            "image": "Screenshots/nouveaute_27.0.0_courbe_revisions.png",
+            "image_alt": (
+                "La fiche du mot plizanpli et sa courbe VOTRE CHEMIN AVEC CE MOT : "
+                "six r\u00e9visions en marches d'escalier depuis le 14 novembre 2026, "
+                "dont une chute en rouge du niveau 3 au niveau 0."
+            ),
+        },
+        {
+            "emoji": "\U0001f4cb",
+            "title": "Ce mot et vous",
+            "description": "Trois lignes au bas de chaque fiche, et seulement celles qui ont quelque chose \u00e0 dire : si le mot est courant dans les textes cr\u00e9oles, combien de fois vous l'avez tap\u00e9 au clavier, et quand vous avez gagn\u00e9 sa carte. Le compte des frappes ne quitte jamais le t\u00e9l\u00e9phone.",
+            "image": "Screenshots/nouveaute_27.0.0_ce_mot_et_vous.png",
+            "image_alt": (
+                "La fiche du mot plizanpli, sa section CE MOT ET VOUS : "
+                "Dans les textes, On le lit rarement ; Au clavier, Tap\u00e9 14 fois ; "
+                "Au carnet, Gagn\u00e9e le 16 d\u00e9cembre 2026 dans Mo an plas."
+            ),
+        },
+        {
+            "emoji": "\U0001f3af",
+            "title": "O\u00f9 gagner un mot, chiffr\u00e9",
+            "description": "La fiche d'un mot dit d\u00e9sormais dans quels jeux il se gagne, et avec quelle chance : « Mokwar\u00e9 : 7 grilles, 3,9 % sur 180 ». Compt\u00e9 sur les grilles et les phrases vraiment livr\u00e9es dans l'application, pour les trois jeux qui en ont ; les autres tirent leurs mots au hasard, et rien ne leur est promis.",
+            "image": "Screenshots/nouveaute_27.0.0_ou_le_gagner.png",
+            "image_alt": (
+                "La fiche du mot kay, sa section O\u00d9 LE GAGNER avec deux barres, "
+                "Mokwar\u00e9 7 grilles \u00e0 3,9 % sur 180 et Mo an plas 1 grille \u00e0 "
+                "0,6 % sur 180."
+            ),
+        },
+        {
+            "emoji": "\U0001f517",
+            "title": "La carte et le Dictionnaire se r\u00e9pondent",
+            "description": "Du dos d'une carte, « Voir toute la fiche » ouvre le Dictionnaire sur le mot, avec tous ses sens, ses phrases d'auteurs et ses mots voisins. Et depuis le Dictionnaire, « Voir ma carte dans Sanbl\u00e9 » rouvre le carnet droit sur la carte, quand le mot est d\u00e9j\u00e0 gagn\u00e9.",
+            "image": "Screenshots/nouveaute_27.0.0_carte_et_fiche.png",
+            "image_alt": (
+                "La fiche du mot plizanpli dans le Dictionnaire, ses deux sens, "
+                "sa source Chalviraj, et au pied trois boutons dont "
+                "\u00ab Voir ma carte dans Sanbl\u00e9 \u00bb."
+            ),
+        },
+        {
+            "emoji": "\U0001f504",
+            "title": "La carte se retourne sur sa fiche",
+            "description": "Un appui bref sur une carte ouverte la retourne, d'un seul demi-tour sec. Au dos : le mot en grand, sa raret\u00e9 dite en une phrase, son premier sens, puis deux cases, d'o\u00f9 vient la carte et o\u00f9 elle en est de sa r\u00e9vision, avec une jauge d'un cran par niveau. Tout tient dans la carte, rien \u00e0 faire d\u00e9filer, et un second appui la remet \u00e0 l'endroit.",
+            "image": "Screenshots/nouveaute_27.0.0_dos_de_la_carte.png",
+            "image_alt": (
+                "Le dos de la carte du mot kr\u00e9y\u00f2l plizanpli : la pastille "
+                "\u00ab Tr\u00e8s rare \u00bb, le num\u00e9ro 004, le mot en grand, \u00ab On le lit "
+                "rarement : une belle prise ! \u00bb, \u00ab de plus en plus \u00bb, et deux "
+                "cases, Votre carte et R\u00e9vision."
+            ),
+        },
+        {
+            "emoji": "\U0001f0cf",
+            "title": "La carte ouverte se tient en main",
+            "description": "Gardez le doigt sur une carte ouverte, ou faites-le glisser lentement, et elle se tourne vers vous : la lumi\u00e8re balaie l'or du cadre, la tranche appara\u00eet, le d\u00e9cor prend de la profondeur. Un geste vif passe \u00e0 la carte suivante, comme avant. Pos\u00e9e, la carte flotte sur cinq mouvements lents qui ne reviennent jamais ensemble, si bien qu'elle ne reste jamais tout \u00e0 fait immobile. Les trois premi\u00e8res fois, une phrase sous la carte dit les deux gestes, puis elle s'efface.",
+            "image": "Screenshots/nouveaute_27.0.0_carte_en_main.png",
+            "image_alt": (
+                "La carte tr\u00e8s rare du mot kr\u00e9y\u00f2l plizanpli, inclin\u00e9e sous le "
+                "doigt : le cadre dor\u00e9 fuit vers la droite, la lumi\u00e8re glisse sur "
+                "le m\u00e9tal et la tranche du carton se voit sur le bord gauche."
+            ),
+        },
+        {
+            "emoji": "\U0001f54a\ufe0f",
+            "title": "Chaque carte dit d'o\u00f9 elle vient et depuis quand",
+            "description": "Sous la carte ouverte, une ligne rappelle ce que le carnet savait sans le dire : \u00ab Gagn\u00e9e le 16 d\u00e9cembre 2026 dans Mo an plas \u00bb, ou offerte en bienvenue, ou re\u00e7ue en cadeau d'un autre t\u00e9l\u00e9phone. Derri\u00e8re la carte, un halo de la couleur de son palier dit sa raret\u00e9 d'un coup d'\u0153il, du commun au tr\u00e8s rare.",
+            "image": "Screenshots/nouveaute_27.0.0_aide_et_provenance.png",
+            "image_alt": (
+                "La carte du mot kr\u00e9y\u00f2l plizanpli, \u00ab de plus en plus, davantage \u00bb, "
+                "dans un halo violet. Sous elle, en italique, \u00ab Gardez le doigt sur la "
+                "carte pour l'incliner. Glissez de c\u00f4t\u00e9 pour la suivante. \u00bb, puis "
+                "\u00ab Gagn\u00e9e le 16 d\u00e9cembre 2026 dans Mo an plas \u00bb."
+            ),
+        },
+        {
+            "emoji": "\U0001f512",
+            "title": "Verrouiller une carte pour ne pas la c\u00e9der par erreur",
+            "description": "C\u00e9der une carte la retire du carnet : c'est le seul geste qui fasse perdre quelque chose. Un bouton \u00e0 c\u00f4t\u00e9 de \u00ab C\u00e9der \u00bb pose un verrou sur la carte \u00e0 laquelle vous tenez. Tant qu'il est l\u00e0, \u00ab C\u00e9der \u00bb p\u00e2lit et refuse, et il faut lever le verrou d'un geste d\u00e9lib\u00e9r\u00e9 avant de pouvoir la donner.",
+            "image": "Screenshots/nouveaute_27.0.0_carte_verrouillee.png",
+            "image_alt": (
+                "La carte du mot kr\u00e9y\u00f2l plizanpli. En bas, le bouton \u00ab Partager \u00bb "
+                "en violet, le bouton \u00ab C\u00e9der \u00bb p\u00e2li, et un cadenas ferm\u00e9 sur un "
+                "rond dor\u00e9."
+            ),
+        },
+        {
+            "emoji": "\U0001f50d",
+            "title": "Chercher un mot dans la collection",
+            "description": "Un champ en t\u00eate du carnet cherche par le mot, par ses autres fa\u00e7ons de l'\u00e9crire, ou par son sens en fran\u00e7ais, sans se soucier des accents. Il conna\u00eet aussi des mots fran\u00e7ais qui n'apparaissent nulle part sur les cartes : taper \u00ab v\u00e9randa \u00bb trouve la carte de galri. Le compte en t\u00eate suit ce que vous cherchez.",
+            "image": "Screenshots/nouveaute_27.0.0_chercher_un_mot.png",
+            "image_alt": (
+                "Le carnet Sanbl\u00e9 avec \u00ab eau \u00bb dans le champ de recherche et deux "
+                "cartes en r\u00e9ponse : dlo, \u00ab eau \u00bb, et ank\u00f2, \u00ab de nouveau, encore "
+                "une fois \u00bb."
+            ),
+        },
+        {
+            "emoji": "\U0001f5d3\ufe0f",
+            "title": "Un th\u00e8me du jour, et les cartes \u00e0 une r\u00e9vision du sceau",
+            "description": "Deux lignes en t\u00eate du carnet. L'une met en avant une s\u00e9rie commenc\u00e9e, la m\u00eame toute la journ\u00e9e, une autre demain : une suggestion, sans r\u00e9compense ni jours de suite \u00e0 tenir. L'autre compte les cartes \u00e0 une seule r\u00e9vision r\u00e9ussie d'\u00eatre acquises, et la toucher ouvre l'\u00e9tag\u00e8re sur ces cartes-l\u00e0.",
+            "image": "Screenshots/nouveaute_27.0.0_theme_du_jour.png",
+            "image_alt": (
+                "Le haut du carnet Sanbl\u00e9 : \u00ab 3 cartes \u00e0 une r\u00e9vision d'\u00eatre "
+                "acquises \u00bb sur fond vert p\u00e2le, puis \u00ab Th\u00e8me du jour : Les six jeux "
+                "\u00b7 5/6 \u00bb sur fond cr\u00e8me."
+            ),
+        },
+        {
+            "emoji": "\U0001f3f7\ufe0f",
+            "title": "Les s\u00e9ries se filtrent",
+            "description": "La vue S\u00e9ries montrait tout \u00e0 la file. Trois filtres la rangent : toutes, les plus avanc\u00e9es, ou seulement les compl\u00e8tes. \u00ab Les plus avanc\u00e9es \u00bb remonte celles o\u00f9 il vous manque le moins de cartes, et chaque filtre dit ce qu'il en est quand il ne rend rien.",
+            "image": "Screenshots/nouveaute_27.0.0_filtres_series.png",
+            "image_alt": (
+                "La vue S\u00e9ries du carnet avec trois boutons, Toutes, Les plus "
+                "avanc\u00e9es et Compl\u00e8tes, au-dessus de la s\u00e9rie \u00ab Les paysages \u00bb "
+                "marqu\u00e9e 6 sur 128."
+            ),
+        },
+        {
+            "emoji": "\U0001f3c5",
+            "title": "Neuf titres gagn\u00e9s en jouant",
+            "description": "Premi\u00e8re carte, main heureuse, les quatre raret\u00e9s, trois paliers de collection, s\u00e9rie compl\u00e8te, tour des jeux, cadeau re\u00e7u. Les titres \u00e0 venir se montrent avec ce qu'il faut faire : rien de cach\u00e9, rien \u00e0 deviner. Un titre gagn\u00e9 reste \u00e0 vous, m\u00eame si la carte qui l'a valu a \u00e9t\u00e9 c\u00e9d\u00e9e depuis.",
+            "image": "Screenshots/nouveaute_27.0.0_mes_titres.png",
+            "image_alt": (
+                "La section \u00ab Mes titres (3 sur 9) \u00bb de l'onglet Kr\u00e9y\u00f2l an mwen : "
+                "Premi\u00e8re carte, Main heureuse et Les quatre raret\u00e9s sur fond dor\u00e9, "
+                "les six autres gris\u00e9s avec un cadenas et leur condition."
+            ),
+        },
+        {
+            "emoji": "\u270d\ufe0f",
+            "title": "Le correcteur dit dans quelle langue il travaille",
+            "description": "Dans les r\u00e9glages d'Android, les trois langues du correcteur portaient le m\u00eame nom et rien ne les distinguait. Elles s'appellent maintenant par leur nom : fran\u00e7ais, kr\u00e9y\u00f2l gwadloup\u00e9yen, cr\u00e9ole ha\u00eftien. Et l'\u00e9cran qui installe le correcteur dit les trois gestes \u00e0 faire, dans l'ordre, jusqu'\u00e0 l'avertissement d'Android.",
+            "image": "Screenshots/nouveaute_27.0.0_correcteur_langues.png",
+            "image_alt": (
+                "La bo\u00eete \u00ab Langues \u00bb des r\u00e9glages Android du correcteur, avec "
+                "Correcteur Krey\u00f2l (fran\u00e7ais), Correcteur Krey\u00f2l (kr\u00e9y\u00f2l "
+                "gwadloup\u00e9yen) et Correcteur Krey\u00f2l (cr\u00e9ole ha\u00eftien)."
+            ),
+        },
+        {
+            "emoji": "\u2328\ufe0f",
+            "title": "Le clavier tient toute la place qu'on lui donne",
+            "description": "Sur Android 13 et suivants, la derni\u00e8re rang\u00e9e du clavier passait en partie sous la barre de navigation du syst\u00e8me, qui se pose dans la fen\u00eatre du clavier lui-m\u00eame. Les touches du bas sont de nouveau enti\u00e8res, et rien ne bouge sur les t\u00e9l\u00e9phones o\u00f9 le probl\u00e8me ne se posait pas.",
+        },
+    ],
     "26.3.0": [
         {
             "emoji": "\U0001f3b4",

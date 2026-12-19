@@ -571,6 +571,10 @@ internal class EventailCasier(
         if (rang != rangSenti) {
             rangSenti = rang
             KeyFeedback.onFanStep(this)
+            // L'effeuillage : même matière que le papier, beaucoup plus doux.
+            // Le cran reste celui de [KeyFeedback.onFanStep], taillé pour un
+            // défilement ; seul le son vient d'ici.
+            Sensations.jouer(this, Sensations.Geste.EVENTAIL)
         }
     }
 

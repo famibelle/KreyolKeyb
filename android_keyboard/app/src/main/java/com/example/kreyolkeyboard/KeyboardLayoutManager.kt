@@ -1044,6 +1044,17 @@ class KeyboardLayoutManager(private val context: Context) {
             // le clic natif se déclenchait aussi) → double espace inséré à chaque frappe.
             button.setOnLongClickListener(null) // Désactiver le listener par défaut
             setupSpaceLongPress(button, key)
+            // Le globe est dessiné, pas tactile : sans cette action, un lecteur
+            // d'écran n'aurait aucun moyen d'atteindre le changement de clavier,
+            // que seul l'appui long d'une seconde déclenche.
+            if (accentHandler != null) {
+                ViewCompat.addAccessibilityAction(
+                    button, context.getString(R.string.touche_changer_clavier)
+                ) { _, _ ->
+                    interactionListener?.onLongPress(key, button)
+                    true
+                }
+            }
         } else if (accentHandler?.hasAccents(key) == true) {
             button.setOnClickListener {
                 interactionListener?.onKeyPress(key)

@@ -112,7 +112,18 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
                 // Les flambeaux de la veillée : des braises qui montent, rien qui éclate.
                 Fete.VINGT_SEPT_MAI -> Braises(zone, graine)
                 Fete.TOUSSAINT -> Lumieres(zone, graine)
-                Fete.CHANTE_NWEL -> Lumieres(zone, graine)
+                // Rien d'ajouté pour les Chanté Nwèl, et c'est le pendant de
+                // ce que `Habillage` a changé le 2026-12-19 : « les
+                // guirlandes ne sont pas une décoration de Noël en Guadeloupe
+                // et l'option passait par des plantes et fleurs typiques de
+                // la saison et de culture » (propriétaire). Les points dorés
+                // qui scintillent sont une guirlande électrique sous sa forme
+                // animée : les retirer de la peinture et les laisser clignoter
+                // n'aurait rien changé. La fête se lit désormais aux touffes
+                // d'anthurium, de balisier et de pois d'Angole peintes au
+                // premier plan, et décembre est un mois d'hivernage, donc
+                // l'averse ci-dessous tombe quand même.
+                Fete.CHANTE_NWEL -> null
                 null -> null
             }
             // Un jour de fête de l'hivernage, la carte ouverte reste à plat
@@ -879,8 +890,12 @@ private class Braises(zone: RectF, graine: Int) :
 }
 
 /**
- * Des points dorés fixes qui scintillent : les bougies de la Toussaint, les
- * guirlandes des Chanté Nwèl.
+ * Des points dorés fixes qui scintillent : les bougies de la Toussaint.
+ *
+ * Servait aussi aux Chanté Nwèl jusqu'au 2026-12-19, où le propriétaire a
+ * rappelé que la guirlande n'est pas une décoration de Noël en Guadeloupe.
+ * Ne pas l'y remettre : voir le commentaire de `Fete.CHANTE_NWEL` dans
+ * [Ambiance.pour] et `Habillage.fleursDeSaison`.
  */
 private class Lumieres(zone: RectF, graine: Int) : Ambiance(zone, graine) {
 

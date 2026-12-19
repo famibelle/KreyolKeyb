@@ -1,8 +1,212 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "26.3.0",
-  "as_of": "2026-12-18",
+  "latest_version": "27.0.0",
+  "as_of": "2026-12-19",
   "features": [
+    {
+      "version": "27.0.0",
+      "emoji": "🌺",
+      "title": "Les cartes de décembre fleurissent",
+      "description": "Une carte gagnée pendant les Chanté Nwèl montre par sa fenêtre les plantes de la saison : l'anthurium, le balisier emblème de la Guadeloupe, et le pois d'Angole, qui se récolte en décembre et fait le plat de la fête. Jusqu'à la pluie d'hivernage qui tombe dessus.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_fleurs_de_saison.png",
+      "image_alt": "Une carte très rare de nuit : dans la fenêtre cintrée, des anthuriums rouges à gauche et un balisier à droite, sous la pluie."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "✨",
+      "title": "Le calendrier de Chanté Nwèl",
+      "description": "Du 1er au 24 décembre, une case par jour, et derrière chacune un mot de la saison à ajouter à votre carnet. Une case oubliée vous attend jusqu'au 6 janvier : rien ne se perd, rien ne se compte, et aucune notification ne vous rappelle à l'ordre.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_chante_nwel.png",
+      "image_alt": "Le calendrier de Chanté Nwèl : vingt-quatre portes de papier kraft aux numéros gravés en or sur un fond vert nuit, et la carte « wonm », rhum, sortie de la case du jour."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "📊",
+      "title": "Ce qu'on gagne dans un jeu, avant d'y jouer",
+      "description": "Mokwaré, Mo an plas et Fraz a twou disent ce qu'ils contiennent : combien de mots à gagner, combien sont déjà dans votre carnet, la carte la plus rare, et la part de chaque palier en barres. Des chiffres calculés sur les grilles livrées, rien d'inventé.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_fiche_du_jeu.png",
+      "image_alt": "Deux fiches de jeu : Mo an plas, 439 mots à gagner, 11 déjà au carnet, 7,9 cartes par grille ; et Fraz a twou, 240 mots, avec dans les deux cas la part de chaque palier de rareté en barres colorées."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "📅",
+      "title": "Le mot du jour arrive dans une pochette",
+      "description": "Le mot du jour ne s'affiche plus tout seul : il est dans un sachet qu'on déchire du doigt. Une pochette oubliée attend le jour suivant, sans jours de suite comptés ni notification.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_mot_du_jour_pochette.png",
+      "image_alt": "À gauche la pochette kraft du mot du jour, une carte, son titre « Mot du jour » gravé en or au-dessus du logo Potomitan ; à droite la carte ouverte sur le mot pann et sa traduction."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🎯",
+      "title": "Un mot du jour qui se lit vraiment",
+      "description": "Le mot du jour est tiré par bandes de fréquence. Un jour sur quatre tombait sur un mot presque jamais écrit ; désormais trois jours sur quatre il se lit vraiment, sans que les mots rares disparaissent.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "✂️",
+      "title": "La pochette arrive scellée",
+      "description": "Chaque partie gagnée ouvre d'abord une pochette de papier kraft. On glisse le doigt le long des pointillés, la bande se détache puis s'envole en éclats, une colonne de lumière monte du sachet à la couleur de la plus belle carte, et la première carte en sort. Un simple appui l'ouvre aussi, pour qui ne glisse pas.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_pochette_scellee.png",
+      "image_alt": "Deux états de la pochette kraft « Sanblé », 3 cartes : fermée avec ses pointillés, puis ouverte, la bande envolée et le dos d'une carte qui monte dans une colonne de lumière."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🔔",
+      "title": "Les cartes et les jeux s'entendent",
+      "description": "Une carte qui se retourne claque, une carte rare arrive sur un carillon, une révision réussie fait deux notes qui montent. Tout est fabriqué par l'application, rien n'est enregistré, rien ne sonne quand le téléphone est en silencieux, et une erreur ne sonne jamais. Un seul réglage, « Sons des cartes », les gouverne tous, séparément du son des touches.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "📈",
+      "title": "Votre chemin avec un mot",
+      "description": "La fiche d'un mot déjà révisé trace sa courbe : son niveau jour après jour, en marches, un point vert quand vous l'avez retrouvé, un rouge quand la carte est repartie du début. Ce journal est la seule chose datée que l'application garde, et il ne quitte jamais le téléphone, pas même vers un nouveau.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_courbe_revisions.png",
+      "image_alt": "La fiche du mot plizanpli et sa courbe VOTRE CHEMIN AVEC CE MOT : six révisions en marches d'escalier depuis le 14 novembre 2026, dont une chute en rouge du niveau 3 au niveau 0."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "📋",
+      "title": "Ce mot et vous",
+      "description": "Trois lignes au bas de chaque fiche, et seulement celles qui ont quelque chose à dire : si le mot est courant dans les textes créoles, combien de fois vous l'avez tapé au clavier, et quand vous avez gagné sa carte. Le compte des frappes ne quitte jamais le téléphone.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_ce_mot_et_vous.png",
+      "image_alt": "La fiche du mot plizanpli, sa section CE MOT ET VOUS : Dans les textes, On le lit rarement ; Au clavier, Tapé 14 fois ; Au carnet, Gagnée le 16 décembre 2026 dans Mo an plas."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🎯",
+      "title": "Où gagner un mot, chiffré",
+      "description": "La fiche d'un mot dit désormais dans quels jeux il se gagne, et avec quelle chance : « Mokwaré : 7 grilles, 3,9 % sur 180 ». Compté sur les grilles et les phrases vraiment livrées dans l'application, pour les trois jeux qui en ont ; les autres tirent leurs mots au hasard, et rien ne leur est promis.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_ou_le_gagner.png",
+      "image_alt": "La fiche du mot kay, sa section OÙ LE GAGNER avec deux barres, Mokwaré 7 grilles à 3,9 % sur 180 et Mo an plas 1 grille à 0,6 % sur 180."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🔗",
+      "title": "La carte et le Dictionnaire se répondent",
+      "description": "Du dos d'une carte, « Voir toute la fiche » ouvre le Dictionnaire sur le mot, avec tous ses sens, ses phrases d'auteurs et ses mots voisins. Et depuis le Dictionnaire, « Voir ma carte dans Sanblé » rouvre le carnet droit sur la carte, quand le mot est déjà gagné.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_carte_et_fiche.png",
+      "image_alt": "La fiche du mot plizanpli dans le Dictionnaire, ses deux sens, sa source Chalviraj, et au pied trois boutons dont « Voir ma carte dans Sanblé »."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🔄",
+      "title": "La carte se retourne sur sa fiche",
+      "description": "Un appui bref sur une carte ouverte la retourne, d'un seul demi-tour sec. Au dos : le mot en grand, sa rareté dite en une phrase, son premier sens, puis deux cases, d'où vient la carte et où elle en est de sa révision, avec une jauge d'un cran par niveau. Tout tient dans la carte, rien à faire défiler, et un second appui la remet à l'endroit.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_dos_de_la_carte.png",
+      "image_alt": "Le dos de la carte du mot kréyòl plizanpli : la pastille « Très rare », le numéro 004, le mot en grand, « On le lit rarement : une belle prise ! », « de plus en plus », et deux cases, Votre carte et Révision."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🃏",
+      "title": "La carte ouverte se tient en main",
+      "description": "Gardez le doigt sur une carte ouverte, ou faites-le glisser lentement, et elle se tourne vers vous : la lumière balaie l'or du cadre, la tranche apparaît, le décor prend de la profondeur. Un geste vif passe à la carte suivante, comme avant. Posée, la carte flotte sur cinq mouvements lents qui ne reviennent jamais ensemble, si bien qu'elle ne reste jamais tout à fait immobile. Les trois premières fois, une phrase sous la carte dit les deux gestes, puis elle s'efface.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_carte_en_main.png",
+      "image_alt": "La carte très rare du mot kréyòl plizanpli, inclinée sous le doigt : le cadre doré fuit vers la droite, la lumière glisse sur le métal et la tranche du carton se voit sur le bord gauche."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🕊️",
+      "title": "Chaque carte dit d'où elle vient et depuis quand",
+      "description": "Sous la carte ouverte, une ligne rappelle ce que le carnet savait sans le dire : « Gagnée le 16 décembre 2026 dans Mo an plas », ou offerte en bienvenue, ou reçue en cadeau d'un autre téléphone. Derrière la carte, un halo de la couleur de son palier dit sa rareté d'un coup d'œil, du commun au très rare.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_aide_et_provenance.png",
+      "image_alt": "La carte du mot kréyòl plizanpli, « de plus en plus, davantage », dans un halo violet. Sous elle, en italique, « Gardez le doigt sur la carte pour l'incliner. Glissez de côté pour la suivante. », puis « Gagnée le 16 décembre 2026 dans Mo an plas »."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🔒",
+      "title": "Verrouiller une carte pour ne pas la céder par erreur",
+      "description": "Céder une carte la retire du carnet : c'est le seul geste qui fasse perdre quelque chose. Un bouton à côté de « Céder » pose un verrou sur la carte à laquelle vous tenez. Tant qu'il est là, « Céder » pâlit et refuse, et il faut lever le verrou d'un geste délibéré avant de pouvoir la donner.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_carte_verrouillee.png",
+      "image_alt": "La carte du mot kréyòl plizanpli. En bas, le bouton « Partager » en violet, le bouton « Céder » pâli, et un cadenas fermé sur un rond doré."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🔍",
+      "title": "Chercher un mot dans la collection",
+      "description": "Un champ en tête du carnet cherche par le mot, par ses autres façons de l'écrire, ou par son sens en français, sans se soucier des accents. Il connaît aussi des mots français qui n'apparaissent nulle part sur les cartes : taper « véranda » trouve la carte de galri. Le compte en tête suit ce que vous cherchez.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_chercher_un_mot.png",
+      "image_alt": "Le carnet Sanblé avec « eau » dans le champ de recherche et deux cartes en réponse : dlo, « eau », et ankò, « de nouveau, encore une fois »."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🗓️",
+      "title": "Un thème du jour, et les cartes à une révision du sceau",
+      "description": "Deux lignes en tête du carnet. L'une met en avant une série commencée, la même toute la journée, une autre demain : une suggestion, sans récompense ni jours de suite à tenir. L'autre compte les cartes à une seule révision réussie d'être acquises, et la toucher ouvre l'étagère sur ces cartes-là.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_theme_du_jour.png",
+      "image_alt": "Le haut du carnet Sanblé : « 3 cartes à une révision d'être acquises » sur fond vert pâle, puis « Thème du jour : Les six jeux · 5/6 » sur fond crème."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🏷️",
+      "title": "Les séries se filtrent",
+      "description": "La vue Séries montrait tout à la file. Trois filtres la rangent : toutes, les plus avancées, ou seulement les complètes. « Les plus avancées » remonte celles où il vous manque le moins de cartes, et chaque filtre dit ce qu'il en est quand il ne rend rien.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_filtres_series.png",
+      "image_alt": "La vue Séries du carnet avec trois boutons, Toutes, Les plus avancées et Complètes, au-dessus de la série « Les paysages » marquée 6 sur 128."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🏅",
+      "title": "Neuf titres gagnés en jouant",
+      "description": "Première carte, main heureuse, les quatre raretés, trois paliers de collection, série complète, tour des jeux, cadeau reçu. Les titres à venir se montrent avec ce qu'il faut faire : rien de caché, rien à deviner. Un titre gagné reste à vous, même si la carte qui l'a valu a été cédée depuis.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_mes_titres.png",
+      "image_alt": "La section « Mes titres (3 sur 9) » de l'onglet Kréyòl an mwen : Première carte, Main heureuse et Les quatre raretés sur fond doré, les six autres grisés avec un cadenas et leur condition."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "✍️",
+      "title": "Le correcteur dit dans quelle langue il travaille",
+      "description": "Dans les réglages d'Android, les trois langues du correcteur portaient le même nom et rien ne les distinguait. Elles s'appellent maintenant par leur nom : français, kréyòl gwadloupéyen, créole haïtien. Et l'écran qui installe le correcteur dit les trois gestes à faire, dans l'ordre, jusqu'à l'avertissement d'Android.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_correcteur_langues.png",
+      "image_alt": "La boîte « Langues » des réglages Android du correcteur, avec Correcteur Kreyòl (français), Correcteur Kreyòl (kréyòl gwadloupéyen) et Correcteur Kreyòl (créole haïtien)."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "⌨️",
+      "title": "Le clavier tient toute la place qu'on lui donne",
+      "description": "Sur Android 13 et suivants, la dernière rangée du clavier passait en partie sous la barre de navigation du système, qui se pose dans la fenêtre du clavier lui-même. Les touches du bas sont de nouveau entières, et rien ne bouge sur les téléphones où le problème ne se posait pas.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true
+    },
     {
       "version": "26.3.0",
       "emoji": "🎴",

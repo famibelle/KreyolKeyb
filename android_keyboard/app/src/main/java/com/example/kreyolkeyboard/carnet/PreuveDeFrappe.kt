@@ -103,6 +103,19 @@ object PreuveDeFrappe {
     /** Vrai si la carte [forme] a été écrite au clavier au moins une fois. */
     fun aLaPlume(context: Context, forme: String): Boolean = forme in lirePlumes(context)
 
+    /**
+     * Combien de fois [forme] a été écrite au clavier, 0 si jamais. Lit le
+     * fichier d'usage, donc **hors du fil principal** comme tout ici.
+     *
+     * Ce compteur ne sort pas de l'appareil : il est exclu des deux fichiers
+     * de règles de sauvegarde, cloud comme transfert d'appareil, et
+     * `BackupRulesTest` le vérifie. L'afficher dans la fiche d'un mot ne
+     * change rien à cela, mais toute idée qui voudrait le **ranger ailleurs**
+     * doit refaire ce raisonnement avant.
+     */
+    fun foisEcrite(context: Context, forme: String): Int =
+        lireUsages(context)?.get(forme.lowercase()) ?: 0
+
     @Synchronized
     private fun lirePlumes(context: Context): Set<String> {
         plumes?.let { return it }

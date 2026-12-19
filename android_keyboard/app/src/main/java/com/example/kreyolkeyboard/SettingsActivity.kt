@@ -13,6 +13,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.kreyolkeyboard.gamification.CreoleLevels
 import com.example.kreyolkeyboard.gamification.LevelUpNotifier
+import com.example.kreyolkeyboard.gamification.MotDuJour
 import android.content.Intent
 import android.content.SharedPreferences
 import android.database.ContentObserver
@@ -1922,6 +1923,12 @@ class SettingsActivity : AppCompatActivity() {
         // 2. Le mot du jour, rempli en arrière-plan
         val tvMot = texteAccueil("…", 30f, encre, gras = true)
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
+        // Cachée tant que la pochette est scellée : sous « À déchirer », elle
+        // promettrait la fiche d'un mot qu'on ne connaît pas encore.
+        val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1976D2")).apply {
+            setPadding(0, enDp(8), 0, 0)
+            visibility = View.GONE
+        }
         val carteMot = carteAccueil(Color.WHITE).apply {
             addView(texteAccueil("MOT DU JOUR", 12f, Color.parseColor("#FF8C00"), gras = true).apply {
                 letterSpacing = 0.1f
@@ -1929,9 +1936,7 @@ class SettingsActivity : AppCompatActivity() {
             })
             addView(tvMot)
             addView(tvGlose)
-            addView(texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1976D2")).apply {
-                setPadding(0, enDp(8), 0, 0)
-            })
+            addView(tvVersDico)
         }
         colonne.addView(carteMot)
 
@@ -1974,18 +1979,15 @@ class SettingsActivity : AppCompatActivity() {
         Thread {
             val (mot, _) = getWordOfTheDay()
             val glose = TranslationDictionary.traduire(this, mot)
+            val ouverte = MotDuJour.estOuverte(this, mot)
+            val rarete = com.example.kreyolkeyboard.carnet.Rarete.pourRang(
+                com.example.kreyolkeyboard.carnet.Carnet.rang(this, mot)
+            )
             val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                tvMot.text = mot
-                if (glose != null) {
-                    tvGlose.text = "en français : $glose"
-                    tvGlose.visibility = View.VISIBLE
-                }
-                carteMot.setOnClickListener {
-                    rechercheDemandee = mot
-                    allerAOnglet(TAB_DICO)
-                }
+                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, mot, glose)
+                else sceller(carteMot, tvMot, tvGlose, tvVersDico, mot, glose, rarete)
 
                 val niveau = CreoleLevels.LEVELS[getCurrentLevelIndex(decouverts)]
                 tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
@@ -2055,6 +2057,21 @@ class SettingsActivity : AppCompatActivity() {
                 "Android affichera un avertissement, comme pour tout correcteur. " +
                     "Le nôtre ne conserve rien et n'envoie rien.",
                 12f, Color.parseColor("#9E9E9E")).apply { setPadding(0, enDp(6), 0, 0) })
+            // Le bouton ouvre un écran d'Android qui ne dit pas quoi y faire.
+            // Son interrupteur du haut est déjà allumé sur la plupart des
+            // téléphones, et tout se joue sur « Correcteur par défaut », une
+            // ligne du bas qui porte une roue dentée et se lit comme un réglage
+            // du correcteur déjà en place. Le mode d'emploi existait, mais il
+            // était resté dans createSpellCheckerCard(), replié derrière « ⓘ Ce
+            // qu'Android va vous demander », quand cette carte-ci est celle que
+            // l'accueil montre : l'utilisateur arrivait devant l'écran sans
+            // rien pour le guider et repartait sans avoir choisi.
+            if (!coupe) addView(texteAccueil(
+                "Dans l'écran qui s'ouvre :\n" +
+                    "1. touchez « Correcteur par défaut », tout en bas\n" +
+                    "2. choisissez « Correcteur Kreyòl Karukéra »\n" +
+                    "3. confirmez l'avertissement d'Android",
+                13f, gris).apply { setPadding(0, enDp(10), 0, 0) })
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
@@ -2205,7 +2222,7 @@ class SettingsActivity : AppCompatActivity() {
      * ViewPager2 s'arrête en chemin, et la barre affichait l'onglet demandé
      * pendant que le contenu était celui d'un autre.
      */
-    private fun allerAOnglet(onglet: Int) {
+    internal fun allerAOnglet(onglet: Int) {
         val position = viewPager.currentItem
         val actuel = position % SettingsPagerAdapter.REAL_COUNT
         val avant = (onglet - actuel + SettingsPagerAdapter.REAL_COUNT) % SettingsPagerAdapter.REAL_COUNT
@@ -2943,7 +2960,7 @@ class SettingsActivity : AppCompatActivity() {
                 "« Utiliser le correcteur orthographique »." else "Dans l'écran qui s'ouvre :\n" +
                 "1. allumez « Utiliser le correcteur orthographique » s'il est éteint\n" +
                 "2. touchez « Correcteur par défaut »\n" +
-                "3. choisissez « Correcteur Kréyòl Karukéra »\n" +
+                "3. choisissez « Correcteur Kreyòl Karukéra »\n" +
                 "4. confirmez l'avertissement d'Android"
             textSize = 14f
             setTextColor(Color.parseColor("#666666"))
@@ -4046,7 +4063,7 @@ class SettingsActivity : AppCompatActivity() {
                 // repli n'est pas celui attendu, la carte de l'étape 4 ne
                 // décrit donc pas ce que l'utilisateur a sous les yeux
                 Toast.makeText(this,
-                    "Dans 'Langues et saisie', ouvrez 'Vérification orthographique' et choisissez 'Correcteur Kréyòl Karukéra'",
+                    "Dans 'Langues et saisie', ouvrez 'Vérification orthographique' et choisissez 'Correcteur Kreyòl Karukéra'",
                     Toast.LENGTH_LONG
                 ).show()
             } catch (ex: Exception) {
@@ -4572,6 +4589,8 @@ class SettingsActivity : AppCompatActivity() {
         
         // Assembler
         statsContainer.addView(levelContainer)
+        // Les titres de la collection : voir [Titres].
+        statsContainer.addView(com.example.kreyolkeyboard.carnet.Titres.section(this))
         statsContainer.addView(wordContainer)
         statsContainer.addView(wordsToDiscoverContainer)
         statsContainer.addView(top5Container)
@@ -5375,91 +5394,120 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /**
-     * Tire un mot au hasard, puis avance jusqu'au premier qui porte une glose.
+     * Le mot du jour dans sa pochette : on la déchire pour le découvrir
+     * (idée 31 de `IDEES-A-EXPLORER.md`, d'après LuxKeyb 45.1.0).
      *
-     * Le mot du jour s'affiche avec sa traduction, et 513 des 5 296 mots
-     * seulement en ont une : sans ce parcours, neuf jours sur dix la ligne
-     * « en français » resterait vide sous un mot de quarante-huit points.
+     * Leur phrase vaut ici mot pour mot : « c'est le seul rituel quotidien
+     * qui ne donne rien ». Une carte qui affiche son mot d'emblée se lit en
+     * passant ; un sachet à ouvrir se prend.
      *
-     * Le parcours plutôt qu'un `filter` : la liste vient du fichier d'usage,
-     * qui grossit à chaque mot tapé, et la filtrer entière allouerait une copie
-     * à chaque ouverture de l'onglet pour n'en garder qu'un mot. Il est
-     * circulaire, et rend le mot tiré si la table est vide — sans glose,
-     * l'onglet montre un mot du jour muet, jamais rien.
+     * La pochette est **gardée par mot et non par date** : oubliée, elle
+     * attend, et personne ne perd rien à ne pas ouvrir l'appli un jour. Pas
+     * de jours de suite comptés, pas de notification.
      */
-    private fun tirerMotGlose(mots: List<String>, random: Random): String {
-        val depart = random.nextInt(mots.size)
-        for (decalage in mots.indices) {
-            val candidat = mots[(depart + decalage) % mots.size]
-            if (TranslationDictionary.estProposable(this, candidat)) return candidat
+    private fun sceller(
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
+        mot: String, glose: String?, rarete: com.example.kreyolkeyboard.carnet.Rarete
+    ) {
+        tvMot.text = "✂  À déchirer"
+        tvGlose.text = "Votre mot du jour est dans sa pochette"
+        tvGlose.visibility = View.VISIBLE
+        tvVersDico.visibility = View.GONE
+        carte.setOnClickListener {
+            val racine = findViewById<ViewGroup>(android.R.id.content) ?: return@setOnClickListener
+            com.example.kreyolkeyboard.carnet.Dechirure.poser(
+                racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), rarete,
+                MotDuJour.TITRE_POCHETTE
+            ) {
+                MotDuJour.marquerOuverte(this, mot)
+                devoilerLeMotDuJour(carte, tvMot, tvGlose, tvVersDico, mot, glose)
+            }
         }
-        return mots[depart]
     }
 
+    /** Le mot du jour une fois sa pochette ouverte. */
+    private fun devoilerLeMotDuJour(
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
+        mot: String, glose: String?
+    ) {
+        tvMot.text = mot
+        tvVersDico.visibility = View.VISIBLE
+        if (glose != null) {
+            tvGlose.text = "en français : $glose"
+            tvGlose.visibility = View.VISIBLE
+        } else {
+            tvGlose.visibility = View.GONE
+        }
+        carte.setOnClickListener {
+            rechercheDemandee = mot
+            allerAOnglet(TAB_DICO)
+        }
+    }
+
+    /**
+     * Les mots du dictionnaire, rangés par fréquence décroissante, gardés
+     * une fois pour la session.
+     *
+     * Le tirage lisait les clés de `creole_dict_with_usage.json`, et cet
+     * ordre-là n'en est pas un : `JSONObject.keys()` rend les clés dans
+     * l'ordre d'une table de hachage. Tant que le tirage était uniforme ça
+     * ne se voyait pas ; le tirage par bandes ([MotDuJour]) a besoin du
+     * rang, donc de l'ordre du dictionnaire. Le fichier d'usage garde son
+     * rôle : dire combien de fois le mot a été écrit.
+     */
+    private var motsParFrequence: List<String>? = null
+
+    private fun motsParFrequence(): List<String> = motsParFrequence ?: try {
+        val json = assets.open("creole_dict.json").bufferedReader().use { it.readText() }
+        val tableau = org.json.JSONArray(json)
+        val mots = ArrayList<String>(tableau.length())
+        for (i in 0 until tableau.length()) mots.add(tableau.getJSONArray(i).getString(0))
+        mots
+    } catch (e: Exception) {
+        Log.e("SettingsActivity", "Dictionnaire illisible pour le mot du jour", e)
+        emptyList()
+    }.also { motsParFrequence = it }
+
+    /**
+     * Le mot du jour et le nombre de fois qu'il a été écrit au clavier.
+     *
+     * Le même toute la journée : la graine est la date. Le tirage passe par
+     * [MotDuJour], qui pondère les bandes de fréquence, et ne garde qu'un
+     * mot glosé — le mot s'affiche avec sa traduction, et sans ce filtre la
+     * ligne « en français » resterait vide sous un mot de quarante-huit
+     * points.
+     */
     private fun getWordOfTheDay(): Pair<String, Int> {
         return try {
-            val usageFile = File(filesDir, "creole_dict_with_usage.json")
-            
-            val allWords: List<String>
-            val usageCount: Int
-            
-            if (usageFile.exists()) {
-                val jsonString = usageFile.readText()
-                val jsonObject = JSONObject(jsonString)
-                
-                allWords = mutableListOf<String>().apply {
-                    jsonObject.keys().forEach { word -> add(word) }
-                }
-                
-                if (allWords.isEmpty()) {
-                    return Pair("Bonjou", 0)
-                }
-                
-                // Utiliser la date comme seed pour avoir le même mot toute la journée
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val dateString = dateFormat.format(Date())
-                val seed = dateString.hashCode().toLong()
-                val random = Random(seed)
-                
-                val selectedWord = tirerMotGlose(allWords, random)
-                // Lire directement l'entier
-                usageCount = jsonObject.optInt(selectedWord, 0)
-                
-                return Pair(selectedWord, usageCount)
-            } else {
-                Log.d("SettingsActivity", "Fichier usage n'existe pas, création depuis assets")
-                // Charger depuis les assets
-                val jsonString = assets.open("creole_dict.json").bufferedReader().use { it.readText() }
-                val jsonArray = org.json.JSONArray(jsonString)
-                Log.d("SettingsActivity", "Dictionnaire chargé: ${jsonArray.length()} mots")
-                
-                allWords = mutableListOf<String>().apply {
-                    for (i in 0 until jsonArray.length()) {
-                        val wordArray = jsonArray.getJSONArray(i)
-                        add(wordArray.getString(0))  // Premier élément = le mot
-                    }
-                }
-                
-                if (allWords.isEmpty()) {
-                    return Pair("Bonjou", 0)
-                }
-                
-                // Utiliser la date comme seed
-                val dateFormat = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault())
-                val dateString = dateFormat.format(Date())
-                val seed = dateString.hashCode().toLong()
-                val random = Random(seed)
-                
-                val selectedWord = tirerMotGlose(allWords, random)
+            val mots = motsParFrequence()
+            if (mots.isEmpty()) return Pair("Bonjou", 0)
 
-                return Pair(selectedWord, 0)
-            }
+            val dateString = SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
+            val alea = Random(dateString.hashCode().toLong())
+            val mot = MotDuJour.tirer(mots, alea) { TranslationDictionary.estProposable(this, it) }
+            if (mot.isEmpty()) return Pair("Bonjou", 0)
+
+            Pair(mot, foisEcrit(mot))
         } catch (e: Exception) {
             Log.e("SettingsActivity", "Erreur mot du jour: ${e.message}")
             Pair("Bonjou", 0)
         }
     }
-    
+
+    /** Combien de fois ce mot a été écrit au clavier, 0 si on ne sait pas. */
+    private fun foisEcrit(mot: String): Int = try {
+        val fichier = File(filesDir, "creole_dict_with_usage.json")
+        if (!fichier.exists()) 0 else {
+            when (val brut = JSONObject(fichier.readText()).opt(mot)) {
+                is Int -> brut
+                is JSONObject -> brut.optInt("user_count", 0)
+                else -> 0
+            }
+        }
+    } catch (e: Exception) {
+        0
+    }
+
     /**
      * 🎨 Transformateur personnalisé pour effet Tinder Swipe
      * 
@@ -5666,7 +5714,7 @@ class SettingsActivity : AppCompatActivity() {
                             
                             if (position != android.widget.AdapterView.INVALID_POSITION) {
                                 val adapter = adapter as? WordSearchGridAdapter
-                                adapter?.handleTouchEvent(position, event)
+                                adapter?.handleTouchEvent(position, event, view)
                             }
                             
                             // Réactiver l'interception après ACTION_UP ou ACTION_CANCEL
@@ -5861,7 +5909,16 @@ class SettingsActivity : AppCompatActivity() {
             }
             bandeauEnHaut(requireView(), message, longue = wordsFound == currentPuzzle?.words?.size)
 
-            if (wordsFound == currentPuzzle?.words?.size) ouvrirPochette()
+            if (wordsFound == currentPuzzle?.words?.size) {
+                view?.let { v ->
+                    for (t in listOf(0L, 85L, 170L)) {
+                        com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.GRILLE_FINIE, delai = t)
+                    }
+                }
+                ouvrirPochette()
+            } else {
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE) }
+            }
         }
 
         /**
@@ -6326,6 +6383,7 @@ class SettingsActivity : AppCompatActivity() {
                 
                 scrambledAdapter?.markAsSelected(position)
                 answerAdapter?.updateLetters(currentAnswer)
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE) }
                 
                 if (currentAnswer.all { it != null }) {
                     btnValidate.isEnabled = true
@@ -6376,7 +6434,14 @@ class SettingsActivity : AppCompatActivity() {
         
         private fun validateAnswer() {
             val answer = currentAnswer.filterNotNull().joinToString("")
-            
+            val juste = answer.equals(currentWord, ignoreCase = true)
+            view?.let {
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(
+                    it,
+                    if (juste) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE
+                )
+            }
+
             if (answer.equals(currentWord, ignoreCase = true)) {
                 score += 100
 
@@ -6864,6 +6929,9 @@ class SettingsActivity : AppCompatActivity() {
                 return
             }
             if (!MoKarenajData.isValidWord(activity, guess)) {
+                // Le mot reste dans le champ : il a la bonne longueur, une
+                // lettre à changer suffit peut-être.
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE) }
                 showTopMessage("❌ Mo la sa pa adan diktyonè kréyòl")
                 return
             }
@@ -6874,6 +6942,12 @@ class SettingsActivity : AppCompatActivity() {
             updateLegend(guess, states)
 
             val won = states.all { it == LetterState.CORRECT }
+            // Un essai qui ne gagne pas n'est pas une faute : il renseigne. Il
+            // a donc le tic d'une lettre posée, pas la secousse d'un refus ;
+            // seule une saisie que le jeu rejette en reçoit une.
+            view?.let {
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(it, if (won) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE)
+            }
             currentAttempt++
 
             when {
@@ -7458,6 +7532,13 @@ class SettingsActivity : AppCompatActivity() {
             if (answered || round.isEmpty()) return
             val question = round[questionIndex]
             val choix = question.options.getOrNull(position) ?: return
+            val juste = choix == question.answer
+            view?.let {
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(
+                    it,
+                    if (juste) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE
+                )
+            }
             if (choix == question.answer) {
                 score++
                 tvScore.text = "$score / ${round.size}"
@@ -8163,7 +8244,12 @@ class SettingsActivity : AppCompatActivity() {
                 setStroke(dp(1), Color.parseColor("#C4C4C4"))
             }
             isClickable = true
-            setOnClickListener { action() }
+            setOnClickListener {
+                // Le pavé de Mokwaré est le seul endroit des jeux où l'on
+                // écrit : il a le même tic qu'une lettre posée ailleurs.
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(this, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE)
+                action()
+            }
         }
 
         /**
@@ -8401,6 +8487,9 @@ class SettingsActivity : AppCompatActivity() {
             }
             resolus.addAll(nouveaux)
             encarter(nouveaux)
+            if (nouveaux.isNotEmpty()) {
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE) }
+            }
             // Un mot achevé rend la main au suivant : sans cela le pavé continue
             // d'écrire dans un mot déjà juste, et le joueur doit viser une case
             // pour repartir.
@@ -8415,6 +8504,13 @@ class SettingsActivity : AppCompatActivity() {
                         "${grille.words.size} !"
                     tvRetour.setTextColor(couleurJuste)
                     tvRetour.visibility = View.VISIBLE
+                    // Trois secousses et aucun son : la pochette qui suit a
+                    // les siens (voir [Sensations.Geste.GRILLE_FINIE]).
+                    view?.let { v ->
+                        for (t in listOf(0L, 85L, 170L)) {
+                            com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.GRILLE_FINIE, delai = t)
+                        }
+                    }
                     ouvrirPochette()
                 }
                 nouveaux.isNotEmpty() -> {
@@ -8763,6 +8859,14 @@ class SettingsActivity : AppCompatActivity() {
             })
 
             colonne.addView(banniereCarnet(activity))
+            // Le calendrier de Chanté Nwèl, du 1er décembre au 6 janvier :
+            // idée 33 de `IDEES-A-EXPLORER.md`. Sous la bannière du carnet
+            // plutôt que dans le carnet, et pour une raison mécanique : le
+            // carnet s'ouvre en dialogue, donc une pochette lancée depuis
+            // l'intérieur s'accrocherait au contenu de l'activité, c'est-à-dire
+            // **derrière** lui. Ici, l'onglet est le contenu de l'activité et
+            // la pochette d'une case s'ouvre comme celle d'une partie.
+            banniereNwel(activity)?.let { colonne.addView(it) }
 
             // Deux cartes par ligne : une carte pleine largeur pour chacun
             // aurait poussé les derniers jeux hors de l'écran, là où on ne les
@@ -8820,6 +8924,46 @@ class SettingsActivity : AppCompatActivity() {
          * sur le fil principal à l'ouverture d'un onglet — elles sont dans le
          * carnet lui-même, à une touche d'ici.
          */
+        /**
+         * « ✨ Chanté Nwèl · 19 cases à ouvrir », ou rien hors saison.
+         *
+         * C'est le seul endroit qui parle du calendrier : pas de
+         * notification, pas de pastille sur l'icône, pas de compte de jours
+         * de suite. Une case oubliée attend jusqu'au 6 janvier, donc rien
+         * n'a besoin de rappeler quoi que ce soit.
+         */
+        private fun banniereNwel(activity: SettingsActivity): View? {
+            val texte = com.example.kreyolkeyboard.carnet.ChanteNwel.bandeau(activity)
+                ?: return null
+            val d = resources.displayMetrics.density
+            fun dp(v: Float) = (v * d).toInt()
+            return TextView(activity).apply {
+                text = texte
+                textSize = 15f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(0xFFFFE9A8.toInt())
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(18f) }
+                background = GradientDrawable().apply {
+                    cornerRadius = 16f * d
+                    setColor(0xFF1C3D2B.toInt())
+                }
+                isClickable = true
+                setOnClickListener {
+                    val hote = activity.findViewById<ViewGroup>(android.R.id.content)
+                        ?: return@setOnClickListener
+                    com.example.kreyolkeyboard.carnet.ChanteNwel.montrer(
+                        this@GamesFragment, hote,
+                        !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(activity),
+                        surNouvelle = { text = com.example.kreyolkeyboard.carnet.ChanteNwel.bandeau(activity) ?: text }
+                    )
+                }
+            }
+        }
+
         private fun banniereCarnet(activity: SettingsActivity): View {
             val d = resources.displayMetrics.density
             fun dp(v: Float) = (v * d).toInt()
@@ -8997,6 +9141,27 @@ class SettingsActivity : AppCompatActivity() {
                     setTextColor(Color.parseColor("#777777"))
                     setLineSpacing(0f, 1.2f)
                 })
+
+                // « Ce qu'on y gagne › » : la fiche du jeu, pour les trois
+                // dont les mots sont livrés et non tirés (idées 29 et 30).
+                // Une ligne à part plutôt qu'un appui long : un geste que
+                // personne ne devine n'ouvre rien.
+                com.example.kreyolkeyboard.carnet.JeuCarte.JEUX
+                    .firstOrNull { it.nom == jeu.nom && it in com.example.kreyolkeyboard.carnet.FicheJeu.JEUX }
+                    ?.let { carte ->
+                        addView(TextView(activity).apply {
+                            text = activity.getString(R.string.jeu_fiche_titre) + " ›"
+                            textSize = 12f
+                            gravity = Gravity.CENTER
+                            setTypeface(null, Typeface.BOLD)
+                            setTextColor(Color.parseColor(jeu.couleur))
+                            setPadding(0, 10, 0, 0)
+                            isClickable = true
+                            setOnClickListener {
+                                com.example.kreyolkeyboard.carnet.FicheJeu.montrer(activity, carte, jeu.resume)
+                            }
+                        })
+                    }
 
                 isClickable = true
                 setOnClickListener { ouvrirLeJeu(jeu) }
@@ -9705,6 +9870,7 @@ class SettingsActivity : AppCompatActivity() {
                     annoncer("Ce mot ne peut pas se poser ici.", couleurFausse)
                     return
                 }
+                view?.let { com.example.kreyolkeyboard.carnet.Sensations.jouer(it, com.example.kreyolkeyboard.carnet.Sensations.Geste.LETTRE) }
                 partie.poser(cible)
                 apresCoup()
                 return
@@ -9934,14 +10100,12 @@ class SettingsActivity : AppCompatActivity() {
          */
         private fun retourHaptique(fort: Boolean) {
             val v = rootView ?: return
-            val effet = if (Build.VERSION.SDK_INT >= 30)
-                HapticFeedbackConstants.CONFIRM
-            else
-                HapticFeedbackConstants.LONG_PRESS
-            v.performHapticFeedback(effet)
+            // Un mot verrouillé s'entend ; un coup double se sent plus fort
+            // sans sonner deux fois, deux carillons qui se chevauchent ne font
+            // qu'une bouillie. Voir [Sensations.Geste.GRILLE_FINIE].
+            com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE)
             if (fort) {
-                v.postDelayed({ v.performHapticFeedback(effet) }, 85)
-                v.postDelayed({ v.performHapticFeedback(effet) }, 170)
+                com.example.kreyolkeyboard.carnet.Sensations.jouer(v, com.example.kreyolkeyboard.carnet.Sensations.Geste.GRILLE_FINIE, delai = 110L)
             }
         }
 
@@ -10931,6 +11095,82 @@ class SettingsActivity : AppCompatActivity() {
                 })
             }
 
+            // CE MOT ET VOUS : la table d'identité, réduite à ce que le
+            // kréyòl donne vraiment. Idée 20 de `IDEES-A-EXPLORER.md`. Le
+            // LOD donne à LuxKeyb le genre, le pluriel, la conjugaison,
+            // l'API phonétique et les niveaux A1/A2 ; ici rien de cela
+            // n'existe, et se le fabriquer serait inventer. Restent trois
+            // faits que l'application tient pour vrais et ne montrait nulle
+            // part ensemble : à quel point le mot est courant dans le corpus,
+            // combien de fois on l'a écrit au clavier, et s'il est au carnet.
+            //
+            // Comme OÙ LE GAGNER, calculée hors du fil principal : elle lit
+            // les rangs du dictionnaire (1,2 Mo) et le fichier d'usage.
+            val identite = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            colonne.addView(identite)
+
+            // VOTRE CHEMIN AVEC CE MOT : la courbe des révisions. Idée 19 de
+            // `IDEES-A-EXPLORER.md`. Elle vit ici et non au dos de la carte,
+            // qui tient dans sa hauteur sans défiler (idée 15) : une courbe
+            // de 150 dp l'en ferait sortir. La fiche, elle, défile.
+            val chemin = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            colonne.addView(chemin)
+
+            Thread {
+                val lignes = runCatching { lignesIdentite(activity, entree.mot) }.getOrNull()
+                val courbe = runCatching { donneesCourbe(activity, entree.mot) }.getOrNull()
+                identite.post {
+                    if (!lignes.isNullOrEmpty()) {
+                        identite.addView(titreSection(activity, activity.getString(R.string.identite_titre), 30))
+                        lignes.forEach { (nom, valeur) ->
+                            identite.addView(ligneIdentite(activity, nom, valeur))
+                        }
+                        identite.visibility = View.VISIBLE
+                    }
+                    if (courbe != null) {
+                        val (pas, points, accent) = courbe
+                        chemin.addView(titreSection(activity, activity.getString(R.string.fiche_revisions_titre), 30))
+                        chemin.addView(
+                            com.example.kreyolkeyboard.carnet.CourbeRevision(
+                                activity, points, pas,
+                                com.example.kreyolkeyboard.carnet.Sonje.aujourdHui(), accent
+                            ),
+                            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, -2)
+                        )
+                        chemin.visibility = View.VISIBLE
+                    }
+                }
+            }.start()
+
+            // OÙ LE GAGNER : les grilles et les phrases livrées qui portent
+            // le mot, en barres. Idée 18 de `IDEES-A-EXPLORER.md`. Les trois
+            // actifs se lisent hors du fil principal, et la section n'apparaît
+            // qu'une fois comptée : un titre suivi d'un vide se lirait comme
+            // une réponse.
+            val ouLeGagner = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                visibility = View.GONE
+            }
+            colonne.addView(ouLeGagner)
+            val motCherche = entree.mot
+            Thread {
+                val comptes = runCatching {
+                    com.example.kreyolkeyboard.carnet.OuTrouver.comptesMot(activity, motCherche)
+                }.getOrNull() ?: return@Thread
+                ouLeGagner.post {
+                    if (comptes.isEmpty()) return@post
+                    ouLeGagner.addView(titreSection(activity, activity.getString(R.string.ou_trouver_titre), 30))
+                    comptes.forEach { ouLeGagner.addView(barreOuTrouver(activity, it)) }
+                    ouLeGagner.visibility = View.VISIBLE
+                }
+            }.start()
+
             colonne.addView(titreSection(activity, "SOURCE", 26))
             colonne.addView(TextView(activity).apply {
                 // La licence vient de l'entrée : les trois sources n'ont pas
@@ -10971,6 +11211,26 @@ class SettingsActivity : AppCompatActivity() {
                         dialogue?.dismiss()
                     })
                 }
+
+                // Le mot est déjà gagné : la fiche mène à sa carte. Idée 17
+                // de `IDEES-A-EXPLORER.md`, le retour du lien que le dos de
+                // la carte pose vers ici. Rien quand le mot n'est pas au
+                // carnet : un bouton qui ouvrirait une collection où le mot
+                // ne figure pas ne dirait rien de vrai.
+                if (com.example.kreyolkeyboard.carnet.Carnet.contient(activity, entree.mot)) {
+                    addView(boutonFiche(
+                        activity, "📒  Voir ma carte dans Sanblé",
+                        Color.WHITE, Color.parseColor("#5E35B1"),
+                        Color.parseColor("#D1C4E9")
+                    ) {
+                        dialogue?.dismiss()
+                        com.example.kreyolkeyboard.carnet.CarnetFragment
+                            .surLaCarte(entree.mot)
+                            .show(activity.supportFragmentManager, "carnet")
+                    }.apply {
+                        (layoutParams as LinearLayout.LayoutParams).topMargin = 20
+                    })
+                }
             })
 
             return ScrollView(activity).apply {
@@ -10984,6 +11244,145 @@ class SettingsActivity : AppCompatActivity() {
                     insets
                 }
             }
+        }
+
+        /**
+         * Les lignes de CE MOT ET VOUS, dans l'ordre : ce que le corpus dit
+         * du mot, ce que le clavier en sait, ce que le carnet en garde.
+         * Une ligne absente plutôt qu'une ligne vide : « Tapé 0 fois » se
+         * lirait comme un reproche.
+         *
+         * **Lit des fichiers : hors du fil principal.**
+         */
+        private fun lignesIdentite(
+            activity: SettingsActivity, mot: String
+        ): List<Pair<String, String>> {
+            val lignes = ArrayList<Pair<String, String>>(3)
+
+            // Le mot dans le corpus, en mots et non en rang : la courbe de
+            // rareté n'a pas été remesurée depuis la table Chalviraj (voir
+            // `CLAUDE.md`), et une phrase vieillit mieux qu'un nombre.
+            val rang = com.example.kreyolkeyboard.carnet.Carnet.rang(activity, mot)
+            if (rang != null) {
+                val palier = com.example.kreyolkeyboard.carnet.Rarete.pourRang(rang)
+                lignes += activity.getString(R.string.identite_corpus) to
+                    com.example.kreyolkeyboard.carnet.FicheDuMot.phraseRarete(activity, palier)
+            }
+
+            val fois = com.example.kreyolkeyboard.carnet.PreuveDeFrappe.foisEcrite(activity, mot)
+            if (fois > 0) lignes += activity.getString(R.string.identite_clavier) to
+                activity.resources.getQuantityString(R.plurals.identite_fois, fois, fois)
+
+            com.example.kreyolkeyboard.carnet.Carnet.cartes(activity)
+                .firstOrNull { it.forme == mot }
+                ?.let { carte ->
+                    com.example.kreyolkeyboard.carnet.CarteCarnet.provenance(activity, carte)
+                        ?.let { lignes += activity.getString(R.string.identite_carnet) to it }
+                }
+            return lignes
+        }
+
+        /**
+         * Les révisions de [mot] pour [CourbeRevision], ou `null` quand il
+         * n'y en a aucune : une carte gagnée hier n'a pas de chemin, et une
+         * courbe à un point ne dirait rien.
+         *
+         * **Lit les préférences : hors du fil principal.**
+         */
+        private fun donneesCourbe(
+            activity: SettingsActivity, mot: String
+        ): Triple<List<com.example.kreyolkeyboard.carnet.HistoriqueRevision.Pas>, List<Pair<Int, Int>>, Int>? {
+            val carte = com.example.kreyolkeyboard.carnet.Carnet.cartes(activity)
+                .firstOrNull { it.forme == mot } ?: return null
+            val pas = com.example.kreyolkeyboard.carnet.HistoriqueRevision.lire(activity, mot)
+            if (pas.isEmpty()) return null
+            val gagnee = com.example.kreyolkeyboard.carnet.Sonje.aujourdHui(carte.premiereFois)
+            val points = com.example.kreyolkeyboard.carnet.HistoriqueRevision.points(pas, gagnee)
+            val accent = com.example.kreyolkeyboard.carnet.Rarete.pourRang(
+                com.example.kreyolkeyboard.carnet.Carnet.rang(activity, mot)
+            ).couleur
+            return Triple(pas, points, accent)
+        }
+
+        /** Une ligne de CE MOT ET VOUS : l'intitulé à gauche, le fait à droite. */
+        private fun ligneIdentite(activity: SettingsActivity, nom: String, valeur: String): View {
+            val d = activity.resources.displayMetrics.density
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                setPadding(0, (5 * d).toInt(), 0, (5 * d).toInt())
+                addView(TextView(activity).apply {
+                    text = nom
+                    textSize = 15f
+                    setTextColor(Color.parseColor("#8A8A8A"))
+                }, LinearLayout.LayoutParams((104 * d).toInt(), -2))
+                addView(TextView(activity).apply {
+                    text = valeur
+                    textSize = 15f
+                    setTextColor(Color.parseColor("#333333"))
+                }, LinearLayout.LayoutParams(0, -2, 1f))
+            }
+        }
+
+        /**
+         * La barre d'un jeu : sa ligne (« 🧩 Mokwaré : 2 grilles »), puis la
+         * part du jeu qui porte le mot, en barre et en pourcentage, avec le
+         * total (« sur 180 »). Portée de LuxKeyb `FicheComplete.barre`.
+         *
+         * Une barre minuscule reste visible (1,5 % au moins) : deux grilles
+         * sur cent quatre-vingts, ça se trouve quand même, et une barre de
+         * zéro pixel dirait le contraire.
+         */
+        private fun barreOuTrouver(
+            activity: SettingsActivity, c: com.example.kreyolkeyboard.carnet.OuTrouver.Compte
+        ): View {
+            val d = activity.resources.displayMetrics.density
+            val locale = java.util.Locale.FRANCE
+            val part = if (c.total > 0) c.n.toFloat() / c.total else 0f
+            val pourcent = java.text.NumberFormat.getPercentInstance(locale).apply {
+                maximumFractionDigits = if (part < 0.1f) 1 else 0
+            }.format(part)
+            val bloc = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(0, (2 * d).toInt(), 0, (8 * d).toInt())
+            }
+            bloc.addView(TextView(activity).apply {
+                text = com.example.kreyolkeyboard.carnet.OuTrouver.ligne(activity, c)
+                textSize = 15f
+                setTextColor(Color.parseColor("#333333"))
+            })
+            val vue = part.coerceIn(0.015f, 1f)
+            val fond = LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                background = GradientDrawable().apply {
+                    cornerRadius = 5 * d
+                    setColor(Color.parseColor("#ECE6D8"))
+                }
+                addView(View(activity).apply {
+                    background = GradientDrawable().apply {
+                        cornerRadius = 5 * d
+                        setColor(c.jeu.couleur)
+                    }
+                }, LinearLayout.LayoutParams(0, -1, vue))
+                addView(View(activity), LinearLayout.LayoutParams(0, -1, 1f - vue))
+            }
+            bloc.addView(LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, (4 * d).toInt(), 0, 0)
+                addView(fond, LinearLayout.LayoutParams(0, (10 * d).toInt(), 1f))
+                addView(TextView(activity).apply {
+                    text = pourcent + " " + activity.getString(
+                        R.string.ou_trouver_sur,
+                        java.text.NumberFormat.getIntegerInstance(locale).format(c.total)
+                    )
+                    textSize = 12f
+                    setTextColor(Color.parseColor("#8A8A8A"))
+                    gravity = Gravity.END
+                    maxLines = 1
+                    setPadding((10 * d).toInt(), 0, 0, 0)
+                }, LinearLayout.LayoutParams((112 * d).toInt(), -2))
+            })
+            return bloc
         }
 
         /**
