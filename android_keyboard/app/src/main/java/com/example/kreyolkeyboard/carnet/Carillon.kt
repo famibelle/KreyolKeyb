@@ -43,6 +43,54 @@ object Carillon {
     /** Le volume de crête, sur 1 : discret, en dessous des sons du système. */
     private const val VOLUME = 0.22f
 
+    /**
+     * La compression de sortie, appliquée juste avant de jouer.
+     *
+     * **Mesuré le 2026-12-19, après que le propriétaire ait signalé ne rien
+     * entendre** sur l'A21s, le téléphone hors silencieux et le volume média
+     * à 12 sur 15 : il sentait les vibrations, pas les sons. Les crêtes des
+     * vingt et un échantillons livrés allaient de 3,4 % à 24 % de la pleine
+     * échelle, et le retournement d'une carte, le geste le plus fréquent,
+     * sortait à **0,7 % en RMS, soit -43 dBFS**. Un son d'interface se situe
+     * vers -20 dBFS : nous étions vingt décibels trop bas. Les constantes
+     * venaient de LuxKeyb et n'avaient jamais été écoutées ici.
+     *
+     * Un gain plat ne pouvait pas réparer ça : 17 dB séparent le plus discret
+     * du plus fort, donc le facteur qu'il faut au premier fait saturer le
+     * second. La sortie passe donc par une **courbe de puissance**, qui
+     * remonte les faibles plus que les forts :
+     *
+     *     crête' = (crête ^ [EXPOSANT]) × k,  k tel que 0,24 → [PLAFOND]
+     *
+     * Elle est **strictement croissante**, donc toute la hiérarchie des
+     * volumes est conservée au centime près : la lettre reste le son le plus
+     * discret, « pas su » reste sous « je savais », et la série reste
+     * au-dessus du carillon. `CarillonTest` le revérifie des deux côtés de la
+     * courbe.
+     */
+    private const val EXPOSANT = 0.6
+    private const val PLAFOND = 0.75f
+
+    /**
+     * Le signal tel qu'il sort du haut-parleur : voir [EXPOSANT].
+     *
+     * Public parce que la planche d'écoute (`-Pplanche`) doit écrire ce
+     * qu'on entendra, pas ce qu'on calcule. Un échantillon vide ou déjà muet
+     * ressort inchangé.
+     */
+    fun amplifier(pcm: ShortArray): ShortArray {
+        val crete = pcm.maxOfOrNull { kotlin.math.abs(it.toInt()) } ?: 0
+        if (crete == 0) return pcm
+        val p = crete / 32767f
+        val k = PLAFOND / Math.pow(0.24, EXPOSANT).toFloat()
+        val voulu = (Math.pow(p.toDouble(), EXPOSANT).toFloat() * k).coerceAtMost(0.95f)
+        val gain = voulu / p
+        if (gain <= 1f) return pcm
+        return ShortArray(pcm.size) { i ->
+            (pcm[i] * gain).toInt().coerceIn(-32767, 32767).toShort()
+        }
+    }
+
     private val NOTES = floatArrayOf(1318.5f, 1661.2f, 1975.5f, 2637.0f)
     private const val ECART_MS = 95
     private const val DUREE_MS = 950
@@ -383,7 +431,7 @@ object Carillon {
         if (!permis(context)) return
         Thread {
             try {
-                val pcm = fabrique()
+                val pcm = amplifier(fabrique())
                 val piste = AudioTrack(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)

@@ -2,6 +2,7 @@ package com.example.kreyolkeyboard.carnet
 
 import android.content.Context
 import android.media.AudioManager
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -84,6 +85,47 @@ class CarillonTest {
      * est le seul événement, donc le plus fort. Un réglage qui inverserait
      * cet ordre s'entendrait comme une appli qui fait du bruit.
      */
+    /**
+     * Les sons doivent **s'entendre**, pas seulement exister.
+     *
+     * Le test précédent ne compare que des gestes entre eux : une échelle
+     * cohérente mais vingt décibels trop bas le passait au vert, et c'est ce
+     * qui est arrivé. Celui-ci mesure les niveaux absolus après la
+     * compression de sortie, en RMS, qui est ce que l'oreille suit.
+     */
+    @Test
+    fun lesSonsSEntendentVraiment() {
+        fun rms(p: ShortArray): Double {
+            if (p.isEmpty()) return 0.0
+            var somme = 0.0
+            for (x in p) somme += x.toDouble() * x
+            return Math.sqrt(somme / p.size) / 32767.0
+        }
+        val gestes = Sensations.Geste.values().filter { Sensations.son(it, 0.6f) != null }
+        assertTrue("aucun geste sonore", gestes.isNotEmpty())
+        for (g in gestes) {
+            val sortie = Carillon.amplifier(Sensations.son(g, 0.6f)!!)
+            val niveau = rms(sortie)
+            val db = 20 * Math.log10(niveau.coerceAtLeast(1e-9))
+            // -34 dBFS : le plancher en dessous duquel un son d'interface se
+            // perd sur un haut-parleur de téléphone dans une pièce normale.
+            assertTrue("${g.name} à %.0f dBFS, trop faible pour s'entendre".format(db), db > -34.0)
+            // Et jamais saturé : une crête à 1,0 claque sur un petit HP.
+            val crete = sortie.maxOf { kotlin.math.abs(it.toInt()) } / 32767f
+            assertTrue("${g.name} sature (crête $crete)", crete <= 0.96f)
+        }
+    }
+
+    /** La compression de sortie ne doit jamais changer l'ordre des volumes. */
+    @Test
+    fun laCompressionGardeLaHierarchie() {
+        fun crete(p: ShortArray) = p.maxOf { kotlin.math.abs(it.toInt()) }
+        val gestes = Sensations.Geste.values().mapNotNull { g -> Sensations.son(g, 0.6f)?.let { g to it } }
+        val avant = gestes.sortedBy { crete(it.second) }.map { it.first }
+        val apres = gestes.sortedBy { crete(Carillon.amplifier(it.second)) }.map { it.first }
+        assertEquals("la courbe de sortie a réordonné les gestes", avant, apres)
+    }
+
     @Test
     fun uneHierarchieDesVolumes() {
         fun crete(g: Sensations.Geste, p: Float = 0f) =
@@ -208,7 +250,15 @@ class CarillonTest {
         assertFalse(Carillon.permis(ctx))
     }
 
-    private fun ecrireWav(f: File, pcm: ShortArray) {
+    /**
+     * Écrit un échantillon **tel qu'il sortira du haut-parleur**, c'est-à-dire
+     * après [Carillon.amplifier] : une planche d'écoute qui ne passerait pas
+     * par la compression de sortie ferait juger des sons que personne
+     * n'entendra. C'est ce décalage qui a laissé passer vingt décibels de
+     * trop peu jusqu'au 2026-12-19.
+     */
+    private fun ecrireWav(f: File, brut: ShortArray) {
+        val pcm = Carillon.amplifier(brut)
         f.parentFile?.mkdirs()
         RandomAccessFile(f, "rw").use { r ->
             r.setLength(0)

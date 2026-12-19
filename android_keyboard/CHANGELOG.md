@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Les sons des cartes s'entendent vraiment** : les niveaux étaient réglés
+  vingt décibels trop bas, et les gestes les plus fréquents passaient sous le
+  seuil audible d'un haut-parleur de téléphone.
 - **Chaque jeu dit ce qu'on peut y gagner** : Mokwaré, Mo an plas et Fraz a
   twou montrent leurs mots à gagner, ceux déjà au carnet et la part de chaque
   rareté, calculés sur les grilles livrées.
