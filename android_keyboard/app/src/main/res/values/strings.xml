@@ -30,6 +30,11 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <plurals name="dechirer_cartes">
+        <item quantity="one">%d carte</item>
+        <item quantity="other">%d cartes</item>
+    </plurals>
+    <string name="dechirer_consigne">Glissez le doigt le long des pointillés pour ouvrir la pochette</string>
     <string name="fiche_revisions_titre">VOTRE CHEMIN AVEC CE MOT</string>
     <string name="fiche_revisions_acquise">acquise</string>
     <string name="fiche_revisions_aujourdhui">aujourd\'hui</string>

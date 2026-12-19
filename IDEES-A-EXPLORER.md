@@ -216,15 +216,48 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
     lui ai pas changé son mode sonnerie. Ce qui est vérifié, ce sont les
     échantillons eux-mêmes et le fait que `Carillon.permis` se taise
     (`CarillonTest`), pas la sortie audio.
-23. **Le geste de déchirer avant chaque pochette de fin de partie.** Ils
-    l'avaient écarté (« le retournement est la récompense »), puis le
-    propriétaire l'a demandé le lendemain pour les sept jeux : « la récompense
-    se prend, elle ne se reçoit pas ».
-24. **Le sachet plastifié** (45.2.0) : film brillant, soudures cannelées,
-    fente de suspension. De la direction artistique : l'objet de kiosque n'a
-    pas ici l'évidence du dos orné Potomitan. Charger `direction-artistique`.
-25. **La lueur sur les pointillés, les éclats, la colonne de lumière** à la
-    couleur du meilleur palier (leurs idées 19, 21, 22).
+23. ✅ **Le geste de déchirer avant chaque pochette de fin de partie.**
+    *Fait le 2026-12-19*, `27.23.0`, d'après LuxKeyb à son `3129870d`.
+    `Pochette.ouvrir` pose la pochette scellée avant le `Booster`, pour les
+    six jeux. Un appui déchire tout seul, pour qui ne glisse pas ou ne le
+    peut pas, et les animations réduites ouvrent sans attendre. La carte
+    d'accueil garde l'ouverture directe : elle est offerte, pas gagnée.
+    `Dechirure.poser` verrouille l'orientation le temps du geste
+    (`FigerOrientation`), sinon une rotation au milieu de la déchirure
+    recrée l'activité et emporte la pochette avant qu'elle ait rendu ses
+    cartes.
+
+24. ⏸ **Le sachet plastifié : à vous de trancher, et la pochette est en
+    kraft d'ici là.** *Examiné le 2026-12-19, pas porté.* Leur 45.2.0
+    remplace le papier par un film brillant à soudures cannelées et fente de
+    suspension, d'après un sachet du commerce. **C'est un changement de
+    matière**, et la matière de ce carnet est le papier : les trente-deux
+    paysages sont des feuilles découpées, à grain et tranche de kraft (skill
+    `direction-artistique`, validée par le propriétaire le 2026-11-07). Un
+    film plastique au milieu de cela se tiendrait tout seul.
+
+    Ce qui est livré est donc leur pochette **kraft**, celle d'avant
+    `4c80e3f5` : dents de scie, pointillés, lueur, reflet qui respire. Deux
+    écarts en plus : elle ne porte le nom d'aucun jeu, puisque les six y
+    mènent, mais celui de la collection, **Sanblé** (forme attestée) ; et
+    son emblème est le logo Potomitan sur une pastille crème cerclée d'or,
+    le logo étant opaque sur fond blanc et faisant sans elle un autocollant
+    carré. Planche : `PlanchePochetteTest -Pplanche=<dossier>`, trois images
+    dans `reports/portage-luxkeyb/pochette/`.
+
+25. ✅ **La lueur sur les pointillés, les éclats, la colonne de lumière.**
+    *Fait le 2026-12-19*, `27.25.0`, même commit que l'idée 23 : leurs idées
+    19, 21 et 22 sont dans la même `Dechirure`. Une lueur court le long des
+    pointillés, la bande part en éclats, et une colonne de lumière à la
+    couleur du meilleur palier monte du sachet ouvert avant que la première
+    carte en sorte.
+
+    Leur correctif de performance de 46.2.1 est repris au passage, bien
+    qu'il visât leur éventail de trois dos : `Ornement.dosOrne` est le
+    dessin le plus cher de l'appli (95 ms à cette taille, mesuré chez eux),
+    et la carte qui monte le redessinait à chaque image. Il est gravé une
+    fois dans une image en mémoire (`dosPret`), rendue à la mémoire au
+    détachement.
 26. ✅ **Les deux correctifs de performance du sachet : rien à porter.**
     *Vérifié le 2026-12-19*, pas de tag, rien n'a changé dans le code. Leurs
     46.2.1 et 46.2.2 corrigent `Dechirure.kt`, le sachet, que nous n'avons
