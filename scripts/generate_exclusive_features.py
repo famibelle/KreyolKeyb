@@ -50,6 +50,17 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\u2702\ufe0f",
+            "title": "La pochette arrive scell\u00e9e",
+            "description": "Chaque partie gagn\u00e9e ouvre d'abord une pochette de papier kraft. On glisse le doigt le long des pointill\u00e9s, la bande se d\u00e9tache puis s'envole en \u00e9clats, une colonne de lumi\u00e8re monte du sachet \u00e0 la couleur de la plus belle carte, et la premi\u00e8re carte en sort. Un simple appui l'ouvre aussi, pour qui ne glisse pas.",
+            "image": "Screenshots/nouveaute_27.0.0_pochette_scellee.png",
+            "image_alt": (
+                "Deux \u00e9tats de la pochette kraft \u00ab Sanbl\u00e9 \u00bb, 3 cartes : "
+                "ferm\u00e9e avec ses pointill\u00e9s, puis ouverte, la bande envol\u00e9e "
+                "et le dos d'une carte qui monte dans une colonne de lumi\u00e8re."
+            ),
+        },
+        {
             "emoji": "\U0001f514",
             "title": "Les cartes et les jeux s'entendent",
             "description": "Une carte qui se retourne claque, une carte rare arrive sur un carillon, une r\u00e9vision r\u00e9ussie fait deux notes qui montent. Tout est fabriqu\u00e9 par l'application, rien n'est enregistr\u00e9, rien ne sonne quand le t\u00e9l\u00e9phone est en silencieux, et une erreur ne sonne jamais. Un seul r\u00e9glage, « Sons des cartes », les gouverne tous, s\u00e9par\u00e9ment du son des touches.",

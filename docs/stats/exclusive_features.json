@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
   "latest_version": "27.0.0",
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "features": [
+    {
+      "version": "27.0.0",
+      "emoji": "✂️",
+      "title": "La pochette arrive scellée",
+      "description": "Chaque partie gagnée ouvre d'abord une pochette de papier kraft. On glisse le doigt le long des pointillés, la bande se détache puis s'envole en éclats, une colonne de lumière monte du sachet à la couleur de la plus belle carte, et la première carte en sort. Un simple appui l'ouvre aussi, pour qui ne glisse pas.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_pochette_scellee.png",
+      "image_alt": "Deux états de la pochette kraft « Sanblé », 3 cartes : fermée avec ses pointillés, puis ouverte, la bande envolée et le dos d'une carte qui monte dans une colonne de lumière."
+    },
     {
       "version": "27.0.0",
       "emoji": "🔔",

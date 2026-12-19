@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **La pochette arrive scellée** : chaque partie gagnée ouvre d'abord une
+  pochette de papier qu'on déchire du doigt, la bande s'envole en éclats et une
+  colonne de lumière monte à la couleur de la plus belle carte.
 - **Les cartes et les jeux s'entendent** : une carte qui se retourne claque,
   une carte rare arrive sur un carillon, une révision réussie fait deux notes
   qui montent. Un réglage « Sons des cartes » les gouverne tous, séparément du
