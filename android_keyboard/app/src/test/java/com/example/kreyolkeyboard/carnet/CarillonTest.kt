@@ -234,8 +234,11 @@ class CarillonTest {
         ecrireWav(File(d, "22_99_suite_du_sachet.wav"), piste)
     }
 
+    /**
+     * Le silencieux fait taire, le vibreur non : voir [Carillon.permis].
+     */
     @Test
-    fun muetEnSilencieuxEtEnVibreur() {
+    fun muetEnSilencieuxMaisPasEnVibreur() {
         val ctx = RuntimeEnvironment.getApplication()
         val audio = ctx.getSystemService(Context.AUDIO_SERVICE) as AudioManager
         audio.setStreamVolume(AudioManager.STREAM_MUSIC, 5, 0)
@@ -244,9 +247,13 @@ class CarillonTest {
         audio.ringerMode = AudioManager.RINGER_MODE_SILENT
         assertFalse(Carillon.permis(ctx))
         audio.ringerMode = AudioManager.RINGER_MODE_VIBRATE
-        assertFalse(Carillon.permis(ctx))
+        assertTrue("le vibreur ne doit pas couper les sons des cartes", Carillon.permis(ctx))
         audio.ringerMode = AudioManager.RINGER_MODE_NORMAL
         audio.setStreamVolume(AudioManager.STREAM_MUSIC, 0, 0)
+        assertFalse(Carillon.permis(ctx))
+        // Le volume média à zéro fait taire même en vibreur : c'est lui qui
+        // gouverne un son répondant à un geste.
+        audio.ringerMode = AudioManager.RINGER_MODE_VIBRATE
         assertFalse(Carillon.permis(ctx))
     }
 

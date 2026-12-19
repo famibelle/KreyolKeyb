@@ -95,10 +95,27 @@ object Carillon {
     private const val ECART_MS = 95
     private const val DUREE_MS = 950
 
-    /** Le téléphone sonne-t-il ? Ni silencieux, ni vibreur, ni volume à zéro. */
+    /**
+     * Le téléphone peut-il jouer un son ? Ni silencieux, ni volume média à
+     * zéro.
+     *
+     * **Le mode vibreur ne coupe plus les sons des cartes depuis le
+     * 2026-12-19**, sur décision du propriétaire. La sonnerie gouverne les
+     * appels et les notifications, c'est-à-dire ce que le téléphone décide
+     * de vous imposer ; un carillon de carte répond à un geste que vous
+     * venez de faire, et relève du volume **média**, qui a son propre
+     * réglage et reste lu ici. Beaucoup de gens vivent en vibreur en
+     * permanence : la règle d'avant leur retirait tout ce travail sans
+     * qu'ils l'aient jamais demandé.
+     *
+     * Le silencieux reste respecté sans discussion : il veut dire « pas un
+     * bruit », et c'est aussi une demande explicite, pas un état par défaut.
+     * Et l'interrupteur « Sons des cartes » reste au-dessus de tout : qui ne
+     * veut pas de sons le coupe là, une fois.
+     */
     fun permis(context: Context): Boolean {
         val audio = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager ?: return false
-        return audio.ringerMode == AudioManager.RINGER_MODE_NORMAL &&
+        return audio.ringerMode != AudioManager.RINGER_MODE_SILENT &&
             audio.getStreamVolume(AudioManager.STREAM_MUSIC) > 0
     }
 

@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Le mode vibreur ne coupe plus les sons des cartes** : la sonnerie
+  gouverne les appels, pas un carillon qui répond à votre geste. Le
+  silencieux, lui, reste respecté.
 - **Les sons des cartes s'entendent vraiment** : les niveaux étaient réglés
   vingt décibels trop bas, et les gestes les plus fréquents passaient sous le
   seuil audible d'un haut-parleur de téléphone.

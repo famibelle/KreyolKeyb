@@ -204,7 +204,8 @@ class KeyboardSettingsActivity : AppCompatActivity() {
             addView(explication(
                 "La carte qu'on retourne, le carillon d'une carte rare, les deux " +
                         "notes d'une révision réussie. Rien ne sonne quand le téléphone " +
-                        "est en silencieux ou en vibreur, et une erreur ne sonne jamais."
+                        "est en silencieux ou le volume média à zéro, et une erreur ne " +
+                        "sonne jamais."
             ))
         })
         addView(espacement())
