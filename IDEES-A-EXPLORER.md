@@ -443,6 +443,15 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     l'inverse. La vibration, elle, suit « Vibration à la frappe », puisque
     tout passe par `KeyFeedback.onRevelation`. Actif par défaut, et de toute
     façon muet en silencieux et en vibreur.
+
+    **Vérifié sur l'A21s le 2026-12-19**, le téléphone sorti du mode
+    silencieux pour l'occasion (accord du propriétaire). Le retournement
+    d'une carte ouvre bien un `AudioTrack` de l'appli sur le haut-parleur
+    (`usage=USAGE_GAME content=CONTENT_TYPE_SONIFICATION`, `deviceId:3`,
+    `state:started` dans `dumpsys audio`). Interrupteur coupé : plus aucun
+    lecteur ne démarre. Remis : le son revient. C'est le réglage qui
+    gouverne, pas le hasard.
+
 29. **La fiche d'un jeu** (`FicheJeu`, 254 l.) : mots à gagner, déjà au
     carnet, part de chaque rareté en barres avec symbole **et** couleur.
     **Gelée**, voir le point G.
