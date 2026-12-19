@@ -48,6 +48,23 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.2.0": [
+        {
+            "emoji": "\U0001F1EB\U0001F1F7",
+            "title": "Le fran\u00e7ais au complet",
+            "description": (
+                "Le clavier conna\u00eet maintenant 125 348 formes fran\u00e7aises au lieu de "
+                "662. La seconde rang\u00e9e de suggestions propose enfin les mots que "
+                "vous \u00e9crivez vraiment, et le correcteur cesse de souligner du "
+                "fran\u00e7ais correct dans vos autres applications."
+            ),
+            "image": "Screenshots/nouveaute_27.2.0_francais_complet.png",
+            "image_alt": (
+                "La barre de suggestions \u00e0 deux rang\u00e9es : en vert Adan, Avan et Ban "
+                "en kr\u00e9y\u00f2l, en bleu Abandonn\u00e9 et Abandonner en fran\u00e7ais."
+            ),
+        },
+    ],
     "27.1.0": [
         {
             "emoji": "\U0001F5BC\uFE0F",

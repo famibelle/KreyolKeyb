@@ -5,6 +5,25 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.2.0] - 2026-12-19
+
+Le clavier connaît enfin le français en entier, sans rien perdre du kréyòl.
+
+### ✨ Ajouté
+
+- **Le français au complet** : 125 348 formes au lieu de 662, depuis Lexique
+  3.83. La seconde rangée de suggestions propose les mots qu'on écrit
+  vraiment, et le correcteur orthographique, qui remplace celui du système
+  pour tout le français, cesse de souligner ce qui est correct. Mesuré sur
+  26 228 mots de prose : 65 % de mots soulignés à tort avant, 10 % après.
+
+### 🔧 Modifié
+
+- **La restauration d'accents garde sa propre liste**, courte, de mots-outils
+  français. Elle s'abstient devant `se`, `le`, `de`, qui sont aussi des mots
+  kréyòl accentués, mais continue de corriger `té`, `bèl`, `gadé`, `mandé`,
+  que le grand lexique lui aurait fait abandonner.
+
 ## [27.1.0] - 2026-12-19
 
 Le mot du jour ne se lit plus, il se regarde : la pochette s'ouvre sur une carte.

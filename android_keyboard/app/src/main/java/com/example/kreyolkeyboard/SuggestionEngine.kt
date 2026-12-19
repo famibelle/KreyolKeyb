@@ -703,7 +703,9 @@ class SuggestionEngine(private val context: Context) {
     fun restoreAccents(word: String): String? {
         if (word.length < AccentRestoration.LONGUEUR_MINIMALE) return null
         val groupe = accentGroups[AccentTolerantMatcher.normalize(word)] ?: return null
-        val estFrancais = ::frenchDictionary.isInitialized && frenchDictionary.containsWord(word)
+        // Les mots-outils, jamais tout le lexique : voir
+        // FrenchDictionary.estMotOutilFrancais, qui porte la mesure.
+        val estFrancais = ::frenchDictionary.isInitialized && frenchDictionary.estMotOutilFrancais(word)
         val nueAUnSens = TranslationDictionary.aUnSensPropre(context, word.lowercase())
         return AccentRestoration.choisir(word, groupe, estFrancais, nueAUnSens)
     }

@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.1.0",
+  "latest_version": "27.2.0",
   "as_of": "2026-12-19",
   "features": [
+    {
+      "version": "27.2.0",
+      "emoji": "🇫🇷",
+      "title": "Le français au complet",
+      "description": "Le clavier connaît maintenant 125 348 formes françaises au lieu de 662. La seconde rangée de suggestions propose enfin les mots que vous écrivez vraiment, et le correcteur cesse de souligner du français correct dans vos autres applications.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.2.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.2.0_francais_complet.png",
+      "image_alt": "La barre de suggestions à deux rangées : en vert Adan, Avan et Ban en kréyòl, en bleu Abandonné et Abandonner en français."
+    },
     {
       "version": "27.1.0",
       "emoji": "🖼️",

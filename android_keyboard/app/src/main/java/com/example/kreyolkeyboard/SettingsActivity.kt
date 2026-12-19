@@ -3249,7 +3249,13 @@ class SettingsActivity : AppCompatActivity() {
             text = "Les suggestions de mots en Kréyòl sont construites sur les travaux des défenseurs du Kréyòl :\n\n" +
                     "✍️ Sylviane Telchid, Sonny Rupaire, Robert Fontes, Max Rippon, Alain Rutil, Alain Vérin, Katel, " +
                     "Esnard Boisdur, Pierre Édouard Décimus, Corinne Famibelle\n\n" +
-                    "Grâce à leurs riches contributions, ce clavier vous propose des suggestions authentiques et fidèles à notre créole guadeloupéen."
+                    "Grâce à leurs riches contributions, ce clavier vous propose des suggestions authentiques et fidèles à notre créole guadeloupéen.\n\n" +
+                    // Obligation de licence : Lexique est CC BY-SA 4.0, et
+                    // l'attribution doit voyager avec ce qu'elle couvre. Même
+                    // règle que les deux tables de gloses.
+                    "🇫🇷 La seconde rangée de suggestions et le correcteur français reposent sur " +
+                    "Lexique 3.83 (New, B., Pallier, C., Brysbaert, M., Ferrand, L. — lexique.org), " +
+                    "sous licence CC BY-SA 4.0."
             textSize = 14f
             setTextColor(Color.parseColor("#2F5233"))
             setLineSpacing(0f, 1.3f)

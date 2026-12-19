@@ -143,6 +143,16 @@ jobs:
         echo "🃏 Génération des phrases du carnet..."
         python generate_exemples.py
 
+        # Le dictionnaire français ne dépend d'aucun des actifs ci-dessus : il
+        # vient de Lexique 3.83, téléchargé depuis lexique.org (25 Mo, jamais
+        # en cache sur un runner neuf). Une panne de ce site ne doit pas
+        # rendre le build rouge, exactement comme pour Kreyolopedia : l'actif
+        # versionné est alors conservé, et le garde-fou de volume plus bas
+        # arrête quand même le build si le fichier livré est tronqué.
+        echo "🇫🇷 Génération du dictionnaire français..."
+        python generate_french_dict.py || \
+          echo "⚠️  dictionnaire français non régénéré, l'actif versionné est conservé"
+
         echo "📁 Contenu après génération:"
         ls -la
         
@@ -340,6 +350,34 @@ jobs:
         echo "🃏 Mots illustrés : $EXEMPLES"
         if [ "$EXEMPLES" -lt 400 ]; then
           echo "::error::Seulement $EXEMPLES mots illustrés dans creole_exemples.json — le corpus ou la table de gloses s'est effondré. Lancez Dictionnaires/generate_exemples.py"
+          exit 1
+        fi
+
+        # Le dictionnaire français sert deux choses, et la seconde est la plus
+        # grave : la locale `fr` étant déclarée dans kreyol_spellchecker.xml,
+        # ce clavier remplace le correcteur français du système dans toutes
+        # les applications. Un actif tronqué ne planterait pas : il
+        # soulignerait du français correct partout, en silence.
+        FR=$(jq '.word_count' android_keyboard/app/src/main/assets/french_simple_dict.json)
+        echo "🇫🇷 Formes françaises reconnues : $FR"
+        if [ "$FR" -lt 100000 ]; then
+          echo "::error::Seulement $FR formes dans french_simple_dict.json — le correcteur soulignerait du français correct. Lancez Dictionnaires/generate_french_dict.py"
+          exit 1
+        fi
+
+        # Lexique est CC BY-SA 4.0 : l'attribution voyage dans l'actif.
+        if ! jq -e '.attribution | length > 0' android_keyboard/app/src/main/assets/french_simple_dict.json > /dev/null; then
+          echo "::error::french_simple_dict.json ne porte pas l'attribution de Lexique."
+          exit 1
+        fi
+
+        # La liste courte devant laquelle la restauration d'accents s'abstient.
+        # Elle n'est pas générée : si elle grossissait jusqu'au lexique, le
+        # clavier cesserait de corriger té, bèl, gadé sans que rien n'échoue.
+        OUTILS=$(jq '.mots | length' android_keyboard/app/src/main/assets/french_mots_outils.json)
+        echo "🔤 Mots-outils français : $OUTILS"
+        if [ "$OUTILS" -lt 500 ] || [ "$OUTILS" -gt 3000 ]; then
+          echo "::error::french_mots_outils.json contient $OUTILS mots : ce n'est plus une liste de mots-outils (voir MotsOutilsFrancaisTest)."
           exit 1
         fi
 
