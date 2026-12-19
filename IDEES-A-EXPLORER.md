@@ -411,7 +411,21 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 
 ## E. Les jeux
 
-27. **Son et vibration dans les six jeux** (46.2.0), avec `Sensations`.
+27. ✅ **Son et vibration dans les six jeux.** *Fait le 2026-12-19*,
+    `27.27.0`, dans le même commit que l'idée 21, dont c'est la moitié
+    « jeux ». Quatre gestes : la lettre posée, traversée ou tapée ; le mot
+    trouvé, verrouillé ou validé ; l'essai qui ne passe pas ; la grille
+    bouclée.
+
+    Les deux derniers sont **muets** et ne font que vibrer. Une erreur ne
+    sonne pas, parce qu'un bruit d'échec n'apprend rien à qui se trompe en
+    apprenant une langue ; et une grille bouclée non plus, parce que la
+    pochette qui s'ouvre juste après a les siens, et que deux fanfares qui
+    se chevauchent n'en font pas une plus belle.
+
+    Une partie dure dix minutes et une carte se découvre en trois secondes :
+    les gestes des jeux passent donc sous ceux du carnet, et la lettre posée
+    est le son le plus discret de l'appli (verrouillé par `CarillonTest`).
 28. ✅ **Un seul réglage « Sons des cartes »** qui les gouverne tous.
     *Fait le 2026-12-19*, `27.28.0`, dans le même commit que l'idée 21 : un
     habillage sonore sans interrupteur ne se livre pas. Carte « Cartes et
