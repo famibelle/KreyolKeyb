@@ -5,6 +5,24 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.3.0] - 2026-12-19
+
+La pochette de cartes arrive en madras.
+
+### ✨ Ajouté
+
+- **Le sachet est en madras** : la pochette scellée qu'on déchire après
+  chaque partie gagnée est imprimée madras, safran, rouge, or, orange et
+  vert, avec ses fils blancs. C'est un vrai tissage, les bandes verticales
+  et horizontales se croisent et le croisement fonce, et le motif se
+  poursuit d'un morceau à l'autre pendant qu'on déchire. Les éclats de
+  papier qui s'envolent avec la bande en prennent les couleurs.
+
+### 🔧 Modifié
+
+- **Le nom de la collection passe sur une étiquette de papier crème**,
+  celle qu'on colle sur un paquet, pour rester lisible sur le madras.
+
 ## [27.2.0] - 2026-12-19
 
 Le clavier connaît enfin le français en entier, sans rien perdre du kréyòl.

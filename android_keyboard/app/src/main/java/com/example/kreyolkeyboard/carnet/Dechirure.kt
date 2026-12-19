@@ -46,6 +46,21 @@ import kotlin.math.max
  * tranche de kraft (voir la skill `direction-artistique`). Le sachet
  * plastifié reste l'idée 24, ouverte, et c'est au propriétaire de trancher.
  *
+ * **Depuis le 2026-12-19, ce papier est imprimé madras**, à la demande du
+ * propriétaire. Les couleurs ne sont pas choisies ici : elles sont relevées
+ * sur l'image de madras de la lettre de décembre (les boules et le ruban),
+ * safran dominant, rouge, or, orange et vert, avec les fils blancs. Trois
+ * traitements ont été rendus et comparés avant le choix : le ruban de madras
+ * sur le kraft, les bandes larges en papier découpé, et le tissu entier, qui
+ * l'emporte parce que c'est le seul qu'on reconnaît sans qu'on l'explique.
+ *
+ * Le madras **s'arrête au sachet** : [KRAFT] habille toujours les vingt-quatre
+ * portes du calendrier ([ChanteNwel]) et le dos de la carte qui monte de la
+ * pochette.
+ *
+ * Le nom est passé sur une étiquette de papier crème, celle qu'on colle sur
+ * un paquet : en or sur le safran, « Sanblé » ne se lisait plus.
+ *
  * Le sachet ne porte pas le nom d'un jeu : une partie gagnée à n'importe
  * lequel des six ouvre la même pochette. Il porte celui de la collection,
  * **Sanblé**, forme attestée dans `creole_translations.json`.
@@ -67,7 +82,8 @@ class Dechirure(
 ) : View(context) {
 
     private val d = resources.displayMetrics.density
-    private val couleur = KRAFT
+    /** Le fond du madras : les bandes se posent dessus, voir [madras]. */
+    private val couleur = MADRAS_SAFRAN
 
     /** Part déchirée, de 0 à 1 ; elle ne revient jamais en arrière. */
     var avance = 0f
@@ -91,6 +107,13 @@ class Dechirure(
         style = Paint.Style.STROKE
         strokeWidth = 2f * d
         color = 0xCCFFFFFF.toInt()
+        pathEffect = DashPathEffect(floatArrayOf(7f * d, 6f * d), 0f)
+    }
+    /** Le filet sombre qui double les pointillés : voir son usage dans [onDraw]. */
+    private val filet = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = 2.6f * d
+        color = 0x70000000
         pathEffect = DashPathEffect(floatArrayOf(7f * d, 6f * d), 0f)
     }
     /**
@@ -211,7 +234,11 @@ class Dechirure(
     private fun creerEclats(graine: Long) {
         eclats.clear()
         val r = java.util.Random(graine)
-        val teintes = intArrayOf(couleur, eclaircir(couleur, 0.3f), Color.WHITE, 0xFFFFE082.toInt())
+        // Le sachet étant madras, le papier qui s'en détache l'est aussi : les
+        // éclats prennent ses cinq couleurs plutôt qu'un brun décliné.
+        val teintes = intArrayOf(
+            MADRAS_SAFRAN, MADRAS_ROUGE, MADRAS_OR, MADRAS_ORANGE, MADRAS_VERT, Color.WHITE
+        )
         repeat(NOMBRE_ECLATS) {
             eclats += Eclat(
                 x = corps.left + r.nextFloat() * corps.width(),
@@ -433,6 +460,9 @@ class Dechirure(
         if (avance < 1f) {
             val debut = max(coupe, corps.left + 6f * d)
             val fin = corps.right - 6f * d
+            // Le blanc seul perdait son contraste sur l'or du madras : un
+            // filet sombre dessous le tient sur n'importe quelle bande.
+            c.drawLine(debut, ligne + 1.4f * d, fin, ligne + 1.4f * d, filet)
             c.drawLine(debut, ligne, fin, ligne, pointilles)
             if (animations && !finie && !doigtPose && fin > debut) {
                 // 70 % de la période à courir, le reste au repos : un rythme
@@ -524,6 +554,7 @@ class Dechirure(
         )
         p.alpha = alpha
         c.drawRect(corps.left, corps.top - dent, corps.right, corps.bottom + dent, p)
+        madras(c, alpha, dent)
         // Le reflet métallisé, en biais.
         p.shader = LinearGradient(
             corps.left, corps.top, corps.right, corps.top + corps.width(),
@@ -569,15 +600,121 @@ class Dechirure(
         // Le corps suit la longueur : « Sanblé » tient large, « Mot du jour »
         // déborderait du sachet à la même taille.
         texte.textSize = corps.width() * 0.15f * (6f / titre.length.coerceAtLeast(6)).coerceAtLeast(0.62f)
-        texte.color = 0xFFFFE082.toInt()
+        // Brun d'encre sur l'étiquette crème : l'or d'avant se perdait dans le
+        // safran du madras.
+        texte.color = 0xFF5A3A1C.toInt()
         texte.alpha = alpha
         c.drawText(titre, corps.centerX(), corps.top + corps.height() * 0.30f, texte)
         texte.typeface = Typeface.DEFAULT_BOLD
         texte.textSize = corps.width() * 0.075f
         texte.color = Color.WHITE
         texte.alpha = alpha
+        // Le blanc tient sur le safran, mais pas sur l'or ni sur une bande
+        // claire : l'ombre porte le compte quelle que soit la bande dessous.
+        texte.setShadowLayer(3.5f * d, 0f, 1.5f * d, 0xAA000000.toInt())
         c.drawText(compte.uppercase(), corps.centerX(), corps.bottom - corps.height() * 0.12f, texte)
+        texte.clearShadowLayer()
         c.restore()
+    }
+
+    /**
+     * Le madras imprimé sur le papier du sachet.
+     *
+     * Un vrai tissage, pas une texture : la **chaîne** (les bandes verticales)
+     * est opaque, la **trame** (les horizontales) translucide, si bien que les
+     * croisements foncent tout seuls comme le fait un tissu. Les deux lisent la
+     * même séquence [MADRAS], la trame décalée de quatre bandes pour que le
+     * motif ne se referme pas en damier. Un fil blanc borde chaque bande verte,
+     * comme sur l'image de référence.
+     *
+     * Les largeurs sont en **dp** : le carreau garde la même taille à l'œil
+     * d'un téléphone à une tablette, là où une largeur en part du sachet
+     * l'aurait grossi avec lui.
+     *
+     * Appelée depuis [dessinerPochette], donc **deux fois** par image, une pour
+     * la bande du haut et une pour le corps, avec le même repère [corps] : le
+     * motif se poursuit d'un morceau à l'autre tant que la déchirure n'a pas
+     * écarté les deux.
+     */
+    private fun madras(c: Canvas, alpha: Int, dent: Float) {
+        val x0 = corps.left
+        val x1 = corps.right
+        val y0 = corps.top - dent
+        val y1 = corps.bottom + dent
+        val m = Paint()
+        m.color = MADRAS_SAFRAN
+        m.alpha = alpha
+        c.drawRect(x0, y0, x1, y1, m)
+        var x = x0
+        var i = 0
+        while (x < x1) {
+            val (col, large) = MADRAS[i % MADRAS.size]
+            val l = large * d
+            if (col != MADRAS_SAFRAN) {
+                m.color = col; m.alpha = alpha
+                c.drawRect(x, y0, minOf(x + l, x1), y1, m)
+                if (col == MADRAS_VERT) {
+                    m.color = Color.WHITE; m.alpha = (alpha * 0.8f).toInt()
+                    c.drawRect(x - 2f * d, y0, x, y1, m)
+                }
+            }
+            x += l; i++
+        }
+        var y = y0
+        i = DECALAGE_TRAME
+        while (y < y1) {
+            val (col, large) = MADRAS[i % MADRAS.size]
+            val l = large * d
+            if (col != MADRAS_SAFRAN) {
+                m.color = col; m.alpha = (alpha * 0.5f).toInt()
+                c.drawRect(x0, y, x1, minOf(y + l, y1), m)
+                if (col == MADRAS_VERT) {
+                    m.color = Color.WHITE; m.alpha = (alpha * 0.5f).toInt()
+                    c.drawRect(x0, y - 2f * d, x1, y, m)
+                }
+            }
+            y += l; i++
+        }
+        // Le volume du sachet, rendu par-dessus : le dégradé de [dessinerPochette]
+        // est peint sous le madras, qui est opaque et le couvrirait.
+        val v = Paint(Paint.ANTI_ALIAS_FLAG)
+        v.shader = LinearGradient(
+            x0, y0, x1, y1,
+            intArrayOf(0x2BFFFFFF, 0x00000000, 0x47000000),
+            floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
+        )
+        v.alpha = alpha
+        c.drawRect(x0, y0, x1, y1, v)
+        etiquette(c, alpha)
+    }
+
+    /**
+     * L'étiquette de papier crème qui porte le nom.
+     *
+     * Elle existe parce que le madras a pris le fond : l'or du titre s'y
+     * perdait. Cerclée d'or comme la pastille du logo, pour que les deux se
+     * lisent comme deux étiquettes du même paquet. Elle est peinte **avant** le
+     * reflet, donc la lumière qui glisse passe dessus comme sur le reste.
+     */
+    private fun etiquette(c: Canvas, alpha: Int) {
+        val w = corps.width()
+        val milieu = corps.top + corps.height() * 0.30f
+        val r = RectF(
+            corps.left + w * 0.07f, milieu - w * 0.155f,
+            corps.right - w * 0.07f, milieu + w * 0.055f
+        )
+        val m = Paint(Paint.ANTI_ALIAS_FLAG)
+        m.color = Color.BLACK
+        m.alpha = (alpha * 0.22f).toInt()
+        c.drawRect(r.left + 3f * d, r.top + 4f * d, r.right + 3f * d, r.bottom + 4f * d, m)
+        m.color = 0xFFF6EFE2.toInt()
+        m.alpha = alpha
+        c.drawRect(r, m)
+        m.style = Paint.Style.STROKE
+        m.strokeWidth = 1.6f * d
+        m.color = 0xFFD4A62A.toInt()
+        m.alpha = alpha
+        c.drawRect(r, m)
     }
 
     /** Le bord serti d'un sachet : de petites dents régulières. */
@@ -712,6 +849,35 @@ class Dechirure(
         /** Le kraft du sachet : le brun du papier, pas une couleur de jeu. */
         /** Le papier de la pochette, partagé avec les portes de [ChanteNwel]. */
         internal const val KRAFT = 0xFF6D4C41.toInt()
+
+        // Le madras du sachet. Les cinq couleurs sont **relevées** sur l'image
+        // de madras de la lettre de décembre 2026, pas choisies ici.
+        private const val MADRAS_SAFRAN = 0xFFE9940C.toInt()
+        private const val MADRAS_ROUGE = 0xFFCB1A31.toInt()
+        private const val MADRAS_OR = 0xFFE6B71A.toInt()
+        private const val MADRAS_ORANGE = 0xFFE56213.toInt()
+        private const val MADRAS_VERT = 0xFF52812C.toInt()
+
+        /**
+         * La séquence de bandes du madras, largeur en dp : des bandes inégales
+         * séparées par le safran du fond. Lue par la chaîne et par la trame,
+         * voir [madras]. Les mêmes valeurs au quart de cette taille donnaient
+         * une texture plutôt qu'un carreau.
+         *
+         * **Deux bandes vertes et non une.** Avec une seule, le vert tombait à
+         * 3,3 % des pixels colorés du sachet, là où le madras de référence en
+         * porte 12 %. La trame étant translucide, son vert vire vers la bande
+         * qu'elle croise et compte peu : c'est la chaîne qui doit le porter.
+         */
+        private val MADRAS = listOf(
+            MADRAS_SAFRAN to 15f, MADRAS_ROUGE to 7.6f, MADRAS_SAFRAN to 5f,
+            MADRAS_OR to 9.5f, MADRAS_VERT to 8.5f, MADRAS_SAFRAN to 4.8f,
+            MADRAS_ORANGE to 8.6f, MADRAS_ROUGE to 3.8f, MADRAS_VERT to 5f,
+            MADRAS_OR to 5.7f, MADRAS_SAFRAN to 9f
+        )
+
+        /** Le décalage de la trame sur la chaîne, en bandes : sans lui, un damier. */
+        private const val DECALAGE_TRAME = 4
 
         /** Le nom de la collection : ce que porte un sachet qui ne vient d'aucun jeu. */
         internal val TITRE_PAR_DEFAUT: String

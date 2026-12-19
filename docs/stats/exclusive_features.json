@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.2.0",
+  "latest_version": "27.3.0",
   "as_of": "2026-12-19",
   "features": [
+    {
+      "version": "27.3.0",
+      "emoji": "🏵️",
+      "title": "La pochette en madras",
+      "description": "Le sachet scellé que vous déchirez après chaque partie gagnée est imprimé madras. Un vrai tissage : les bandes se croisent, le croisement fonce, et le motif se poursuit d'un morceau à l'autre pendant que le doigt ouvre la pochette. Les éclats de papier qui s'envolent avec la bande en prennent les couleurs.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.3.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.3.0_sachet_madras.png",
+      "image_alt": "Le sachet scellé du carnet, imprimé madras safran, rouge, or et vert, le nom Sanblé sur une étiquette de papier crème, le logo Potomitan en pastille ronde et la mention 3 cartes."
+    },
     {
       "version": "27.2.0",
       "emoji": "🇫🇷",

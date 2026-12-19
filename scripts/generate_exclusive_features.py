@@ -48,6 +48,25 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.3.0": [
+        {
+            "emoji": "\U0001F3F5\uFE0F",
+            "title": "La pochette en madras",
+            "description": (
+                "Le sachet scell\u00e9 que vous d\u00e9chirez apr\u00e8s chaque partie gagn\u00e9e est "
+                "imprim\u00e9 madras. Un vrai tissage : les bandes se croisent, le "
+                "croisement fonce, et le motif se poursuit d'un morceau \u00e0 l'autre "
+                "pendant que le doigt ouvre la pochette. Les \u00e9clats de papier qui "
+                "s'envolent avec la bande en prennent les couleurs."
+            ),
+            "image": "Screenshots/nouveaute_27.3.0_sachet_madras.png",
+            "image_alt": (
+                "Le sachet scell\u00e9 du carnet, imprim\u00e9 madras safran, rouge, or et "
+                "vert, le nom Sanbl\u00e9 sur une \u00e9tiquette de papier cr\u00e8me, le logo "
+                "Potomitan en pastille ronde et la mention 3 cartes."
+            ),
+        },
+    ],
     "27.2.0": [
         {
             "emoji": "\U0001F1EB\U0001F1F7",

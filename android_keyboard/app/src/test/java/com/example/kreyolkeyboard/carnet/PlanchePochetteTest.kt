@@ -28,14 +28,18 @@ import java.io.File
  *     ./gradlew :app:testDebugUnitTest --tests '*PlanchePochette*' -Pplanche=<dossier>
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [35], application = Application::class)
+@Config(sdk = [35], application = Application::class, qualifiers = "xxhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class PlanchePochetteTest {
 
     private val dossier: File? = System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it) }
 
-    private val L = 440
-    private val H = 780
+    // Rendu à la densité x3 (`qualifiers`) : le sachet fait les mêmes dp, mais
+    // la planche est lisible quand on la relit, et sert de capture pour la
+    // page Nouveautés. À densité 1, le carreau du madras ne se voyait qu'à la
+    // loupe.
+    private val L = 440 * 3
+    private val H = 780 * 3
 
     private fun rendre(pochette: Dechirure): Bitmap {
         pochette.measure(
@@ -86,6 +90,57 @@ class PlanchePochetteTest {
         // seul test échoue.
         assertTrue("les trois états de la pochette doivent différer", empreintes.size == 3)
         dossier?.let { println("PLANCHES pochette : 3 images dans $it") }
+    }
+
+    /**
+     * Le sachet est en madras, et le madras est un **tissage de plusieurs
+     * couleurs**, pas une teinte.
+     *
+     * C'est le seul garde-fou qui sépare le sachet d'aujourd'hui de celui
+     * d'hier : un kraft uni, un safran uni ou un dégradé passeraient tous les
+     * autres tests de la pochette sans qu'une ligne rougisse. On mesure sur
+     * les pixels **saturés** de l'image, c'est-à-dire le sachet moins son
+     * fond sombre, son étiquette crème et sa consigne blanche : il faut du
+     * rouge, du vert et du jaune-orangé en quantité dans les trois cas. Le
+     * kraft de la version 27.2.0 échouait sur le vert, qu'il n'avait pas.
+     *
+     * Mesuré sur le sachet au repos : **18,5 % de rouge, 63,3 % de
+     * jaune-orangé, 7,1 % de vert**. Les seuils sont posés bien en dessous :
+     * ils disent « cette couleur est là », pas « le motif n'a pas bougé d'un
+     * pixel », sans quoi la moindre retouche de la séquence rougirait.
+     */
+    @Test
+    fun leSachetEstUnTissageDePlusieursCouleurs() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val hote = FrameLayout(ctx)
+        val pochette = Dechirure.poser(hote, 3, animations = true, meilleure = Rarete.RARE) {}
+        pochette.instantFige = 1400L
+        pochette.phaseFigee = 0.45f
+        pochette.figer(0f, 0f, 0f)
+        val bmp = rendre(pochette)
+
+        var satures = 0
+        var rouges = 0
+        var verts = 0
+        var jaunes = 0
+        val hsv = FloatArray(3)
+        for (y in 0 until bmp.height) for (x in 0 until bmp.width) {
+            Color.colorToHSV(bmp.getPixel(x, y), hsv)
+            if (hsv[1] < 0.35f || hsv[2] < 0.25f) continue
+            satures++
+            val t = hsv[0]
+            when {
+                t < 20f || t > 340f -> rouges++
+                t in 25f..70f -> jaunes++
+                t in 80f..170f -> verts++
+            }
+        }
+        assertTrue("le sachet n'a presque aucun pixel coloré", satures > bmp.width * bmp.height / 20)
+        val part = { n: Int -> 100f * n / satures }
+        assertTrue("pas de rouge dans le madras : ${part(rouges)} %", part(rouges) > 10f)
+        assertTrue("pas de jaune dans le madras : ${part(jaunes)} %", part(jaunes) > 35f)
+        assertTrue("pas de vert dans le madras : ${part(verts)} %", part(verts) > 4f)
+        hote.removeView(pochette)
     }
 
     /**
