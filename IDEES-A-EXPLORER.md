@@ -476,6 +476,13 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     bande avant d'ouvrir la suivante, et leurs bandes sont les seuils de
     `Rarete`, ceux-là même qui sont gelés ici (point G). Notre tirage pondéré
     de l'idée 32 reste.
+
+    **Vérifié sur l'A21s le 2026-12-19** : l'accueil montre « ✂ À déchirer »,
+    la pochette « Mot du jour · 1 CARTE » s'ouvre au doigt et découvre `pann`
+    « suspendre, étendre, prendre ». Après un arrêt forcé de l'appli elle
+    reste ouverte (`kreyol_mot_du_jour.xml` ne retient que `mot_ouvert`).
+    Corrigé au passage : « Voir dans le dictionnaire › » restait affiché sous
+    « À déchirer », promettant la fiche d'un mot qu'on ne connaît pas encore.
 32. ✅ **Le mot du jour tiré par bandes de fréquence.** *Chiffré puis fait
     le 2026-12-19*, `27.32.0`. Mesure sur les 2 850 formes glosées :
     23,5 / 28,1 / 22,6 / **25,8 %**. Un jour sur quatre tombait donc sur un

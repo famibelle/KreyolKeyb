@@ -1923,6 +1923,12 @@ class SettingsActivity : AppCompatActivity() {
         // 2. Le mot du jour, rempli en arrière-plan
         val tvMot = texteAccueil("…", 30f, encre, gras = true)
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
+        // Cachée tant que la pochette est scellée : sous « À déchirer », elle
+        // promettrait la fiche d'un mot qu'on ne connaît pas encore.
+        val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1976D2")).apply {
+            setPadding(0, enDp(8), 0, 0)
+            visibility = View.GONE
+        }
         val carteMot = carteAccueil(Color.WHITE).apply {
             addView(texteAccueil("MOT DU JOUR", 12f, Color.parseColor("#FF8C00"), gras = true).apply {
                 letterSpacing = 0.1f
@@ -1930,9 +1936,7 @@ class SettingsActivity : AppCompatActivity() {
             })
             addView(tvMot)
             addView(tvGlose)
-            addView(texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1976D2")).apply {
-                setPadding(0, enDp(8), 0, 0)
-            })
+            addView(tvVersDico)
         }
         colonne.addView(carteMot)
 
@@ -1982,8 +1986,8 @@ class SettingsActivity : AppCompatActivity() {
             val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, mot, glose)
-                else sceller(carteMot, tvMot, tvGlose, mot, glose, rarete)
+                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, mot, glose)
+                else sceller(carteMot, tvMot, tvGlose, tvVersDico, mot, glose, rarete)
 
                 val niveau = CreoleLevels.LEVELS[getCurrentLevelIndex(decouverts)]
                 tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
@@ -5402,12 +5406,13 @@ class SettingsActivity : AppCompatActivity() {
      * de jours de suite comptés, pas de notification.
      */
     private fun sceller(
-        carte: LinearLayout, tvMot: TextView, tvGlose: TextView,
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
         mot: String, glose: String?, rarete: com.example.kreyolkeyboard.carnet.Rarete
     ) {
         tvMot.text = "✂  À déchirer"
         tvGlose.text = "Votre mot du jour est dans sa pochette"
         tvGlose.visibility = View.VISIBLE
+        tvVersDico.visibility = View.GONE
         carte.setOnClickListener {
             val racine = findViewById<ViewGroup>(android.R.id.content) ?: return@setOnClickListener
             com.example.kreyolkeyboard.carnet.Dechirure.poser(
@@ -5415,17 +5420,18 @@ class SettingsActivity : AppCompatActivity() {
                 MotDuJour.TITRE_POCHETTE
             ) {
                 MotDuJour.marquerOuverte(this, mot)
-                devoilerLeMotDuJour(carte, tvMot, tvGlose, mot, glose)
+                devoilerLeMotDuJour(carte, tvMot, tvGlose, tvVersDico, mot, glose)
             }
         }
     }
 
     /** Le mot du jour une fois sa pochette ouverte. */
     private fun devoilerLeMotDuJour(
-        carte: LinearLayout, tvMot: TextView, tvGlose: TextView,
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
         mot: String, glose: String?
     ) {
         tvMot.text = mot
+        tvVersDico.visibility = View.VISIBLE
         if (glose != null) {
             tvGlose.text = "en français : $glose"
             tvGlose.visibility = View.VISIBLE

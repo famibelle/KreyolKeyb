@@ -59,8 +59,10 @@ CURATED: dict[str, list[dict[str, str]]] = {
             ),
             "image": "Screenshots/nouveaute_27.0.0_mot_du_jour_pochette.png",
             "image_alt": (
-                "La pochette kraft du mot du jour, une carte, son titre "
-                "\u00ab Mot du jour \u00bb grav\u00e9 en or au-dessus du logo Potomitan."
+                "\u00c0 gauche la pochette kraft du mot du jour, une carte, son "
+                "titre \u00ab Mot du jour \u00bb grav\u00e9 en or au-dessus du logo "
+                "Potomitan ; \u00e0 droite la carte ouverte sur le mot pann et sa "
+                "traduction."
             ),
         },
         {
