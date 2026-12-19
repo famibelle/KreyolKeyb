@@ -245,6 +245,13 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
     carré. Planche : `PlanchePochetteTest -Pplanche=<dossier>`, trois images
     dans `reports/portage-luxkeyb/pochette/`.
 
+    **Vérifié sur l'A21s le 2026-12-19** : partie de Mots Mélangés gagnée
+    (10 mots), la pochette arrive scellée, la fente s'ouvre sous le doigt
+    avec sa lueur en tête, la bande part et le dos gravé monte dans le halo
+    du palier, puis la carte `magazen` s'ouvre sur « 1 / 10 ». Captures
+    `27.23.0_pochette_a21s_*.png` et `27.25.0_pochette_a21s_carte_monte.png`
+    dans `reports/portage-luxkeyb/`.
+
 25. ✅ **La lueur sur les pointillés, les éclats, la colonne de lumière.**
     *Fait le 2026-12-19*, `27.25.0`, même commit que l'idée 23 : leurs idées
     19, 21 et 22 sont dans la même `Dechirure`. Une lueur court le long des
