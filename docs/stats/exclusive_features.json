@@ -5,18 +5,10 @@
   "features": [
     {
       "version": "27.1.0",
-      "emoji": "✨",
-      "title": "Ajouté",
-      "description": "Le mot du jour sort en carte : une fois la pochette déchirée, le mot",
-      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.1.0",
-      "curated": false
-    },
-    {
-      "version": "27.0.0",
       "emoji": "🖼️",
       "title": "Le mot du jour sort en carte",
       "description": "La pochette du mot du jour s'ouvre maintenant sur une vraie carte du carnet : son paysage de Guadeloupe, son heure selon la rareté du mot, sa plaque gravée et son sens. Si vous avez déjà gagné le mot, c'est votre carte, avec sa révision et le jeu qui l'a donnée.",
-      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.1.0",
       "curated": true,
       "image": "Screenshots/nouveaute_27.1.0_mot_du_jour_carte.gif",
       "image_alt": "Sur l'accueil, la pochette du mot du jour se déchire et laisse paraître la carte du mot, avec son paysage et sa glose."

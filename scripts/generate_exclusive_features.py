@@ -48,8 +48,8 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
-    "27.0.0": [
-                {
+    "27.1.0": [
+        {
             "emoji": "\U0001F5BC\uFE0F",
             "title": "Le mot du jour sort en carte",
             "description": (
@@ -64,7 +64,9 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "para\u00eetre la carte du mot, avec son paysage et sa glose."
             ),
         },
-{
+    ],
+    "27.0.0": [
+        {
             "emoji": "\U0001f33a",
             "title": "Les cartes de d\u00e9cembre fleurissent",
             "description": (
