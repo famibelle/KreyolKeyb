@@ -49,7 +49,22 @@ DIAGNOSTIC_PREFIXES = (
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
-        {
+                {
+            "emoji": "\U0001F5BC\uFE0F",
+            "title": "Le mot du jour sort en carte",
+            "description": (
+                "La pochette du mot du jour s\'ouvre maintenant sur une vraie carte "
+                "du carnet : son paysage de Guadeloupe, son heure selon la raret\u00e9 du "
+                "mot, sa plaque grav\u00e9e et son sens. Si vous avez d\u00e9j\u00e0 gagn\u00e9 le mot, "
+                "c\'est votre carte, avec sa r\u00e9vision et le jeu qui l\'a donn\u00e9e."
+            ),
+            "image": "Screenshots/nouveaute_27.1.0_mot_du_jour_carte.gif",
+            "image_alt": (
+                "Sur l\'accueil, la pochette du mot du jour se d\u00e9chire et laisse "
+                "para\u00eetre la carte du mot, avec son paysage et sa glose."
+            ),
+        },
+{
             "emoji": "\U0001f33a",
             "title": "Les cartes de d\u00e9cembre fleurissent",
             "description": (
@@ -73,7 +88,7 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "attend jusqu\'au 6 janvier : rien ne se perd, rien ne se compte, et "
                 "aucune notification ne vous rappelle \u00e0 l\'ordre."
             ),
-            "image": "Screenshots/nouveaute_27.0.0_chante_nwel.png",
+            "image": "Screenshots/nouveaute_27.0.0_chante_nwel.gif",
             "image_alt": (
                 "Le calendrier de Chant\u00e9 Nw\u00e8l : vingt-quatre portes de papier kraft "
                 "aux num\u00e9ros grav\u00e9s en or sur un fond vert nuit, et la carte "

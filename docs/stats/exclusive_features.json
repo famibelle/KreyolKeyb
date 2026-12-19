@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "🖼️",
+      "title": "Le mot du jour sort en carte",
+      "description": "La pochette du mot du jour s'ouvre maintenant sur une vraie carte du carnet : son paysage de Guadeloupe, son heure selon la rareté du mot, sa plaque gravée et son sens. Si vous avez déjà gagné le mot, c'est votre carte, avec sa révision et le jeu qui l'a donnée.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.1.0_mot_du_jour_carte.gif",
+      "image_alt": "Sur l'accueil, la pochette du mot du jour se déchire et laisse paraître la carte du mot, avec son paysage et sa glose."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "🌺",
       "title": "Les cartes de décembre fleurissent",
       "description": "Une carte gagnée pendant les Chanté Nwèl montre par sa fenêtre les plantes de la saison : l'anthurium, le balisier emblème de la Guadeloupe, et le pois d'Angole, qui se récolte en décembre et fait le plat de la fête. Jusqu'à la pluie d'hivernage qui tombe dessus.",
@@ -20,7 +30,7 @@
       "description": "Du 1er au 24 décembre, une case par jour, et derrière chacune un mot de la saison à ajouter à votre carnet. Une case oubliée vous attend jusqu'au 6 janvier : rien ne se perd, rien ne se compte, et aucune notification ne vous rappelle à l'ordre.",
       "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
       "curated": true,
-      "image": "Screenshots/nouveaute_27.0.0_chante_nwel.png",
+      "image": "Screenshots/nouveaute_27.0.0_chante_nwel.gif",
       "image_alt": "Le calendrier de Chanté Nwèl : vingt-quatre portes de papier kraft aux numéros gravés en or sur un fond vert nuit, et la carte « wonm », rhum, sortie de la case du jour."
     },
     {

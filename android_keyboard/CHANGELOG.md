@@ -5,6 +5,26 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.1.0] - 2026-12-19
+
+Le mot du jour ne se lit plus, il se regarde : la pochette s'ouvre sur une carte.
+
+### ✨ Ajouté
+
+- **Le mot du jour sort en carte** : une fois la pochette déchirée, le mot
+  paraît sous la forme d'une carte du carnet, avec son paysage de Guadeloupe,
+  son heure selon la rareté du mot, sa plaque gravée et son sens. Un mot déjà
+  gagné montre sa vraie carte, avec sa barre de révision, sa plume et le jeu
+  qui l'a donnée ; un mot pas encore gagné montre la même carte sans
+  provenance, et reste à gagner.
+
+### 🔧 Modifié
+
+- **La rareté d'un mot se lit partout**, et plus seulement pour les mots déjà
+  gagnés : la pochette du mot du jour sortait toujours en très rare, et la
+  fiche du Dictionnaire taisait sa ligne « dans le corpus » pour tout mot
+  absent du carnet.
+
 ## [27.0.0] - 2026-12-19
 
 La carte se tient en main, le carnet se cherche et se range, et le clavier

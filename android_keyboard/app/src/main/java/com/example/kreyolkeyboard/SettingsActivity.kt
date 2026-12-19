@@ -1929,12 +1929,21 @@ class SettingsActivity : AppCompatActivity() {
             setPadding(0, enDp(8), 0, 0)
             visibility = View.GONE
         }
+        // Le mot du jour se montre comme une carte du carnet une fois sa
+        // pochette ouverte : voir [devoilerLeMotDuJour].
+        val zoneVignetteMot = FrameLayout(this).apply {
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(10) }
+        }
         val carteMot = carteAccueil(Color.WHITE).apply {
             addView(texteAccueil("MOT DU JOUR", 12f, Color.parseColor("#FF8C00"), gras = true).apply {
                 letterSpacing = 0.1f
                 setPadding(0, 0, 0, enDp(4))
             })
             addView(tvMot)
+            addView(zoneVignetteMot)
             addView(tvGlose)
             addView(tvVersDico)
         }
@@ -1983,11 +1992,14 @@ class SettingsActivity : AppCompatActivity() {
             val rarete = com.example.kreyolkeyboard.carnet.Rarete.pourRang(
                 com.example.kreyolkeyboard.carnet.Carnet.rang(this, mot)
             )
+            // La vignette est préparée ici, sur le fil de fond : elle lit les
+            // gloses, les exemples et le paysage du lieu.
+            val vignette = if (ouverte) vignetteDuMotDuJour(mot) else null
             val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, mot, glose)
-                else sceller(carteMot, tvMot, tvGlose, tvVersDico, mot, glose, rarete)
+                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, vignette)
+                else sceller(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, rarete)
 
                 val niveau = CreoleLevels.LEVELS[getCurrentLevelIndex(decouverts)]
                 tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
@@ -5407,12 +5419,14 @@ class SettingsActivity : AppCompatActivity() {
      */
     private fun sceller(
         carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
-        mot: String, glose: String?, rarete: com.example.kreyolkeyboard.carnet.Rarete
+        zoneVignette: FrameLayout, mot: String, glose: String?,
+        rarete: com.example.kreyolkeyboard.carnet.Rarete
     ) {
         tvMot.text = "✂  À déchirer"
         tvGlose.text = "Votre mot du jour est dans sa pochette"
         tvGlose.visibility = View.VISIBLE
         tvVersDico.visibility = View.GONE
+        zoneVignette.visibility = View.GONE
         carte.setOnClickListener {
             val racine = findViewById<ViewGroup>(android.R.id.content) ?: return@setOnClickListener
             com.example.kreyolkeyboard.carnet.Dechirure.poser(
@@ -5420,23 +5434,87 @@ class SettingsActivity : AppCompatActivity() {
                 MotDuJour.TITRE_POCHETTE
             ) {
                 MotDuJour.marquerOuverte(this, mot)
-                devoilerLeMotDuJour(carte, tvMot, tvGlose, tvVersDico, mot, glose)
+                // La vignette lit les gloses, les exemples et le paysage :
+                // jamais sur le fil principal, et la carte d'accueil se
+                // complète quand elle arrive.
+                Thread {
+                    val v = vignetteDuMotDuJour(mot)
+                    runOnUiThread {
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        devoilerLeMotDuJour(carte, tvMot, tvGlose, tvVersDico, zoneVignette, mot, glose, v)
+                    }
+                }.start()
             }
         }
+    }
+
+    /**
+     * La carte du mot du jour, telle que le carnet la dessinerait.
+     *
+     * **Elle n'entre pas au carnet**, et c'est la seule chose à ne pas
+     * changer ici. Une carte offerte chaque jour sans jouer est la « pochette
+     * de la semaine » que `IDEES-A-EXPLORER.md` écarte : elle saturerait les
+     * casiers de Sonjé avec des mots que personne n'a cherchés, et elle
+     * retirerait aux six jeux la seule chose qu'ils donnent. Le mot du jour
+     * montre donc à quoi **ressemblerait** sa carte, et le mot reste à
+     * gagner.
+     *
+     * De là, deux cas et une règle :
+     *
+     * - le mot **est déjà au carnet** : c'est sa vraie carte, avec sa barre
+     *   de révision, sa plume et le jeu qui l'a donnée ;
+     * - il **n'y est pas** : la même carte, mais sans provenance (aucun jeu
+     *   ne l'a donnée) et sans boîte. La vignette ne peint ni numéro ni
+     *   compteur, donc rien d'autre n'a besoin d'être neutralisé.
+     *
+     * **Lit les actifs : hors du fil principal.**
+     */
+    private fun vignetteDuMotDuJour(mot: String): View? = try {
+        val possedee = com.example.kreyolkeyboard.carnet.Carnet.cartes(this)
+            .firstOrNull { it.forme == mot }
+        val carte = possedee ?: com.example.kreyolkeyboard.carnet.CarteMot(
+            forme = mot,
+            premiereFois = System.currentTimeMillis(),
+            rencontres = 0,
+            numero = 0,
+            jeux = emptySet(),
+            boite = 0
+        )
+        val contenu = com.example.kreyolkeyboard.carnet.CarteCarnet.contenu(this, carte)
+        // Une carte sans glose ne se dessine pas : le carnet lui-même les
+        // refuse ([Carnet.ajouter]), et une vignette vide ne dirait rien.
+        if (contenu.glose.isEmpty()) null
+        else com.example.kreyolkeyboard.carnet.CarteCarnet.vignette(this, contenu, enDp(168))
+    } catch (e: Exception) {
+        Log.e("SettingsActivity", "Vignette du mot du jour impossible", e)
+        null
     }
 
     /** Le mot du jour une fois sa pochette ouverte. */
     private fun devoilerLeMotDuJour(
         carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
-        mot: String, glose: String?
+        zoneVignette: FrameLayout, mot: String, glose: String?, vignette: View?
     ) {
-        tvMot.text = mot
         tvVersDico.visibility = View.VISIBLE
-        if (glose != null) {
-            tvGlose.text = "en français : $glose"
-            tvGlose.visibility = View.VISIBLE
-        } else {
+        zoneVignette.removeAllViews()
+        if (vignette != null) {
+            // La carte porte déjà le mot gravé sur sa plaque et son sens
+            // dessous : le répéter en texte au-dessus ferait tout en double.
+            tvMot.visibility = View.GONE
             tvGlose.visibility = View.GONE
+            val cote = enDp(168)
+            zoneVignette.addView(vignette, FrameLayout.LayoutParams(cote, cote))
+            zoneVignette.visibility = View.VISIBLE
+        } else {
+            tvMot.visibility = View.VISIBLE
+            tvMot.text = mot
+            zoneVignette.visibility = View.GONE
+            if (glose != null) {
+                tvGlose.text = "en français : $glose"
+                tvGlose.visibility = View.VISIBLE
+            } else {
+                tvGlose.visibility = View.GONE
+            }
         }
         carte.setOnClickListener {
             rechercheDemandee = mot

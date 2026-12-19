@@ -370,10 +370,8 @@ object Carnet {
      * fois.
      */
     @Synchronized
-    fun rarete(context: Context, carte: CarteMot): Rarete {
-        assurerRangs(context)
-        return Rarete.pourRang(rangs[carte.forme])
-    }
+    fun rarete(context: Context, carte: CarteMot): Rarete =
+        Rarete.pourRang(rang(context, carte.forme))
 
     /**
      * Les paliers que le carnet possède déjà, sans compter les formes [sauf] :
@@ -386,11 +384,41 @@ object Carnet {
         return cartes.filter { it.forme !in sauf }.mapTo(HashSet()) { rarete(context, it) }
     }
 
+    /**
+     * Le rang de fréquence d'une forme, **qu'elle soit au carnet ou non**.
+     *
+     * La table `rangs` ne contient que les mots possédés ([assurerRangs] ne
+     * lit que ceux-là), et un rang inconnu compte comme très rare
+     * ([Rarete.pourRang]). Trois écrans en souffraient, trouvés le
+     * 2026-12-19 en voulant montrer le mot du jour comme une carte :
+     *
+     * - la **pochette du mot du jour** sortait toujours en très rare, halo
+     *   violet compris, puisque le mot tiré n'est presque jamais au carnet ;
+     * - « CE MOT ET VOUS », dans la fiche du Dictionnaire, taisait sa ligne
+     *   « dans le corpus » pour tout mot non possédé, c'est-à-dire presque
+     *   tous : la ligne est sous un `rang != null` ;
+     * - et la carte du mot du jour aurait été dorée tous les jours.
+     *
+     * Les formes hors carnet sont donc lues dans le dictionnaire et gardées
+     * à part, dans [rangsHorsCarnet], qui n'est jamais vidé par un ajout de
+     * carte : le rang d'un mot ne dépend pas de qui le possède.
+     */
     @Synchronized
     fun rang(context: Context, forme: String): Int? {
         assurerRangs(context)
-        return rangs[forme]
+        rangs[forme]?.let { return it }
+        rangsHorsCarnet[forme]?.let { return it.takeIf { r -> r >= 0 } }
+        // Rendu négatif plutôt qu'absent : une forme absente du dictionnaire
+        // ne doit pas relire l'actif à chaque appel. **Le rang 0 est un vrai
+        // rang** : c'est le mot le plus fréquent du corpus, « ka ». Un
+        // sentinelle à `> 0` le perdait, et « ka » ressortait très rare.
+        val lu = lireRangs(context, setOf(forme)).rangs[forme] ?: -1
+        rangsHorsCarnet[forme] = lu
+        return lu.takeIf { it >= 0 }
     }
+
+    /** Voir [rang] : les rangs de formes qui ne sont pas des cartes. */
+    private val rangsHorsCarnet = HashMap<String, Int>()
 
     /**
      * Les rangs de formes **quelconques**, lus dans le dictionnaire.
