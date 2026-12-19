@@ -227,8 +227,8 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
     recrée l'activité et emporte la pochette avant qu'elle ait rendu ses
     cartes.
 
-24. ⏸ **Le sachet plastifié : à vous de trancher, et la pochette est en
-    kraft d'ici là.** *Examiné le 2026-12-19, pas porté.* Leur 45.2.0
+24. ❌ **Le sachet plastifié : refusé par le propriétaire le 2026-12-19
+    (« pas sur un sachet plastifié »). La pochette reste en kraft.** *Examiné le 2026-12-19, pas porté.* Leur 45.2.0
     remplace le papier par un film brillant à soudures cannelées et fente de
     suspension, d'après un sachet du commerce. **C'est un changement de
     matière**, et la matière de ce carnet est le papier : les trente-deux
@@ -452,13 +452,52 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     lecteur ne démarre. Remis : le son revient. C'est le réglage qui
     gouverne, pas le hasard.
 
-29. **La fiche d'un jeu** (`FicheJeu`, 254 l.) : mots à gagner, déjà au
-    carnet, part de chaque rareté en barres avec symbole **et** couleur.
-    **Gelée**, voir le point G.
-30. **Une promesse vraie, vérifiée par un test** : « chaque grille de Mokwaré
-    contient au moins une carte peu commune », affichée seulement si un test
-    le vérifie sur toutes les grilles, et le test casse le jour où une
-    régénération la rend fausse. **Gelée**, voir le point G.
+29. ✅ **La fiche d'un jeu.** *Fait le 2026-12-19*, `27.29.0`, sur
+    décision du propriétaire de la dégeler. Une ligne « Ce qu'on y gagne › »
+    sous les trois jeux dont les mots sont **livrés** (Mokwaré, Mo an plas,
+    Fraz a twou) ouvre une fiche : mots à gagner, déjà au carnet, cartes par
+    grille, la plus rare, et la part de chaque palier en barres portant
+    **symbole et couleur**, jamais la couleur seule. Les trois autres jeux
+    tirent au hasard dans le dictionnaire à chaque partie : une fiche ne
+    pourrait rien en dire de vrai, ils n'en ont pas.
+
+    **Le gel du point G ne s'appliquait pas vraiment ici, et la mesure l'a
+    montré.** Les barres ne montrent pas les 23 / 28 / 23 / 26 % du vivier
+    élargi, mais **49 / 27 / 15 / 9** pour Mokwaré et **42 / 28 / 20 / 10**
+    pour Mo an plas : les grilles ont été engendrées sur la table CC BY-SA
+    seule, avant Chalviraj, donc leur vivier suit encore l'ancienne courbe.
+    La fiche ne dit donc rien de faux ; elle rend ce décalage visible, là où
+    il ne se lisait nulle part.
+
+    Deux défauts trouvés sur l'A21s et corrigés : la fiche lisait les rangs
+    dans la table du carnet, qui ne connaît que les mots déjà gagnés, donc
+    les 384 mots de Mokwaré pas encore possédés sortaient sans rang et donc
+    très rares (« 98 % de très rares », et une garantie fausse) ; et le
+    dialogue suivait le thème sombre du téléphone alors que ses encres sont
+    celles de l'application, qui est claire. `FicheJeuReelleTest` appelle
+    maintenant le vrai calcul et refuse qu'un palier dépasse 60 %.
+
+30. ✅ **Une promesse vraie, vérifiée par un test... et elle est fausse.**
+    *Fait le 2026-12-19*, `27.30.0`, même commit. `FicheJeu.garantie` ne rend
+    un palier que si **toutes** les grilles le tiennent, et le résultat est
+    calculé, jamais écrit en dur : l'écran ne peut pas mentir.
+
+    **Mesuré sur les actifs livrés, aucune garantie n'est tenable.** 64 des
+    180 grilles de Mokwaré ne contiennent que des mots communs, et une grille
+    de Mo an plas sur 180 aussi. La fiche n'affiche donc aucune ligne de
+    garantie, ce qui est le comportement voulu : mieux vaut ne rien promettre
+    que promettre à peu près. Le commun n'est jamais une promesse non plus,
+    étant le palier le plus bas.
+
+    `FicheJeuTest` fige cette mesure dans les deux sens : il casse si une
+    régénération rend la garantie **tenable** (il faudra alors vérifier que
+    la fiche l'affiche) comme si elle déplace la courbe des grilles de plus
+    de quatre points. C'est ce que l'idée demandait : une promesse qui peut
+    être démentie.
+
+    **Pour la rendre vraie**, il faudrait que `generate_crossword.py` impose
+    au moins un mot au-dessus du rang 800 par grille. C'est une contrainte de
+    génération, donc votre appel, et elle coûterait des grilles.
 
 ---
 
@@ -559,9 +598,16 @@ donnent **23 / 28 / 23 / 26 %**. `CarnetRareteTest` ne passe encore que parce
 qu'il lit la table CC BY-SA seule, c'est-à-dire un vivier où le jeu ne pioche
 plus.
 
-Tant que ce n'est pas tranché, **toute idée qui affiche de la rareté chiffrée
-est gelée** : 29, 30, et les pastilles de rareté d'une fiche. Elles diraient
-des chiffres faux. Restaurer l'ancienne courbe demanderait environ
+**Mise à jour du 2026-12-19, en livrant les idées 29 et 30 :** le gel ne
+valait pas pour elles. Les grilles des trois jeux à mots livrés ont été
+engendrées sur la table CC BY-SA seule, avant Chalviraj : leur vivier suit
+donc encore l'ancienne courbe (49 / 27 / 15 / 9 pour Mokwaré, 42 / 28 / 20 / 10
+pour Mo an plas). Leurs fiches disent donc vrai. Le décalage ne concerne que
+ce qui pioche dans le vivier élargi, c'est-à-dire les trois jeux à tirage et
+le carnet. La fiche d'un jeu est d'ailleurs le premier écran où cette courbe
+se lit, ce qui aidera à trancher.
+
+Reste gelée **la rareté affichée sur ce qui pioche dans les 2 850 mots**. Restaurer l'ancienne courbe demanderait environ
 1 560 / 3 160 / 4 530, ce qui recalcule la rareté de cartes déjà gagnées : la
 décision revient au propriétaire.
 

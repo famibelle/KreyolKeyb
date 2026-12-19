@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "📊",
+      "title": "Ce qu'on gagne dans un jeu, avant d'y jouer",
+      "description": "Mokwaré, Mo an plas et Fraz a twou disent ce qu'ils contiennent : combien de mots à gagner, combien sont déjà dans votre carnet, la carte la plus rare, et la part de chaque palier en barres. Des chiffres calculés sur les grilles livrées, rien d'inventé.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_fiche_du_jeu.png",
+      "image_alt": "Deux fiches de jeu : Mo an plas, 439 mots à gagner, 11 déjà au carnet, 7,9 cartes par grille ; et Fraz a twou, 240 mots, avec dans les deux cas la part de chaque palier de rareté en barres colorées."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "📅",
       "title": "Le mot du jour arrive dans une pochette",
       "description": "Le mot du jour ne s'affiche plus tout seul : il est dans un sachet qu'on déchire du doigt. Une pochette oubliée attend le jour suivant, sans jours de suite comptés ni notification.",

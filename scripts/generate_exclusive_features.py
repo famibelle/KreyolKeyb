@@ -50,6 +50,22 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f4ca",
+            "title": "Ce qu\'on gagne dans un jeu, avant d\'y jouer",
+            "description": (
+                "Mokwar\u00e9, Mo an plas et Fraz a twou disent ce qu\'ils contiennent : "
+                "combien de mots \u00e0 gagner, combien sont d\u00e9j\u00e0 dans votre carnet, "
+                "la carte la plus rare, et la part de chaque palier en barres. Des chiffres "
+                "calcul\u00e9s sur les grilles livr\u00e9es, rien d\'invent\u00e9."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_fiche_du_jeu.png",
+            "image_alt": (
+                "Deux fiches de jeu : Mo an plas, 439 mots \u00e0 gagner, 11 d\u00e9j\u00e0 au "
+                "carnet, 7,9 cartes par grille ; et Fraz a twou, 240 mots, avec dans les deux "
+                "cas la part de chaque palier de raret\u00e9 en barres color\u00e9es."
+            ),
+        },
+        {
             "emoji": "\U0001f4c5",
             "title": "Le mot du jour arrive dans une pochette",
             "description": (

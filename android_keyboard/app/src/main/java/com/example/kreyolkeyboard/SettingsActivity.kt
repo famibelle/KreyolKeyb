@@ -9094,6 +9094,27 @@ class SettingsActivity : AppCompatActivity() {
                     setLineSpacing(0f, 1.2f)
                 })
 
+                // « Ce qu'on y gagne › » : la fiche du jeu, pour les trois
+                // dont les mots sont livrés et non tirés (idées 29 et 30).
+                // Une ligne à part plutôt qu'un appui long : un geste que
+                // personne ne devine n'ouvre rien.
+                com.example.kreyolkeyboard.carnet.JeuCarte.JEUX
+                    .firstOrNull { it.nom == jeu.nom && it in com.example.kreyolkeyboard.carnet.FicheJeu.JEUX }
+                    ?.let { carte ->
+                        addView(TextView(activity).apply {
+                            text = activity.getString(R.string.jeu_fiche_titre) + " ›"
+                            textSize = 12f
+                            gravity = Gravity.CENTER
+                            setTypeface(null, Typeface.BOLD)
+                            setTextColor(Color.parseColor(jeu.couleur))
+                            setPadding(0, 10, 0, 0)
+                            isClickable = true
+                            setOnClickListener {
+                                com.example.kreyolkeyboard.carnet.FicheJeu.montrer(activity, carte, jeu.resume)
+                            }
+                        })
+                    }
+
                 isClickable = true
                 setOnClickListener { ouvrirLeJeu(jeu) }
             }

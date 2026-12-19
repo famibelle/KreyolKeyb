@@ -34,6 +34,14 @@
         <item quantity="one">%d carte</item>
         <item quantity="other">%d cartes</item>
     </plurals>
+    <!-- La fiche d'un jeu (idées 29 et 30) : ce qu'on peut y gagner. -->
+    <string name="jeu_fiche_titre">Ce qu\'on y gagne</string>
+    <string name="jeu_fiche_mots">mots à gagner</string>
+    <string name="jeu_fiche_possedes">déjà au carnet</string>
+    <string name="jeu_fiche_par_grille">cartes par grille</string>
+    <string name="jeu_fiche_plus_rare">la plus rare</string>
+    <string name="jeu_fiche_repartition">Ce que le jeu contient</string>
+    <string name="jeu_fiche_garantie">Chaque grille contient au moins une carte %1$s</string>
     <string name="dechirer_consigne">Glissez le doigt le long des pointillés pour ouvrir la pochette</string>
     <string name="fiche_revisions_titre">VOTRE CHEMIN AVEC CE MOT</string>
     <string name="fiche_revisions_acquise">acquise</string>

@@ -384,6 +384,19 @@ object Carnet {
     }
 
     /**
+     * Les rangs de formes **quelconques**, lus dans le dictionnaire.
+     *
+     * Ne passe surtout pas par [rang] : la table `rangs` ne contient que les
+     * mots que le carnet possède déjà ([assurerRangs] ne lit que ceux-là).
+     * Interrogée sur les 391 mots de Mokwaré, elle rendait `null` pour les
+     * 384 qui ne sont pas encore des cartes, et [Rarete.pourRang] compte un
+     * rang inconnu comme très rare : la fiche du jeu affichait « 98 % de très
+     * rares » et une garantie fausse. Vu sur l'A21s le 2026-12-19.
+     */
+    fun rangsDe(context: Context, formes: Set<String>): Map<String, Int> =
+        lireRangs(context, formes).rangs
+
+    /**
      * Retire une carte du carnet : elle a été cédée à un autre téléphone.
      *
      * Le carnet ne faisait que grandir ; la cession, décidée par le
