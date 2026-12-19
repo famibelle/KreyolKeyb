@@ -87,4 +87,30 @@ class PlanchePochetteTest {
         assertTrue("les trois états de la pochette doivent différer", empreintes.size == 3)
         dossier?.let { println("PLANCHES pochette : 3 images dans $it") }
     }
+
+    /**
+     * La pochette du mot du jour (idée 31) : une seule carte, et son nom
+     * gravé à la place de celui de la collection. Le corps du titre suit sa
+     * longueur, et c'est ce que cette planche sert à relire : « Mot du
+     * jour » fait deux fois « Sanblé ».
+     */
+    @Test
+    fun laPochetteDuMotDuJour() {
+        val ctx = RuntimeEnvironment.getApplication()
+        val hote = FrameLayout(ctx)
+        val pochette = Dechirure.poser(
+            hote, 1, animations = true, meilleure = Rarete.PEU_COMMUN,
+            titre = com.example.kreyolkeyboard.gamification.MotDuJour.TITRE_POCHETTE
+        ) {}
+        pochette.instantFige = 1400L
+        pochette.phaseFigee = 0.45f
+        val bmp = rendre(pochette)
+        dossier?.let { d ->
+            d.mkdirs()
+            File(d, "pochette_mot_du_jour.png").outputStream()
+                .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            println("PLANCHE mot du jour dans $d")
+        }
+        hote.removeView(pochette)
+    }
 }

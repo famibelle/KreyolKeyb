@@ -17,7 +17,9 @@
    dépend du matériel. Exclus tous les deux. Le journal des révisions
    (carnet_revisions.xml) est la seule chose datée que l'application garde de ce
    que le joueur a fait : le carnet le suit sur un nouveau téléphone, son
-   journal d'apprentissage non. Exclu aussi. BackupRulesTest vérifie les deux
+   journal d'apprentissage non. Exclu aussi. La pochette du mot du jour
+   (kreyol_mot_du_jour.xml) retient le mot dont le sachet a été déchiré : encore
+   une trace d'usage, exclue de même. BackupRulesTest vérifie les deux
    sections.
 -->
 <data-extraction-rules xmlns:tools="http://schemas.android.com/tools">
@@ -36,6 +38,7 @@
         <exclude domain="sharedpref" path="carnet_cession.xml"/>
         <exclude domain="sharedpref" path="carnet_chauffe.xml"/>
         <exclude domain="sharedpref" path="carnet_revisions.xml"/>
+        <exclude domain="sharedpref" path="kreyol_mot_du_jour.xml"/>
         <exclude domain="file" path="creole_dict_with_usage.json"
             tools:ignore="FullBackupContent"/>
         <exclude domain="file" path="carnet_vu.json"

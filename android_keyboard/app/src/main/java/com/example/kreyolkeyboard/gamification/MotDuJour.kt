@@ -1,5 +1,6 @@
 package com.example.kreyolkeyboard.gamification
 
+import android.content.Context
 import kotlin.random.Random
 
 /**
@@ -24,6 +25,43 @@ import kotlin.random.Random
  * est une question ouverte du propriétaire : ce tirage n'en dépend donc pas.
  */
 object MotDuJour {
+
+    /**
+     * Le nom gravé en or sur la pochette du mot du jour (idée 31).
+     *
+     * En français, comme le libellé « MOT DU JOUR » de la carte : le kréyòl
+     * de l'appli ne sort que de formes attestées, et aucune des deux tables
+     * de gloses ne donne de composé pour « mot du jour ». LuxKeyb en a forgé
+     * un, `Dageswuert`, et l'a mis en attente de relecture ; ici la règle est
+     * de ne pas en écrire du tout.
+     */
+    const val TITRE_POCHETTE = "Mot du jour"
+
+    private const val PREFS = "kreyol_mot_du_jour"
+    private const val CLE_MOT = "mot_ouvert"
+
+    private fun prefs(context: Context) =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    /**
+     * La pochette de ce mot a-t-elle déjà été déchirée ?
+     *
+     * La clé est **le mot**, pas la date : une pochette oubliée attend, et
+     * le lendemain la suivante arrive scellée sans qu'aucun compte de jours
+     * de suite n'existe nulle part. C'est la règle du calendrier de décembre
+     * de LuxKeyb, où une case oubliée attend l'Épiphanie.
+     *
+     * Le fichier est à part de `kreyol_clavier_prefs` et **hors de la
+     * sauvegarde** : savoir quel jour quelqu'un a ouvert sa pochette est une
+     * trace d'usage, comme le dernier jeu joué de `kreyol_accueil_prefs`.
+     */
+    fun estOuverte(context: Context, mot: String): Boolean =
+        prefs(context).getString(CLE_MOT, null) == mot
+
+    /** Note que la pochette de ce mot vient d'être ouverte. */
+    fun marquerOuverte(context: Context, mot: String) {
+        prefs(context).edit().putString(CLE_MOT, mot).apply()
+    }
 
     /** Le poids de chaque bande, de la plus courante à la plus rare. */
     val POIDS = intArrayOf(4, 3, 2, 1)

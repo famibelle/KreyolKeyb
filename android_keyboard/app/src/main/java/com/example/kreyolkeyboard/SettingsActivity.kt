@@ -1975,18 +1975,15 @@ class SettingsActivity : AppCompatActivity() {
         Thread {
             val (mot, _) = getWordOfTheDay()
             val glose = TranslationDictionary.traduire(this, mot)
+            val ouverte = MotDuJour.estOuverte(this, mot)
+            val rarete = com.example.kreyolkeyboard.carnet.Rarete.pourRang(
+                com.example.kreyolkeyboard.carnet.Carnet.rang(this, mot)
+            )
             val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                tvMot.text = mot
-                if (glose != null) {
-                    tvGlose.text = "en français : $glose"
-                    tvGlose.visibility = View.VISIBLE
-                }
-                carteMot.setOnClickListener {
-                    rechercheDemandee = mot
-                    allerAOnglet(TAB_DICO)
-                }
+                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, mot, glose)
+                else sceller(carteMot, tvMot, tvGlose, mot, glose, rarete)
 
                 val niveau = CreoleLevels.LEVELS[getCurrentLevelIndex(decouverts)]
                 tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
@@ -5390,6 +5387,55 @@ class SettingsActivity : AppCompatActivity() {
         val dayIndex = TimeUnit.MILLISECONDS.toDays(localMillis)
         val weekIndex = (dayIndex + 3) / 7
         return WEEKLY_TIPS[(weekIndex % WEEKLY_TIPS.size).toInt()]
+    }
+
+    /**
+     * Le mot du jour dans sa pochette : on la déchire pour le découvrir
+     * (idée 31 de `IDEES-A-EXPLORER.md`, d'après LuxKeyb 45.1.0).
+     *
+     * Leur phrase vaut ici mot pour mot : « c'est le seul rituel quotidien
+     * qui ne donne rien ». Une carte qui affiche son mot d'emblée se lit en
+     * passant ; un sachet à ouvrir se prend.
+     *
+     * La pochette est **gardée par mot et non par date** : oubliée, elle
+     * attend, et personne ne perd rien à ne pas ouvrir l'appli un jour. Pas
+     * de jours de suite comptés, pas de notification.
+     */
+    private fun sceller(
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView,
+        mot: String, glose: String?, rarete: com.example.kreyolkeyboard.carnet.Rarete
+    ) {
+        tvMot.text = "✂  À déchirer"
+        tvGlose.text = "Votre mot du jour est dans sa pochette"
+        tvGlose.visibility = View.VISIBLE
+        carte.setOnClickListener {
+            val racine = findViewById<ViewGroup>(android.R.id.content) ?: return@setOnClickListener
+            com.example.kreyolkeyboard.carnet.Dechirure.poser(
+                racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), rarete,
+                MotDuJour.TITRE_POCHETTE
+            ) {
+                MotDuJour.marquerOuverte(this, mot)
+                devoilerLeMotDuJour(carte, tvMot, tvGlose, mot, glose)
+            }
+        }
+    }
+
+    /** Le mot du jour une fois sa pochette ouverte. */
+    private fun devoilerLeMotDuJour(
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView,
+        mot: String, glose: String?
+    ) {
+        tvMot.text = mot
+        if (glose != null) {
+            tvGlose.text = "en français : $glose"
+            tvGlose.visibility = View.VISIBLE
+        } else {
+            tvGlose.visibility = View.GONE
+        }
+        carte.setOnClickListener {
+            rechercheDemandee = mot
+            allerAOnglet(TAB_DICO)
+        }
     }
 
     /**

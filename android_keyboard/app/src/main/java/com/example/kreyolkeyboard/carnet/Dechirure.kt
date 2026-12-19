@@ -57,6 +57,12 @@ class Dechirure(
     private val animations: Boolean,
     /** Le palier le plus haut de la pochette : la couleur de la lumière qui monte (idée 22). */
     private val meilleure: Rarete = Rarete.COMMUN,
+    /**
+     * Le nom gravé en or sur le sachet. Par défaut celui de la collection :
+     * une pochette de fin de partie ne vient d'aucun jeu en particulier, les
+     * six y mènent. Le mot du jour passe le sien (idée 31).
+     */
+    private val titre: String = NOM_DOS.lowercase().replaceFirstChar { it.uppercase() },
     private val surOuverte: () -> Unit
 ) : View(context) {
 
@@ -560,11 +566,12 @@ class Dechirure(
             c.drawCircle(cx, cy, r, pastille)
         }
         texte.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
-        texte.textSize = corps.width() * 0.15f
+        // Le corps suit la longueur : « Sanblé » tient large, « Mot du jour »
+        // déborderait du sachet à la même taille.
+        texte.textSize = corps.width() * 0.15f * (6f / titre.length.coerceAtLeast(6)).coerceAtLeast(0.62f)
         texte.color = 0xFFFFE082.toInt()
         texte.alpha = alpha
-        c.drawText(NOM_DOS.lowercase().replaceFirstChar { it.uppercase() },
-            corps.centerX(), corps.top + corps.height() * 0.30f, texte)
+        c.drawText(titre, corps.centerX(), corps.top + corps.height() * 0.30f, texte)
         texte.typeface = Typeface.DEFAULT_BOLD
         texte.textSize = corps.width() * 0.075f
         texte.color = Color.WHITE
@@ -710,9 +717,11 @@ class Dechirure(
 
         fun poser(
             hote: ViewGroup, nombre: Int, animations: Boolean,
-            meilleure: Rarete = Rarete.COMMUN, surOuverte: () -> Unit
+            meilleure: Rarete = Rarete.COMMUN,
+            titre: String = NOM_DOS.lowercase().replaceFirstChar { it.uppercase() },
+            surOuverte: () -> Unit
         ): Dechirure =
-            Dechirure(hote.context, nombre, animations, meilleure, surOuverte).also {
+            Dechirure(hote.context, nombre, animations, meilleure, titre, surOuverte).also {
                 hote.addView(it, ViewGroup.LayoutParams(-1, -1))
                 // Voir [FigerOrientation] : une rotation pendant la déchirure
                 // recréait l'activité et emportait la pochette avant qu'elle

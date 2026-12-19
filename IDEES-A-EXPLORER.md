@@ -448,8 +448,27 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
 
 ## F. Le rituel quotidien
 
-31. **Le mot du jour dans une pochette à déchirer** (45.1.0). Leur phrase vaut
-    ici mot pour mot : « c'est le seul rituel quotidien qui ne donne rien ».
+31. ✅ **Le mot du jour dans une pochette à déchirer.** *Fait le
+    2026-12-19*, `27.31.0`, d'après LuxKeyb 45.1.0. Leur phrase valait ici
+    mot pour mot : « c'est le seul rituel quotidien qui ne donne rien ». La
+    carte de l'accueil montre « ✂ À déchirer » jusqu'à ce qu'on ouvre le
+    sachet ; le mot et sa glose n'apparaissent qu'après.
+
+    **La pochette est gardée par mot, pas par date** : oubliée, elle attend,
+    et personne ne perd rien à ne pas ouvrir l'appli un jour. Ni jours de
+    suite comptés, ni notification. Le fichier `kreyol_mot_du_jour` est
+    exclu du transfert d'appareil comme le dernier jeu joué : savoir quel
+    jour quelqu'un a ouvert sa pochette est une trace d'usage
+    (`BackupRulesTest`).
+
+    Deux écarts avec eux. Le sachet porte **« Mot du jour » en français** :
+    aucune des deux tables de gloses ne donne de composé créole pour cela, et
+    la règle ici est de ne pas en forger un (eux ont écrit `Dageswuert` et
+    l'ont mis en attente de relecture). Et leur `MotDuJour` ne tire pas comme
+    le nôtre : ils cherchent un mot **non encore écrit**, en épuisant une
+    bande avant d'ouvrir la suivante, et leurs bandes sont les seuils de
+    `Rarete`, ceux-là même qui sont gelés ici (point G). Notre tirage pondéré
+    de l'idée 32 reste.
 32. ✅ **Le mot du jour tiré par bandes de fréquence.** *Chiffré puis fait
     le 2026-12-19*, `27.32.0`. Mesure sur les 2 850 formes glosées :
     23,5 / 28,1 / 22,6 / **25,8 %**. Un jour sur quatre tombait donc sur un

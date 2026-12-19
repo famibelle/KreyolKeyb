@@ -12,6 +12,10 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Le mot du jour arrive dans une pochette** : on la déchire pour le
+  découvrir, et une pochette oubliée attend le jour suivant.
+- **Un mot du jour qui se lit vraiment** : il est tiré par bandes de fréquence,
+  là où un jour sur quatre tombait sur un mot presque jamais écrit.
 - **La pochette arrive scellée** : chaque partie gagnée ouvre d'abord une
   pochette de papier qu'on déchire du doigt, la bande s'envole en éclats et une
   colonne de lumière monte à la couleur de la plus belle carte.
