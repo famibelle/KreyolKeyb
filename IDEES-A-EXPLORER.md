@@ -592,6 +592,22 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     Il est passé sous la bannière Sanblé de l'onglet Jé, où la pochette
     s'ouvre comme celle d'un jeu.
 
+    **Les guirlandes du décor de décembre sont parties le même jour**, le
+    propriétaire ayant rappelé qu'« elles ne sont pas une décoration de Noël
+    en Guadeloupe et que l'option passait par des plantes et fleurs typiques
+    de la saison et de culture ». Deux chaînettes d'ampoules électriques
+    venaient telles quelles de LuxKeyb, où c'est juste. À leur place, deux
+    touffes peintes au premier plan : anthurium, balisier et pois d'Angole,
+    qui se récolte en décembre et fait le plat de la fête, les trois pris
+    dans la liste de flore de la skill `carnet-paysages`. Les points dorés
+    qui scintillaient (`Lumieres`) sont partis aussi, puisqu'ils étaient la
+    même guirlande sous sa forme animée ; décembre est un mois d'hivernage,
+    donc l'averse tombe toujours. Trois états écartés en chemin, vus sur
+    l'A21s : seize fleurs semées font des confettis, une touffe posée sur le
+    relevé des objets pousse **sur la mer** (le relevé compte l'eau), et des
+    touffes à 0,95 de la hauteur sortent par le bas de la fenêtre. Vérifié de
+    jour et de nuit sur une carte très rare.
+
     Les **24 mots** sortent du dictionnaire livré et des deux tables de
     gloses, jamais de ma main, et `ChanteNwelTest` le revérifie sur les
     actifs, accents compris. L'ordre raconte la soirée : le mois, la lumière,

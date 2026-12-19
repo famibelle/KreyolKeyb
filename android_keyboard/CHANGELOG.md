@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Les cartes de décembre fleurissent** : une carte gagnée pendant les Chanté
+  Nwèl montre par sa fenêtre les plantes de la saison, anthurium, balisier et
+  pois d'Angole, qui se récolte en décembre et fait le plat de la fête.
 - **Le calendrier de Chanté Nwèl** : du 1er au 24 décembre, une case par jour,
   et derrière chacune un mot de la saison à ajouter au carnet. Une case
   oubliée vous attend jusqu'au 6 janvier.

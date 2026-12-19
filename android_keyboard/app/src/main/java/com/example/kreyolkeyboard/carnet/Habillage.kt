@@ -30,7 +30,7 @@ import kotlin.math.sin
  * - **le dessus** passe devant : les oiseaux du carême, les nuages et
  *   l'averse de l'hivernage, puis la fête du jour s'il y en a une (lucioles
  *   du Nouvel An, fanions et confettis du Carnaval, flambeaux du 27 mai,
- *   bougies de la Toussaint, guirlandes des Chanté Nwèl).
+ *   bougies de la Toussaint, fleurs de saison des Chanté Nwèl).
  *
  * **Jamais de feu d'artifice** (propriétaire, 2026-10-19) : il ne respecte pas
  * les sons de la nature. Le Nouvel An est une nuit calme, avec ses lucioles.
@@ -397,19 +397,7 @@ internal object Habillage {
             }
             Fete.VINGT_SEPT_MAI -> flambeaux(c, p, W, H, u, P, alea)
             Fete.TOUSSAINT -> bougies(c, p, w, h, u, mk, alea)
-            Fete.CHANTE_NWEL -> for ((y0, fl) in arrayOf(0.06f to 12f, 0.16f to 18f)) {
-                chainette(c, p, W, u, H * y0, fl * u) { x, y, _ ->
-                    val r = 9f * u
-                    p.xfermode = PorterDuffXfermode(PorterDuff.Mode.ADD)
-                    p.shader = RadialGradient(x, y + 3f * u, r,
-                        argb(0.95f, 255, 214, 120), argb(0f, 255, 180, 60), Shader.TileMode.CLAMP)
-                    c.drawRect(x - r, y - 6f * u, x + r, y + 12f * u, p)
-                    p.shader = null
-                    p.xfermode = null
-                    p.color = 0xFFFFE7A8.toInt()
-                    c.drawCircle(x, y + 3f * u, 1.8f * u, p)
-                }
-            }
+            Fete.CHANTE_NWEL -> fleursDeSaison(c, p, w, h, u, mk, alea)
         }
     }
 
@@ -529,6 +517,167 @@ internal object Habillage {
             c.drawRect(fx - 0.7f * u, fy - 1.2f * u, fx + 0.7f * u, fy + 1.4f * u, p)
             p.color = 0xFFFFE08A.toInt()
             ellipse(c, p, fx, fy - 2.4f * u, 0.8f * u, 1.4f * u, 0f)
+        }
+    }
+
+    /**
+     * Les fleurs et les plantes de décembre, semées sur le décor.
+     *
+     * **Remplace les guirlandes d'ampoules** du 2026-12-19 : « on avait dit
+     * que les guirlandes ne sont pas une décoration de Noël en Guadeloupe et
+     * que l'option passait par des plantes et fleurs typiques de la saison et
+     * de culture » (propriétaire). Deux chaînettes d'ampoules électriques
+     * tendues d'un bord à l'autre venaient telles quelles de LuxKeyb, où
+     * c'est juste ; ici elles plaquaient une imagerie de sapin sur un mois
+     * d'hivernage finissant.
+     *
+     * Ce qui les remplace pousse dans le pays, et chaque espèce est prise
+     * dans la liste de flore de la skill `carnet-paysages`, jamais inventée :
+     *
+     * - le **pois d'Angole** (*Cajanus cajan*), qui est la plante de Noël de
+     *   la Guadeloupe : il se récolte en décembre et c'est le plat de la
+     *   fête. Petites fleurs jaunes à étendard rouge, gousses pendantes ;
+     * - l'**anthurium** (*Anthurium andreanum*), spathe rouge en cœur et
+     *   spadice pâle dressé, la fleur des maisons et des cérémonies ;
+     * - le **balisier** (*Heliconia bihai*), emblème de la Guadeloupe, ses
+     *   bractées rouges en bec, décalées le long d'une tige.
+     *
+     * Semées comme les bougies de la Toussaint, sur le relevé des objets et
+     * dans la moitié basse : elles poussent sur le décor, elles ne sont pas
+     * tendues devant lui. Pas de lueur ajoutée, parce que ce ne sont pas des
+     * lumières ; une ombre portée très douce les détache du feuillage, sans
+     * quoi une fleur rouge sur un morne sombre disparaît la nuit.
+     */
+    private fun fleursDeSaison(
+        c: Canvas, p: Paint, w: Int, h: Int, u: Float, mk: IntArray, alea: Paysages.Alea
+    ) {
+        p.style = Paint.Style.FILL
+        val W = w.toFloat()
+        val H = h.toFloat()
+        // Deux touffes au premier plan, et rien d'autre. Trois états ont été
+        // essayés sur l'A21s le 2026-12-19 :
+        //
+        // - seize fleurs semées sur tout le décor : des confettis, ce que la
+        //   skill `direction-artistique` dit déjà des touffes régulières ;
+        // - une troisième touffe posée au hasard sur le relevé des objets :
+        //   le relevé compte **l'eau** comme un objet, et un balisier
+        //   poussait sur la mer. Il n'existe pas de masque « terre » ici, donc
+        //   la touffe lointaine est abandonnée plutôt que devinée ;
+        // - les coins à 0,95 de la hauteur : les plantes sortaient par le bas
+        //   de la fenêtre.
+        //
+        // Deux touffes de tailles différentes, jamais une bordure continue :
+        // le propriétaire a refusé le cadre végétal autour de la scène.
+        touffe(c, p, W * 0.09f, H * 0.86f, u * 3.2f, alea)
+        touffe(c, p, W * 0.91f, H * 0.83f, u * 2.6f, alea)
+    }
+
+    /**
+     * Une touffe : trois plantes serrées, la plus grande derrière.
+     *
+     * Chacune porte son ombre portée très douce, sans quoi une fleur rouge
+     * sur un morne sombre disparaît la nuit. Pas de lueur ajoutée : ce sont
+     * des plantes, pas des lumières.
+     */
+    private fun touffe(c: Canvas, p: Paint, x: Float, y: Float, u: Float, alea: Paysages.Alea) {
+        val pieds = arrayOf(
+            Triple(-3.4f, -0.6f, 0.86f), Triple(3.1f, 0.2f, 0.94f), Triple(0.2f, 1.1f, 1.08f)
+        )
+        pieds.forEachIndexed { i, (dx, dy, ech) ->
+            val fx = x + dx * u
+            val fy = y + dy * u
+            val v = u * ech
+            p.color = argb(0.22f, 0, 0, 0)
+            ellipse(c, p, fx, fy + 1.2f * v, 3.6f * v, 1.3f * v, 0f)
+            when ((i + (alea() * 3f).toInt()) % 3) {
+                0 -> poisDAngole(c, p, fx, fy, v, alea)
+                1 -> anthurium(c, p, fx, fy, v, alea)
+                else -> balisier(c, p, fx, fy, v, alea)
+            }
+        }
+    }
+
+    /**
+     * Un rameau de pois d'Angole : la tige, ses folioles par trois, deux
+     * fleurs jaunes à étendard rouge et une gousse qui pend.
+     */
+    private fun poisDAngole(c: Canvas, p: Paint, x: Float, y: Float, u: Float, alea: Paysages.Alea) {
+        val pencher = (alea() - 0.5f) * 0.5f
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 0.8f * u
+        p.color = 0xFF4E7A3A.toInt()
+        c.drawLine(x, y, x + pencher * 6f * u, y - 9f * u, p)
+        p.style = Paint.Style.FILL
+        // Les folioles, par trois, de part et d'autre de la tige.
+        p.color = 0xFF5F9348.toInt()
+        for (k in 0..2) {
+            val ty = y - (2f + k * 2.6f) * u
+            val tx = x + pencher * (2f + k * 2f) * u
+            ellipse(c, p, tx - 2.6f * u, ty, 2.4f * u, 0.85f * u, -0.25f)
+            ellipse(c, p, tx + 2.6f * u, ty, 2.4f * u, 0.85f * u, 0.25f)
+        }
+        // La gousse, plus claire, qui pend du milieu.
+        p.color = 0xFF8FA84A.toInt()
+        ellipse(c, p, x - 2f * u, y - 3.4f * u, 0.9f * u, 2.6f * u, 0.3f)
+        // Deux fleurs : la corolle jaune, l'étendard rouge au-dessus.
+        for ((dx, dy) in arrayOf(1.6f to -8.4f, -1.2f to -6.2f)) {
+            val cx = x + pencher * 5f * u + dx * u
+            val cy = y + dy * u
+            p.color = 0xFFF2C230.toInt()
+            ellipse(c, p, cx, cy, 1.9f * u, 1.4f * u, 0f)
+            p.color = 0xFFC9452B.toInt()
+            ellipse(c, p, cx, cy - 1.2f * u, 1.7f * u, 0.9f * u, 0f)
+        }
+    }
+
+    /** Un anthurium : la spathe rouge en cœur, le spadice pâle dressé. */
+    private fun anthurium(c: Canvas, p: Paint, x: Float, y: Float, u: Float, alea: Paysages.Alea) {
+        val pencher = (alea() - 0.5f) * 0.4f
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 0.8f * u
+        p.color = 0xFF4E7A3A.toInt()
+        c.drawLine(x, y, x + pencher * 4f * u, y - 7f * u, p)
+        p.style = Paint.Style.FILL
+        val cx = x + pencher * 4f * u
+        val cy = y - 8.6f * u
+        // La spathe : deux lobes et une pointe, c'est-à-dire un cœur.
+        p.color = 0xFFCC2B2B.toInt()
+        val coeur = Path()
+        coeur.moveTo(cx, cy + 3.4f * u)
+        coeur.cubicTo(cx - 5f * u, cy + 0.6f * u, cx - 4.2f * u, cy - 3.4f * u, cx - 1.4f * u, cy - 2.6f * u)
+        coeur.cubicTo(cx - 0.5f * u, cy - 2.1f * u, cx + 0.5f * u, cy - 2.1f * u, cx + 1.4f * u, cy - 2.6f * u)
+        coeur.cubicTo(cx + 4.2f * u, cy - 3.4f * u, cx + 5f * u, cy + 0.6f * u, cx, cy + 3.4f * u)
+        coeur.close()
+        c.drawPath(coeur, p)
+        // Le reflet verni de la spathe, qui la distingue d'une feuille rouge.
+        p.color = argb(0.35f, 255, 190, 180)
+        ellipse(c, p, cx - 1.6f * u, cy - 0.6f * u, 1.4f * u, 0.7f * u, -0.5f)
+        p.color = 0xFFF2E3A8.toInt()
+        ellipse(c, p, cx + 0.4f * u, cy - 1.4f * u, 0.55f * u, 2.6f * u, 0.22f)
+    }
+
+    /** Un balisier : la tige et ses bractées rouges en bec, alternées. */
+    private fun balisier(c: Canvas, p: Paint, x: Float, y: Float, u: Float, alea: Paysages.Alea) {
+        val pencher = (alea() - 0.5f) * 0.4f
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 0.9f * u
+        p.color = 0xFF3F6B33.toInt()
+        c.drawLine(x, y, x + pencher * 5f * u, y - 11f * u, p)
+        p.style = Paint.Style.FILL
+        for (k in 0..3) {
+            val ty = y - (2.4f + k * 2.6f) * u
+            val tx = x + pencher * (1.5f + k * 1.2f) * u
+            val cote = if (k % 2 == 0) -1f else 1f
+            p.color = if (k % 2 == 0) 0xFFD23A2A.toInt() else 0xFFE2542E.toInt()
+            val bec = Path()
+            bec.moveTo(tx, ty)
+            bec.lineTo(tx + cote * 5.2f * u, ty - 1.1f * u)
+            bec.lineTo(tx + cote * 4.6f * u, ty + 1.5f * u)
+            bec.close()
+            c.drawPath(bec, p)
+            // Le liseré jaune du bord de la bractée.
+            p.color = 0xFFEFC84A.toInt()
+            c.drawCircle(tx + cote * 4.9f * u, ty - 0.4f * u, 0.5f * u, p)
         }
     }
 

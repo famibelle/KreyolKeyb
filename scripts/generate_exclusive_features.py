@@ -50,6 +50,21 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f33a",
+            "title": "Les cartes de d\u00e9cembre fleurissent",
+            "description": (
+                "Une carte gagn\u00e9e pendant les Chant\u00e9 Nw\u00e8l montre par sa fen\u00eatre "
+                "les plantes de la saison : l\'anthurium, le balisier embl\u00e8me de la "
+                "Guadeloupe, et le pois d\'Angole, qui se r\u00e9colte en d\u00e9cembre et fait "
+                "le plat de la f\u00eate. Jusqu\'\u00e0 la pluie d\'hivernage qui tombe dessus."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_fleurs_de_saison.png",
+            "image_alt": (
+                "Une carte tr\u00e8s rare de nuit : dans la fen\u00eatre cintr\u00e9e, des "
+                "anthuriums rouges \u00e0 gauche et un balisier \u00e0 droite, sous la pluie."
+            ),
+        },
+        {
             "emoji": "\u2728",
             "title": "Le calendrier de Chant\u00e9 Nw\u00e8l",
             "description": (

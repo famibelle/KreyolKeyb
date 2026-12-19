@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "🌺",
+      "title": "Les cartes de décembre fleurissent",
+      "description": "Une carte gagnée pendant les Chanté Nwèl montre par sa fenêtre les plantes de la saison : l'anthurium, le balisier emblème de la Guadeloupe, et le pois d'Angole, qui se récolte en décembre et fait le plat de la fête. Jusqu'à la pluie d'hivernage qui tombe dessus.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_fleurs_de_saison.png",
+      "image_alt": "Une carte très rare de nuit : dans la fenêtre cintrée, des anthuriums rouges à gauche et un balisier à droite, sous la pluie."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "✨",
       "title": "Le calendrier de Chanté Nwèl",
       "description": "Du 1er au 24 décembre, une case par jour, et derrière chacune un mot de la saison à ajouter à votre carnet. Une case oubliée vous attend jusqu'au 6 janvier : rien ne se perd, rien ne se compte, et aucune notification ne vous rappelle à l'ordre.",
