@@ -213,6 +213,17 @@
     <string name="eventail_ranger">Touchez ailleurs pour ranger</string>
     <string name="eventail_refermer">Touchez pour refermer</string>
     <string name="fermer">Fermer</string>
+
+    <!-- Le calendrier de Chanté Nwèl : voir carnet/ChanteNwel.kt -->
+    <string name="nwel_titre">✨ Chanté Nwèl</string>
+    <string name="nwel_pochette">Chanté Nwèl</string>
+    <string name="nwel_explication">Une case par jour, du 1er au 24 décembre. Une case oubliée vous attend jusqu\'au 6 janvier : rien ne se perd.</string>
+    <string name="nwel_bandeau_tout">Chanté Nwèl · %1$d cases ouvertes</string>
+    <string name="nwel_pas_encore">La case %1$d s\'ouvrira le %1$d décembre.</string>
+    <plurals name="nwel_bandeau">
+        <item quantity="one">Chanté Nwèl · %1$d case à ouvrir</item>
+        <item quantity="other">Chanté Nwèl · %1$d cases à ouvrir</item>
+    </plurals>
     <string name="heure_0">le matin</string>
     <string name="heure_1">l\'après-midi</string>
     <string name="heure_2">le soir</string>

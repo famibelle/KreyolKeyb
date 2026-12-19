@@ -710,7 +710,12 @@ class Dechirure(
 
         /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
         /** Le kraft du sachet : le brun du papier, pas une couleur de jeu. */
-        private const val KRAFT = 0xFF6D4C41.toInt()
+        /** Le papier de la pochette, partagé avec les portes de [ChanteNwel]. */
+        internal const val KRAFT = 0xFF6D4C41.toInt()
+
+        /** Le nom de la collection : ce que porte un sachet qui ne vient d'aucun jeu. */
+        internal val TITRE_PAR_DEFAUT: String
+            get() = NOM_DOS.lowercase().replaceFirstChar { it.uppercase() }
 
         /** Le nom gravé sur le dos que le sachet montre : la collection. */
         private const val NOM_DOS = "SANBLÉ"
@@ -718,7 +723,7 @@ class Dechirure(
         fun poser(
             hote: ViewGroup, nombre: Int, animations: Boolean,
             meilleure: Rarete = Rarete.COMMUN,
-            titre: String = NOM_DOS.lowercase().replaceFirstChar { it.uppercase() },
+            titre: String = TITRE_PAR_DEFAUT,
             surOuverte: () -> Unit
         ): Dechirure =
             Dechirure(hote.context, nombre, animations, meilleure, titre, surOuverte).also {

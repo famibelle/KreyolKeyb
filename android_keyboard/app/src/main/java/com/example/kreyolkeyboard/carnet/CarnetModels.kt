@@ -41,7 +41,16 @@ enum class JeuCarte(
     ACCUEIL("ac", "Bienvenue", "👋", 0xFF27864D.toInt()),
 
     /** Pas un jeu : une carte cédée par un autre téléphone. Voir [Cession]. */
-    CADEAU("cd", "Cadeau", "🎁", 0xFFB8860B.toInt());
+    CADEAU("cd", "Cadeau", "🎁", 0xFFB8860B.toInt()),
+
+    /**
+     * Pas un jeu : une case du calendrier de Chanté Nwèl. Voir [ChanteNwel].
+     *
+     * Ajouté en fin d'énumération, et son `id` est neuf : les cartes déjà
+     * gagnées stockent ces identifiants, donc insérer au milieu ou réutiliser
+     * un code changerait la provenance de cartes existantes.
+     */
+    NWEL("nw", "Chanté Nwèl", "✨", 0xFF1C7A4F.toInt());
 
     /** Le nom affiché : celui du jeu, ou de la provenance qui n'en est pas un. */
     @Suppress("UNUSED_PARAMETER")
@@ -52,7 +61,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU }
+        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU && it != NWEL }
     }
 }
 

@@ -5,6 +5,16 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "✨",
+      "title": "Le calendrier de Chanté Nwèl",
+      "description": "Du 1er au 24 décembre, une case par jour, et derrière chacune un mot de la saison à ajouter à votre carnet. Une case oubliée vous attend jusqu'au 6 janvier : rien ne se perd, rien ne se compte, et aucune notification ne vous rappelle à l'ordre.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_chante_nwel.png",
+      "image_alt": "Le calendrier de Chanté Nwèl : vingt-quatre portes de papier kraft aux numéros gravés en or sur un fond vert nuit, et la carte « wonm », rhum, sortie de la case du jour."
+    },
+    {
+      "version": "27.0.0",
       "emoji": "📊",
       "title": "Ce qu'on gagne dans un jeu, avant d'y jouer",
       "description": "Mokwaré, Mo an plas et Fraz a twou disent ce qu'ils contiennent : combien de mots à gagner, combien sont déjà dans votre carnet, la carte la plus rare, et la part de chaque palier en barres. Des chiffres calculés sur les grilles livrées, rien d'inventé.",

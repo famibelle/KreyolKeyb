@@ -50,6 +50,22 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\u2728",
+            "title": "Le calendrier de Chant\u00e9 Nw\u00e8l",
+            "description": (
+                "Du 1er au 24 d\u00e9cembre, une case par jour, et derri\u00e8re chacune un "
+                "mot de la saison \u00e0 ajouter \u00e0 votre carnet. Une case oubli\u00e9e vous "
+                "attend jusqu\'au 6 janvier : rien ne se perd, rien ne se compte, et "
+                "aucune notification ne vous rappelle \u00e0 l\'ordre."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_chante_nwel.png",
+            "image_alt": (
+                "Le calendrier de Chant\u00e9 Nw\u00e8l : vingt-quatre portes de papier kraft "
+                "aux num\u00e9ros grav\u00e9s en or sur un fond vert nuit, et la carte "
+                "\u00ab wonm \u00bb, rhum, sortie de la case du jour."
+            ),
+        },
+        {
             "emoji": "\U0001f4ca",
             "title": "Ce qu\'on gagne dans un jeu, avant d\'y jouer",
             "description": (

@@ -2214,6 +2214,18 @@ object Ornement {
                 c.drawOval(cx - 5f, cy - 8f, cx - 0.3f, cy - 4.5f, p)
                 c.drawOval(cx + 0.3f, cy - 8f, cx + 5f, cy - 4.5f, p)
             }
+            // Une étoile à huit branches : celle de Chanté Nwèl, et le mot
+            // `zétwal` est la troisième case du calendrier. Des traits depuis
+            // le centre plutôt qu'un contour étoilé, qui à ce diamètre ne
+            // rendait qu'une tache.
+            JeuCarte.NWEL -> {
+                p.strokeWidth = 1.2f
+                for (i in 0 until 8) {
+                    val a = i * Math.PI.toFloat() / 4f
+                    val r = if (i % 2 == 0) 7f else 4.2f
+                    trait(0f, 0f, cos(a) * r, sin(a) * r)
+                }
+            }
         }
         p.style = Paint.Style.FILL
     }

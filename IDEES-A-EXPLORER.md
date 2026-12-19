@@ -553,33 +553,53 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     ne lisait pas le bon champ : il prenait l'entier brut de l'entrée là où
     le format courant est un objet `{"frequency":…,"user_count":…}`, donc il
     rendait 0 pour tout le monde depuis la migration de ce format.
-33. ⏸ **Le calendrier de décembre : à vous, et pas pour cette année.**
-    *Examiné le 2026-12-19, pas porté.* Le mécanisme et sa doctrine sont
-    bons et se porteraient en une journée (`AdventsKalenner`, 307 l.) : une
-    case par jour qui **reste ouvrable** ensuite, sans compte, sans
-    notification, sans jour de suite compté. Et la pochette à déchirer de
-    l'idée 31 lui donne maintenant son geste.
+33. ✅ **Le calendrier de Chanté Nwèl.** *Fait le 2026-12-19*, `27.33.0`,
+    sur décision du propriétaire de passer outre les trois réserves. Une case
+    par jour du 1er au 24 décembre, et derrière chacune un mot de la saison.
+    Le bandeau de l'onglet Jé, sous celui de Sanblé, est la **seule** chose
+    qui en parle : pas de notification, pas de pastille, pas de jours de
+    suite comptés. Une case oubliée attend jusqu'au 6 janvier.
 
-    Trois raisons de ne pas le faire seul :
+    Les trois réserves, et ce qui en a été fait :
 
-    - **La forme guadeloupéenne est un choix de contenu, donc le vôtre.**
-      Leur objet est un calendrier de l'Avent ; l'équivalent d'ici est le
-      Chanté Nwèl, qui n'a ni cases ni jours numérotés. Décider ce que
-      devient le rituel reviendrait à inventer une tradition, ce qui est
-      exactement ce que les règles du projet m'interdisent de trancher.
-    - **Le décor est déjà en chantier ailleurs** : la branche
-      `carnet/noel-kreyol` (`15a2299c`, non fusionnée) a trois décors de
-      Chanté Nwèl en maquette dans `Habillage.kt`. Le porter d'ici créerait
-      un deuxième chantier sur le même sujet.
-    - **La date.** Nous sommes le 19 décembre : un calendrier livré
-      maintenant arriverait avec dix-neuf cases déjà passées. Leur règle
-      veut qu'une case oubliée attende, donc rien ne serait perdu, mais un
-      cadeau aux deux tiers consommé n'est pas un cadeau. Livré en novembre,
-      il l'est.
+    - **Le nom n'a pas été inventé, il existait.** `Souvenir.Fete.CHANTE_NWEL`
+      nomme la fête du 1er au 24 décembre depuis la v23.1.0 et éclaire déjà
+      les cartes gagnées pendant cette fenêtre. Le calendrier lui emprunte son
+      nom et ses dates ; rien de créole n'a été écrit pour l'occasion.
+    - **Le décor de `carnet/noel-kreyol` n'a pas été tiré**, pour ne pas
+      ouvrir un second chantier : les cartes de décembre portent déjà les
+      guirlandes de `Souvenir`, ce qui se voit sur la carte livrée du 19.
+      La branche reste entière.
+    - **La date est restée ce qu'elle est.** Dix-neuf cases s'ouvrent d'un
+      coup, et c'est exactement ce que la doctrine du portage prévoit : une
+      case oubliée attend. Livré en novembre il aurait été meilleur ; livré
+      maintenant il n'est pas abîmé.
 
-    Ce qui est prêt le jour où vous dites oui : les 24 mots doivent sortir
-    de `creole_translations.json` ou de la table Chalviraj, jamais être
-    écrits à la main.
+    Deux écarts de forme avec l'original, chacun pour une raison :
+
+    - **Les portes sont en kraft, pas en rouge et or.** Le papier est celui de
+      la pochette (`Dechirure.KRAFT`), le numéro est gravé en or comme le mot
+      l'est sur son dos. Le rouge et or aurait importé une imagerie avec le
+      mécanisme, alors que le carnet a déjà sa matière.
+    - **Une case ouvre la vraie pochette.** Elle ne verse pas la carte : elle
+      appelle `Pochette.ouvrir`, donc on déchire le sachet, qui porte « Chanté
+      Nwèl », et les cartes sortent comme après une partie. C'est l'idée 23
+      appliquée ici : la récompense se prend.
+
+    Un défaut trouvé sur l'A21s : le bandeau était d'abord dans le carnet, qui
+    s'ouvre en **dialogue**, donc la pochette d'une case s'accrochait au
+    contenu de l'activité, c'est-à-dire derrière lui, et rien n'apparaissait.
+    Il est passé sous la bannière Sanblé de l'onglet Jé, où la pochette
+    s'ouvre comme celle d'un jeu.
+
+    Les **24 mots** sortent du dictionnaire livré et des deux tables de
+    gloses, jamais de ma main, et `ChanteNwelTest` le revérifie sur les
+    actifs, accents compris. L'ordre raconte la soirée : le mois, la lumière,
+    la maison, les gens, la table, ce qu'on y mange, les épices, ce qu'on
+    boit, le tambour, le chant, le chœur qui répond, la danse, et `nwèl`.
+    Quatorze sont communs et dix peu communs, aucun n'est rare : ce sont les
+    mots de tous les jours, donc les plus fréquents du corpus, et choisir plus
+    rare aurait voulu dire choisir sur le rang plutôt que sur le sens.
 
 **Écartée pour l'instant : la pochette de la semaine.** Non tranchée chez eux,
 et leur analyse s'applique ici en plus dur : une pochette qui verse des cartes

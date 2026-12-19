@@ -8859,6 +8859,14 @@ class SettingsActivity : AppCompatActivity() {
             })
 
             colonne.addView(banniereCarnet(activity))
+            // Le calendrier de Chanté Nwèl, du 1er décembre au 6 janvier :
+            // idée 33 de `IDEES-A-EXPLORER.md`. Sous la bannière du carnet
+            // plutôt que dans le carnet, et pour une raison mécanique : le
+            // carnet s'ouvre en dialogue, donc une pochette lancée depuis
+            // l'intérieur s'accrocherait au contenu de l'activité, c'est-à-dire
+            // **derrière** lui. Ici, l'onglet est le contenu de l'activité et
+            // la pochette d'une case s'ouvre comme celle d'une partie.
+            banniereNwel(activity)?.let { colonne.addView(it) }
 
             // Deux cartes par ligne : une carte pleine largeur pour chacun
             // aurait poussé les derniers jeux hors de l'écran, là où on ne les
@@ -8916,6 +8924,46 @@ class SettingsActivity : AppCompatActivity() {
          * sur le fil principal à l'ouverture d'un onglet — elles sont dans le
          * carnet lui-même, à une touche d'ici.
          */
+        /**
+         * « ✨ Chanté Nwèl · 19 cases à ouvrir », ou rien hors saison.
+         *
+         * C'est le seul endroit qui parle du calendrier : pas de
+         * notification, pas de pastille sur l'icône, pas de compte de jours
+         * de suite. Une case oubliée attend jusqu'au 6 janvier, donc rien
+         * n'a besoin de rappeler quoi que ce soit.
+         */
+        private fun banniereNwel(activity: SettingsActivity): View? {
+            val texte = com.example.kreyolkeyboard.carnet.ChanteNwel.bandeau(activity)
+                ?: return null
+            val d = resources.displayMetrics.density
+            fun dp(v: Float) = (v * d).toInt()
+            return TextView(activity).apply {
+                text = texte
+                textSize = 15f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(0xFFFFE9A8.toInt())
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(18f) }
+                background = GradientDrawable().apply {
+                    cornerRadius = 16f * d
+                    setColor(0xFF1C3D2B.toInt())
+                }
+                isClickable = true
+                setOnClickListener {
+                    val hote = activity.findViewById<ViewGroup>(android.R.id.content)
+                        ?: return@setOnClickListener
+                    com.example.kreyolkeyboard.carnet.ChanteNwel.montrer(
+                        this@GamesFragment, hote,
+                        !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(activity),
+                        surNouvelle = { text = com.example.kreyolkeyboard.carnet.ChanteNwel.bandeau(activity) ?: text }
+                    )
+                }
+            }
+        }
+
         private fun banniereCarnet(activity: SettingsActivity): View {
             val d = resources.displayMetrics.density
             fun dp(v: Float) = (v * d).toInt()

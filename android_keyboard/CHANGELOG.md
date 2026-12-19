@@ -12,6 +12,9 @@ tient toute la place qu'on lui donne.
 
 ### ✨ Ajouté
 
+- **Le calendrier de Chanté Nwèl** : du 1er au 24 décembre, une case par jour,
+  et derrière chacune un mot de la saison à ajouter au carnet. Une case
+  oubliée vous attend jusqu'au 6 janvier.
 - **Le mode vibreur ne coupe plus les sons des cartes** : la sonnerie
   gouverne les appels, pas un carillon qui répond à votre geste. Le
   silencieux, lui, reste respecté.

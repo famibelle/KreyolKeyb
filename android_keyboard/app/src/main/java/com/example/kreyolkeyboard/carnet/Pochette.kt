@@ -66,6 +66,14 @@ object Pochette {
         formes: List<String>,
         neuves: Set<String>,
         delai: Long = DELAI,
+        /**
+         * Le nom gravé sur le sachet scellé. Par défaut celui de la
+         * collection : une pochette de fin de partie ne vient d'aucun jeu en
+         * particulier, les six y mènent. Une case du calendrier passe le sien
+         * ([ChanteNwel]), comme le mot du jour passe le sien, parce que là il
+         * dit ce qu'on vient d'ouvrir.
+         */
+        titre: String? = null,
         encoreValide: () -> Boolean = { true },
         surVue: (View?) -> Unit = {},
         surFin: () -> Unit = {}
@@ -128,7 +136,8 @@ object Pochette {
                 surVue(
                     Dechirure.poser(
                         hote, contenus.size, anime,
-                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN
+                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
+                        titre ?: Dechirure.TITRE_PAR_DEFAUT
                     ) {
                         if (fragment.isAdded && encoreValide()) cartes() else surFin()
                     }
