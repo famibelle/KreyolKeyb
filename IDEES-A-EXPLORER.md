@@ -491,12 +491,33 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     ne lisait pas le bon champ : il prenait l'entier brut de l'entrée là où
     le format courant est un objet `{"frequency":…,"user_count":…}`, donc il
     rendait 0 pour tout le monde depuis la migration de ce format.
-33. **Le calendrier de décembre**, une case par jour qui **reste ouvrable**
-    ensuite, sans compte, sans notification, sans jour de suite compté
-    (`AdventsKalenner`, 307 l.). Le mécanisme et sa doctrine sont bons ; la
-    forme guadeloupéenne reste à trouver, et la branche `carnet/noel-kreyol`
-    ouvre déjà ce chantier côté décor. Les 24 mots doivent sortir de
-    `creole_translations.json`.
+33. ⏸ **Le calendrier de décembre : à vous, et pas pour cette année.**
+    *Examiné le 2026-12-19, pas porté.* Le mécanisme et sa doctrine sont
+    bons et se porteraient en une journée (`AdventsKalenner`, 307 l.) : une
+    case par jour qui **reste ouvrable** ensuite, sans compte, sans
+    notification, sans jour de suite compté. Et la pochette à déchirer de
+    l'idée 31 lui donne maintenant son geste.
+
+    Trois raisons de ne pas le faire seul :
+
+    - **La forme guadeloupéenne est un choix de contenu, donc le vôtre.**
+      Leur objet est un calendrier de l'Avent ; l'équivalent d'ici est le
+      Chanté Nwèl, qui n'a ni cases ni jours numérotés. Décider ce que
+      devient le rituel reviendrait à inventer une tradition, ce qui est
+      exactement ce que les règles du projet m'interdisent de trancher.
+    - **Le décor est déjà en chantier ailleurs** : la branche
+      `carnet/noel-kreyol` (`15a2299c`, non fusionnée) a trois décors de
+      Chanté Nwèl en maquette dans `Habillage.kt`. Le porter d'ici créerait
+      un deuxième chantier sur le même sujet.
+    - **La date.** Nous sommes le 19 décembre : un calendrier livré
+      maintenant arriverait avec dix-neuf cases déjà passées. Leur règle
+      veut qu'une case oubliée attende, donc rien ne serait perdu, mais un
+      cadeau aux deux tiers consommé n'est pas un cadeau. Livré en novembre,
+      il l'est.
+
+    Ce qui est prêt le jour où vous dites oui : les 24 mots doivent sortir
+    de `creole_translations.json` ou de la table Chalviraj, jamais être
+    écrits à la main.
 
 **Écartée pour l'instant : la pochette de la semaine.** Non tranchée chez eux,
 et leur analyse s'applique ici en plus dur : une pochette qui verse des cartes

@@ -50,6 +50,29 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.0.0": [
         {
+            "emoji": "\U0001f4c5",
+            "title": "Le mot du jour arrive dans une pochette",
+            "description": (
+                "Le mot du jour ne s'affiche plus tout seul : il est dans un sachet "
+                "qu'on d\u00e9chire du doigt. Une pochette oubli\u00e9e attend le "
+                "jour suivant, sans jours de suite compt\u00e9s ni notification."
+            ),
+            "image": "Screenshots/nouveaute_27.0.0_mot_du_jour_pochette.png",
+            "image_alt": (
+                "La pochette kraft du mot du jour, une carte, son titre "
+                "\u00ab Mot du jour \u00bb grav\u00e9 en or au-dessus du logo Potomitan."
+            ),
+        },
+        {
+            "emoji": "\U0001f3af",
+            "title": "Un mot du jour qui se lit vraiment",
+            "description": (
+                "Le mot du jour est tir\u00e9 par bandes de fr\u00e9quence. Un jour "
+                "sur quatre tombait sur un mot presque jamais \u00e9crit ; d\u00e9sormais "
+                "trois jours sur quatre il se lit vraiment, sans que les mots rares disparaissent."
+            ),
+        },
+        {
             "emoji": "\u2702\ufe0f",
             "title": "La pochette arrive scell\u00e9e",
             "description": "Chaque partie gagn\u00e9e ouvre d'abord une pochette de papier kraft. On glisse le doigt le long des pointill\u00e9s, la bande se d\u00e9tache puis s'envole en \u00e9clats, une colonne de lumi\u00e8re monte du sachet \u00e0 la couleur de la plus belle carte, et la premi\u00e8re carte en sort. Un simple appui l'ouvre aussi, pour qui ne glisse pas.",

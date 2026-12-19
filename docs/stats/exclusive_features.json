@@ -5,6 +5,24 @@
   "features": [
     {
       "version": "27.0.0",
+      "emoji": "📅",
+      "title": "Le mot du jour arrive dans une pochette",
+      "description": "Le mot du jour ne s'affiche plus tout seul : il est dans un sachet qu'on déchire du doigt. Une pochette oubliée attend le jour suivant, sans jours de suite comptés ni notification.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.0.0_mot_du_jour_pochette.png",
+      "image_alt": "La pochette kraft du mot du jour, une carte, son titre « Mot du jour » gravé en or au-dessus du logo Potomitan."
+    },
+    {
+      "version": "27.0.0",
+      "emoji": "🎯",
+      "title": "Un mot du jour qui se lit vraiment",
+      "description": "Le mot du jour est tiré par bandes de fréquence. Un jour sur quatre tombait sur un mot presque jamais écrit ; désormais trois jours sur quatre il se lit vraiment, sans que les mots rares disparaissent.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.0.0",
+      "curated": true
+    },
+    {
+      "version": "27.0.0",
       "emoji": "✂️",
       "title": "La pochette arrive scellée",
       "description": "Chaque partie gagnée ouvre d'abord une pochette de papier kraft. On glisse le doigt le long des pointillés, la bande se détache puis s'envole en éclats, une colonne de lumière monte du sachet à la couleur de la plus belle carte, et la première carte en sort. Un simple appui l'ouvre aussi, pour qui ne glisse pas.",
