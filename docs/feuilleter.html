@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feuilleter le magazine : Klavyé Kréyòl</title>
+<meta name="description" content="Feuilletez les magazines Klavyé Kréyòl page après page, directement sur le site : rien à installer, rien à télécharger.">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Klavyé Kréyòl Karukera">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Feuilleter le magazine Klavyé Kréyòl">
+<meta property="og:description" content="Seize pages pour lire, écrire et jouer en kréyòl guadeloupéen, à feuilleter sur le site.">
+<meta property="og:url" content="https://famibelle.github.io/KreyolKeyb/feuilleter.html">
+<meta property="og:image" content="https://famibelle.github.io/KreyolKeyb/magazine/klavye-kreyol-a1-n01.jpg">
+<!-- Adresse : feuilleter.html#a1, ou feuilleter.html#a1-5 pour ouvrir à la page 5.
+     Les images de magazine/pages/ viennent de python3 magazine/fabriquer.py --site a1-n01. -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{display:flex;flex-direction:column;height:100dvh;background:#DDEAE3;color:#1C2624;font-family:-apple-system,"Segoe UI","Helvetica Neue",Arial,sans-serif;font-size:18px}
+a,button{font:inherit;font-weight:700;color:inherit}
+:focus-visible{outline:3px solid #C94A3B;outline-offset:2px}
+.haut{display:flex;align-items:center;gap:10px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));padding-top:max(8px,env(safe-area-inset-top));background:#fff}
+.haut h1{flex:1;min-width:0;font-size:17px;line-height:1.15;margin:0;text-align:center;text-wrap:balance}
+.haut a,.haut button{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:12px;border:2px solid #0E6E76;background:#fff;color:#0E6E76;text-decoration:none;white-space:nowrap;cursor:pointer}
+.pages{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.pages::-webkit-scrollbar{display:none}
+.vue{flex:0 0 100%;height:100%;display:flex;justify-content:center;align-items:center;padding:10px;scroll-snap-align:center;scroll-snap-stop:always}
+.vue img{display:block;height:auto;width:auto;max-width:100%;max-height:100%;aspect-ratio:210/297;background:#FFFDF7;box-shadow:0 4px 18px rgba(0,0,0,.28);cursor:zoom-in}
+.vue.double img{max-width:50%}
+.bas{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:10px max(12px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-bottom));background:#fff}
+.bas button{min-height:60px;border:0;border-radius:14px;background:#0E6E76;color:#fff;font-size:19px;cursor:pointer;padding:0 8px}
+.bas button:disabled{background:#E3E7E4;color:#5B6762;cursor:default}
+.bas output{text-align:center;font-weight:700;line-height:1.15;min-width:74px}
+.bas output small{display:block;font-weight:400;font-size:15px}
+.loupe{position:fixed;inset:0;z-index:5;overflow:auto;background:#DDEAE3;overscroll-behavior:contain}
+.loupe img{display:block;margin:0 auto;max-width:none;cursor:zoom-out}
+.fermer{position:fixed;z-index:6;left:50%;transform:translateX(-50%);bottom:max(16px,env(safe-area-inset-bottom));min-height:60px;padding:0 28px;border:3px solid #fff;border-radius:99px;background:#C94A3B;color:#fff;font-size:19px;white-space:nowrap;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+[hidden]{display:none!important}
+@media (max-width:380px){.haut{gap:6px}.haut h1{font-size:14px}.haut a,.haut button{padding:0 9px;font-size:16px}}
+@media (max-height:480px){.bas button{min-height:48px}.haut{padding-block:4px}.bas{padding-block:5px}.vue{padding:4px}}
+</style>
+</head>
+<body>
+<header class="haut">
+  <a id="retour" href="magazine.html">Fermer</a>
+  <h1 id="titre">Klavyé Kréyòl</h1>
+  <button type="button" id="agrandir">Agrandir</button>
+</header>
+<main class="pages" id="pages" tabindex="-1"><noscript><p style="margin:auto;padding:24px"><a href="magazine.html">Voir les magazines en PDF</a></p></noscript></main>
+<nav class="bas" aria-label="Pages">
+  <button type="button" id="avant" aria-label="Page précédente">◀ Avant</button>
+  <output id="ou" aria-live="polite"></output>
+  <button type="button" id="apres" aria-label="Page suivante">Après ▶</button>
+</nav>
+<div class="loupe" id="loupe" hidden><img id="grande" alt=""></div>
+<button type="button" class="fermer" id="reduire" hidden>Revenir à la page</button>
+<script>
+(function () {
+  var TITRES = { a1: 'Un samedi au marché', a2: 'Cap sur Marie-Galante', b1: 'Sauver la mangrove' }, N = 16;
+  var $ = function (i) { return document.getElementById(i); }, pages = $('pages'), loupe = $('loupe'), grande = $('grande');
+  var num, page, vues = [], v = 0, attente;
+  function lire() {
+    var m = /^#(a1|a2|b1)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
+    return [m[1], Math.min(N, Math.max(1, +m[2] || 1))];
+  }
+  function src(p) { return 'magazine/pages/' + num + '-n01/' + (p < 10 ? '0' : '') + p + '.webp'; }
+  function large() { return innerWidth > innerHeight && innerWidth >= 900; }        // deux pages côte à côte, comme un vrai magazine ouvert
+  function charger() {
+    [v, v + 1, v - 1, v + 2].forEach(function (i) {
+      if (vues[i]) vues[i].el.querySelectorAll('img[data-src]').forEach(function (im) { im.src = im.dataset.src; im.removeAttribute('data-src'); });
+    });
+  }
+  function dire() {
+    var q = vues[v].p;
+    $('ou').innerHTML = (q.length > 1 ? q[0] + ' et ' + q[1] : 'Page ' + q[0]) + '<small>sur ' + N + '</small>';
+    $('avant').disabled = v === 0; $('apres').disabled = v === vues.length - 1;
+    history.replaceState(null, '', '#' + num + (q[0] > 1 ? '-' + q[0] : ''));
+  }
+  function monter() {
+    var d = large(); vues = []; pages.textContent = '';
+    for (var p = 1; p <= N;) { var q = d && p > 1 && p < N ? [p, p + 1] : [p]; vues.push({ p: q }); p += q.length; }
+    vues.forEach(function (o) {
+      o.el = document.createElement('div'); o.el.className = 'vue' + (o.p.length > 1 ? ' double' : '');
+      o.p.forEach(function (n) { var im = new Image(1405, 1987); im.alt = 'Page ' + n; im.dataset.src = src(n); im.dataset.p = n; o.el.appendChild(im); });
+      pages.appendChild(o.el);
+    });
+    v = vues.findIndex(function (o) { return o.p.indexOf(page) >= 0; });
+    charger(); pages.scrollLeft = v * pages.clientWidth; dire(); monter.d = d;
+  }
+  function aller(i) {
+    if (!vues[i]) return;
+    v = i; page = vues[v].p[0]; charger(); dire();
+    pages.scrollTo({ left: v * pages.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    aller.t = Date.now();
+  }
+  function ouvrir() {
+    var l = lire(); num = l[0]; page = l[1];
+    $('titre').textContent = TITRES[num]; document.title = TITRES[num] + ' : feuilleter Klavyé Kréyòl'; $('retour').href = 'magazine.html#' + num;
+    reduire(); monter();
+  }
+  function agrandir(n, fx, fy) {
+    var w = Math.max(pages.clientWidth * (large() ? .95 : 2.1), 800);
+    grande.src = src(n); grande.alt = 'Page ' + n + ', agrandie'; grande.style.width = w + 'px'; grande.style.height = w * 297 / 210 + 'px';
+    loupe.hidden = $('reduire').hidden = false;
+    loupe.scrollLeft = fx * w - innerWidth / 2; loupe.scrollTop = fy * w * 297 / 210 - innerHeight / 2; $('reduire').focus({ preventScroll: true });
+  }
+  function reduire() { loupe.hidden = $('reduire').hidden = true; }
+  $('avant').onclick = function () { aller(v - 1); }; $('apres').onclick = function () { aller(v + 1); };
+  $('agrandir').onclick = function () { agrandir(page, 0, 0); };
+  $('reduire').onclick = function () { reduire(); $('agrandir').focus(); }; grande.onclick = reduire;
+  pages.onclick = function (e) { if (!e.target.dataset.p) return; var r = e.target.getBoundingClientRect(); agrandir(+e.target.dataset.p, (e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height); };
+  pages.addEventListener('scroll', function () {       // le doigt a tourné la page
+    clearTimeout(attente); attente = setTimeout(function () {
+      var i = Math.round(pages.scrollLeft / pages.clientWidth); if (i !== v && vues[i]) { v = i; page = vues[v].p[0]; charger(); dire(); }
+    }, Date.now() - (aller.t || 0) < 700 ? 400 : 90);
+  }, { passive: true });
+  addEventListener('keydown', function (e) {
+    if (!loupe.hidden) { if (e.key === 'Escape') reduire(); return; }
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); aller(v + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); aller(v - 1); }
+  });
+  addEventListener('resize', function () { if (large() !== monter.d) monter(); else pages.scrollLeft = v * pages.clientWidth; });
+  addEventListener('hashchange', ouvrir);
+  ouvrir();
+})();
+</script>
+</body>
+</html>

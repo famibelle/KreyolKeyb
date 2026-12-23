@@ -5,6 +5,7 @@ Trois séries pour adultes, seize pages A4 chacune : A1 (débuter), A2 (avancer)
 ```bash
 python3 magazine/fabriquer.py b1-n01          # construit, contrôle, et rend quatre planches à regarder
 python3 magazine/fabriquer.py --site b1-n01   # la même chose, puis copie dans docs/magazine/ si tout passe
+                                                   # et rend les seize pages en images pour docs/feuilleter.html
 python3 magazine/a_relire.py                  # la liste des phrases à faire relire
 ```
 
