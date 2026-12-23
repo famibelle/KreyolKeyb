@@ -43,12 +43,25 @@ def bras(epaule, coude, poignet, c, forme='repos', peau='#fff', miroir=False, re
     n = math.hypot(poignet[0]-coude[0], poignet[1]-coude[1]); u = ((poignet[0]-coude[0])/n, (poignet[1]-coude[1])/n)
     o = main(poignet[0]-u[0]*.6, poignet[1]-u[1]*.6, a if tour is None else tour, peau, forme, miroir)
     bout = (poignet[0]-u[0]*2.4, poignet[1]-u[1]*2.4); t = .45; haut = (epaule[0]+(coude[0]-epaule[0])*t, epaule[1]+(coude[1]-epaule[1])*t)
-    avant = boudin(coude, bout, r[1], r[2])                                                                     # pas d'arête en haut : la manche se fond dans l'épaule
-    o += fondu([boudin(epaule, coude, r[0], r[1]), avant], c, bords=[boudin(haut, coude, r[0]+(r[1]-r[0])*t, r[1]), avant])
-    plie = (epaule[0]-coude[0])*u[0] + (epaule[1]-coude[1])*u[1]                                            # les plis du coude, s'il est fléchi
     v = (-u[1], u[0]); P = lambda t, s: f'{coude[0]+u[0]*t+v[0]*s:.2f} {coude[1]+u[1]*t+v[1]*s:.2f}'
-    s = 1 if (epaule[0]-coude[0])*v[0] + (epaule[1]-coude[1])*v[1] > 0 else -1
-    o += fil(f'M{P(2.2, s*3.2)}Q{P(1.6, s*.6)} {P(-.6, -s*.8)}M{P(4.6, s*2.8)}Q{P(3.6, s*1)} {P(2.6, s*.3)}' if plie > -14 else f'M{P(-1, s*2.8)}Q{P(.4, s*1)} {P(.6, -s*.6)}M{P(3, -s*2.8)}Q{P(2.4, -s*1.2)} {P(1.2, -s*.6)}', f, .4, .75)
+    m = math.hypot(epaule[0]-coude[0], epaule[1]-coude[1]); w = ((epaule[0]-coude[0])/m, (epaule[1]-coude[1])/m)      # du coude vers l'épaule
+    s = 1 if w[0]*v[0] + w[1]*v[1] > 0 else -1; g = n - 2.4; r1 = r[1]                                               # s : le côté du pli
+    # l'avant-bras : le muscle gonfle sous le coude, puis s'affine jusqu'au poignet
+    avant = (f'M{P(0, -s*r1)}C{P(g*.2, -s*r1*1.08)} {P(g*.45, -s*r1*1.04)} {P(g, -s*r[2])}L{P(g+1.4, -s*r[2]*.96)}L{P(g+1.4, s*r[2]*.96)}L{P(g, s*r[2])}'
+             f'C{P(g*.6, s*r1*.98)} {P(g*.36, s*r1*1.22)} {P(g*.12, s*r1*1.04)}L{P(0, s*r1*.9)}Z')
+    pieces, bords = [boudin(epaule, coude, r[0], r1), avant], [boudin(haut, coude, r[0]+(r1-r[0])*t, r1), avant]
+    plie = w[0]*u[0] + w[1]*u[1]                                                                                    # -1 : bras tendu ; vers 1 : bras replié
+    if plie > -.5:                                                                                                  # la pointe du coude, à l'extérieur du pli
+        b = (-w[0]-u[0], -w[1]-u[1]); l = math.hypot(*b); b = (b[0]/l, b[1]/l); e = lambda d, k, q: (coude[0]+d[0]*k+q[0]*r1*.97, coude[1]+d[1]*k+q[1]*r1*.97)
+        ho = (-w[1], w[0]); ho = ho if ho[0]*b[0] + ho[1]*b[1] > 0 else (w[1], -w[0]); vo = (-s*v[0], -s*v[1])
+        A, B, C = e(w, 4.6, ho), (coude[0]+b[0]*r1*1.62, coude[1]+b[1]*r1*1.62), e(u, 4.6, vo)
+        os = f'M{A[0]:.2f} {A[1]:.2f}Q{B[0]:.2f} {B[1]:.2f} {C[0]:.2f} {C[1]:.2f}L{coude[0]:.2f} {coude[1]:.2f}Z'; pieces.append(os); bords.append(os)
+    o += fondu(pieces, c, bords=bords)
+    if plie > -.5:
+        k = r1 / max(.45, math.sqrt((1 - plie) / 2)); c1 = (coude[0]-b[0]*k, coude[1]-b[1]*k)                          # le pli part du creux et s'arrête avant l'os
+        o += fil(f'M{c1[0]:.2f} {c1[1]:.2f}Q{coude[0]-b[0]*k*.5+u[0]*.7:.2f} {coude[1]-b[1]*k*.5+u[1]*.7:.2f} {coude[0]-b[0]*.5:.2f} {coude[1]-b[1]*.5:.2f}', f, .42, .8)
+        o += fil(f'M{coude[0]+b[0]*r1*.5+w[0]*1.5:.2f} {coude[1]+b[1]*r1*.5+w[1]*1.5:.2f}Q{coude[0]+b[0]*r1*.95:.2f} {coude[1]+b[1]*r1*.95:.2f} {coude[0]+b[0]*r1*.5+u[0]*1.5:.2f} {coude[1]+b[1]*r1*.5+u[1]*1.5:.2f}', f, .32, .5)
+    else: o += fil(f'M{P(-1, s*2.8)}Q{P(.4, s*1)} {P(.6, -s*.6)}', f, .36, .6)
     if revers:
         q = lambda t, s: f'{poignet[0]-u[0]*t+v[0]*s:.2f} {poignet[1]-u[1]*t+v[1]*s:.2f}'; w = r[2] + .45
         o += pose(f'M{q(3.6, w)}L{q(-.5, w-.1)}L{q(-.5, -w+.1)}L{q(3.6, -w)}Z', revers)
@@ -102,11 +115,11 @@ def membre(a, b, w, peau, col, forme='repos', l=13.5, **q):
     """Un bras nu et sa manche courte."""
     return bras(a, b, w, peau, forme, peau, r=(4, 3.3, 2.3), **q) + manche(a, b, col, l)
 def geste_bras(geste, p, h, l=13.5, peau2=None):
-    """Le bras proche (à gauche), selon le geste."""
+    """Le bras proche (à gauche), selon le geste. Le coude levé s'écarte du corps : le pli reste entre 60 et 90 degrés, et les deux segments gardent leur longueur."""
     e = (-13.8, -10.8)
-    if geste == 'salut': return membre(e, (-20, 7.6), (-24.8, -11.4), p, h, 'ouverte', l, tour=-8, miroir=True)
+    if geste == 'salut': return membre(e, (-30, 1), (-34.6, -17.8), p, h, 'ouverte', l, tour=-6, miroir=True)
     if geste == 'parler': return membre(e, (-18, 8.6), (.6, 3.4), p, h, 'ouverte', l, tour=64)
-    if geste == 'montrer': return membre(e, (-22, 5), (-28, -11.6), p, h, 'index', l, tour=-26, miroir=True)
+    if geste == 'montrer': return membre(e, (-29.6, 1.6), (-34, -17.2), p, h, 'index', l, tour=-22, miroir=True)
     return membre(e, (-17.6, 9), (-15.6, 28.6), p, h, 'repos', l, miroir=True)
 def touffu(cx, cy, rx, ry, n, c, dedans=None):
     """Une masse de cheveux crépus : un contour de petites touffes, des spires serrées dedans."""

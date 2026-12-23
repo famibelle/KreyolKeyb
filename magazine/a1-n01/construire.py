@@ -28,7 +28,7 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'Au marché'), (6, 'La règle du numéro', 'Le petit mot passe derrière'), (7, 'Quatre verbes, une seule forme', 'Avoir, vouloir, habiter, acheter'), (8, 'Les nombres', 'Compter et payer'),
        (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Nina'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Soup, et la place de la Victoire'), (16, 'Notre application', 'Le défi du mois')]
-pages.append('<div class="colonne">' + decor('grande_anse', 'width:100%;height:100%;display:block', '52% 100%') + svg('0 0 70 297', pp(NINA, 39, 277, 1.15, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous vivez en Guadeloupe, votre famille en vient, ou vous y avez laissé un morceau de cœur. Vous comprenez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
+pages.append('<div class="colonne">' + decor('grande_anse', 'width:100%;height:100%;display:block', '52% 100%') + svg('0 0 70 297', pp(NINA, 47, 277, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous vivez en Guadeloupe, votre famille en vient, ou vous y avez laissé un morceau de cœur. Vous comprenez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 70, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>faire vos courses et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une petite histoire entière</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 14.</p>', 'clair')
@@ -39,8 +39,8 @@ SAL = [('Bonjou', 'bonjour'), ('Bonswa', 'bonsoir'), ('Souplé', "s'il vous pla�
 DIA = [('g', 'Bonjou ! Non an mwen sé Nina. Ki non a-w ?', "Bonjour ! Je m'appelle Nina. Comment vous appelez-vous ?"), ('d', 'Non an mwen sé Ludo. Ola ou ka rété ?', "Je m'appelle Ludo. Où habitez-vous ?"), ('g', 'An ka rété Gozyé. É vou ?', "J'habite au Gosier. Et vous ?"), ('d', 'An ka rété Lapwent.', "J'habite à Pointe-à-Pitre.")]
 pages.append(rub('Premiers mots', 'Six mots de politesse', "Avec ces six mots, vous pouvez déjà entrer dans n'importe quelle boutique.")
  + boite(12, 66, 186, 60, ''.join(f'<div><b>{kr(a)}</b><span>{b}</span></div>' for a, b in SAL), 'six')
- + fenetre(12, 134, 186, 80, 'ilet_gosier', pp(NINA, 34, 68, 1.0) + pp(LUDO, 152, 68, 1.0, inv=True), '50% 60%')
- + ''.join(f'<div class="bul {c}" style="{"left" if c == "g" else "right"}:{62 if c == "g" else 62}mm;top:{y}mm">{kr(t)}</div>' for (c, t, _), y in zip(DIA, (140, 159, 178, 196)))
+ + fenetre(12, 134, 186, 80, 'ilet_gosier', pp(NINA, 24, 70, 1.0) + pp(LUDO, 162, 70, 1.0, inv=True), '50% 60%')
+ + ''.join(bulle(kr(t), f'{"left" if c == "g" else "right"}:62mm;top:{y}mm' + (";width:62mm" if y == 138 else ""), (c, 4.4 if y > 140 else 9, (-1 if c == 'g' else 1)*x, dy)) for (c, t, _), y, x, dy in zip(DIA, (138, 156, 170, 184), (12, 12, 13, 12.5), (22, 11, 1, -13)))
  + boite(12, 222, 90, 58, "<h2>Ce qu'ils disent</h2><p>" + '<br>'.join(f for _, _, f in DIA) + '</p>', 'clair', 'font-size:12.6pt')
  + boite(108, 222, 90, 58, f'<h2><span class="cr">✎</span> À vous</h2><p class="lig">{KR("Non an mwen sé")} <i></i></p><p class="lig">{KR("An ka rété")} <i></i></p><p class="pt">{KR("Ou")} veut dire tu, et aussi vous quand vous parlez à une seule personne. À plusieurs, dites {KR("zòt")}.</p>', 'clair'))
 
@@ -48,12 +48,13 @@ pages.append(rub('Premiers mots', 'Six mots de politesse', "Avec ces six mots, v
 PAN = [('g', 'Bonjou Man Titin ! Ka ou fè ?', 'Bonjour Man Titin ! Comment allez-vous ?'), ('d', 'Bonjou ! An byen, mèsi. Ka ou vlé ?', 'Bonjour ! Je vais bien, merci. Que voulez-vous ?'),
        ('g', 'An té ké vlé dé mango, souplé.', "Je voudrais deux mangues, s'il vous plaît."), ('d', 'Mi dé bèl mango ! Ou vlé on zannanna osi ?', 'Voici deux belles mangues ! Vous voulez aussi un ananas ?'),
        ('g', 'Wi, souplé. Ki pri a zannanna-la ?', "Oui, s'il vous plaît. Quel est le prix de l'ananas ?"), ('d', 'Pri a-y sé twa éwo. Mèsi, ovwa !', 'Il coûte trois euros. Merci, au revoir !')]
-ETAL = {0: [('koko', 45), ('mango', 57), ('ananas', 84)], 1: [('koko', 45), ('mango', 57), ('ananas', 84)], 2: [('koko', 45), ('mango', 57), ('ananas', 84)], 3: [('mango', 43), ('mango', 54), ('ananas', 84)], 4: [('mango', 43), ('ananas', 58)], 5: [('mango', 43), ('ananas', 58)]}
+ETAL = {0: [('koko', 53), ('mango', 62), ('ananas', 85)], 1: [('koko', 45), ('mango', 57), ('ananas', 84)], 2: [('koko', 45), ('mango', 57), ('ananas', 84)], 3: [('mango', 43), ('mango', 54), ('ananas', 84)], 4: [('mango', 43), ('ananas', 58)], 5: [('mango', 43), ('ananas', 58)]}
 CO = dict(koko='#6A4225', mango='#E8A02E', ananas='#E08A1E')
+XN = [33, 19, 19, 19, 19, 19]; XC = [46, 35, 35, 35, 35, 35]      # Nina salue : elle recule d'un pas de l'étal
 def case(i):
-    o = ''.join(f'<path d="M{x} -21H{x+9}V-10Q{x+4.5} -5 {x} -10Z" fill="{"#C41627" if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
-    o += pp(TITIN, 70, 52, .72, inv=True, geste='parler' if i in (3, 5) else 'bas') + pp(NINA, 19, 60, .8, geste={0: 'salut', 2: 'parler'}.get(i, 'bas')) + bois('M37 56H91V67H37Z') + bois('M35 52.6H91V57H35Z', '#B9773F')
-    return pan(i + 1, *(PAN[i][0], kr(PAN[i][1]), PAN[i][2]), 'place_victoire', o + ''.join(piece(n, x, 53 - (7.6 if n == 'ananas' else 5.1), 14 if n == 'ananas' else 11, CO[n]) for n, x in ETAL[i]), '70% 100%')
+    o = ''.join(f'<path d="M{x} -21H{x+9}V-16Q{x+4.5} -11.6 {x} -16Z" fill="{"#C41627" if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
+    o += pp(TITIN, 72, 53, .72, inv=True, geste='parler' if i in (3, 5) else 'bas') + pp(NINA, XN[i], 60, .76, geste={0: 'salut', 2: 'parler'}.get(i, 'bas')) + bois(f'M{XC[i]+2} 56H91V67H{XC[i]+2}Z') + bois(f'M{XC[i]} 52.6H91V57H{XC[i]}Z', '#B9773F')
+    return pan(i + 1, *(PAN[i][0], kr(PAN[i][1]), PAN[i][2]), 'place_victoire', o + ''.join(piece(n, x, 53 - (7.6 if n == 'ananas' else 5.1), 14 if n == 'ananas' else 11, CO[n]) for n, x in ETAL[i]), (XN[i], 60, .76) if PAN[i][0] == 'g' else (72, 53, .72), '70% 100%')
 pages.append(rub('Une scène, six répliques', 'Au marché', "Lisez d'abord les bulles. La traduction est sous chaque image.", h=52) + boite(12, 74, 186, 206, ''.join(case(i) for i in range(4)), 'pans'))
 CMD = [('trois mangues', 'twa mango'), ('un café', 'on kafé'), ('quatre bokits', 'kat bokit'), ('un kilo de morue', 'on kilo mori')]
 pages.append('<i data-titre="Au marché, suite" hidden=""></i>' + boite(12, 16, 186, 104, ''.join(case(i) for i in (4, 5)), 'pans')

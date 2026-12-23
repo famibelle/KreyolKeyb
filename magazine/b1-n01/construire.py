@@ -28,7 +28,7 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils la défendent', 'Six phrases pour la mangrove'), (4, 'Pour ou contre', 'Un magasin dans la mangrove ?'), (5, 'Oui, oui mais, non', 'Neuf façons de répondre'), (6, 'La règle du numéro', 'Si, et tout devient possible'), (7, 'À vous de relier', 'Six phrases coupées en deux'), (8, 'Dire poliment', 'Je voudrais, on pourrait'), (9, 'Le bon ton', 'Cinq situations'),
        (10, 'Lecture', 'Les quatre palétuviers'), (12, "L'orthographe", "Deux façons de s'écrire"), (13, "À vous d'écrire", 'Un message à la mairie'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Klendenden, et la mangrove'), (16, 'Notre application', 'Le défi du mois')]
-pages.append('<div class="colonne">' + decor('grand_cul_de_sac', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(ALBE, 34, 293, 1.05, inv=True, geste='montrer'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous racontez votre week-end sans hésiter. Mais quand la discussion s\'anime, vous repassez au français. Ce numéro vous donne de quoi rester en kréyòl : un sujet qui compte, et des avis qui s\'affrontent.</p>')
+pages.append('<div class="colonne">' + decor('grand_cul_de_sac', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(ALBE, 26, 293, 1.05, inv=True, geste='montrer'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous racontez votre week-end sans hésiter. Mais quand la discussion s\'anime, vous repassez au français. Ce numéro vous donne de quoi rester en kréyòl : un sujet qui compte, et des avis qui s\'affrontent.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre treize')
  + boite(10, 18, 52, 88, "<h2>Vous saurez</h2><ul><li>donner votre avis</li><li>approuver, nuancer, refuser</li><li>imaginer avec « si »</li><li>demander poliment</li><li>lire des phrases d'auteurs</li></ul>", 'clair')
  + boite(10, 114, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle vient d'un vrai texte, au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 14, ou au bas de la page.</p>", 'clair')
@@ -53,9 +53,9 @@ CONTRE = [('Mangwòv-la ka pwotéjé nou.', 'La mangrove nous protège.'), ('Ola
 AVIS = [('Dapré mwen, sé on bon lidé.', "D'après moi, c'est une bonne idée."), ('An ka kwè ou ni rézon.', 'Je crois que tu as raison.'), ('Mwen, an pa dakò.', "Moi, je ne suis pas d'accord.")]
 col = lambda x, t, l, cls: boite(x, 118, 90, 90, f'<h2>{t}</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in l), 'avis ' + cls)
 pages.append(rub('Pour ou contre', 'Un magasin dans la mangrove ?', "On veut abattre des palétuviers pour construire. Bonne idée ?", h=97, pos='50% 100%',
-      corps=pp(LUDO, 22, 104, .92) + pp(TITIN, 47, 104, .92, geste='salut') + pp(NINA, 161, 104, .92, inv=True) + pp(ALBE, 186, 104, .92, inv=True))
- + f'<div class="bul g" style="left:64mm;top:42mm;max-width:60mm">{ph("Fò nou ni travay !", "Il nous faut du travail !")}</div>'
- + f'<div class="bul d" style="left:78mm;top:66mm;max-width:66mm">{ph("Wi, mé ola sé pwason-la ké viv ?", "Oui, mais où vivront les poissons ?")}</div>'
+      corps=pp(LUDO, 22, 104, .92) + pp(TITIN, 47, 104, .92, geste='parler') + pp(NINA, 161, 104, .92, inv=True) + pp(ALBE, 186, 104, .92, inv=True))
+ + bulle(ph("Fò nou ni travay !", "Il nous faut du travail !"), 'left:68mm;top:40mm;max-width:60mm', ('g', 10, -10, 23))
+ + bulle(ph("Wi, mé ola sé pwason-la ké viv ?", "Oui, mais où vivront les poissons ?"), 'left:72mm;top:64mm;width:66mm', ('d', 8, 12, 3))
  + col(12, 'Pour', POUR, 'pour') + col(108, 'Contre', CONTRE, 'contre')
  + boite(12, 218, 90, 63, '<h2>Pour donner votre avis</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in AVIS), 'jaune avis')
  + boite(108, 218, 90, 63, '<h2><span class="cr">✎</span> Et vous ?</h2><p>Répondez à une phrase de chaque colonne, à voix haute. Puis écrivez votre avis :</p>' + '<p class="lig"><i></i></p>' * 2 + '<p class="src">Le projet et le débat sont imaginaires.</p>', 'exo'))
@@ -125,7 +125,7 @@ GLO = [('plizyè sòt', 'plusieurs sortes'), ('ti grenn sèl', 'des petits grain
 for a, _ in GLO: assert nfc(a) in ' '.join(nu(b) for _, b in RECIT).lower() or a == 'alantou', a; kr(a)
 QL = [('Que voit-on sur les feuilles du palétuvier blanc ?', 'ti grenn sèl'), ('À quel arbre la fleur du gris fait-elle penser ?', 'pyébwa-pen'), ('Comment sont les racines autour du noir ?', 'doubout kon pikét'), ('À quoi ressemblent les racines du rouge ?', 'mokozonbi'), ('Que peut-on trouver sur elles ?', 'zuit')]
 for _, b in QL: assert b in ' '.join(b2 for _, b2 in RECIT); kr(b)
-pages.append(rub('Lecture', 'Les quatre palétuviers', h=109, corps=pp(ALBE, 86, 104, 1, geste='montrer') + pp(NINA, 142, 104, 1, inv=True), pos='100% 100%')
+pages.append(rub('Lecture', 'Les quatre palétuviers', h=109, corps=pp(ALBE, 92, 104, 1, geste='montrer') + pp(NINA, 142, 104, 1, inv=True), pos='100% 100%')
  + boite(12, 118, 122, 164, ''.join(f'<h3>{a}</h3><p>{b}</p>' for a, b in RECIT) + f'<p class="src">En rouge : Marga Anzala, « Zyé a Mangrov\'la ».</p>', 'recit')
  + boite(140, 122, 58, 150, '<h2>Les mots nouveaux</h2><table class="voc un">' + ''.join(f'<tr><td><b class="kr">{a}</b><small>{b}</small></td></tr>' for a, b in GLO) + '</table>', 'clair glo'))
 pages.append(bandeau(92, corps=pp(LUDO, 78, 86, .95) + pp(TITIN, 150, 86, .95, inv=True, geste='parler'), pos='0% 100%')

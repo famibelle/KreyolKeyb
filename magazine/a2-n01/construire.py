@@ -20,12 +20,12 @@ def ex(p, gras, fr, cls):
 
 # 1 couverture
 pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Cap sur Marie-Galante', ['Raconter hier, prévoir demain', 'Demander son chemin', 'Douze cartes à découper'], 'marie_galante_haut', 88,
-    pp(NINA, 50, 298, 1.3, geste='salut') + pp(LUDO, 108, 298, 1.3, inv=True)).replace('height:297mm;object-fit:cover">', 'height:209mm;object-fit:cover;object-position:100% 100%">', 1))
+    pp(NINA, 57, 298, 1.25, geste='salut') + pp(LUDO, 112, 298, 1.25, inv=True)).replace('height:297mm;object-fit:cover">', 'height:209mm;object-fit:cover;object-position:100% 100%">', 1))
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Trois petits mots pour le temps'), (7, 'À vous de raconter', "Hier, demain, tous les jours"), (8, 'Comparer', 'Plus grand, moins cher'),
        (9, 'Douze cartes à découper', 'Le vocabulaire du voyage'), (11, 'La météo', 'Soleil, pluie et vent'), (12, 'Lecture', 'Un week-end sur l\'île'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Papiyon, et le moulin'), (16, 'Notre application', 'Le défi du mois')]
-pages.append('<div class="colonne">' + decor('marie_galante', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', pp(LUDO, 30, 293, 1.1, inv=True, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous savez faire le marché et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Nina et Ludo prennent le bateau pour Marie-Galante. Partez avec eux.</p>')
+pages.append('<div class="colonne">' + decor('marie_galante', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', pp(LUDO, 23, 293, 1.05, inv=True, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous savez faire le marché et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Nina et Ludo prennent le bateau pour Marie-Galante. Partez avec eux.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>dire ce que vous ferez</li><li>comparer deux choses</li><li>parler du temps qu'il fait</li></ul>", 'clair')
  + boite(10, 132, 52, 88, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 14.</p>', 'clair')
@@ -44,7 +44,7 @@ pages.append(rub('Une invitation', kr('Ou vlé vin ?'), "« Tu veux venir ? » T
 # 4-5 demander son chemin
 PAN = [('g', "Èskizé-mwen, ola légliz-la yé, souplé ?", "Excusez-moi, où est l'église, s'il vous plaît ?"), ('d', 'Ay tou dwèt jis an bout a lari-la.', "Allez tout droit jusqu'au bout de la rue."),
        ('g', 'É apwé ?', 'Et ensuite ?'), ('d', 'Apwé, pwan prèmyé lari asi men gòch.', 'Ensuite, prenez la première rue à gauche.'), ('g', 'I lwen ?', "C'est loin ?"), ('d', 'Awa, i pa lwen. Ou ké vwè-y. Ovwa !', "Non, ce n'est pas loin. Vous la verrez. Au revoir !")]
-case = lambda i: pan(i + 1, PAN[i][0], kr(PAN[i][1]), PAN[i][2], 'les_saintes', pp(NINA, 20, 58, .86) + pp(ALBE, 62 if i in (1, 3) else 70, 58, .84, inv=True, geste='montrer' if i in (1, 3) else 'bas'), '88% 100%')
+case = lambda i: pan(i + 1, PAN[i][0], kr(PAN[i][1]), PAN[i][2], 'les_saintes', pp(NINA, 20, 58, .8) + pp(ALBE, 58 if i in (1, 3) else 70, 58, .8, inv=True, geste='montrer' if i in (1, 3) else 'bas'), (20, 58, .8) if PAN[i][0] == 'g' else (58 if i in (1, 3) else 70, 58, .8), '88% 100%')
 pages.append(rub('Une scène, six répliques', 'Demander son chemin', "À peine débarquée, Nina cherche l'église. Heureusement, il y a Albè.", h=52) + boite(12, 74, 186, 206, ''.join(case(i) for i in range(4)), 'pans'))
 LIEUX = {(1, 'dwèt'): ("lapòs-la", 'boite_lettres'), (1, 'gòch'): ('légliz-la', 'eglise'), (2, 'dwèt'): ('mawché-la', 'mango'), (2, 'gòch'): ("lékòl-la", 'ecole'), (3, 'dwèt'): ('lopital-la', 'hopital'), (3, 'gòch'): ('boutik-la', 'boutique')}
 for t, _ in LIEUX.values(): kr(t)
