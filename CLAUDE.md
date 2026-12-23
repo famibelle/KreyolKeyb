@@ -288,6 +288,10 @@ Never write the literal skip-CI marker into a hand-written commit message, even 
 
 Brand rules (the three palettes, the charte page, `scripts/tag_assets.py`) live in `docs/CLAUDE.md`, loaded when working under `docs/`.
 
+## Magazine
+
+The *Klavyé Kréyòl* magazine (A1, A2, B1; PDF, EPUB and the in-site reader `docs/feuilleter.html`) is built in `magazine/`. Load the `magazine` skill (`.claude/skills/magazine/`) before creating, correcting or publishing an issue.
+
 ## Legacy / Auxiliary Directories
 
 - `clavier_creole/` — abandoned Flutter prototype (`lib/main.dart`). Do not develop here, **but do not assume its `assets/` are dead either**: `KreyolComplet.py` reads its previous dictionary from `clavier_creole/assets/` and writes the regenerated files to both there and `android_keyboard/`. The two copies must stay in sync.
