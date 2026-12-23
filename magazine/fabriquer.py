@@ -70,6 +70,10 @@ def numero(nom):
     # quatre planches de quatre pages, à regarder une par une
     for k in range(0, len(im), 4): cv2.imwrite(str(tmp / f'planche{k//4+1}.jpg'), np.hstack(im[k:k+4]), [cv2.IMWRITE_JPEG_QUALITY, 88])
     return nom, dit, ko, tmp
+def feuilles(nom, tmp):
+    """Les seize pages en images, pour les feuilleter sur le site (docs/feuilleter.html)."""
+    vers = SITE / 'pages' / nom; vers.mkdir(parents=True, exist_ok=True)
+    for i, im in enumerate(rendu(M / nom / f'sortie/klavye-kreyol-{nom}.pdf', tmp / 'feuilles', 170), 1): cv2.imwrite(str(vers / f'{i:02}.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 78])
 def une_du_site(nom):
     """La couverture, en deux tailles, seulement si elle a changé."""
     j = cv2.imread(str(M / nom / f'sortie/klavye-kreyol-{nom}.jpg')); v = SITE / f'klavye-kreyol-{nom}.jpg'
@@ -85,5 +89,5 @@ if __name__ == '__main__':
             rate |= bool(ko)
             if site and not ko:
                 for x in ('pdf', 'epub'): shutil.copy(M / nom / f'sortie/klavye-kreyol-{nom}.{x}', SITE)
-                une_du_site(nom); print('  copié dans docs/magazine/')
+                une_du_site(nom); feuilles(nom, tmp); print('  copié dans docs/magazine/')
     sys.exit(rate)
