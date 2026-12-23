@@ -44,7 +44,7 @@ pages.append(rub('Une invitation', kr('Ou vlé vin ?'), "« Tu veux venir ? » T
 # 4-5 demander son chemin
 PAN = [('g', "Èskizé-mwen, ola légliz-la yé, souplé ?", "Excusez-moi, où est l'église, s'il vous plaît ?"), ('d', 'Ay tou dwèt jis an bout a lari-la.', "Allez tout droit jusqu'au bout de la rue."),
        ('g', 'É apwé ?', 'Et ensuite ?'), ('d', 'Apwé, pwan prèmyé lari asi men gòch.', 'Ensuite, prenez la première rue à gauche.'), ('g', 'I lwen ?', "C'est loin ?"), ('d', 'Awa, i pa lwen. Ou ké vwè-y. Ovwa !', "Non, ce n'est pas loin. Vous la verrez. Au revoir !")]
-case = lambda i: pan(i + 1, PAN[i][0], kr(PAN[i][1]), PAN[i][2], 'les_saintes', pp(NINA, 20, 58, .8) + pp(ALBE, 58 if i in (1, 3) else 70, 58, .8, inv=True, geste='montrer' if i in (1, 3) else 'bas'), (20, 58, .8) if PAN[i][0] == 'g' else (58 if i in (1, 3) else 70, 58, .8), '88% 100%')
+case = lambda i: pan(i + 1, PAN[i][0], kr(PAN[i][1]), PAN[i][2], 'les_saintes', pp(NINA, 20, 58, .8) + pp(ALBE, 58 if i in (1, 3) else 70, 58, .8, inv=True, geste='montrer' if i in (1, 3) else 'bas'), (20, 58, .8) if PAN[i][0] == 'g' else (58 if i in (1, 3) else 70, 58, .8), '88% 100%', 30)
 pages.append(rub('Une scène, six répliques', 'Demander son chemin', "À peine débarquée, Nina cherche l'église. Heureusement, il y a Albè.", h=52) + boite(12, 74, 186, 206, ''.join(case(i) for i in range(4)), 'pans'))
 LIEUX = {(1, 'dwèt'): ("lapòs-la", 'boite_lettres'), (1, 'gòch'): ('légliz-la', 'eglise'), (2, 'dwèt'): ('mawché-la', 'mango'), (2, 'gòch'): ("lékòl-la", 'ecole'), (3, 'dwèt'): ('lopital-la', 'hopital'), (3, 'gòch'): ('boutik-la', 'boutique')}
 for t, _ in LIEUX.values(): kr(t)

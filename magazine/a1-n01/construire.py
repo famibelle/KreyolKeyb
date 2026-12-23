@@ -40,7 +40,7 @@ DIA = [('g', 'Bonjou ! Non an mwen sé Nina. Ki non a-w ?', "Bonjour ! Je m'appe
 pages.append(rub('Premiers mots', 'Six mots de politesse', "Avec ces six mots, vous pouvez déjà entrer dans n'importe quelle boutique.")
  + boite(12, 66, 186, 60, ''.join(f'<div><b>{kr(a)}</b><span>{b}</span></div>' for a, b in SAL), 'six')
  + fenetre(12, 134, 186, 80, 'ilet_gosier', pp(NINA, 24, 70, 1.0) + pp(LUDO, 162, 70, 1.0, inv=True), '50% 60%')
- + ''.join(bulle(kr(t), f'{"left" if c == "g" else "right"}:62mm;top:{y}mm' + (";width:62mm" if y == 138 else ""), (c, 4.4 if y > 140 else 9, (-1 if c == 'g' else 1)*x, dy)) for (c, t, _), y, x, dy in zip(DIA, (138, 156, 170, 184), (12, 12, 13, 12.5), (22, 11, 1, -13)))
+ + ''.join(bulle(kr(t), f'{"left" if c == "g" else "right"}:62mm;top:{y}mm' + (";width:62mm" if y == 140 else ""), (c, h, sens, .75)) for (c, t, _), y, h, sens in zip(DIA, (140, 157, 171, 185), (9, 4.4, 4.4, 4.4), ('bas', 'bas', 'haut', 'haut')))
  + boite(12, 222, 90, 58, "<h2>Ce qu'ils disent</h2><p>" + '<br>'.join(f for _, _, f in DIA) + '</p>', 'clair', 'font-size:12.6pt')
  + boite(108, 222, 90, 58, f'<h2><span class="cr">✎</span> À vous</h2><p class="lig">{KR("Non an mwen sé")} <i></i></p><p class="lig">{KR("An ka rété")} <i></i></p><p class="pt">{KR("Ou")} veut dire tu, et aussi vous quand vous parlez à une seule personne. À plusieurs, dites {KR("zòt")}.</p>', 'clair'))
 
@@ -54,7 +54,7 @@ XN = [33, 19, 19, 19, 19, 19]; XC = [46, 35, 35, 35, 35, 35]      # Nina salue :
 def case(i):
     o = ''.join(f'<path d="M{x} -21H{x+9}V-16Q{x+4.5} -11.6 {x} -16Z" fill="{"#C41627" if k % 2 else "#FFFDF5"}" stroke="{KRAFT}" stroke-width=".6"/>' for k, x in enumerate(range(0, 90, 9)))
     o += pp(TITIN, 72, 53, .72, inv=True, geste='parler' if i in (3, 5) else 'bas') + pp(NINA, XN[i], 60, .76, geste={0: 'salut', 2: 'parler'}.get(i, 'bas')) + bois(f'M{XC[i]+2} 56H91V67H{XC[i]+2}Z') + bois(f'M{XC[i]} 52.6H91V57H{XC[i]}Z', '#B9773F')
-    return pan(i + 1, *(PAN[i][0], kr(PAN[i][1]), PAN[i][2]), 'place_victoire', o + ''.join(piece(n, x, 53 - (7.6 if n == 'ananas' else 5.1), 14 if n == 'ananas' else 11, CO[n]) for n, x in ETAL[i]), (XN[i], 60, .76) if PAN[i][0] == 'g' else (72, 53, .72), '70% 100%')
+    return pan(i + 1, *(PAN[i][0], kr(PAN[i][1]), PAN[i][2]), 'place_victoire', o + ''.join(piece(n, x, 53 - (7.6 if n == 'ananas' else 5.1), 14 if n == 'ananas' else 11, CO[n]) for n, x in ETAL[i]), (XN[i], 60, .76) if PAN[i][0] == 'g' else (72, 53, .72), '70% 100%', 27 if PAN[i][0] == 'g' else 25)
 pages.append(rub('Une scène, six répliques', 'Au marché', "Lisez d'abord les bulles. La traduction est sous chaque image.", h=52) + boite(12, 74, 186, 206, ''.join(case(i) for i in range(4)), 'pans'))
 CMD = [('trois mangues', 'twa mango'), ('un café', 'on kafé'), ('quatre bokits', 'kat bokit'), ('un kilo de morue', 'on kilo mori')]
 pages.append('<i data-titre="Au marché, suite" hidden=""></i>' + boite(12, 16, 186, 104, ''.join(case(i) for i in (4, 5)), 'pans')

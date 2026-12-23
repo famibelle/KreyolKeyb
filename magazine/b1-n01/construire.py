@@ -54,8 +54,8 @@ AVIS = [('Dapré mwen, sé on bon lidé.', "D'après moi, c'est une bonne idée.
 col = lambda x, t, l, cls: boite(x, 118, 90, 90, f'<h2>{t}</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in l), 'avis ' + cls)
 pages.append(rub('Pour ou contre', 'Un magasin dans la mangrove ?', "On veut abattre des palétuviers pour construire. Bonne idée ?", h=97, pos='50% 100%',
       corps=pp(LUDO, 22, 104, .92) + pp(TITIN, 47, 104, .92, geste='parler') + pp(NINA, 161, 104, .92, inv=True) + pp(ALBE, 186, 104, .92, inv=True))
- + bulle(ph("Fò nou ni travay !", "Il nous faut du travail !"), 'left:68mm;top:40mm;max-width:60mm', ('g', 10, -10, 23))
- + bulle(ph("Wi, mé ola sé pwason-la ké viv ?", "Oui, mais où vivront les poissons ?"), 'left:72mm;top:64mm;width:66mm', ('d', 8, 12, 3))
+ + bulle(ph("Fò nou ni travay !", "Il nous faut du travail !"), 'left:68mm;top:40mm;max-width:60mm', ('g', 10, 'bas', .75))
+ + bulle(ph("Wi, mé ola sé pwason-la ké viv ?", "Oui, mais où vivront les poissons ?"), 'left:72mm;top:64mm;width:66mm', ('d', 8, 'bas', .75))
  + col(12, 'Pour', POUR, 'pour') + col(108, 'Contre', CONTRE, 'contre')
  + boite(12, 218, 90, 63, '<h2>Pour donner votre avis</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in AVIS), 'jaune avis')
  + boite(108, 218, 90, 63, '<h2><span class="cr">✎</span> Et vous ?</h2><p>Répondez à une phrase de chaque colonne, à voix haute. Puis écrivez votre avis :</p>' + '<p class="lig"><i></i></p>' * 2 + '<p class="src">Le projet et le débat sont imaginaires.</p>', 'exo'))

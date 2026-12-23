@@ -61,28 +61,28 @@ def ciel(nom, c, haut, bas):
     return svg('0 0 60 26', f'<defs><linearGradient id="n{_id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{haut}"/><stop offset="1" stop-color="{bas}"/></linearGradient></defs><rect width="60" height="26" fill="url(#n{_id})"/><path d="M0 21.5Q14 17 30 20.5T60 18.5V26H0Z" fill="#5E9A3C" stroke="{KRAFT}" stroke-width=".5"/><path d="M0 24Q20 20.5 38 23.5T60 22V26H0Z" fill="#3E7A2C" stroke="{KRAFT}" stroke-width=".5"/>' + (nuage(23, 13, .62, '#DDE3DF') + nuage(36, 11, .8, c) if nom == 'nuage' else ''.join(f'<path d="M12 {y}H{x}q5 0 4.4 -4q-1.6 -3.4 -5.4 -1.2" fill="none" stroke="{k}" stroke-width="{w}" stroke-linecap="round"/>' for k, w in ((KRAFT, 3), (c, 2)) for y, x in ((9.5, 38), (15, 44))) if nom == 'vent' else piece(nom, 30, 11.5, 19, c)), '').replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ', 1)
 def bois(d, c='#9A5B2E'): return f'<path d="{d}" fill="{c}" stroke="#4A2A12" stroke-width=".7" stroke-linejoin="round"/>'
 def bulle(texte, style, queue):
-    """Une bulle de bande dessinée : son contour, et la queue qui va jusqu'à la bouche.
-    queue = (bord, retrait, dx, dy) : le bord d'où elle part (bas-g, bas-d, g, d), sa distance au coin, puis la pointe, en mm depuis son attache."""
-    bord, ret, dx, dy = queue
-    if bord.startswith('bas'):      # attache de 4,6 mm, à [ret] du coin gauche ou droit
-        d = f'M-2.3 -.1Q{-2.3+dx*.1:.2f} {dy*.6:.2f} {dx} {dy}Q{2.3+dx*.3:.2f} {dy*.5:.2f} 2.3 -.1'; pos = f'{"left" if bord[-1] == "g" else "right"}:{ret:.2f}mm;top:100%'
-    else:                           # attache sur le côté, à [ret] du haut
-        e = .4 if bord == 'g' else -.4
-        d = f'M{e} -1.9Q{dx*.55:.2f} {-1.9+dy*.15:.2f} {dx} {dy}Q{dx*.5:.2f} {1.9+dy*.3:.2f} {e} 1.9'; pos = f'top:{ret:.2f}mm;{"left" if bord == "g" else "right"}:0'
-    o = -1 if (bord == 'd' or bord == 'bas-d') else 0      # le svg fait 1 mm : son origine est le point d'attache
+    """Une bulle de bande dessinée. La queue a partout la même forme : courte, courbée, tournée vers la bouche sans la toucher.
+    queue = (bord, retrait, sens, k) : le bord d'où elle part (bas-g, bas-d, g, d), sa distance au coin, puis, sur un côté, vers où elle se courbe (bas ou haut), et sa taille."""
+    bord, ret, sens, k = queue; bas = bord.startswith('bas'); droite = bord in ('d', 'bas-d')
+    a, b, c, d = (-1 if droite else 1, 0, 0, 1) if bas else (0, -1 if sens == 'haut' else 1, 1 if droite else -1, 0)
+    if not bas: b = -b                                       # la forme de base se courbe vers les x négatifs
+    pos = (f'{"right" if droite else "left"}:{ret:.2f}mm;top:100%') if bas else f'top:{ret:.2f}mm;{"right" if droite else "left"}:0'
+    o = -1 if droite else 0      # le svg fait 1 mm : son origine est le point d'attache
+    trait = (f'<g transform="matrix({a*k} {b*k} {c*k} {d*k} 0 0)"><path d="M-2.7 -.6V.3C-2.5 5-3.6 9.4-6.4 13C-.6 10.4 2.5 6 2.7 .3V-.6Z" fill="#fff"/>'      # le papier efface le bord de la bulle
+             f'<path d="M-2.7 .3C-2.5 5-3.6 9.4-6.4 13C-.6 10.4 2.5 6 2.7 .3" fill="none" stroke="#2B1C12" stroke-width="{.53/k:.3f}" stroke-linejoin="round"/></g>')
     texte = re.sub(r"(?<![\w-])\w+(?:-\w+)+[.,!?]?", lambda m: f'<span class="u">{m[0]}</span>', texte) if '<' not in texte else re.sub(r">([^<]+)<", lambda g: '>' + re.sub(r"\w+(?:-\w+)+[.,!?]?", lambda m: f'<span class="u">{m[0]}</span>', g[1]) + '<', texte)
     texte = re.sub(r'\b(Ou|Ki|Ka|É) (?=\w)', '\\1\u00a0', texte)      # un petit mot ne reste pas seul en bout de ligne
-    return f'<div class="bul" style="{style}"><svg class="queue" viewBox="{o} 0 1 1" style="{pos}"><path d="{d}" fill="#fff" stroke="#2B1C12" stroke-width=".5" stroke-linejoin="round"/></svg><span>{texte}</span></div>'
-def pan(i, cote, texte, trad, lieu, corps, bouche, pos='50% 100%'):
+    return f'<div class="bul" style="{style}"><svg class="queue" viewBox="{o} 0 1 1" style="{pos}">{trait}</svg><span>{texte}</span></div>'
+def pan(i, cote, texte, trad, lieu, corps, bouche, pos='50% 100%', bas=25):
     """Une case de 90 mm sur 86. [bouche] : la bouche de la personne qui parle, dans le repère du dessin (qui, x, y, k)."""
-    x, y, k = bouche; s = 1 if cote == 'g' else -1; bas = 25
-    px, py = x + s*13.5*k, y - 32*k + 20 - bas; att = px + s*6                                   # la pointe devant les lèvres, l'attache un peu plus au centre
+    x, y, k = bouche; s = 1 if cote == 'g' else -1
+    att = x + s*24*k                                                                          # l'attache, un peu devant le visage
     n = len(re.sub('<[^>]+>', '', texte)); l = n*1.95 + 9; large = l > 70                       # au-delà d'une ligne, deux lignes équilibrées
     if large: l = (n/2 + 5)*1.95 + 9
     a = att if s > 0 else 90 - att     # l'attache, vue du bord de la personne
     bord = max(3, a + 11 - l)
-    b = bulle(texte, f'{"left" if s > 0 else "right"}:{bord:.1f}mm;bottom:0' + (f';width:{l:.1f}mm' if large else ''), ('bas-' + cote, a - bord, round(px - att, 2), round(py, 2)))
-    return f'<div class="pan"><div class="pbox">{decor(lieu, "position:absolute;inset:0;width:100%;height:100%", pos)}{svg("0 -20 90 86", corps, "position:absolute;inset:0;width:100%;height:100%")}</div><div class="haut">{b}</div><p><b>{i}</b> {trad}</p></div>'
+    b = bulle(texte, f'{"left" if s > 0 else "right"}:{bord:.1f}mm;bottom:0' + (f';width:{l:.1f}mm' if large else ''), ('bas-' + cote, a - bord, '', 1))
+    return f'<div class="pan"><div class="pbox">{decor(lieu, "position:absolute;inset:0;width:100%;height:100%", pos)}{svg("0 -20 90 86", corps, "position:absolute;inset:0;width:100%;height:100%")}</div><div class="haut" style="height:{bas}mm">{b}</div><p><b>{i}</b> {trad}</p></div>'
 
 def croise(DEF, maxl=13, maxh=11):
     mots = sorted(DEF, key=lambda w: (-len(w), w)); best = None
@@ -130,7 +130,7 @@ CSS = '''@font-face{font-family:SS;font-weight:400;src:url(../polices/source-san
 
 .bande{position:absolute;left:0;top:0;width:70mm;height:297mm;background:#FFE59A}_x .moien{font-family:Lora,SS;font-weight:700;font-size:50pt;line-height:1;color:#C41627;margin-bottom:4mm}.gd{font-size:14pt}.som{display:flex;gap:5mm;border-top:.3mm solid #B9C6D3;padding:2.4mm 0}.som>b{font-family:Lora,SS;font-size:21pt;color:#C41627;width:12mm;line-height:1.1}.som strong{display:block;font-size:14pt;color:#3E2910;line-height:1.15}
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}.six div{background:#3E2910;color:#fff;border-radius:3mm;padding:4mm 5mm;display:flex;flex-direction:column;justify-content:center}.six b{font-family:Lora,SS;font-size:20pt;line-height:1.1}.six span{font-size:12.5pt}
-.bul{position:absolute;background:#fff;border-radius:4mm;padding:2mm 4mm;font-weight:600;font-size:13pt;color:#C41627;line-height:1.2;max-width:84mm}.bul span{position:relative}.queue{position:absolute;overflow:visible;width:1mm;height:1mm}.bul .u{white-space:nowrap}.haut{position:absolute;left:0;right:0;top:0;height:25mm}.lig{display:flex;align-items:flex-end;gap:2mm;margin:0 0 4.4mm;font-size:13.4pt;min-height:8.4mm}.lig i{flex:1;border-bottom:.35mm solid #4A4234;min-width:11mm}.lig span{width:52mm}
+.bul{position:absolute;background:#fff;border-radius:4mm;padding:2mm 4mm;font-weight:600;font-size:13pt;color:#C41627;line-height:1.2;max-width:88mm}.bul span{position:relative}.queue{position:absolute;overflow:visible;width:1mm;height:1mm}.bul .u{white-space:nowrap}.haut{position:absolute;left:0;right:0;top:0}.lig{display:flex;align-items:flex-end;gap:2mm;margin:0 0 4.4mm;font-size:13.4pt;min-height:8.4mm}.lig i{flex:1;border-bottom:.35mm solid #4A4234;min-width:11mm}.lig span{width:52mm}
 .pans{display:grid;grid-template-columns:1fr 1fr;gap:5mm 6mm;align-content:start}.pan{position:relative}.pan .bul{max-width:70mm;width:max-content}.pan p{margin:2mm 0 0;font-size:12.5pt;line-height:1.25}.pan p b{color:#fff;background:#3E2910;border-radius:50%;display:inline-block;width:6mm;text-align:center;margin-right:1mm}.ph{font-family:Lora,SS;font-weight:700;font-size:25pt;color:#C41627;margin:0}.ph2{font-family:Lora,SS;font-weight:600;font-size:18pt;color:#C41627;margin:0 0 1mm}
 .voc{border-collapse:collapse;width:100%}.voc td{border-top:.25mm solid #CDBF9F;padding:1.5mm 0}.voc td:first-child{color:#C41627;font-weight:700}
 .lettres{display:flex;gap:2.4mm;align-items:center;margin:1.5mm 0 4mm}.lettres span{background:#3E2910;color:#fff;font-family:Lora,SS;font-weight:700;font-size:19pt;width:13mm;height:13mm;border-radius:2.4mm;text-align:center;line-height:12mm}.lettres em{font-style:normal;padding:0 1mm}.exs{display:grid;grid-template-columns:1fr 1fr;gap:4mm}.ex{border-left:1.6mm solid;padding:2mm 4mm;background:#F3F7FA}.ex p{font-size:16pt;margin:0 0 1mm}.ex.oui{border-color:#1E8E4E}.ex.non{border-color:#C41627}.ex b{color:#C41627}.ex span{color:#4A4234}.reg{display:grid;grid-template-columns:1fr 1fr;column-gap:7mm}.reg .kr{min-width:16mm}
@@ -204,7 +204,7 @@ CSS += CSS_CARTE + '.kc{color:#C41627;font-weight:700}.lecture{font-size:12.6pt}
 CSS += CSS_UNE + CSS_PAPIER + '''
 .t1,.t2,.t3,.t4{--ton:inherit}.clair,.jaune,.exo,.sms{border:0;outline:0;box-shadow:none;border-radius:0}.clair{background:var(--ton)}.jaune{background:var(--or)}.exo{background:#fff;border:.5mm solid var(--exo)}
 .b>h2:first-child,.exo>h2:first-child,.jaune>h2:first-child{left:5mm;border:0;border-radius:0;box-shadow:none;background:var(--acc);color:#FFF8E6;font-size:12.6pt;padding:1mm 4mm 1.2mm}.exo>h2:first-child{background:var(--exo)}.b>h2:first-child .cr,.exo>h2 .kr,.b>h2:first-child .kr{color:#FFF8E6}
-.fen,.pan .pbox{border:0;outline:0;border-radius:0;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.bul{border:.5mm solid #2B1C12;border-radius:4.4mm;padding:1.8mm 4mm;text-wrap:balance;text-align:center}
+.fen,.pan .pbox{border:0;outline:0;border-radius:0;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.bul{border:2px solid #2B1C12;border-radius:3.6mm;padding:1.8mm 4mm;text-wrap:balance;text-align:center}
 .moien{color:var(--acc)}.som{border-color:var(--fil)}.som>b{font-size:21pt;color:var(--acc);justify-content:flex-start}.som>b span{text-shadow:none}
 .six div,.nbs div,.nbs .dz,.prix>div,.jours div,.lettres span,.ex,.conj,.met div{border:0;outline:0;box-shadow:none;border-radius:0}.six div,.nbs div,.prix>div,.met div,.ex{background:var(--ton)}.nbs .dz{background:var(--or)}.six b,.nbs b{color:var(--acc)}
 .lettres span{background:#fff;color:var(--acc);line-height:13mm}.conj{background:#fff}.conj th{background:var(--acc);color:#FFF8E6}.conj td{border-color:var(--fil)}.jours div{background:var(--ton);color:#33260F}.jours b{color:var(--acc)}.jours .we{background:var(--exo);color:#fff}.jours .we b{color:#fff}.ex{border-left:1.8mm solid}.met svg{border:0}
