@@ -91,6 +91,15 @@ p{margin:0}
 /* La barre partagée colle au bandeau, sans la marge des autres pages. */
 nav.site{margin-bottom:0}
 
+/* ---------- Les magazines ---------- */
+.kiosque{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px;max-width:900px}
+.kiosque a{color:inherit;text-decoration:none;display:block}
+.kiosque img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.22);margin-bottom:14px}
+.kiosque strong{display:block;font-size:19px}
+.kiosque span{color:var(--ink-soft)}
+.kiosque a:hover strong{text-decoration:underline}
+@media (max-width:640px){.kiosque{grid-template-columns:repeat(3,64vw);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}.kiosque a{scroll-snap-align:start}}
+
 /* ---------- Bandeau d'ouverture ---------- */
 .ouverture{position:relative;overflow:hidden;color:var(--sur-nuit);
   background:radial-gradient(ellipse 70% 90% at 80% 30%,var(--nuit-haut) 0%,var(--nuit) 70%)}
@@ -484,6 +493,18 @@ footer.site{margin-top:0}
     </div>
   </section>
 
+  <section class="bande magazines" aria-labelledby="t-magazines">
+    <div class="enveloppe">
+      <h2 id="t-magazines">Vos <span class="accent">magazines</span></h2>
+      <p class="chapo">Seize pages à lire, à écrire et à découper pour apprendre le kréyòl. C'est gratuit.</p>
+      <div class="kiosque">
+        <a href="magazine.html#a1"><img src="magazine/klavye-kreyol-a1-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Un samedi au marché</strong><span>Adultes, niveau A1</span></a>
+        <a href="magazine.html#a2"><img src="magazine/klavye-kreyol-a2-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Cap sur Marie-Galante</strong><span>Adultes, niveau A2</span></a>
+        <a href="magazine.html#b1"><img src="magazine/klavye-kreyol-b1-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Sauver la mangrove</strong><span>Adultes, niveau B1</span></a>
+      </div>
+    </div>
+  </section>
+
   <section class="bande installer" id="installer" aria-labelledby="t-installer">
     <div class="enveloppe grille">
       <div>
@@ -535,6 +556,7 @@ footer.site{margin-top:0}
       <a href="guide.html">Guide d'installation</a>
       <a href="faq.html">Questions fréquentes</a>
       <a href="nouveautes.html">Nouveautés</a>
+      <a href="magazine.html">Vos magazines</a>
       <a href="newsletter/">Newsletters</a>
     </div>
     <div>

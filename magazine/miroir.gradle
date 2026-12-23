@@ -1,0 +1,6 @@
+def m = 'https://maven-central.storage-download.googleapis.com/maven2/'
+beforeSettings { s ->
+  s.pluginManagement.repositories { google(); maven { url = uri(m) } }
+  s.dependencyResolutionManagement.repositories { google(); maven { url = uri(m) } }
+}
+allprojects { tasks.withType(Test).configureEach { systemProperty 'robolectric.dependency.repo.url', m; systemProperty 'robolectric.dependency.repo.id', 'miroir' } }

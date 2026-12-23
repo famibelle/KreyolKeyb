@@ -1,0 +1,449 @@
+# Phrases en kréyòl à faire relire
+
+Chaque mot est attesté, mais ces phrases ont été écrites pour le magazine : elles ne sont pas mot pour mot dans le corpus.
+Une correction se fait dans `construire.py`, puis `python3 magazine/fabriquer.py <numéro>`.
+Fichier produit par `python3 magazine/a_relire.py`.
+
+## A1, n° 1 : Un samedi au marché
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An ni dé krab.
+- [ ] Ou vlé on kafé ?
+- [ ] I ka rété Gozyé.
+- [ ] Yo ni on bèl kaz.
+- [ ] Zòt vlé dlo ?
+- [ ] Nina ka achté mango.
+
+**Page 3**
+
+- [ ] Bonjou ! Non an mwen sé Nina. Ki non a-w ?
+- [ ] Non an mwen sé Ludo. Ola ou ka rété ?
+- [ ] An ka rété Gozyé. É vou ?
+- [ ] An ka rété Lapwent.
+- [ ] Non an mwen sé
+
+**Page 4**
+
+- [ ] Bonjou Man Titin ! Ka ou fè ?
+- [ ] Bonjou ! An byen, mèsi. Ka ou vlé ?
+- [ ] An té ké vlé dé mango, souplé.
+- [ ] Mi dé bèl mango ! Ou vlé on zannanna osi ?
+- [ ] An té ké vlé…
+- [ ] on zannanna
+- [ ] An té ké vlé dé mango.
+- [ ] An té ké vlé dé mango,
+
+**Page 5**
+
+- [ ] Wi, souplé. Ki pri a zannanna-la ?
+- [ ] Pri a-y sé twa éwo. Mèsi, ovwa !
+- [ ] on kristofin
+- [ ] zannanna-la
+
+**Page 7**
+
+- [ ] ka achté
+- [ ] an ka achté
+- [ ] ou ka achté
+- [ ] i ka rété
+- [ ] i ka achté
+- [ ] nou ka rété
+- [ ] nou ka achté
+- [ ] zòt vlé
+- [ ] zòt ka rété
+- [ ] zòt ka achté
+- [ ] yo ka achté
+- [ ] An ka achté
+- [ ] dé krab.
+- [ ] on kafé ?
+
+**Page 8**
+
+- [ ] Pri a kafé-la sé dé éwo.
+- [ ] Pri a zannanna-la sé twa éwo.
+- [ ] Pri a bokit-la sé sis éwo.
+- [ ] bokit-la
+- [ ] kafé-la
+
+**Page 9**
+
+- [ ] tanbou-la
+
+**Page 10**
+
+- [ ] Nou ka achté pwason.
+- [ ] Mi on bèl zannanna !
+- [ ] An enmé sòwbé koko.
+- [ ] Nou ka manjé krab.
+- [ ] An té ké vlé on bokit mori.
+- [ ] An ka bwè on kafé.
+- [ ] Ban mwen dlo, souplé.
+- [ ] Ou vlé pen ?
+- [ ] I ka jwé tanbou.
+- [ ] An ka bwè
+
+**Page 11**
+
+- [ ] I névè
+- [ ] Nou pou kontré sanmdi, a névè, anba mawché-la.
+- [ ] mawché-la
+- [ ] I névè.
+
+**Page 12**
+
+- [ ] Bonjou ! Non an mwen sé Nina. An ka rété Gozyé.
+- [ ] Jòdila sé sanmdi. Ka fè cho, é syèl-la bèl. An k'ay Lapwent.
+- [ ] A névè, an ka bwè on kafé.
+- [ ] Apwé, an k'ay anba mawché-la. An ka achté dé mango é on zannanna. Pri a yo sé senk éwo.
+- [ ] A midi, an ka manjé èvè on zanmi, Ludo. Nou ka manjé dé bokit mori.
+- [ ] Oswè, an las, mé an kontan.
+- [ ] mé an kontan
+- [ ] Sanmdi a Nina
+- [ ] Oswè, an
+
+**Page 14**
+
+- [ ] sé krab-la
+- [ ] sé fwi-la
+- [ ] sé zanmi-la
+- [ ] I senkè
+- [ ] I dizè
+- [ ] I katrè-é-dimi
+
+**Page 15**
+
+- [ ] An té ké vlé on bon soup.
+- [ ] Nou ka kontré Lapwent.
+
+**Page 16**
+
+- [ ] Bonjou ! Ka ou vlé ?
+
+## A2, n° 1 : Cap sur Marie-Galante
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Agoulou-la pli chè pasé bokit-la
+- [ ] Kafé-la mwens chè ki bokit-la
+- [ ] Ka fè pli cho pasé Bastè
+- [ ] Bokit-la mwens chè ki agoulou-la
+- [ ] Lapwent, ka fè pli cho pasé Bastè
+- [ ] An las mé an kontan.
+- [ ] An ka rété akaz davwa lapli ka tonbé.
+- [ ] Nou pwan loto davwa sa lwen.
+- [ ] Lanmè-la bèl mé dlo-la fwèt.
+
+**Page 3**
+
+- [ ] Bonjou Ludo ! Ou vlé vin Marigalant èvè mwen sanmdi ?
+- [ ] Wi, an dakò ! Ki lè bato-la ka pati ?
+- [ ] A uitè. Nou pou kontré douvan bato-la a sètè-é-dimi.
+- [ ] Ké fè cho !
+- [ ] An ké pwan on chapo, é onlo dlo !
+- [ ] Wi, an dakò !
+- [ ] Sé on bon lidé !
+- [ ] Èskizé-mwen, an pé pa.
+- [ ] An pa ni tan.
+- [ ] Ou vlé vin bengné èvè nou dèmen ?
+- [ ] Wi, an dakò ! Ki lè bato-la ka
+
+**Page 4**
+
+- [ ] Èskizé-mwen, ola légliz-la yé, souplé ?
+- [ ] Ay tou dwèt jis an bout a lari-la.
+- [ ] É apwé ?
+- [ ] Apwé, pwan prèmyé lari asi men gòch.
+- [ ] Ola légliz-la yé ?
+
+**Page 5**
+
+- [ ] mawché-la
+- [ ] lopital-la
+- [ ] Awa, i pa lwen. Ou ké vwè-y. Ovwa !
+- [ ] Ay tou dwèt. Pwan dézyèm lari asi men dwèt.
+- [ ] Ay tou dwèt. Pwan prèmyé lari asi men gòch.
+- [ ] Ay tou dwèt. Pwan twazyèm lari asi men dwèt.
+- [ ] Ola boutik-la yé ?
+- [ ] 1. Ay tou dwèt. Pwan dézyèm lari asi men dwèt.
+- [ ] 2. Ay tou dwèt. Pwan prèmyé lari asi men gòch.
+- [ ] 3. Ay tou dwèt. Pwan twazyèm lari asi men dwèt.
+
+**Page 6**
+
+- [ ] An ka manjé
+- [ ] An ké manjé
+- [ ] Dèmen, nou ké pwan bato-la.
+- [ ] Lapli té ka tonbé.
+- [ ] An té ka manjé
+- [ ] An té ké manjé
+- [ ] An pa manjé
+- [ ] An pa ka manjé
+- [ ] An pé ké manjé
+- [ ] nou ké pwan bato-la
+- [ ] Nou ké pwan bato-la.
+- [ ] Dèmen, nou
+
+**Page 7**
+
+- [ ] An ka bwè on kafé.
+- [ ] Nou ka pwan bato-la.
+- [ ] Ou ka manjé on bokit.
+- [ ] I ka vin èvè nou.
+- [ ] Nou ka vwè moulen-la.
+- [ ] An ka dòmi Marigalant.
+- [ ] Yo ka achté pwason.
+- [ ] Zòt ka rété akaz.
+- [ ] Yè, an
+- [ ] Touléjou, an ka
+- [ ] Dèmen, an ké
+- [ ] Dèmen, an pé ké
+- [ ] Dèmen, i
+- [ ] Dèmen, an
+- [ ] Yè, yo
+- [ ] Dèmen, zòt
+
+**Page 8**
+
+- [ ] pli… pasé
+- [ ] mwens… ki
+- [ ] mwens gran ki
+- [ ] pli bèl pasé
+- [ ] mwens bèl ki
+- [ ] pli cho pasé
+- [ ] mwens cho ki
+- [ ] pli chè pasé
+- [ ] mwens chè ki
+- [ ] pli lwen pasé
+- [ ] mwens lwen ki
+- [ ] Agoulou-la
+- [ ] bokit-la.
+- [ ] Kafé-la
+- [ ] Lapwent, ka fè
+- [ ] Bokit-la
+- [ ] agoulou-la.
+
+**Page 9**
+
+- [ ] lapli-la
+- [ ] téléfòn-la
+- [ ] wòb-la
+- [ ] kabann-la
+
+**Page 10**
+
+- [ ] An fè on bèl foto.
+- [ ] Ola téléfòn an mwen yé ?
+- [ ] Loto an mwen anpann.
+- [ ] An ka li on liv.
+- [ ] Mi on bèl wòb !
+- [ ] An ka dòmi an kabann an mwen.
+
+**Page 11**
+
+- [ ] Syèl-la chajé.
+- [ ] Lalin-la bèl.
+- [ ] Rété akaz, lapli ka tonbé !
+- [ ] Sé jou-la pli cho.
+- [ ] Syèl-la chajé, pa ni lapli.
+- [ ] Lè lapli ka tonbé, an ka rété akaz. Lè solèy-la cho, an ka ay bengné.
+- [ ] An ka rété akaz
+
+**Page 12**
+
+- [ ] an bwè on kafé
+- [ ] Dé jou Marigalant
+- [ ] Sanmdi, an lévé bonnè. An bwè on kafé, é an pati èvè Ludo. Lanmè-la té bèl.
+- [ ] Nou rivé Marigalant a névè. Nou pwan on loto, é nou ay vwè on vyé moulen.
+- [ ] I gran, i gran ! « Kaz an mwen pli piti pasé moulen-la », Ludo di mwen. I fè mwen ri.
+- [ ] A midi, nou manjé pwason bò lanmè, é nou bengné. Dlo-la té cho.
+- [ ] Laprémidi, lapli tonbé. Nou té ni on sèl chapo pou dé moun !
+- [ ] Oswè, nou té las, mé nou té kontan. Nou dòmi akaz a Albè. Dèmen, nou ké vwè solèy-la lévé.
+- [ ] an lévé
+- [ ] on vyé moulen
+- [ ] nou té las
+- [ ] akaz a Albè
+- [ ] Sanmdi, an
+
+**Page 13**
+
+- [ ] Ki lè yo rivé ?
+- [ ] Ka yo ay vwè ?
+- [ ] Ka yo manjé a midi ?
+- [ ] Kijan dlo-la té yé ?
+- [ ] Ola yo dòmi ?
+- [ ] A midi, an
+- [ ] Laprémidi, an
+- [ ] Oswè, an té
+
+**Page 14**
+
+- [ ] i ké vin èvè nou
+- [ ] nou vwè moulen-la
+- [ ] an ké dòmi Marigalant
+- [ ] yo achté pwason
+- [ ] zòt ké rété akaz
+- [ ] Ay tou dwèt. Pwan twazyèm lari asi men gòch.
+
+**Page 15**
+
+- [ ] An vwè on bèl papiyon.
+- [ ] An kontan davwa
+- [ ] Nou pwan loto
+- [ ] sa lwen.
+- [ ] dlo-la fwèt.
+
+## B1, n° 1 : Sauver la mangrove
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An ka rété akaz, davwa an malad
+- [ ] An lévé bonnè, pou vwè solèy-la lévé
+- [ ] Mèt chapo a-w, lè solèy-la cho
+- [ ] An ké vini, si an ni tan
+- [ ] I las, mé i kontan
+- [ ] Nou ké soti, menm si lapli ka tonbé
+- [ ] An té ké vlé dé bokit, souplé.
+- [ ] Ès ou té ké pé èspliké-mwen chimen-la ?
+- [ ] Nou té ké ni plis tan.
+- [ ] Ès zòt té ké pé palé pli dousman ?
+- [ ] Ka ou té ké fè an plas an mwen ?
+
+**Page 3**
+
+- [ ] mangwòv-la
+- [ ] on palétivyé
+- [ ] siklon-la
+
+**Page 4**
+
+- [ ] Fò nou ni travay !
+- [ ] Wi, mé ola sé pwason-la ké viv ?
+- [ ] Moun ké touvé travay.
+- [ ] Nou bizwen on magazen isit.
+- [ ] Nou pé ké ni pou ay Lapwent.
+- [ ] Ni mangwòv toupatou Gwadloup !
+- [ ] Mangwòv-la ka pwotéjé nou.
+- [ ] Ola sé krab-la ké ay ?
+- [ ] Lè on siklon ké vin, dlo-la ké monté.
+- [ ] Pyébwa-la ka mèt tan pou vini gran.
+- [ ] Dapré mwen, sé on bon lidé.
+- [ ] An ka kwè ou ni rézon.
+- [ ] Mwen, an pa dakò.
+- [ ] Nou bizwen on magazen isit !
+
+**Page 5**
+
+- [ ] Wi, ou ni rézon !
+- [ ] An dakò èvè-w.
+- [ ] Sé vré, ou byen di sa.
+- [ ] Ou ni rézon, mé sé pa tout.
+- [ ] Pétèt, mé an pa sèten.
+- [ ] Sé on bon lidé, mé i chè.
+- [ ] Awa, ou pa ni rézon.
+- [ ] Awa, sé pa vré menm !
+- [ ] Ès fò nou koupé pyébwa pou fè chimen ?
+- [ ] Ès ni twòp loto Gwadloup ?
+
+**Page 6**
+
+- [ ] Si an ni tan, an ké vini.
+- [ ] Si an té ni tan, an té ké vini.
+- [ ] Si ou vlé, nou ké palé.
+- [ ] Si ou té vlé, nou té ké palé.
+- [ ] Si lanmè-la bèl, yo ké bengné.
+- [ ] Si lanmè-la té bèl, yo té ké bengné.
+- [ ] Si i sav sa, i ké kontan.
+- [ ] Si i té sav sa, i té ké kontan.
+- [ ] Si an té ni on kannòt, an té ké vini.
+- [ ] Si ou té la, an té ké kontan.
+- [ ] Si nou té ni tan, nou té ké palé.
+- [ ] An ké vini,
+- [ ] si an ni tan
+- [ ] an té ké…
+
+**Page 7**
+
+- [ ] An ka rété akaz,
+- [ ] An lévé bonnè,
+- [ ] Mèt chapo a-w,
+- [ ] I las,
+- [ ] Nou ké soti,
+- [ ] menm si lapli ka tonbé
+- [ ] davwa an malad
+- [ ] mé i kontan
+- [ ] pou vwè solèy-la lévé
+- [ ] lè solèy-la cho
+- [ ] Fò nou pwotéjé mangwòv-la
+
+**Page 8**
+
+- [ ] An vlé on kafé.
+- [ ] Vini dèmen !
+- [ ] Annou travay ansanm !
+- [ ] An té ké vlé on kafé.
+- [ ] Ès ou té ké pé vini dèmen ?
+- [ ] Nou té ké pé travay ansanm.
+- [ ] an té ké ni
+- [ ] an té ké fè
+- [ ] ou té ké fè
+- [ ] i té ké vlé
+- [ ] i té ké pé
+- [ ] i té ké ni
+- [ ] i té ké fè
+- [ ] nou té ké ni
+- [ ] nou té ké fè
+- [ ] zòt té ké vlé
+- [ ] zòt té ké pé
+- [ ] zòt té ké ni
+- [ ] zòt té ké fè
+- [ ] yo té ké vlé
+- [ ] yo té ké pé
+- [ ] yo té ké fè
+- [ ] an pa té ké vlé
+
+**Page 9**
+
+- [ ] dé bokit, souplé.
+- [ ] èspliké-mwen chimen-la ?
+- [ ] plis tan.
+- [ ] palé pli dousman ?
+- [ ] an plas an mwen ?
+- [ ] An té ké vlé dé kafé, souplé.
+- [ ] Ès zòt té ké pé vini a uitè ?
+- [ ] Èskizé-mwen, an ni on kèsyon.
+- [ ] Pa palé ban-mwen konsa, souplé.
+- [ ] Nou té ké pé ay bengné.
+
+**Page 10**
+
+- [ ] Rasin a-y
+- [ ] anlè fèy a-y
+
+**Page 11**
+
+- [ ] Bò kaz an mwen, ni
+- [ ] I bèl davwa
+
+**Page 12**
+
+- [ ] an tè a-w
+- [ ] sé ti krab-la
+- [ ] respèkté-w
+
+**Page 13**
+
+- [ ] Bonjou, non an mwen sé…
+- [ ] Ni twòp plastik an mangwòv-la.
+- [ ] Dlo-la sal, é pwason ka mò.
+- [ ] Nou té ké pé nétwayé ansanm.
+- [ ] Mèsi onpil pou tan a-w !
+
+**Page 15**
+
+- [ ] Si an té on zwazo…
+
+**Page 16**
+
+- [ ] Ou ni rézon, mé fò nou
+- [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.
