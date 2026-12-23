@@ -19,3 +19,5 @@ python3 magazine/a_relire.py                  # la liste des phrases à faire re
 Règles : une seule règle de langue par numéro, une solution pour chaque exercice, le lecteur est vouvoyé, aucun texte sous 7,5 points. Un nouveau numéro part d'une copie du précédent.
 
 `index.html` et `sortie/` ne sont pas suivis : les fichiers publiés sont dans `docs/magazine/`.
+
+La marche à suivre complète, du thème à la mise en ligne, est dans `.claude/skills/magazine/SKILL.md`.

@@ -1,0 +1,179 @@
+---
+name: magazine
+description: Créer, modifier ou publier un numéro du magazine Klavyé Kréyòl, le mensuel gratuit pour apprendre le kréyòl guadeloupéen (16 pages A4 en français, PDF, EPUB et version à feuilleter en ligne), dans ses trois séries pour adultes, A1, A2 et B1. Du thème à la mise en ligne, avec les commandes qui cherchent les phrases, dessinent les lieux et les cartes, fabriquent et contrôlent. À utiliser dès que Medhi parle du magazine, d'un nouveau numéro, d'une page, de la couverture, des personnages, des bulles, de la carte du numéro, de feuilleter le magazine, ou de la page « Vos magazines » du site.
+---
+
+# Le magazine Klavyé Kréyòl
+
+Trois séries mensuelles, gratuites, de 16 pages A4 : `a1-n01` (débuter), `a2-n01` (avancer), `b1-n01` (discuter). Un numéro est un dossier `magazine/<numéro>/` dont `construire.py` écrit toutes les pages. Le n° 1 de chaque série est le modèle : l'ouvrir et regarder son PDF avant d'écrire.
+
+Le magazine est en français ; le kréyòl est ce qu'on apprend. Lire `docs/CLAUDE.md` avant de toucher au site.
+
+## 1. « Fais-moi un numéro » : la marche à suivre
+
+Ne poser qu'une question, et seulement si la réponse manque : **la série et le thème**. Sans thème, prendre celui que le numéro précédent annonce en page 16 : `grep -o "Le mois prochain.\{0,45\}" magazine/*/construire.py`. Pour les n° 2 : « à table ! » (A1), « chez le médecin » (A2), « le travail » (B1). Si Medhi en veut un autre, lui signaler que l'annonce est parue. Chaque numéro annonce le suivant.
+
+1. **Copier le numéro précédent**, sans ses fichiers produits :
+   ```bash
+   cd magazine && mkdir a1-n02 && cp -r a1-n01/{construire.py,numero.json,appli,cartes} a1-n02/
+   grep -n "n° 1\|N° 1\|n01" a1-n02/construire.py a1-n02/numero.json      # tout ce qui porte l'ancien numéro
+   ```
+   Changer chaque ligne trouvée, y compris le premier argument de `promo()`, qui sert à compter les installations.
+2. **Chercher la matière** (§ 3) avant d'écrire une seule phrase en kréyòl.
+3. **Écrire le chemin de fer** : 16 lignes, une par page. Garder les rubriques de la série (§ 2), changer le contenu, varier au moins un jeu.
+4. **Choisir la carte et son lieu** (§ 4).
+5. **Réécrire `construire.py`** page par page, puis `python3 magazine/fabriquer.py a1-n02`. Le script refuse le numéro tant qu'une page ressemble à celle du précédent.
+6. **Regarder les quatre planches** dont il donne le chemin, en entier, puis les bulles et les mains en gros plan (§ 6). Un contrôle réussi ne dit pas que la page est belle.
+7. **Refaire la liste à relire** : `python3 magazine/a_relire.py`.
+8. **Montrer** le PDF à Medhi, avec ce qui reste à relire.
+9. **Publier seulement après son accord** (§ 8).
+
+Pour un changement de style, montrer une seule page avant de la décliner dans les autres séries.
+
+## 2. Ce que contient un numéro
+
+| Page | A1 | A2 | B1 |
+|---|---|---|---|
+| 1 | Couverture | idem | idem |
+| 2 | Édito, sommaire, mentions légales | idem | idem |
+| 3 | Premiers mots | Une invitation | Six phrases d'auteurs |
+| 4 et 5 | Une scène en six cases | Une scène en six cases | Pour ou contre, répondre |
+| 6 | **La règle du numéro** | idem | idem |
+| 7 et 8 | Verbes, compter | Raconter, comparer | Relier, demander poliment |
+| 9 et 10 | Douze cartes à découper, puis leur dos | idem | Le bon ton, puis la lecture |
+| 11 à 13 | L'heure, lecture, questions | Météo, lecture, questions | Questions, orthographe, écrire |
+| 14 | Mots croisés et solutions | idem | idem |
+| 15 | **La carte du numéro et son lieu** | idem | idem |
+| 16 | **Notre application**, le défi du mois | idem | idem |
+
+La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jour avec les titres.
+
+- **Une seule règle de langue** par numéro, avec un moyen de la retenir.
+- **Tout exercice a sa solution**, page 14 ou au bas de la page. La refaire soi-même.
+- **Le lecteur est vouvoyé.** Les personnages, entre eux, peuvent se tutoyer.
+- Les cartes à découper s'impriment recto verso : le dos (page 10) est en miroir, colonne par colonne.
+
+## 3. Le kréyòl : ne rien inventer
+
+Aucun dictionnaire officiel ne peut servir de caution ici. La protection, c'est le corpus.
+
+```bash
+python3 magazine/chercher.py "mangw[òo]v" 20     # les gloses, puis les phrases du corpus avec leur source
+```
+
+- `kr()` et `KR()` refusent un mot absent du corpus, du dictionnaire et des gloses. **Ils garantissent les mots, pas la phrase.** Un nouveau prénom s'ajoute à `PRENOMS` dans `adultes.py` ; ne jamais y mettre un mot pour faire taire le contrôle.
+- `cite()` refuse une citation qui n'est pas mot pour mot dans le corpus. **B1 : des phrases d'auteurs d'abord**, avec le nom de l'auteur et le titre du texte.
+- **Citer un auteur vivant demande son accord** : le dire à Medhi avant de publier, avec les phrases reprises.
+- Une phrase écrite pour le magazine est permise en A1 et A2, mais elle va dans `A-RELIRE.md`. Ne jamais la présenter comme relue : la mention « Le kréyòl est en cours de relecture » reste page 2 tant que c'est vrai.
+- L'orthographe varie d'un auteur à l'autre. Ne pas déclarer une forme fautive : la norme se tranche avec des enseignants.
+- **Ne pas lancer `KreyolComplet.py`** pour un numéro : il reconstruit les dictionnaires de l'application.
+
+## 4. La carte du numéro et son lieu
+
+Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant. `carte_du_numero(mot, jeu, niveau)` le vérifie : rang au-delà de 2 000, glose présente, grille du jeu annoncé. Un lieu différent par série, et différent des numéros précédents.
+
+1. Dessiner avec le code de l'application :
+   ```bash
+   ANDROID_HOME=… bash magazine/dessiner.sh /dossier "PETITE_TERRE:COMMUN" "soup:MOKWARE"
+   python3 magazine/decors.py /dossier          # recadre les paysages dans decors/ ; ajouter « haut » pour une couverture
+   ```
+   C'est long : le lancer en arrière-plan, plusieurs candidats d'un coup. Les noms de lieux et de raretés sont dans `DecorsEtCartesTest.kt` et le paquet `carnet/`. Le script ajoute puis retire un test sous `android_keyboard/` : vérifier avec `git status` qu'il n'y reste rien. L'image de la carte va dans `<numéro>/cartes/<mot>.webp`.
+2. La page 15 raconte surtout le lieu : paysage en grand, `carte_lue()` et `legende()`, une histoire courte, `reperes_lieu()` pour trois dates ou chiffres.
+3. **Chaque fait a sa source** dans `magazine/LIEUX.md`. Si deux sources se contredisent, ne pas imprimer le chiffre. Ce qui n'est que l'avis d'un auteur se présente comme tel.
+
+## 5. Le dessin
+
+Un magazine, pas une planche de cartes : on reprend l'univers des cartes (papier découpé, paysages, tranche de kraft), jamais leur cadre autour d'une page.
+
+- **Couverture** (`couverture()`) : un grand sujet en papier découpé dans un paysage, trois accroches au plus. L'intérieur reprend sa palette (`PALETTES`).
+- **Objets et bêtes** : `decoupe()`. **Jamais d'yeux** sur les animaux. Rien ne flotte : une ombre au sol, une taille cohérente.
+- **Paysages** : `magazine/decors/`, tirés de l'application.
+- **Lisible imprimé** : jamais sous 7,5 pt, contraste d'au moins 4,5:1, aucune information portée par la couleur seule.
+- Pas de tiret long ni demi-long : la fabrication s'arrête s'il y en a un.
+
+## 6. Personnages et bulles
+
+Medhi a corrigé ces deux points après parution : les regarder en gros plan à chaque fois.
+
+**Personnages** (`personnages.py`, `pp()`) : Nina (bandeau turquoise), Ludo (barbe), Man Titin (coiffe madras), Albè (chapeau de paille). Garder leurs traits d'un numéro à l'autre. Gestes : `bas`, `salut`, `parler`, `montrer`.
+
+- **Le coude est un vrai coude** : un bras levé s'écarte du corps, le pli est net, et les deux segments gardent la même longueur que l'autre bras. Pour un nouveau geste, placer le coude et le poignet dans `geste_bras()`, puis regarder les quatre personnages.
+
+**Bulles** (`bulle()`, `pan()`) : toute bulle a une queue, dessinée une fois pour toutes dans `bulle()`.
+
+- La queue a **partout la même forme** : courte et courbée. Elle se tourne vers la bouche et **s'arrête avant le visage**, sans traverser cheveux, coiffe ni chapeau. Ne pas l'étirer pour atteindre la bouche : rapprocher la bulle.
+- Son trait a l'épaisseur du contour, sans ligne au raccord.
+- Dans une case, `pan(…, bouche, pos, bas)` place tout seul la queue ; `bas` règle la hauteur de la bulle, pour frôler la tête sans la couvrir. À côté d'un visage, `bulle(texte, style, ('g' ou 'd', hauteur, 'bas' ou 'haut', .75))`.
+- L'ordre de lecture suit la page : la première réplique est la plus haute, et deux bulles ne se touchent pas.
+
+Pour regarder de près :
+
+```bash
+pdftoppm -r 260 -f 4 -l 4 -png magazine/a1-n02/sortie/klavye-kreyol-a1-n02.pdf <brouillon>/page
+```
+
+## 7. La page de l'application
+
+`promo()` : le même modèle à chaque numéro, avec un défi tiré du thème. Le nombre de touches **se mesure**, il ne s'invente pas :
+
+```bash
+node magazine/clavier.js "Wi, an dakò !" "Wi, an " "da" <brouillon>/clavier.png      # la phrase, le début déjà écrit, les lettres du mot en cours (sans espace)
+```
+
+La commande donne le nombre de touches et photographie le clavier, à convertir en `<numéro>/appli/clavier.webp`. Le texte affiché dans le téléphone (`saisie`) doit être celui de l'écran photographié. `promo()` annonce « six jeux » : le vérifier dans l'application. Ne promettre que ce qu'elle fait, pour Android.
+
+`mentions()` est commun aux séries. Aucune adresse personnelle ; seul contact imprimé : celui qui y figure déjà. Ne pas citer LuxKeyb dans le magazine.
+
+## 8. Fabriquer, contrôler, publier
+
+```bash
+pip install segno opencv-python-headless numpy pillow pikepdf      # une fois par machine ; il faut aussi pdftoppm et java
+python3 magazine/fabriquer.py a1-n02                 # fabrique et contrôle
+python3 magazine/fabriquer.py --site a1-n02          # la même chose, puis copie dans docs/magazine/ si tout passe
+python3 scripts/tag_assets.py docs/magazine          # après --site, depuis la racine
+```
+
+Plusieurs numéros : les donner dans la même commande, elle les fabrique deux par deux. Une correction dans `adultes.py`, `commun.py`, `une.py` ou `personnages.py` touche **les trois séries** : les refabriquer toutes.
+
+Contrôlés : débordements, EPUB, 16 pages, codes à scanner, pages changées par rapport au site. **Non contrôlés** : le sens des phrases, les faits, la beauté des pages, les solutions des jeux.
+
+`--site` copie le PDF, l'EPUB, la couverture si elle a changé, et les seize pages en images dans `docs/magazine/pages/<numéro>/`, que lit la page à feuilleter. Il réécrit le PDF et l'EPUB même sans changement visible : s'il annonce « pages différentes du site : aucune », les remettre avec `git checkout -- docs/magazine/klavye-kreyol-<numéro>.{pdf,epub}`.
+
+**Corriger un numéro paru** : mêmes commandes, mêmes adresses. Seules les pages voulues doivent être annoncées comme différentes.
+
+**Mettre en ligne un nouveau numéro** :
+
+1. `docs/feuilleter.html` : aujourd'hui la page ne connaît que les n° 1. `src()` contient `-n01` en dur, `TITRES` et l'expression de `lire()` ne portent que la série. Les étendre à `#a1-n02`, et garder `#a1` et `#a1-5` valables : ces liens ont été envoyés à des lecteurs.
+2. `docs/magazine.html` : la fiche du numéro, dans la section `#a1`, `#a2` ou `#b1`. « Feuilleter » est le bouton principal, « Imprimer le PDF » et « Télécharger l'EPUB » viennent après. L'image de la carte est `docs/magazine/carte-<mot>.webp`, à copier à la main. Le numéro précédent reste en ligne, à la même adresse.
+3. `docs/index.html` : la bande « Vos magazines » (couverture, titre, niveau).
+4. Ouvrir ces pages dans Chromium, à 1 280, 390 et 320 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html`, essayer « Avant », « Après », le glissé du doigt, l'agrandissement et le retour.
+5. Pousser la branche de travail. **Demander avant de fusionner dans `main`**, à chaque fois : c'est ce qui met en ligne.
+6. Attendre la fin du déploiement (`pages build and deployment`), puis comparer les fichiers du site à ceux du dépôt. Vérifier trop tôt donne l'ancienne version.
+
+## 9. La page à feuilleter
+
+`docs/feuilleter.html` est faite pour quelqu'un de peu à l'aise avec un téléphone : un lien, et la couverture s'affiche. La garder simple : deux gros boutons, un toucher pour agrandir, un bouton pour revenir. Pas de compte, de menu, de réglage ni de bibliothèque ajoutée. `#b1-4` ouvre à la page 4. En paysage à partir de 900 px, deux pages côte à côte.
+
+## 10. Ce que Medhi a déjà tranché
+
+| Il a demandé | Donc |
+|---|---|
+| Des coudes qui respectent l'anatomie | § 6, un vrai pli et des segments égaux |
+| Des bulles bien placées, dont on sait qui parle | Une queue à chaque bulle |
+| Des queues harmonieuses | Une seule forme, courte et courbée |
+| Feuilleter directement sur le site | « Feuilleter » en premier, sans téléchargement |
+| Pas d'yeux sur les animaux | Silhouettes pleines |
+
+Une nouvelle décision s'ajoute à ce tableau, le jour même.
+
+## 11. Où est quoi
+
+| Fichier de `magazine/` | Rôle |
+|---|---|
+| `commun.py` | Carte du numéro, légendes, mentions légales, codes à scanner |
+| `adultes.py` | `kr()`, `cite()`, bulles, cases, mots croisés, `promo()`, `ecrire()`, styles |
+| `une.py`, `personnages.py`, `silhouettes.py` | Couverture et papier découpé, personnages, formes |
+| `chercher.py`, `a_relire.py`, `fabriquer.py` | Trouver la matière, lister les phrases à relire, fabriquer et contrôler |
+| `dessiner.sh`, `decors.py`, `clavier.js` | Lieux et cartes, recadrage, mesure du défi |
+| `alleger.py`, `pdf.js`, `epub.js`, `pages.js` | Appelés par `fabriquer.py` |
+| `A-RELIRE.md`, `LIEUX.md` | Phrases à relire, sources des faits |
