@@ -408,4 +408,20 @@
     <string name="visite_recevoir_texte">Pour recevoir une carte, touchez « Recevoir » : l\'appareil photo s\'ouvre, et vous visez le code que l\'autre téléphone affiche. Il n\'y a rien à montrer de votre côté.</string>
     <string name="visite_camera_titre">L\'appareil photo</string>
     <string name="visite_camera_texte">La première fois, le téléphone demande l\'accès à l\'appareil photo : acceptez, il sert seulement à lire le code. Tout se passe entre les deux téléphones, sans internet. Si vous donnez une carte et que son code n\'est pas scanné, elle vous attend en haut de votre carnet.</string>
+
+    <!-- La table de jeu et le bilan de fin de partie (27.17.0) -->
+    <string name="jeu_regles">Règles du jeu</string>
+    <string name="jeu_nouvelle_partie">Nouvelle partie</string>
+    <string name="jeu_abandonner">Votre partie en cours sera perdue.</string>
+    <string name="jeu_continuer">Continuer</string>
+    <string name="cloze_suivante">Phrase suivante</string>
+    <string name="cloze_vide">mot manquant</string>
+    <string name="bilan_rejouer">Rejouer</string>
+    <string name="bilan_relire">Relire les phrases</string>
+    <string name="bilan_phrases_titre">Les phrases de la partie</string>
+    <string name="bilan_mots">Les mots de la partie</string>
+    <string name="bilan_etoiles">%1$d étoiles sur 3</string>
+    <string name="bilan_precision">Précision</string>
+    <string name="bilan_apres_essai">Après un essai</string>
+    <string name="bilan_cartes_neuves">Cartes neuves</string>
 </resources>

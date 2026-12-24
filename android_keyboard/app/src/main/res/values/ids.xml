@@ -9,4 +9,7 @@
          les pages qu'il porte, et une rotation les recréait toutes à neuf,
          jeu en cours compris. -->
     <item name="onglets" type="id" />
+
+    <!-- La feuille du bilan, sous laquelle se posent ses boutons. -->
+    <item name="feuille_bilan" type="id" />
 </resources>

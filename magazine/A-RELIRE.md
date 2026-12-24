@@ -220,7 +220,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] machann fwi
 - [ ] machann lèt
 
-**Page 14**
+**Page 12**
 
 - [ ] Jòdila sé dimanch. Man Titin ka kuit manjé.
 - [ ] A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »
@@ -230,14 +230,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
 - [ ] Dimanch a Man Titin
 
-**Page 15**
+**Page 13**
 
 - [ ] An enmé manjé
 - [ ] Bonmaten, an ka bwè
 - [ ] Dimanch, nou ka manjé
 - [ ] A midi, an ka manjé
 
-**Page 16**
+**Page 14**
 
 - [ ] An pa enmé kafé.
 - [ ] Ou pa fen ?
@@ -251,13 +251,133 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Man Titin cho
 - [ ] Yo kontan
 
-**Page 17**
+**Page 15**
 
 - [ ] Ban-mwen kilibibi, souplé.
 
-**Page 18**
+**Page 16**
 
 - [ ] Ka ou vlé manjé ?
+
+## A1, n° 3 : Le carnaval
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] on wòb vè
+- [ ] dé soulyé nwè
+
+**Page 2**
+
+- [ ] Annou dansé !
+
+**Page 3**
+
+- [ ] An enmé blé.
+
+**Page 4**
+
+- [ ] Bonjou Titin ! An bizwen on chapo.
+- [ ] Ki koulè ou vlé ?
+- [ ] On chapo wouj, souplé !
+- [ ] Mi on bèl chapo wouj !
+- [ ] on chapo wouj
+- [ ] On bèl chapo wouj !
+- [ ] On chapo wouj, souplé.
+
+**Page 5**
+
+- [ ] É mwen ? Ès an bèl ?
+- [ ] Wi ! Tanbou-la ka rivé. Annou dansé !
+- [ ] Ès ou ni on wòb blan ?
+- [ ] Ki pri a chapo-la ?
+- [ ] Ès an bèl ?
+- [ ] Awa, wòb-la blé.
+- [ ] Wi, ou bèl toubonman !
+- [ ] On chapo jòn, souplé.
+- [ ] Dis éwo.
+- [ ] chapo-la
+- [ ] wòb-la
+- [ ] tanbou-la
+- [ ] on wòb blan
+
+**Page 6**
+
+- [ ] on bèl wòb
+- [ ] on ti chapo
+- [ ] Chapo-la wouj.
+
+**Page 8**
+
+- [ ] Chapo-la vyolèt.
+- [ ] Figi-la blan.
+- [ ] Chimiz-la vè.
+- [ ] Pantalon-la jòn.
+- [ ] Soulyé-la wouj.
+- [ ] An ni on chapo
+- [ ] Soulyé an mwen
+- [ ] chimiz-la
+
+**Page 9**
+
+- [ ] linèt-la
+- [ ] kolyé-la
+- [ ] zyé-la
+- [ ] bouch-la
+- [ ] kabrit-la
+
+**Page 10**
+
+- [ ] I ni on wòb blé.
+- [ ] Chimiz-la jòn.
+- [ ] Ola soulyé an mwen ?
+- [ ] An ni on linèt nwè.
+- [ ] Mi on bèl kolyé !
+- [ ] Zyé a-w bèl.
+- [ ] Bouch a-y wouj.
+- [ ] Ban-mwen men a-w.
+- [ ] An enmé tanbou.
+- [ ] Kabrit-la nwè é blan.
+
+**Page 11**
+
+- [ ] mas a woukou
+- [ ] mas a fwèt
+
+**Page 12**
+
+- [ ] grenn-la
+- [ ] pyé-bwa
+
+**Page 14**
+
+- [ ] Jòdila sé Mawdigra. Nina ni on chapo wouj. Ludo ni on linèt jòn.
+- [ ] Adan lari-la, ni onlo moun. Tanbou-la ka rivé. Yo ka dansé, yo ka chanté.
+- [ ] Nina ka mandé : « Ola Albè ? » Ludo ka réponn : « An pa sav ! »
+- [ ] On moun ka rivé. Figi a-y blan, chimiz a-y blé. I ka dansé toubonman !
+- [ ] Nina ka mandé : « Kimoun ou yé ? »
+- [ ] Moun-la ka ri : « Sé mwen, Albè ! »
+- [ ] an pa sav
+- [ ] Kannaval a Nina
+
+**Page 15**
+
+- [ ] An enmé koulè
+- [ ] An ka mété on
+- [ ] An ka dansé èvè
+
+**Page 16**
+
+- [ ] on chapo blé
+- [ ] on chimiz blan
+- [ ] on wòb jòn
+- [ ] dé chimiz vè
+- [ ] on pantalon nwè
+
+**Page 17**
+
+- [ ] An enmé kannaval !
+- [ ] Annou gadé kannaval-la.
+- [ ] Ki koulè chimiz a-y ?
 
 ## A2, n° 1 : Cap sur Marie-Galante
 

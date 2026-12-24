@@ -52,6 +52,28 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.17.0": [
+        {
+            "emoji": "\U0001F4DD",
+            "title": "« Fraz a twou » se joue avec des tuiles de bois",
+            "description": (
+                "Glissez le mot dans le trou de la phrase, ou touchez-le : "
+                "la tuile va s'y poser. Une tuile qui n'entre pas s'éteint "
+                "et vous réessayez, sans perdre la phrase. À la fin, un "
+                "bilan reprend vos mots avec leur sens, et « Relire les "
+                "phrases » vous rend les dix phrases complètes, chacune avec "
+                "sa source."
+            ),
+            "image": "Screenshots/nouveaute_27.17.0_fraz_a_twou.png",
+            "image_alt": (
+                "À gauche, la phrase « Ana sé pli méyè zanmi an-mwen. » : la "
+                "tuile « zanmi » vient de se poser, un « +1 » et quelques "
+                "papiers s'envolent, et son sens s'affiche, « ami, amie ». À "
+                "droite, le bilan : deux étoiles sur trois, 9 sur 10, et les "
+                "mots de la partie avec leur sens."
+            ),
+        },
+    ],
     "27.16.0": [
         {
             "emoji": "\U0001F3A3",
