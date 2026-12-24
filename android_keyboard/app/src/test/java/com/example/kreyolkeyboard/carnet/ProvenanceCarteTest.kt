@@ -69,6 +69,12 @@ class ProvenanceCarteTest {
             "Reçue en cadeau le 3 novembre 2026",
             provenance(carte(JeuCarte.CADEAU))
         )
+        // La carte de plus n'a pas été gagnée : son mot n'a pas été montré
+        // par la partie. Voir [Surprise].
+        assertEquals(
+            "Glissée en surprise le 3 novembre 2026",
+            provenance(carte(JeuCarte.SURPRISE))
+        )
     }
 
     @Test

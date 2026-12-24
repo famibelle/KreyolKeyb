@@ -130,6 +130,7 @@
     <string name="carte_provenance_jeu">Gagnée le %1$s dans %2$s</string>
     <string name="carte_provenance_accueil">Offerte en bienvenue le %1$s</string>
     <string name="carte_provenance_cadeau">Reçue en cadeau le %1$s</string>
+    <string name="carte_provenance_surprise">Glissée en surprise le %1$s</string>
 
     <!-- Carnet Sanblé, révision Sonjé et pochettes (v23.0.0, repris de LuxKeyb
          35.0.0 à 37.4.9, en français : l'application n'a qu'une langue). -->
@@ -182,6 +183,7 @@
     <string name="carte_partager_titre">Partager la carte</string>
     <string name="carte_rang">%1$dᵉ</string>
     <string name="carte_recue_medaillon">REÇUE EN</string>
+    <string name="carte_surprise_medaillon">GLISSÉE EN</string>
     <string name="carte_saison">Saison : %1$s</string>
     <string name="carte_serie">n° %1$s</string>
     <plurals name="cartes">
@@ -246,6 +248,7 @@
     <string name="pochette_passer">Passer</string>
     <string name="pochette_premiere_rare">Votre première carte rare ! On la reconnaît à son ciel du soir et à sa bordure d\'argent.</string>
     <string name="pochette_premiere_tres_rare">Votre première carte très rare ! On la reconnaît à sa nuit étoilée et à sa bordure d\'or.</string>
+    <string name="pochette_surprise">🌟 Carte surprise</string>
     <string name="pochette_revoir">‹ glissez à droite pour revoir vos cartes</string>
     <string name="pochette_titre">🎁 Votre pochette : %1$s</string>
     <string name="rarete_commun">Commun</string>

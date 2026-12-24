@@ -1,8 +1,58 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.3.0",
-  "as_of": "2026-12-22",
+  "latest_version": "27.8.0",
+  "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.8.0",
+      "emoji": "🔍",
+      "title": "Le Dictionnaire vous accueille au lieu d'attendre",
+      "description": "Il s'ouvrait sur un champ vide et deux lignes de mode d'emploi : rien à lire, et aucune idée de ce qu'il sait. Il montre maintenant le mot du jour en grand, avec son sens et une phrase d'auteur, puis deux portes : les mots les plus courants, et les mots que vos parties vous ont fait gagner.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.8.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.8.0_dictionnaire.png",
+      "image_alt": "L'onglet Dictionnaire : un champ de recherche creusé dans le carton, le mot du jour rèsté sur une carte bleue avec sa traduction, puis les deux portes Les mots les plus courants et Les mots de vos cartes."
+    },
+    {
+      "version": "27.7.0",
+      "emoji": "📈",
+      "title": "« Kréyòl an mwen » tient en trois sujets",
+      "description": "La page empilait six blocs de même poids et l'on y cherchait sa propre progression. Elle dit maintenant ce qu'elle montre : ce que vous écrivez, avec votre niveau et son rang ; le mot du jour ; vos mots, dont les listes entières s'ouvrent d'un toucher. Vos mots les plus courts, « sé », « ka », « an », y figurent enfin : ce sont les plus employés du kréyòl.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.7.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.7.0_kreyol_an_mwen.png",
+      "image_alt": "La page Kréyòl an mwen : le niveau Débrouya sur une carte sarcelle avec le rang 3 dans un anneau, le mot du jour rèsté sur du papier, puis 480 mots découverts et 9 565 utilisations sous le titre Vos mots."
+    },
+    {
+      "version": "27.6.0",
+      "emoji": "🗂️",
+      "title": "Vos cartes à revoir se montrent sur l'accueil",
+      "description": "L'accueil annonçait « 6 cartes à revoir » sans en montrer une seule. Les trois premières sont maintenant là, en vrai : leur paysage, leur mot, leur cadre. Un toucher ouvre la révision. Le mot du jour, lui, passe en tête : c'est le geste du jour, et il prend deux secondes.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.6.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.6.0_accueil.png",
+      "image_alt": "L'accueil du 24 décembre : la pochette du mot du jour à déchirer, puis trois vignettes de cartes, ankò, chiré et sistèm, sous le titre À revoir aujourd'hui et le compte de sept cartes."
+    },
+    {
+      "version": "27.5.0",
+      "emoji": "📖",
+      "title": "L'application change de matière",
+      "description": "Le fond gris et le bandeau bleu laissent la place au carton et au papier, la matière même des fenêtres de vos cartes. Le titre est écrit à l'encre, l'aide et les réglages sont deux pastilles. Et les quatre destinations passent en bas de l'écran, sous le pouce, chacune avec son dessin : celle où vous êtes porte une tuile de kraft. Pendant une partie, tout cela s'efface et le jeu prend l'écran entier.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.5.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.5.0_coque.png",
+      "image_alt": "L'accueil sur fond de carton clair : le titre Klavyé Kréyòl à l'encre, deux pastilles de papier à droite, les cartes du jour, et en bas la barre des quatre destinations, Dékolaj sur sa tuile de kraft."
+    },
+    {
+      "version": "27.4.0",
+      "emoji": "🌟",
+      "title": "Une carte surprise au fond de la pochette",
+      "description": "Chaque partie gagnée glisse une carte de plus au fond du sachet, sur un mot que le jeu ne vous a pas montré. C'est le plus souvent un voisin de ce que vous venez de gagner. Elle arrive en dernier, après vos cartes, jamais sur un mot que vous avez déjà, et elle porte sa provenance à elle.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.4.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.4.0_carte_surprise.png",
+      "image_alt": "La carte du mot lanmou, amour, sa fenêtre sur le cimetière de Morne-à-l'Eau, sa phrase d'auteur, et en bas le médaillon Glissée en surprise à l'étincelle."
+    },
     {
       "version": "27.3.0",
       "emoji": "🏵️",

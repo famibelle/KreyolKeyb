@@ -142,6 +142,19 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var bottomInstallBanner: LinearLayout
 
     /**
+     * Le bandeau, séparé de la barre des onglets depuis la 27.5.0 : celle-ci
+     * est passée en bas de l'écran sur téléphone, le bandeau reste en haut.
+     * Les deux se cachent ensemble tant que le clavier n'a pas été activé.
+     */
+    private lateinit var enTete: LinearLayout
+
+    /**
+     * La coque est masquée parce que le clavier n'est pas encore installé :
+     * sortir d'une partie ne doit pas la faire réapparaître.
+     */
+    private var coqueMasqueeParInstallation = false
+
+    /**
      * Étape dépliée dans la carte « Configuration rapide » : null laisse
      * l'ouverture automatique décider (l'étape qui reste à faire), -1 signifie
      * que l'utilisateur les a toutes repliées.
@@ -182,6 +195,14 @@ class SettingsActivity : AppCompatActivity() {
 
         /** Largeur du rail d'onglets d'une tablette couchée. */
         const val RAIL_LARGEUR_DP = 104
+
+        /**
+         * La sarcelle de la progression, et son encre pâle sur elle. Le
+         * `#BFE0E3` de LuxKeyb tombait à 4,27:1 sur ce fond, sous le seuil
+         * d'un texte de 14 sp ; celui-ci fait 4,96:1.
+         */
+        private const val SARCELLE = "#0E6E76"
+        private val SARCELLE_PALE = Color.parseColor("#D8EEF0")
 
         /**
          * Les écrans de texte, ramenés à une colonne centrée sur tablette (voir
@@ -345,10 +366,12 @@ class SettingsActivity : AppCompatActivity() {
         // Layout principal vertical : Tabs en haut, puis ViewPager
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
         }
-        
-        // Créer la barre d'onglets horizontale
+
+        // Le bandeau en haut, la barre des destinations en bas (en rail à
+        // gauche sur tablette couchée).
+        enTete = createAppHeader()
         tabBar = createTabBar()
         
         // ViewPager2 pour le contenu avec navigation swipe
@@ -388,8 +411,9 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         
+        bottomInstallBanner = createBottomInstallBanner()
         if (navigationLaterale()) {
-            mainLayout.addView(createAppHeader())
+            mainLayout.addView(enTete)
             mainLayout.addView(LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -401,27 +425,27 @@ class SettingsActivity : AppCompatActivity() {
                 )
                 addView(viewPager)
             })
+            mainLayout.addView(bottomInstallBanner)
         } else {
-            mainLayout.addView(tabBar)
+            mainLayout.addView(enTete)
             mainLayout.addView(viewPager)
+            // Le bandeau d'installation se glisse au-dessus de la barre : il
+            // ne doit pas la recouvrir, maintenant qu'elle est en bas.
+            mainLayout.addView(bottomInstallBanner)
+            mainLayout.addView(tabBar)
         }
 
-        // FrameLayout racine : mainLayout en plein écran + bandeau d'installation
-        // superposé, ancré en bas, visible dès l'onboarding (indépendant du scroll
-        // du contenu en dessous)
-        bottomInstallBanner = createBottomInstallBanner()
+        // FrameLayout racine : mainLayout en plein écran. Le bandeau
+        // d'installation n'y est plus superposé mais empilé au-dessus de la
+        // barre des destinations, qui occupe désormais le bas de l'écran.
         val rootLayout = FrameLayout(this).apply {
             // Visible sous la barre de navigation en bord à bord (Android 15+) :
             // sans fond, c'est celui du thème AppCompat, sombre, qui s'y montre.
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             addView(mainLayout, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
             ))
-            addView(bottomInstallBanner, FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT
-            ).apply { gravity = Gravity.BOTTOM })
         }
 
         setContentView(rootLayout)
@@ -433,8 +457,10 @@ class SettingsActivity : AppCompatActivity() {
         // s'écarte de la navigation et du clavier. En paysage, le bandeau et les
         // onglets s'étendent sous l'encoche et seul leur contenu s'en écarte.
         BordABord.appliquer(
-            rootLayout, haut = mainLayout, couleurHaut = Color.parseColor("#0080FF"),
-            lateraux = { (0 until tabBar.childCount).map { tabBar.getChildAt(it) } + viewPager }
+            rootLayout, haut = mainLayout, couleurHaut = Matiere.couleur(Matiere.FOND),
+            lateraux = {
+                (0 until tabBar.childCount).map { tabBar.getChildAt(it) } + enTete + viewPager
+            }
         )
 
         recordFunnelStep("funnel_first_open")
@@ -729,6 +755,8 @@ class SettingsActivity : AppCompatActivity() {
         }
         if (!aDejaActiveLeClavier()) {
             tabBar.visibility = View.GONE
+            enTete.visibility = View.GONE
+            coqueMasqueeParInstallation = true
             viewPager.isUserInputEnabled = false
         }
         majBandeauInstallation()
@@ -756,10 +784,45 @@ class SettingsActivity : AppCompatActivity() {
         majBandeauInstallation()
         if (tabBar.visibility == View.VISIBLE) return
         if (!aDejaActiveLeClavier()) return
-        tabBar.visibility = View.VISIBLE
-        tabBar.alpha = 0f
-        tabBar.animate().alpha(1f).setDuration(400).start()
+        revelerCoque()
         viewPager.isUserInputEnabled = true
+    }
+
+    /**
+     * Fait apparaître le bandeau et la barre des destinations en fondu.
+     *
+     * Les deux étaient une seule vue jusqu'à la 27.5.0 ; depuis qu'ils sont
+     * séparés, ils doivent se révéler ensemble, sans quoi l'écran
+     * d'installation garderait un bandeau sans barre.
+     */
+    private fun revelerCoque() {
+        coqueMasqueeParInstallation = false
+        listOf(enTete, tabBar).forEach { vue ->
+            if (vue.visibility == View.VISIBLE) return@forEach
+            vue.visibility = View.VISIBLE
+            vue.alpha = 0f
+            vue.animate().alpha(1f).setDuration(400).start()
+        }
+    }
+
+    /**
+     * Une partie prend tout l'écran : le bandeau et la barre des destinations
+     * s'effacent le temps du jeu (27.5.0, porté de LuxKeyb 74.4.0).
+     *
+     * Une grille de Mokwaré ou la table de Mo an plas se jouent au pouce, et
+     * les 60 dp de la barre leur manquaient ; surtout, la barre propose de
+     * partir ailleurs au moment précis où l'on vient de choisir où être. On
+     * revient par la barre « Retour aux jeux » du cadre de jeu, ou par le
+     * retour d'Android, qui faisait déjà exactement cela.
+     */
+    internal fun pleinEcranJeu(actif: Boolean) {
+        if (!::enTete.isInitialized) return
+        // Tant que le clavier n'est pas actif, la coque est déjà masquée :
+        // ne pas la faire réapparaître en sortant d'une partie.
+        if (!actif && coqueMasqueeParInstallation) return
+        val visible = if (actif) View.GONE else View.VISIBLE
+        enTete.visibility = visible
+        tabBar.visibility = visible
     }
 
     /**
@@ -795,11 +858,7 @@ class SettingsActivity : AppCompatActivity() {
             prefs.edit().putBoolean("onboarding_completed", true).apply()
         }
         viewPager.isUserInputEnabled = true
-        if (tabBar.visibility != View.VISIBLE) {
-            tabBar.visibility = View.VISIBLE
-            tabBar.alpha = 0f
-            tabBar.animate().alpha(1f).setDuration(400).start()
-        }
+        revelerCoque()
         if (bottomInstallBanner.visibility == View.VISIBLE) {
             bottomInstallBanner.animate().alpha(0f).setDuration(300)
                 .withEndAction { bottomInstallBanner.visibility = View.GONE }
@@ -1092,93 +1151,124 @@ class SettingsActivity : AppCompatActivity() {
      *
      * En haut, ils prenaient 70 dp sur les 800 de hauteur, et c'est la hauteur
      * qui manque aux jeux à grille ; la largeur, elle, est en trop. Le bandeau
-     * bleu reste en haut, sur toute la largeur.
+     * reste en haut, sur toute la largeur.
      */
     private fun navigationLaterale(): Boolean = DeuxColonnes.actives(this)
 
-    /** Le bandeau bleu : « ? » de la visite guidée, titre, engrenage des réglages du clavier. */
+    /**
+     * Le bandeau de l'application, en carton et à l'encre depuis la 27.5.0.
+     *
+     * C'était un aplat bleu `#0080FF`, hérité de la barre de suggestions du
+     * clavier, où le titre blanc faisait 3,80:1, sous le seuil d'un texte
+     * courant. Le titre est maintenant posé à l'encre sur le carton de la
+     * coque (13,74:1), aligné à gauche comme sur une page, et les deux
+     * commandes sont des pastilles de papier : on voit qu'on peut appuyer
+     * dessus sans qu'elles crient.
+     */
     private fun createAppHeader(): LinearLayout {
+        val densite = resources.displayMetrics.density
         val appHeader = LinearLayout(this@SettingsActivity).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            setBackgroundColor(Color.parseColor("#0080FF"))
-            gravity = Gravity.CENTER
-            setPadding(16, 16, 16, 16)
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
+            gravity = Gravity.CENTER_VERTICAL
+            val marge = Matiere.dp(this@SettingsActivity, 12f)
+            setPadding(
+                Matiere.dp(this@SettingsActivity, 16f), marge,
+                Matiere.dp(this@SettingsActivity, 12f), marge
+            )
         }
-        
+
         val appTitle = TextView(this@SettingsActivity).apply {
             text = "Klavyé Kréyòl"
             textSize = 22f
-            setTextColor(Color.WHITE)
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             setTypeface(null, Typeface.BOLD)
-            gravity = Gravity.CENTER
-            // Poids 1 : le titre occupe la place laissée par l'engrenage et reste
-            // centré sur le bandeau entier.
+            gravity = Gravity.START or Gravity.CENTER_VERTICAL
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            // Poids 1 : le titre occupe la place laissée par les deux pastilles.
             layoutParams = LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
             )
         }
 
-        // Les réglages du clavier vivent derrière cet engrenage, dans leur propre
-        // écran : c'est la convention Android, et la barre porte déjà sept onglets.
-        // Icône vectorielle blanche, et non l'emoji ⚙️ : la police emoji du
-        // système le dessine en gris bleuté, une teinte que le bandeau bleu
-        // avale. Le tracé blanc ne dépend plus de la police du téléphone et
-        // ressort de la même façon sur tous les appareils.
-        val densite = resources.displayMetrics.density
-        val settingsButton = ImageView(this@SettingsActivity).apply {
-            setImageResource(R.drawable.ic_settings_gear)
-            scaleType = ImageView.ScaleType.CENTER_INSIDE
-            contentDescription = "Réglages du clavier"
-            // 48 dp de zone tactile, icône dessinée à 26 dp au centre : c'est
-            // l'encombrement qu'avait déjà le TextView, la hauteur du bandeau
-            // ne bouge donc pas.
-            val zone = (48 * densite).toInt()
-            layoutParams = LinearLayout.LayoutParams(zone, zone)
-            val marge = (11 * densite).toInt()
-            setPadding(marge, marge, marge, marge)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener {
-                startActivity(Intent(this@SettingsActivity, KeyboardSettingsActivity::class.java))
+        /** Une commande du bandeau : une pastille de papier de 48 dp. */
+        fun pastille(etiquette: String, description: String, action: () -> Unit) =
+            FrameLayout(this@SettingsActivity).apply {
+                tag = etiquette
+                background = Matiere.papier(this@SettingsActivity, rayon = 24f)
+                contentDescription = description
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { action() }
+                val zone = (48 * densite).toInt()
+                layoutParams = LinearLayout.LayoutParams(zone, zone).apply {
+                    marginStart = Matiere.dp(this@SettingsActivity, 8f)
+                }
             }
-        }
 
-        // Le « ? » de la visite guidée, en haut à gauche (23.4.0) : demandé par
-        // la mère du propriétaire, qui cherchait l'aide là où la placent la
-        // plupart des applications plutôt qu'au pied de Dékolaj. Il ouvre le
-        // même menu de chapitres que la ligne « Visite guidée ». Il a la
-        // largeur de l'engrenage, ce qui garde le titre centré sur le bandeau.
-        // Même rond que le « ? » de Sanblé, 34 dp dessiné dans 48 dp de zone.
-        appHeader.addView(FrameLayout(this@SettingsActivity).apply {
-            tag = "visite_aide"
-            layoutParams = LinearLayout.LayoutParams((48 * densite).toInt(), (48 * densite).toInt())
-            contentDescription = getString(R.string.visite_revoir)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener { menuVisite() }
+        // Le « ? » de la visite guidée (23.4.0) : demandé par la mère du
+        // propriétaire, qui cherchait l'aide là où la placent la plupart des
+        // applications plutôt qu'au pied de Dékolaj. Il ouvre le même menu de
+        // chapitres que la ligne « Visite guidée ». Le point d'interrogation
+        // est écrit, et non dessiné : c'est le seul signe de l'application
+        // que tout le monde lit de la même façon.
+        appHeader.addView(pastille("visite_aide", getString(R.string.visite_revoir)) {
+            menuVisite()
+        }.apply {
             addView(TextView(this@SettingsActivity).apply {
                 text = "?"
-                textSize = 17f
+                textSize = 19f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
                 gravity = Gravity.CENTER
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setStroke((1.5f * densite).toInt(), 0xAAFFFFFF.toInt())
-                }
-                layoutParams = FrameLayout.LayoutParams((34 * densite).toInt(), (34 * densite).toInt(), Gravity.CENTER)
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
             })
         })
-        appHeader.addView(appTitle)
-        appHeader.addView(settingsButton)
+
+        // Les réglages du clavier vivent derrière cet engrenage, dans leur
+        // propre écran : c'est la convention Android. Icône vectorielle et non
+        // l'emoji ⚙️, que la police du système dessine à sa façon ; le tracé
+        // est teinté à l'encre, le même sur tous les appareils.
+        appHeader.addView(pastille("visite_reglages", "Réglages du clavier") {
+            startActivity(Intent(this@SettingsActivity, KeyboardSettingsActivity::class.java))
+        }.apply {
+            addView(ImageView(this@SettingsActivity).apply {
+                setImageResource(R.drawable.ic_settings_gear)
+                scaleType = ImageView.ScaleType.CENTER_INSIDE
+                imageTintList = android.content.res.ColorStateList.valueOf(
+                    Matiere.couleur(Matiere.ENCRE)
+                )
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                val marge = (12 * densite).toInt()
+                setPadding(marge, marge, marge, marge)
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            })
+        })
+
+        appHeader.addView(appTitle, 0)
         return appHeader
     }
 
+    /**
+     * La barre des quatre destinations.
+     *
+     * Depuis la 27.5.0 elle est **en bas** sur téléphone, à portée du pouce,
+     * et ne porte plus le bandeau : celui-ci est posé séparément en haut de
+     * l'écran. Sur tablette couchée, elle reste le rail vertical de gauche
+     * ([DeuxColonnes]), et le bandeau garde sa place au-dessus.
+     */
     private fun createTabBar(): LinearLayout {
         val rail = navigationLaterale()
         return LinearLayout(this).apply {
@@ -1194,9 +1284,27 @@ class SettingsActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
             }
-            setBackgroundColor(Color.WHITE)
-            elevation = 4f // Ombre légère pour séparer du contenu
-            
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
+
+            // Le filet qui détache la barre du contenu. En bas de l'écran il
+            // passe au-dessus d'elle ; dans le rail, à sa droite. Plus
+            // d'élévation : une ombre portée sous une barre de carton la
+            // ferait flotter.
+            val separator = View(this@SettingsActivity).apply {
+                layoutParams = if (rail) {
+                    LinearLayout.LayoutParams(
+                        Matiere.dp(this@SettingsActivity, 1f),
+                        LinearLayout.LayoutParams.MATCH_PARENT
+                    )
+                } else {
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        Matiere.dp(this@SettingsActivity, 1f)
+                    )
+                }
+                setBackgroundColor(Matiere.couleur(Matiere.FILET))
+            }
+
             // Container pour les onglets
             val tabContainer = LinearLayout(this@SettingsActivity).apply {
                 orientation = if (rail) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
@@ -1216,56 +1324,48 @@ class SettingsActivity : AppCompatActivity() {
                     )
                 }
                 gravity = if (rail) Gravity.CENTER_HORIZONTAL or Gravity.TOP else Gravity.CENTER
-                if (rail) setPadding(0, (8 * resources.displayMetrics.density).toInt(), 0, 0)
+                val marge = Matiere.dp(this@SettingsActivity, 6f)
+                if (rail) setPadding(0, Matiere.dp(this@SettingsActivity, 8f), 0, 0)
+                else setPadding(marge, marge, marge, marge)
             }
-            
+
             // Tab Dékolaj (« Démarrage » jusqu'en 22.4.0, mot kréyòl donné par le
             // propriétaire du projet). Tant que le clavier n'est pas actif,
             // l'onglet mène l'installation ; ensuite il montre la journée :
             // cartes à revoir, mot du jour, dernier jeu, progression.
-            val startTab = createTab(0, "🏠", "Dékolaj")
-            tabContainer.addView(startTab)
-            Log.d("SettingsActivity", "Onglet Dékolaj créé et ajouté")
+            tabContainer.addView(createTab(0, R.drawable.ic_onglet_dekolaj, "Dékolaj"))
 
-            // Tab Jé : les trois jeux derrière une seule destination. Ils
-            // occupaient trois onglets sur sept, soit 43 % de la barre, pour
-            // une activité que l'on choisit une fois par session.
-            val gamesTab = createTab(TAB_JEUX, "🎮", "Jé")
-            tabContainer.addView(gamesTab)
-            Log.d("SettingsActivity", "Onglet Jé créé et ajouté")
+            // Tab Jé : les six jeux et le carnet derrière une seule
+            // destination. Ils occupaient trois onglets sur sept, soit 43 % de
+            // la barre, pour une activité que l'on choisit une fois par session.
+            tabContainer.addView(createTab(TAB_JEUX, R.drawable.ic_onglet_je, "Jé"))
 
             // Tab Dictionnaire : le seul onglet qui ne joue à rien. On y cherche
             // un mot, dans un sens ou dans l'autre, et on lit ce qu'il veut
             // dire. Libellé français faute de mieux : aucune des sources du
             // projet n'atteste de forme kréyòl pour « dictionnaire », et on
             // n'en invente pas.
-            val dictionaryTab = createTab(TAB_DICO, "📚", "Dictionnaire")
-            tabContainer.addView(dictionaryTab)
-            Log.d("SettingsActivity", "Onglet Dictionnaire créé et ajouté")
+            tabContainer.addView(
+                createTab(TAB_DICO, R.drawable.ic_onglet_dictionnaire, "Dictionnaire")
+            )
 
             // Tab Statistiques
-            val statsTab = createTab(TAB_STATS, "📊", "Kréyòl an mwen")
-            tabContainer.addView(statsTab)
-            Log.d("SettingsActivity", "Onglet Statistiques créé et ajouté")
+            tabContainer.addView(
+                createTab(TAB_STATS, R.drawable.ic_onglet_progres, "Kréyòl an mwen")
+            )
 
             // Guide et À Propos ne sont plus des onglets : ce sont des pages de
             // référence que l'on lit une fois, pas des destinations
             // quotidiennes. Elles s'ouvrent depuis le pied de l'onglet
             // Dékolaj, en plein écran (voir SheetFragment).
 
-            // Ligne de séparation fine : en bas de la barre, à droite du rail
-            val separator = View(this@SettingsActivity).apply {
-                layoutParams = if (rail) {
-                    LinearLayout.LayoutParams(2, LinearLayout.LayoutParams.MATCH_PARENT)
-                } else {
-                    LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 2)
-                }
-                setBackgroundColor(Color.parseColor("#E0E0E0"))
+            if (rail) {
+                addView(tabContainer)
+                addView(separator)
+            } else {
+                addView(separator)
+                addView(tabContainer)
             }
-            
-            if (!rail) addView(createAppHeader())
-            addView(tabContainer)
-            addView(separator)
         }
     }
     
@@ -1277,50 +1377,61 @@ class SettingsActivity : AppCompatActivity() {
     private fun hasPendingLevelBadge(): Boolean =
         gamificationPrefs().getBoolean(PREF_LEVEL_BADGE_PENDING, false)
 
-    private fun createTab(tabIndex: Int, emoji: String, label: String): LinearLayout {
-        Log.d("SettingsActivity", "Création onglet $tabIndex: $emoji $label")
+    /**
+     * Un onglet : le dessin au-dessus du mot, sur une tuile de kraft quand il
+     * est actif.
+     *
+     * L'emoji a disparu en 27.5.0 : quatre emojis de familles différentes
+     * (une maison en couleur, une manette grise, des livres, un graphique) ne
+     * faisaient pas une barre, et chaque téléphone les dessinait à sa façon.
+     * Quatre tracés à l'encre, de la même main, les remplacent. L'actif se lit
+     * à trois signes et non à la seule couleur : la tuile de kraft, le mot en
+     * gras et en blanc (7,61:1), le dessin en kraft clair (5,53:1).
+     */
+    private fun createTab(tabIndex: Int, icone: Int, label: String): LinearLayout {
+        val actif = tabIndex == currentTab
+        val densite = resources.displayMetrics.density
         return LinearLayout(this).apply {
             tag = "visite_onglet_$tabIndex"
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(8, 10, 8, 8)
+            val h = Matiere.dp(this@SettingsActivity, 6f)
+            setPadding(
+                h, Matiere.dp(this@SettingsActivity, 8f), h,
+                Matiere.dp(this@SettingsActivity, 6f)
+            )
             layoutParams = if (navigationLaterale()) {
                 // Dans le rail : empilés en haut, chacun à sa hauteur.
                 LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = (4 * resources.displayMetrics.density).toInt() }
+                ).apply {
+                    bottomMargin = (4 * densite).toInt()
+                    marginStart = Matiere.dp(this@SettingsActivity, 6f)
+                    marginEnd = Matiere.dp(this@SettingsActivity, 6f)
+                }
             } else {
-                LinearLayout.LayoutParams(
-                    0,
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    1f
-                )
+                // Hauteur imposée, et non suivant le contenu : « Kréyòl an
+                // mwen » passe à la ligne là où « Jé » tient sur une, et sans
+                // cela sa tuile serait la seule à descendre jusqu'en bas.
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+                    .apply { marginStart = 1; marginEnd = 1 }
             }
-            // Background légèrement coloré si onglet actif
-            setBackgroundColor(
-                if (tabIndex == currentTab) 
-                    Color.parseColor("#FFF5E6") // Beige clair orangé
-                else 
-                    Color.WHITE
-            )
-            
-            // Emoji du tab
-            val emojiView = TextView(this@SettingsActivity).apply {
-                text = emoji
-                textSize = 32f // Augmenté encore plus
-                gravity = Gravity.CENTER
-                setPadding(0, 4, 0, 2)
-                // Emoji légèrement teinté si actif pour plus de cohérence visuelle
-                alpha = if (tabIndex == currentTab) 1.0f else 0.6f
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                // Plus de minHeight de 60 dp : il réservait à l'emoji seul plus de
-                // hauteur que la barre n'en avait, ce qui chassait le libellé.
+            // Le plancher des quatre, quelle que soit la police du système.
+            minimumHeight = Matiere.dp(this@SettingsActivity, 60f)
+            // La tuile de l'onglet actif, en kraft : celui du dos des cartes.
+            background = if (actif) Matiere.pilule(this@SettingsActivity, Matiere.KRAFT, 14f)
+                else null
+            val encre = Matiere.couleur(if (actif) Matiere.BOIS_CLAIR else Matiere.ENCRE_ATTENUEE)
+
+            val iconeVue = ImageView(this@SettingsActivity).apply {
+                setImageResource(icone)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                imageTintList = android.content.res.ColorStateList.valueOf(encre)
+                val cote = (26 * densite).toInt()
+                layoutParams = LinearLayout.LayoutParams(cote, cote)
             }
-            
+
             // Label du tab
             val labelView = TextView(this@SettingsActivity).apply {
                 text = label
@@ -1331,21 +1442,16 @@ class SettingsActivity : AppCompatActivity() {
                 // ci-dessous autorise ; il n'est jamais rogné.
                 textSize = 11f
                 gravity = Gravity.CENTER
-                setPadding(0, 0, 0, 2)
+                setPadding(0, Matiere.dp(this@SettingsActivity, 3f), 0, 0)
                 // Un libellé plus long que sa colonne doit passer à la ligne ou
                 // se terminer en points de suspension, jamais repousser ses
                 // voisins.
                 maxLines = 2
                 ellipsize = android.text.TextUtils.TruncateAt.END
-                setTextColor(
-                    if (tabIndex == currentTab) 
-                        Color.parseColor("#FF8C00") 
-                    else 
-                        Color.GRAY
-                )
-                setTypeface(null, if (tabIndex == currentTab) Typeface.BOLD else Typeface.NORMAL)
+                setTextColor(if (actif) Color.WHITE else encre)
+                setTypeface(null, if (actif) Typeface.BOLD else Typeface.NORMAL)
             }
-            
+
             // Pastille de niveau non vu : le franchissement d'un palier n'est
             // célébré qu'au dessin du contenu de l'onglet statistiques. Sans ce
             // repère, quelqu'un qui ouvre l'application et reste sur Dékolaj
@@ -1357,39 +1463,30 @@ class SettingsActivity : AppCompatActivity() {
                         LinearLayout.LayoutParams.WRAP_CONTENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                     )
-                    addView(emojiView)
+                    addView(iconeVue)
                     addView(View(this@SettingsActivity).apply {
-                        val d = resources.displayMetrics.density
                         layoutParams = FrameLayout.LayoutParams(
-                            (10 * d).toInt(), (10 * d).toInt()
+                            (10 * densite).toInt(), (10 * densite).toInt()
                         ).apply { gravity = Gravity.TOP or Gravity.END }
                         background = GradientDrawable().apply {
                             shape = GradientDrawable.OVAL
                             setColor(Color.parseColor("#FF8C00"))
-                            setStroke((2 * d).toInt(), Color.WHITE)
+                            // Cerclée de ce qu'elle a derrière elle, pour se
+                            // détacher du dessin aussi bien sur la tuile que
+                            // sur le carton.
+                            setStroke(
+                                (2 * densite).toInt(),
+                                Matiere.couleur(if (actif) Matiere.KRAFT else Matiere.FOND)
+                            )
                         }
                     })
                 })
             } else {
                 if (tabIndex == TAB_STATS) levelBadgeDrawn = false
-                addView(emojiView)
+                addView(iconeVue)
             }
             addView(labelView)
 
-            // Indicateur orange en bas si tab actif
-            if (tabIndex == currentTab) {
-                val indicator = View(this@SettingsActivity).apply {
-                    layoutParams = LinearLayout.LayoutParams(
-                        60,
-                        4
-                    ).apply {
-                        topMargin = 6
-                    }
-                    setBackgroundColor(Color.parseColor("#FF8C00"))
-                }
-                addView(indicator)
-            }
-            
             setOnClickListener { allerAOnglet(tabIndex) }
         }
     }
@@ -1419,7 +1516,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 32, 24, 32)
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -1816,13 +1913,20 @@ class SettingsActivity : AppCompatActivity() {
         allerAOnglet(TAB_JEUX)
     }
 
-    private fun carteAccueil(fond: Int): LinearLayout = LinearLayout(this).apply {
+    /**
+     * Une carte de l'accueil. Sans couleur donnée, c'est une feuille de papier
+     * posée sur le carton ([Matiere.papier]), filet compris : le blanc pur des
+     * cartes d'avant la 27.5.0 ne se détachait plus du carton, et un bloc de
+     * couleur par sujet faisait autant de rubriques concurrentes.
+     */
+    private fun carteAccueil(fond: Int? = null): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
-        background = GradientDrawable().apply {
-            cornerRadius = enDp(16).toFloat()
-            setColor(fond)
-        }
+        background = if (fond == null) Matiere.papier(this@SettingsActivity) else
+            GradientDrawable().apply {
+                cornerRadius = enDp(16).toFloat()
+                setColor(fond)
+            }
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
@@ -1859,21 +1963,33 @@ class SettingsActivity : AppCompatActivity() {
         }
 
     /**
-     * L'accueil d'un utilisateur installé : quatre cartes, de la plus urgente
-     * à la plus lointaine. Les cartes à revoir d'abord, parce que la
-     * répétition espacée ne marche que si l'on revient le jour dit ; le mot du
-     * jour ensuite ; le dernier jeu ; la progression, qui se regarde plutôt
-     * qu'elle ne s'agit.
+     * L'accueil d'un utilisateur installé.
      *
-     * Le mot du jour et la progression lisent le fichier d'usage : ils se
-     * remplissent sur un fil à part pour ne pas figer l'onglet à chaque retour,
-     * qui le reconstruit (LuxKeyb y a perdu 8 secondes d'écran vide sur un
-     * émulateur lent). L'esquisse s'affiche tout de suite.
+     * Jusqu'à la 27.5.0 il portait quatre cartes, les cartes à revoir en
+     * tête sur un aplat violet, puis le mot du jour, le dernier jeu et la
+     * progression. Trois choses ont changé en 27.6.0, portées de LuxKeyb
+     * 74.1.0 :
+     *
+     * - **le mot du jour passe en tête** : c'est le geste du jour, celui pour
+     *   lequel on ouvre l'application, et il prend deux secondes ;
+     * - **les cartes à revoir se montrent** au lieu de s'annoncer. L'aplat
+     *   violet disait « 6 cartes à revoir » sans en montrer une seule, alors
+     *   que ce sont elles qu'on vient chercher, et que l'accueil est le seul
+     *   endroit où le carnet se voit sans qu'on l'ouvre. Voir [sectionARevoir] ;
+     * - **la progression quitte l'accueil** : elle est le sujet entier de
+     *   « Kréyòl an mwen », et sa carte restait sur ses points de suspension
+     *   le temps que le fichier d'usage soit lu, ce qui laissait une carte
+     *   vide en bas de l'écran.
+     *
+     * Le mot du jour lit le fichier d'usage : il se remplit sur un fil à part
+     * pour ne pas figer l'onglet à chaque retour, qui le reconstruit (LuxKeyb
+     * y a perdu 8 secondes d'écran vide sur un émulateur lent). L'esquisse
+     * s'affiche tout de suite.
      */
     private fun creerAccueilDuJour(): LinearLayout {
         val colonne = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val encre = Color.parseColor("#1C1C1C")
-        val gris = Color.parseColor("#6B6B6B")
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
 
         // La date seule en titre : aucune source du projet ne donne de
         // salutation kréyòl à mettre ici, et on n'en invente pas.
@@ -1883,49 +1999,14 @@ class SettingsActivity : AppCompatActivity() {
             24f, encre, gras = true
         ).apply { setPadding(0, 0, 0, enDp(14)) })
 
-        // 1. Les cartes à revoir. Le nombre est celui de la file du jour,
-        // plafonnée comme dans l'onglet Jé : jamais l'arriéré.
-        val total = Carnet.taille(this)
-        val dues = Carnet.aRevoir(this)
-        val violet = Carnet.COULEUR
-        colonne.addView(carteAccueil(violet).apply {
-            val blanc = Color.WHITE
-            val pale = Color.parseColor("#E8E0FF")
-            when {
-                dues > 0 -> {
-                    addView(texteAccueil(
-                        if (dues == 1) "🔁  1 carte à revoir" else "🔁  $dues cartes à revoir",
-                        20f, blanc, gras = true))
-                    addView(texteAccueil("Quelques minutes suffisent.", 14f, pale))
-                    addView(boutonAccueil("Réviser maintenant", blanc, violet) {
-                        lancerRevisionDepuisAccueil()
-                    })
-                    setOnClickListener { lancerRevisionDepuisAccueil() }
-                }
-                total > 0 -> {
-                    addView(texteAccueil("✅  Rien à revoir aujourd'hui", 20f, blanc, gras = true))
-                    addView(texteAccueil(
-                        if (total == 1) "1 carte dans votre carnet." else "${nombre(total)} cartes dans votre carnet.",
-                        14f, pale))
-                    addView(boutonAccueil("Gagner d'autres cartes", blanc, violet) { ouvrirJeux() })
-                    setOnClickListener { ouvrirJeux() }
-                }
-                else -> {
-                    addView(texteAccueil("📚  Votre carnet est vide", 20f, blanc, gras = true))
-                    addView(texteAccueil(
-                        "Chaque mot trouvé dans un jeu devient une carte à revoir.", 14f, pale))
-                    addView(boutonAccueil("Jouer", blanc, violet) { ouvrirJeux() })
-                    setOnClickListener { ouvrirJeux() }
-                }
-            }
-        })
-
-        // 2. Le mot du jour, rempli en arrière-plan
+        // 1. Le mot du jour, rempli en arrière-plan
         val tvMot = texteAccueil("…", 30f, encre, gras = true)
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
         // Cachée tant que la pochette est scellée : sous « À déchirer », elle
         // promettrait la fiche d'un mot qu'on ne connaît pas encore.
-        val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1976D2")).apply {
+        // Bleu assombri en 27.6.0 : sur le papier, le #1976D2 d'avant tombait
+        // à 4,34:1, sous le seuil d'un texte de 14 sp. Celui-ci fait 5,42:1.
+        val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1565C0")).apply {
             setPadding(0, enDp(8), 0, 0)
             visibility = View.GONE
         }
@@ -1937,10 +2018,12 @@ class SettingsActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = enDp(10) }
         }
-        val carteMot = carteAccueil(Color.WHITE).apply {
-            addView(texteAccueil("MOT DU JOUR", 12f, Color.parseColor("#FF8C00"), gras = true).apply {
-                letterSpacing = 0.1f
-                setPadding(0, 0, 0, enDp(4))
+        val carteMot = carteAccueil().apply {
+            // Surtitre à l'encre atténuée depuis la 27.6.0 : l'orange #FF8C00
+            // d'avant faisait 2,20:1 sur le papier, illisible à 12 sp, et il
+            // criait plus fort que le mot qu'il annonce.
+            addView(Matiere.surtitre(this@SettingsActivity, "Mot du jour").apply {
+                (layoutParams as LinearLayout.LayoutParams).bottomMargin = enDp(4)
             })
             addView(tvMot)
             addView(zoneVignetteMot)
@@ -1949,11 +2032,14 @@ class SettingsActivity : AppCompatActivity() {
         }
         colonne.addView(carteMot)
 
+        // 2. Les cartes à revoir, montrées plutôt qu'annoncées.
+        colonne.addView(sectionARevoir())
+
         // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
         // d'une partie neuve.
         val nomJeu = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
         val emojiJeu = accueilPrefs().getString(PREF_DERNIER_JEU_EMOJI, null)
-        colonne.addView(carteAccueil(Color.WHITE).apply {
+        colonne.addView(carteAccueil().apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(texteAccueil(emojiJeu ?: "🎮", 30f, encre).apply {
@@ -1974,16 +2060,9 @@ class SettingsActivity : AppCompatActivity() {
             setOnClickListener { ouvrirJeux(nomJeu) }
         })
 
-        // 4. La progression, remplie en arrière-plan
-        val tvNiveau = texteAccueil("…", 18f, encre, gras = true)
-        val tvReste = texteAccueil("", 14f, gris)
-        val zoneBarre = FrameLayout(this)
-        colonne.addView(carteAccueil(Color.WHITE).apply {
-            addView(tvNiveau)
-            addView(zoneBarre)
-            addView(tvReste)
-            setOnClickListener { allerAOnglet(TAB_STATS) }
-        })
+        // La progression a quitté l'accueil en 27.6.0 : elle est le sujet
+        // entier de « Kréyòl an mwen », et sa carte restait sur ses points de
+        // suspension le temps que le fichier d'usage soit lu.
 
         Thread {
             val (mot, _) = getWordOfTheDay()
@@ -1995,24 +2074,147 @@ class SettingsActivity : AppCompatActivity() {
             // La vignette est préparée ici, sur le fil de fond : elle lit les
             // gloses, les exemples et le paysage du lieu.
             val vignette = if (ouverte) vignetteDuMotDuJour(mot) else null
-            val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, vignette)
                 else sceller(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, rarete)
-
-                val niveau = CreoleLevels.LEVELS[getCurrentLevelIndex(decouverts)]
-                tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
-                creerBarreNiveau(decouverts)?.let { zoneBarre.addView(it) }
-                tvReste.text = phraseProgression(decouverts) + " ›"
             }
         }.start()
 
-        // Sur une tablette couchée, les quatre cartes tiennent en deux rangées
-        // sous la date (v23.0.0, repris de LuxKeyb 34.2.0).
+        // Sur une tablette couchée, les cartes tiennent en deux rangées sous
+        // la date (v23.0.0, repris de LuxKeyb 34.2.0).
         if (DeuxColonnes.actives(this)) DeuxColonnes.parPaires(colonne, 1)
 
         return colonne
+    }
+
+    /**
+     * Les cartes à revoir aujourd'hui, montrées plutôt qu'annoncées (27.6.0,
+     * porté de LuxKeyb 74.1.0).
+     *
+     * Jusque-là l'accueil disait « 6 cartes à revoir » sur un aplat violet.
+     * On ne voyait pas une seule carte, alors que ce sont elles qu'on vient
+     * chercher, et c'est le seul endroit de l'application où le carnet se
+     * montre sans qu'on l'ouvre. Trois vignettes, les mêmes que celles du
+     * carnet et du calendrier ([CarteCarnet.vignette]), et le compte à droite
+     * du surtitre pour celles qui ne tiennent pas.
+     *
+     * Elles se préparent sur un fil : [CarteCarnet.contenu] lit les gloses,
+     * les exemples et le paysage du lieu, ce qui figerait l'onglet à chaque
+     * retour. D'où les places creusées posées d'emblée, sans lesquelles
+     * l'accueil montre un trou entre son surtitre et son bouton.
+     */
+    private fun sectionARevoir(): View {
+        val bloc = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(4); bottomMargin = enDp(12) }
+        }
+        val file = Carnet.file(this)
+        val total = Carnet.taille(this)
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val violet = Carnet.COULEUR
+
+        // Rien à revoir : une carte de papier, et l'invitation à en gagner.
+        if (file.isEmpty()) {
+            bloc.addView(carteAccueil().apply {
+                if (total > 0) {
+                    addView(texteAccueil("✅  Rien à revoir aujourd'hui", 20f, encre, gras = true))
+                    addView(texteAccueil(
+                        if (total == 1) "1 carte dans votre carnet."
+                        else "${nombre(total)} cartes dans votre carnet.", 14f, gris))
+                    addView(boutonAccueil("Gagner d'autres cartes", violet, Color.WHITE) { ouvrirJeux() })
+                } else {
+                    addView(texteAccueil("📚  Votre carnet est vide", 20f, encre, gras = true))
+                    addView(texteAccueil(
+                        "Chaque mot trouvé dans un jeu devient une carte à revoir.", 14f, gris))
+                    addView(boutonAccueil("Jouer", violet, Color.WHITE) { ouvrirJeux() })
+                }
+                setOnClickListener { ouvrirJeux() }
+            })
+            return bloc
+        }
+
+        // Le compte est celui de la file du jour, plafonnée comme dans
+        // l'onglet Jé : jamais l'arriéré.
+        val dues = Carnet.aRevoir(this)
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(Matiere.surtitre(this@SettingsActivity, "À revoir aujourd'hui").apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+            })
+            addView(texteAccueil(
+                if (dues == 1) "1 carte" else "$dues cartes", 14f, gris, gras = true))
+        })
+
+        // Trois vignettes de front, au plus : au-delà elles deviennent des
+        // timbres où le mot ne se lit plus.
+        val montrees = file.take(3)
+        val ecart = enDp(10)
+        // La largeur utile : l'écran (moins le rail sur tablette) moins les
+        // marges de la colonne de l'accueil. Sur tablette couchée, les cartes
+        // de l'accueil sont ensuite réparties en deux colonnes
+        // ([DeuxColonnes.parPaires]) : ce bloc n'aura que la moitié, et sans
+        // en tenir compte les trois vignettes déborderaient de la sienne.
+        val colonnes = if (DeuxColonnes.actives(this)) 2 else 1
+        val largeur = (LargeurLecture.largeurEcran(this) - enDp(32)) / colonnes - enDp(6) * (colonnes - 1)
+        val cote = ((largeur - ecart * (montrees.size - 1)) / montrees.size).coerceAtMost(enDp(150))
+        val rangee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, cote
+            ).apply { topMargin = enDp(2) }
+        }
+        montrees.indices.forEach { i ->
+            rangee.addView(
+                View(this).apply { background = Matiere.creux(this@SettingsActivity, 14f) },
+                LinearLayout.LayoutParams(cote, cote).apply { if (i > 0) marginStart = ecart }
+            )
+        }
+        bloc.addView(rangee)
+
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(10) }
+            addView(texteAccueil("Quelques minutes suffisent.", 14f, gris).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+            })
+            addView(boutonAccueil("Réviser maintenant", violet, Color.WHITE) {
+                lancerRevisionDepuisAccueil()
+            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = 0 })
+        })
+
+        val ctx = applicationContext
+        Thread {
+            TranslationDictionary.charger(ctx)
+            Carnet.preparer(ctx)
+            val contenus = montrees.map { CarteCarnet.contenu(ctx, it) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                rangee.removeAllViews()
+                contenus.forEachIndexed { i, contenu ->
+                    rangee.addView(
+                        CarteCarnet.vignette(this, contenu, cote).apply {
+                            setOnClickListener { lancerRevisionDepuisAccueil() }
+                        },
+                        LinearLayout.LayoutParams(cote, cote).apply {
+                            if (i > 0) marginStart = ecart
+                        }
+                    )
+                }
+            }
+        }.start()
+        return bloc
     }
 
     /** « Encore N mots avant X » : voir [AccueilDuJour.phraseProgression]. */
@@ -2050,11 +2252,11 @@ class SettingsActivity : AppCompatActivity() {
      * l'accueil, la carte complète restant dans le volet.
      */
     private fun carteCorrecteurAccueil(): LinearLayout {
-        val encre = Color.parseColor("#1C1C1C")
-        val gris = Color.parseColor("#6B6B6B")
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
         val bleu = Color.parseColor("#0080FF")
         val coupe = isSpellCheckerChosenButOff()
-        val carte = carteAccueil(Color.WHITE)
+        val carte = carteAccueil()
         return carte.apply {
             addView(texteAccueil("🔤  Fini le trait rouge sous vos mots", 18f, encre, gras = true))
             addView(texteAccueil(
@@ -3141,7 +3343,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 32, 24, 32)
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -3621,7 +3823,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 32, 24, 32)
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -4295,7 +4497,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, 0, 0, 0)
-            setBackgroundColor(Color.WHITE)
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -4308,9 +4510,20 @@ class SettingsActivity : AppCompatActivity() {
         // Container principal
         val statsContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(24, 32, 24, 32)
+            setPadding(enDp(16), enDp(10), enDp(16), enDp(24))
         }
-        
+
+        // Le titre de la page, puis un surtitre par sujet : l'onglet
+        // enchaînait six blocs de même poids sans jamais dire de quoi il
+        // parle (27.7.0, porté de LuxKeyb 74.6.0).
+        statsContainer.addView(TextView(this).apply {
+            text = "Kréyòl an mwen"
+            textSize = 24f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+        })
+        statsContainer.addView(Matiere.surtitre(this, "Ce que vous écrivez"))
+
         // === Niveau - Badge minimaliste ===
         val level = getCurrentLevel(stats.wordsDiscovered)
         val levelParts = level.split(" ")
@@ -4345,8 +4558,15 @@ class SettingsActivity : AppCompatActivity() {
         
         val levelContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER
-            setPadding(24, 24, 24, 40)
+            background = GradientDrawable().apply {
+                cornerRadius = enDp(16).toFloat()
+                setColor(Color.parseColor(SARCELLE))
+            }
+            setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
         }
         
         // 22.5.0 (repris de LuxKeyb 29.3.0) : l'écran s'ouvrait sur « 0.0% » en
@@ -4357,40 +4577,62 @@ class SettingsActivity : AppCompatActivity() {
         // dépasse pas 1 %.
         val levelBadge = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER
-            setPadding(24, 16, 24, 16)
+            gravity = Gravity.CENTER_VERTICAL
         }
 
         val levelEmojiText = TextView(this).apply {
             text = levelEmoji
-            textSize = 48f
-            setPadding(0, 0, 16, 0)
+            textSize = 34f
+            setPadding(0, 0, enDp(10), 0)
         }
 
         val levelNameText = TextView(this).apply {
             text = levelName
-            textSize = 28f
-            setTextColor(Color.parseColor("#1C1C1C"))
+            textSize = 26f
+            setTextColor(Color.WHITE)
             setTypeface(null, Typeface.BOLD)
+            layoutParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            )
         }
 
         levelBadge.addView(levelEmojiText)
         levelBadge.addView(levelNameText)
+        // Le rang en chiffre, dans son anneau. Les huit paliers ne se
+        // nomment pas tous d'eux-mêmes, et le huitième reste un secret :
+        // le chiffre dit où l'on en est sans le nommer.
+        levelBadge.addView(TextView(this).apply {
+            text = "${getCurrentLevelIndex(stats.wordsDiscovered) + 1}"
+            textSize = 20f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            background = GradientDrawable().apply {
+                shape = GradientDrawable.OVAL
+                setColor(Color.TRANSPARENT)
+                setStroke(enDp(2), 0x66FFFFFF)
+            }
+            layoutParams = LinearLayout.LayoutParams(enDp(46), enDp(46))
+        })
         levelContainer.addView(levelBadge)
 
         creerBarreNiveau(stats.wordsDiscovered)?.let { barre ->
-            levelContainer.addView(FrameLayout(this).apply {
-                setPadding(enDp(24), 0, enDp(24), 0)
-                addView(barre)
-            })
+            // Sur la sarcelle, la piste grise et le remplissage sarcelle
+            // disparaissaient l'un dans l'autre.
+            (barre as? ProgressBar)?.apply {
+                progressTintList =
+                    android.content.res.ColorStateList.valueOf(Matiere.couleur(Matiere.BOIS))
+                progressBackgroundTintList =
+                    android.content.res.ColorStateList.valueOf(0x33000000)
+            }
+            levelContainer.addView(FrameLayout(this).apply { addView(barre) })
         }
 
         val progressMessage = TextView(this).apply {
             text = phraseProgression(stats.wordsDiscovered)
             textSize = 17f
-            setTextColor(Color.parseColor("#1C1C1C"))
-            gravity = Gravity.CENTER
-            setPadding(16, 8, 16, 8)
+            setTextColor(Color.WHITE)
+            setPadding(0, enDp(4), 0, enDp(2))
         }
         levelContainer.addView(progressMessage)
 
@@ -4402,9 +4644,8 @@ class SettingsActivity : AppCompatActivity() {
                 "sur les ${nombre(totalWords)} du dictionnaire kréyòl"
             text = if (part >= 1.0) "$mots (${part.toInt()} %)" else mots
             textSize = 14f
-            setTextColor(Color.parseColor("#777777"))
-            gravity = Gravity.CENTER
-            setPadding(16, 0, 16, 24)
+            setTextColor(SARCELLE_PALE)
+            setPadding(0, 0, 0, enDp(12))
         }
         levelContainer.addView(percentageLabel)
 
@@ -4418,9 +4659,10 @@ class SettingsActivity : AppCompatActivity() {
             text = "📤 Partager ma carte de niveau"
             textSize = 15f
             isAllCaps = false
-            setTextColor(Color.WHITE)
-            setBackgroundColor(Color.parseColor("#0E6E76"))
-            setPadding(24, 16, 24, 16)
+            setTextColor(Color.parseColor(SARCELLE))
+            background = Matiere.pilule(this@SettingsActivity, "#FFFFFF", 22f)
+            stateListAnimator = null
+            setPadding(enDp(20), enDp(10), enDp(20), enDp(10))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.WRAP_CONTENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -4449,24 +4691,25 @@ class SettingsActivity : AppCompatActivity() {
         val wordContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(24, 40, 24, 40)
-            setBackgroundColor(Color.parseColor("#FAFAFA"))
+            setPadding(enDp(16), enDp(20), enDp(16), enDp(20))
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(12) }
         }
         
-        val wordLabel = TextView(this).apply {
-            text = "MOT DU JOUR"
-            textSize = 12f
-            setTextColor(Color.parseColor("#FF8C00"))
-            setTypeface(null, Typeface.BOLD)
+        // Surtitre à l'encre atténuée : l'orange #FF8C00 faisait 2,20:1 sur
+        // le papier, illisible à 12 sp.
+        val wordLabel = Matiere.surtitre(this, "Mot du jour").apply {
             gravity = Gravity.CENTER
-            letterSpacing = 0.1f
-            setPadding(0, 0, 0, 16)
+            setPadding(0, 0, 0, enDp(6))
         }
         
         val wordText = TextView(this).apply {
             text = wordOfDay
             textSize = 48f
-            setTextColor(Color.parseColor("#1C1C1C"))
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             setTypeface(null, Typeface.BOLD)
             gravity = Gravity.CENTER
             setPadding(0, 0, 0, 16)
@@ -4475,7 +4718,8 @@ class SettingsActivity : AppCompatActivity() {
         val wordUsage = TextView(this).apply {
             text = if (usageCount > 0) "utilisé $usageCount fois" else "nouveau mot à découvrir"
             textSize = 14f
-            setTextColor(Color.parseColor("#999999"))
+            // #999999 faisait 2,69:1 sur le papier ; l'encre atténuée 6,03:1.
+            setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
             gravity = Gravity.CENTER
         }
         
@@ -4605,21 +4849,162 @@ class SettingsActivity : AppCompatActivity() {
             "#4CAF50"
         )
         
-        // Assembler
+        // Assembler.
+        //
+        // L'onglet empilait six blocs de même poids : le niveau, les titres,
+        // le mot du jour, deux listes de mots, les plus employés et un couple
+        // de chiffres. On lisait tout ou rien, et sa propre progression se
+        // cherchait. Il tient maintenant en trois sujets, et les listes
+        // attendent derrière leur chevron.
         statsContainer.addView(levelContainer)
-        // Les titres de la collection : voir [Titres].
-        statsContainer.addView(com.example.kreyolkeyboard.carnet.Titres.section(this))
         statsContainer.addView(wordContainer)
-        statsContainer.addView(wordsToDiscoverContainer)
-        statsContainer.addView(top5Container)
-        statsContainer.addView(statsGridContainer)
-        statsContainer.addView(discoveredWordsContainer)
+        statsContainer.addView(Matiere.surtitre(this, "Vos mots"))
+        statsContainer.addView(carteDeVosMots(stats, listOf(
+            wordsToDiscoverContainer, top5Container, discoveredWordsContainer
+        )))
+        statsContainer.addView(ligneDesTitres())
         
         mainLayout.addView(statsContainer)
         
         return mainLayout
     }
     
+    /**
+     * « Vos mots » : les deux chiffres, puis la première ligne des mots
+     * découverts et un chevron qui ouvre les listes entières.
+     *
+     * Les trois listes (à découvrir, les plus employés, découverts) prenaient
+     * trois écrans sur une page où l'on vient voir sa progression. Elles sont
+     * gardées telles quelles, derrière la ligne qui les annonce.
+     */
+    private fun carteDeVosMots(stats: VocabularyStats, listes: List<View>): View {
+        val carte = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(6))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+        }
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            addView(createStatBlock("${stats.wordsDiscovered}", "Mots découverts"))
+            addView(createStatBlock("${stats.totalUsages}", "Utilisations"))
+        })
+        carte.addView(View(this).apply {
+            setBackgroundColor(Matiere.couleur(Matiere.FILET))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, enDp(1)
+            ).apply { topMargin = enDp(8) }
+        })
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, enDp(12), 0, enDp(12))
+            isClickable = true
+            setOnClickListener { ouvrirLesListesDeMots(listes) }
+            addView(TextView(this@SettingsActivity).apply {
+                text = stats.discoveredWordsList.take(5).joinToString(" \u00b7 ")
+                    .ifBlank { "Aucun mot pour le moment" }
+                textSize = 16f
+                maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+            })
+            addView(TextView(this@SettingsActivity).apply {
+                text = "\u203a"
+                textSize = 20f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+            })
+        })
+        return carte
+    }
+
+    /** Les trois listes de mots, en plein écran, telles qu'elles étaient. */
+    private fun ouvrirLesListesDeMots(listes: List<View>) {
+        val colonne = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(enDp(16), enDp(8), enDp(16), enDp(24))
+            listes.forEach { vue ->
+                (vue.parent as? ViewGroup)?.removeView(vue)
+                addView(vue)
+            }
+        }
+        AlertDialog.Builder(this)
+            .setTitle("Vos mots")
+            // Le cadre du dialogue suit le thème du système : sur un
+            // téléphone en sombre, ces listes, dessinées pour du papier, se
+            // retrouvaient sur du noir. On pose le papier dessous.
+            .setView(ScrollView(this).apply {
+                setBackgroundColor(Matiere.couleur(Matiere.PAPIER))
+                addView(colonne)
+            })
+            .setPositiveButton("Fermer", null)
+            .show()
+    }
+
+    /** « Mes titres », en une ligne : le compte et un chevron. */
+    private fun ligneDesTitres(): View {
+        val titres = com.example.kreyolkeyboard.carnet.Titre.values().size
+        val ligne = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            isClickable = true
+        }
+        val textes = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            )
+        }
+        textes.addView(TextView(this).apply {
+            text = "🏅  Mes titres"
+            textSize = 16f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+        })
+        val detail = TextView(this).apply {
+            text = "…"
+            textSize = 14f
+            setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+        }
+        textes.addView(detail)
+        ligne.addView(textes)
+        ligne.addView(TextView(this).apply {
+            text = "\u203a"
+            textSize = 20f
+            setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+        })
+        ligne.setOnClickListener {
+            AlertDialog.Builder(this)
+                .setView(ScrollView(this).apply {
+                    setBackgroundColor(Matiere.couleur(Matiere.PAPIER))
+                    addView(com.example.kreyolkeyboard.carnet.Titres.section(this@SettingsActivity))
+                })
+                .setPositiveButton("Fermer", null)
+                .show()
+        }
+        // Les titres lisent les rangs de fréquence : hors du fil principal.
+        Thread {
+            val obtenus = com.example.kreyolkeyboard.carnet.Titres.obtenus(this).size
+            runOnUiThread {
+                if (!isFinishing && !isDestroyed) {
+                    detail.text = "$obtenus gagné${if (obtenus > 1) "s" else ""} sur $titres"
+                }
+            }
+        }.start()
+        return ligne
+    }
+
     private fun createStatBlock(number: String, label: String): LinearLayout {
         return LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -4674,7 +5059,7 @@ class SettingsActivity : AppCompatActivity() {
                     setTextColor(Color.parseColor("#999999"))
                     setTypeface(null, Typeface.ITALIC)
                     setPadding(16, 12, 16, 12)
-                    setBackgroundColor(Color.parseColor("#F5F5F5"))
+                    setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 }
                 addView(emptyMessage)
             } else {
@@ -4826,17 +5211,21 @@ class SettingsActivity : AppCompatActivity() {
                         // Un mot est "découvert" dès qu'il a été utilisé au moins une fois
                         // (même définition que CreoleDictionaryWithUsage.getDiscoveredWordsCount())
                         wordsDiscovered++
-                        // Ne garder que les mots de 3 lettres ou plus pour l'affichage
-                        if (word.length >= 3) {
-                            discoveredWords.add(word)
-                        }
+                        // Tous les mots, « sé », « ka », « an » compris. La
+                        // liste écartait les mots de moins de trois lettres
+                        // alors que le compteur les comptait : la page
+                        // affichait « 7 mots découverts » au-dessus d'une
+                        // liste de cinq, et le niveau se calcule sur sept.
+                        // Les plus courts des mots kréyòl sont aussi les plus
+                        // employés : « sé » est le troisième du corpus.
+                        discoveredWords.add(word)
                     }
                 }
                 
                 Log.d("SettingsActivity", "Mots avec usage > 0: ${motsTrouves.joinToString(", ")}")
                 Log.d("SettingsActivity", "Total: $totalDictWords mots, Usage: $totalUsages, Découverts: $wordsDiscovered")
                 
-                val topWords = wordUsages.filter { it.first.length >= 3 }.sortedByDescending { it.second }.take(5)
+                val topWords = wordUsages.sortedByDescending { it.second }.take(5)
                 val coverage = if (totalDictWords > 0) (wordsDiscovered.toFloat() / totalDictWords * 100) else 0f
                 
                 // Générer les mots à découvrir (utilisations <= 2 et longueur >= 3)
@@ -5541,7 +5930,7 @@ class SettingsActivity : AppCompatActivity() {
      */
     private var motsParFrequence: List<String>? = null
 
-    private fun motsParFrequence(): List<String> = motsParFrequence ?: try {
+    internal fun motsParFrequence(): List<String> = motsParFrequence ?: try {
         val json = assets.open("creole_dict.json").bufferedReader().use { it.readText() }
         val tableau = org.json.JSONArray(json)
         val mots = ArrayList<String>(tableau.length())
@@ -5561,7 +5950,7 @@ class SettingsActivity : AppCompatActivity() {
      * ligne « en français » resterait vide sous un mot de quarante-huit
      * points.
      */
-    private fun getWordOfTheDay(): Pair<String, Int> {
+    internal fun getWordOfTheDay(): Pair<String, Int> {
         return try {
             val mots = motsParFrequence()
             if (mots.isEmpty()) return Pair("Bonjou", 0)
@@ -5706,7 +6095,7 @@ class SettingsActivity : AppCompatActivity() {
             
             // ScrollView pour permettre le défilement si nécessaire
             return ScrollView(activity).apply {
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 
                 val mainLayout = LinearLayout(activity).apply {
                     orientation = LinearLayout.VERTICAL
@@ -5784,7 +6173,7 @@ class SettingsActivity : AppCompatActivity() {
                         }
                         setPadding(12, 12, 12, 12)
                         stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                        setBackgroundColor(Color.parseColor("#F5F5F5")) // Fond gris très clair
+                        setBackgroundColor(Matiere.couleur(Matiere.FOND)) // Fond gris très clair
                         verticalSpacing = 4 // Espacement vertical entre les lignes
                         horizontalSpacing = 4 // Espacement horizontal entre les colonnes
                         
@@ -6132,7 +6521,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 isFillViewport = true
                 
                 val mainLayout = LinearLayout(activity).apply {
@@ -6711,7 +7100,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -7234,7 +7623,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -8188,7 +8577,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
                 orientation = LinearLayout.VERTICAL
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 addView(defilement)
 
@@ -8839,7 +9228,7 @@ class SettingsActivity : AppCompatActivity() {
 
             val colonne = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.MATCH_PARENT
@@ -9267,6 +9656,9 @@ class SettingsActivity : AppCompatActivity() {
             grilleChoix?.visibility = View.GONE
             conteneur.visibility = View.VISIBLE
             barreRetour?.visibility = View.VISIBLE
+            // Le bandeau et la barre des destinations s'effacent : on sort par
+            // « Retour aux jeux » ou par le retour d'Android (27.5.0).
+            (activity as? SettingsActivity)?.pleinEcranJeu(true)
             retourAuChoix.isEnabled = true
         }
 
@@ -9279,6 +9671,7 @@ class SettingsActivity : AppCompatActivity() {
             conteneur.visibility = View.GONE
             barreRetour?.visibility = View.GONE
             grilleChoix?.visibility = View.VISIBLE
+            (activity as? SettingsActivity)?.pleinEcranJeu(false)
             retourAuChoix.isEnabled = false
         }
 
@@ -9389,7 +9782,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 val colonne = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -10619,6 +11012,19 @@ class SettingsActivity : AppCompatActivity() {
             androidx.lifecycle.ViewModelProvider(this)[FicheOuverte::class.java]
         }
         private lateinit var conteneurResultats: LinearLayout
+
+        /** L'écran d'arrivée, montré tant que le champ est vide (27.8.0). */
+        private lateinit var accueilDico: LinearLayout
+
+        /**
+         * Le bleu de la carte du mot du jour, et son encre pâle sur lui.
+         * Mesurés : le blanc fait 8,63:1 et ce bleu pâle 6,79:1.
+         */
+        private val BLEU_DICO = "#0D47A1"
+        private val BLEU_DICO_PALE = "#D6E6F7"
+
+        /** L'écran d'arrivée est en train de se préparer sur un fil de fond. */
+        private var accueilEnPreparation = false
         private lateinit var tvEtat: TextView
 
         // La recherche parcourt toute la table : à la vitesse de frappe, c'est
@@ -10643,7 +11049,7 @@ class SettingsActivity : AppCompatActivity() {
             Thread { TranslationDictionary.chargerExemples(ctxExemples) }.start()
 
             val racine = ScrollView(activity).apply {
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 isFillViewport = true
             }
 
@@ -10653,11 +11059,12 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             colonne.addView(TextView(activity).apply {
-                text = "📚 Dictionnaire"
-                textSize = 22f
+                text = "Dictionnaire"
+                textSize = 24f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#FF8C00"))
-                setPadding(0, 0, 0, 8)
+                // L'orange #FF8C00 faisait 2,20:1 sur le carton.
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setPadding(0, 0, 0, enDp(2))
             })
 
             // Le chargement se fait ici et non à la première frappe : analyser
@@ -10665,14 +11072,11 @@ class SettingsActivity : AppCompatActivity() {
             TranslationDictionary.charger(activity)
 
             colonne.addView(TextView(activity).apply {
-                text = "Tapez un mot kréyòl ou un mot français : la recherche " +
-                        "fonctionne dans les deux sens.\n" +
-                        "Touchez un mot pour ouvrir sa fiche ; appui long pour " +
-                        "le copier."
+                text = "Kréyòl ou français : la recherche fonctionne dans les deux sens."
                 textSize = 14f
-                setTextColor(Color.parseColor("#666666"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 setLineSpacing(0f, 1.2f)
-                setPadding(0, 0, 0, 20)
+                setPadding(0, 0, 0, enDp(14))
             })
 
             champRecherche = EditText(activity).apply {
@@ -10681,12 +11085,19 @@ class SettingsActivity : AppCompatActivity() {
                 // Couleurs explicites : sur fond blanc imposé, la couleur de
                 // texte héritée du thème est elle-même claire, et le champ
                 // paraissait vide alors qu'il contenait la requête.
-                setTextColor(Color.parseColor("#1C1C1C"))
-                setHintTextColor(Color.parseColor("#BBBBBB"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setHintTextColor(Color.parseColor("#9A9384"))
                 setSingleLine(true)
                 imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
-                setPadding(24, 20, 24, 20)
-                setBackgroundColor(Color.WHITE)
+                setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+                background = Matiere.creux(activity, 14f)
+                compoundDrawablePadding = enDp(10)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    R.drawable.ic_recherche, 0, 0, 0
+                )
+                compoundDrawableTintList = android.content.res.ColorStateList.valueOf(
+                    Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+                )
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -10706,6 +11117,18 @@ class SettingsActivity : AppCompatActivity() {
             }
             colonne.addView(champRecherche)
 
+            // L'écran d'arrivée : ce qu'on voit tant qu'on n'a rien tapé.
+            // Un dictionnaire ouvert sur un champ vide ne dit pas ce qu'il
+            // sait ; celui-ci montre le mot du jour et deux portes d'entrée.
+            accueilDico = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(16) }
+            }
+            colonne.addView(accueilDico)
+
             tvEtat = TextView(activity).apply {
                 textSize = 15f
                 setTextColor(Color.parseColor("#999999"))
@@ -10716,7 +11139,6 @@ class SettingsActivity : AppCompatActivity() {
 
             conteneurResultats = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundColor(Color.WHITE)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -10737,7 +11159,7 @@ class SettingsActivity : AppCompatActivity() {
                         TranslationDictionary.attribution(activity) +
                         "\nPartage à l'identique."
                 textSize = 12f
-                setTextColor(Color.parseColor("#AAAAAA"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 setLineSpacing(0f, 1.2f)
                 setPadding(4, 28, 4, 8)
             })
@@ -10764,7 +11186,7 @@ class SettingsActivity : AppCompatActivity() {
 
             return LinearLayout(activity).apply {
                 orientation = LinearLayout.HORIZONTAL
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 addView(racine, LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.MATCH_PARENT, 1f
                 ))
@@ -10824,6 +11246,17 @@ class SettingsActivity : AppCompatActivity() {
             val activity = activity as? SettingsActivity ?: return
             conteneurResultats.removeAllViews()
 
+            // Rien de tapé : l'écran d'arrivée prend la place de la liste.
+            accueilDico.visibility =
+                if (requete.isBlank()) View.VISIBLE else View.GONE
+            if (requete.isBlank()) {
+                tvEtat.text = ""
+                tvEtat.setOnClickListener(null)
+                tvEtat.setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                construireAccueil(activity)
+                return
+            }
+
             // Débarrassée de ce que le clavier ou le doigt ajoutent autour du
             // mot : « kaz. » cherchait « kaz. » et ne trouvait rien
             val nettoyee = TranslationDictionary.nettoyerRequete(requete)
@@ -10849,6 +11282,243 @@ class SettingsActivity : AppCompatActivity() {
                 conteneurResultats.addView(ligneResultat(activity, entree, rang))
             }
         }
+
+        /**
+         * L'écran d'arrivée du dictionnaire (27.8.0, porté de LuxKeyb 74.5.0).
+         *
+         * Il ne montre que ce que les actifs portent vraiment : la glose, la
+         * nature quand Chalviraj la donne, et une phrase d'auteur avec son
+         * crédit. Ni prononciation, ni niveau, ni enregistrement : nous ne les
+         * avons pas, et un dictionnaire qui invente ces lignes-là ne vaut plus
+         * rien.
+         */
+        private fun construireAccueil(activity: SettingsActivity) {
+            if (accueilDico.childCount > 0 || accueilEnPreparation) return
+            accueilEnPreparation = true
+            // Ce qui ne demande rien aux actifs paraît tout de suite : les
+            // gloses et les 188 Ko de phrases s'analysent encore pendant que
+            // le ViewPager construit cet onglet à côté de l'accueil.
+            garnirAccueil(activity)
+            // Tout ce qui lit les actifs se fait à côté, et seules les vues
+            // reviennent : chercher une fiche ici, sur le fil principal,
+            // attendrait le verrou de `charger`.
+            val ctx = activity.applicationContext
+            Thread {
+                val forme = activity.getWordOfTheDay().first
+                    .takeIf { MotDuJour.estOuverte(ctx, it) }
+                val duJour = forme?.let { TranslationDictionary.entree(ctx, it) }
+                val phrase = duJour?.let {
+                    TranslationDictionary.chargerExemples(ctx)
+                    TranslationDictionary.exemples(ctx, it.mot).firstOrNull()
+                }
+                val cartes = com.example.kreyolkeyboard.carnet.Carnet.cartes(ctx).size
+                activity.runOnUiThread {
+                    if (!isAdded) return@runOnUiThread
+                    // La carte du mot du jour passe en tête, la porte des
+                    // cartes juste avant le conseil, qui ferme l'écran.
+                    if (duJour != null) {
+                        accueilDico.addView(carteMotDuJour(activity, duJour, phrase), 0)
+                    }
+                    if (cartes > 0) accueilDico.addView(
+                        porteDesCartes(activity, cartes),
+                        maxOf(0, accueilDico.childCount - 1)
+                    )
+                }
+            }.start()
+        }
+
+        /** Ce que l'écran d'arrivée montre sans rien lire : les portes. */
+        private fun garnirAccueil(activity: SettingsActivity) {
+            val ctx = activity.applicationContext
+
+            accueilDico.addView(Matiere.surtitre(activity, "Par où commencer").apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.topMargin = enDp(20)
+            })
+
+            accueilDico.addView(porte(
+                activity,
+                "Les mots les plus courants",
+                "Ceux que vous lirez et entendrez partout"
+            ) {
+                val mots = activity.motsParFrequence().take(300)
+                    .mapNotNull { TranslationDictionary.entree(ctx, it) }
+                    .filter { it.glose.isNotBlank() }
+                    .take(40)
+                afficherListe(activity, "Les mots les plus courants", mots)
+            })
+
+            accueilDico.addView(TextView(activity).apply {
+                text = "Touchez un mot pour ouvrir sa fiche ; appui long pour le copier."
+                textSize = 13f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                setLineSpacing(0f, 1.2f)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(14) }
+            })
+        }
+
+        /** La porte des mots gagnés dans les jeux, quand il y en a. */
+        private fun porteDesCartes(activity: SettingsActivity, cartes: Int): View {
+            val ctx = activity.applicationContext
+            return porte(
+                activity,
+                "Les mots de vos cartes",
+                "$cartes carte${if (cartes > 1) "s" else ""} dans Sanblé"
+            ) {
+                val mots = com.example.kreyolkeyboard.carnet.Carnet.cartes(ctx)
+                    .sortedByDescending { it.premiereFois }.take(40)
+                    .mapNotNull { TranslationDictionary.entree(ctx, it.forme) }
+                afficherListe(activity, "Les mots de vos cartes", mots)
+            }
+        }
+
+        /** Une porte d'entrée : un titre, une ligne de détail, un chevron. */
+        private fun porte(
+            activity: SettingsActivity,
+            titre: String,
+            detail: String,
+            action: () -> Unit
+        ): View = LinearLayout(activity).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Matiere.papier(activity, 14f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(10) }
+            isClickable = true
+            setOnClickListener { action() }
+            addView(LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(TextView(activity).apply {
+                    text = titre
+                    textSize = 16f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                addView(TextView(activity).apply {
+                    text = detail
+                    textSize = 14f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                })
+            })
+            addView(TextView(activity).apply {
+                text = "\u203a"
+                textSize = 20f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+            })
+        }
+
+        /** Une liste toute faite, à la place des résultats d'une recherche. */
+        private fun afficherListe(
+            activity: SettingsActivity,
+            titre: String,
+            entrees: List<TranslationDictionary.Entree>
+        ) {
+            accueilDico.visibility = View.GONE
+            conteneurResultats.removeAllViews()
+            // Le titre de la liste ramène à l'écran d'arrivée : le champ est
+            // vide, rien d'autre ne l'y ramènerait.
+            tvEtat.text = "\u2039  " + titre
+            tvEtat.setTextColor(Matiere.couleur(Matiere.ENCRE))
+            tvEtat.setOnClickListener {
+                tvEtat.setOnClickListener(null)
+                afficherResultats("")
+            }
+            entrees.forEachIndexed { rang, entree ->
+                conteneurResultats.addView(ligneResultat(activity, entree, rang))
+            }
+            rootView?.post { rootView?.fullScroll(View.FOCUS_UP) }
+        }
+
+        /**
+         * Le mot du jour, en grand, une fois sa pochette ouverte à l'accueil.
+         *
+         * Avant qu'elle le soit, rien ici : le mot se découvre sur Dékolaj, et
+         * le dictionnaire n'a pas à vendre la mèche.
+         */
+        private fun carteMotDuJour(
+            activity: SettingsActivity,
+            entree: TranslationDictionary.Entree,
+            phrase: TranslationDictionary.Exemple?
+        ): View {
+            val bleu = Color.parseColor(BLEU_DICO)
+            val pale = Color.parseColor(BLEU_DICO_PALE)
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                background = GradientDrawable().apply {
+                    cornerRadius = enDp(16).toFloat()
+                    setColor(bleu)
+                }
+                setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                isClickable = true
+                setOnClickListener { ouvrirFiche(activity, entree) }
+
+                addView(TextView(activity).apply {
+                    text = "MOT DU JOUR"
+                    textSize = 12f
+                    letterSpacing = 0.1f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(pale)
+                })
+                addView(TextView(activity).apply {
+                    text = entree.mot
+                    textSize = 34f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(0, enDp(6), 0, 0)
+                })
+                if (entree.glose.isNotBlank()) addView(TextView(activity).apply {
+                    text = entree.glose
+                    textSize = 18f
+                    setTextColor(pale)
+                    setLineSpacing(0f, 1.15f)
+                })
+                entree.complement?.nature?.takeIf { it.isNotBlank() }?.let { nature ->
+                    addView(TextView(activity).apply {
+                        text = nature
+                        textSize = 14f
+                        setTextColor(pale)
+                        setPadding(0, enDp(2), 0, 0)
+                    })
+                }
+                // La phrase est l'extrait d'un auteur : son crédit la suit,
+                // c'est une obligation et non une politesse.
+                phrase?.let { ex ->
+                    addView(TextView(activity).apply {
+                        text = ex.phrase
+                        textSize = 16f
+                        setTextColor(Color.WHITE)
+                        setLineSpacing(0f, 1.2f)
+                        setPadding(0, enDp(14), 0, 0)
+                    })
+                    if (ex.credit.isNotBlank()) addView(TextView(activity).apply {
+                        text = ex.credit
+                        textSize = 13f
+                        setTextColor(pale)
+                    })
+                }
+                addView(TextView(activity).apply {
+                    text = "Ouvrir la fiche"
+                    textSize = 16f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(0, enDp(16), 0, 0)
+                })
+            }
+        }
+
+        private fun enDp(valeur: Int): Int =
+            (valeur * resources.displayMetrics.density).toInt()
 
         private fun ligneResultat(
             activity: SettingsActivity,
@@ -11611,7 +12281,7 @@ class SettingsActivity : AppCompatActivity() {
                 id = View.generateViewId()
                 // Le fond des deux pages : en paysage, la bande de l'encoche
                 // est ce fond-là, et une bande blanche longeait le gris.
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.MATCH_PARENT

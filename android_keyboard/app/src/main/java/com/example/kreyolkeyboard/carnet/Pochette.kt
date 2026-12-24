@@ -100,8 +100,20 @@ object Pochette {
             val connues = Carnet.cartes(ctx).associateBy { it.forme }
             val contenus = distinctes.mapNotNull { connues[it] }
                 .map { CarteCarnet.contenu(ctx, it) }
-            val completees = Series.aFeter(ctx, neuves.mapNotNull { connues[it] })
-            val etape = if (neuves.any { it in connues }) Etapes.aFeter(ctx, connues.size) else null
+            // La carte de plus, sur un mot que la partie n'a pas montré : la
+            // pochette ne contenait que des mots déjà vus, et toute sa
+            // cérémonie était dépensée sur un contenu connu d'avance (voir
+            // [Surprise]). Seuls les six jeux en donnent une : une case du
+            // calendrier, une carte cédée et la carte d'accueil sont déjà des
+            // surprises.
+            val carteEnPlus = if (jeu in JeuCarte.JEUX && contenus.isNotEmpty())
+                runCatching { Surprise.ajouter(ctx, distinctes) }.getOrNull() else null
+            val surprise = carteEnPlus?.let { CarteCarnet.contenu(ctx, it) }
+            val inedites = if (carteEnPlus == null) neuves else neuves + carteEnPlus.forme
+            val toutes = { f: String -> connues[f] ?: carteEnPlus?.takeIf { it.forme == f } }
+            val completees = Series.aFeter(ctx, inedites.mapNotNull(toutes))
+            val etape = if (inedites.any { toutes(it) != null })
+                Etapes.aFeter(ctx, Carnet.taille(ctx)) else null
             val reste = delai - (System.currentTimeMillis() - depuis)
             principal.postDelayed({
                 if (!fragment.isAdded || !encoreValide()) return@postDelayed
@@ -115,6 +127,7 @@ object Pochette {
                     surVue(
                         Booster.ouvrir(
                             hote, jeu, contenus, neuves, anime,
+                            surprise = surprise,
                             seriesCompletees = completees,
                             etape = etape,
                             surCarnet = { montrerLeCarnet(fragment) },
@@ -135,8 +148,13 @@ object Pochette {
                 // pas gagnée, et va droit au [Booster].
                 surVue(
                     Dechirure.poser(
+                        // Le sachet compte les cartes gagnées, jamais la
+                        // surprise : « 4 cartes » pour trois mots trouvés se
+                        // lirait avant même la déchirure. Son palier, lui, la
+                        // comprend : la lueur promet sans compter.
                         hote, contenus.size, anime,
-                        contenus.maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
+                        (contenus + listOfNotNull(surprise))
+                            .maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
                         titre ?: Dechirure.TITRE_PAR_DEFAUT
                     ) {
                         if (fragment.isAdded && encoreValide()) cartes() else surFin()
@@ -165,6 +183,10 @@ object Pochette {
         petit: Boolean = false
     ): TextView {
         val ctx = fragment.requireContext()
+        // Une partie dure plusieurs minutes, la pochette s'ouvre en trois
+        // secondes : c'est ici que se charge ce dont la carte de plus aura
+        // besoin.
+        Surprise.prechauffer(ctx)
         val d = ctx.resources.displayMetrics.density
         return TextView(ctx).apply {
             textSize = if (petit) 12f else 13f

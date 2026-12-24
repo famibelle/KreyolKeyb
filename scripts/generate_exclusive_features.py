@@ -48,6 +48,108 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.8.0": [
+        {
+            "emoji": "\U0001F50D",
+            "title": "Le Dictionnaire vous accueille au lieu d'attendre",
+            "description": (
+                "Il s'ouvrait sur un champ vide et deux lignes de mode "
+                "d'emploi : rien \u00e0 lire, et aucune id\u00e9e de ce qu'il sait. "
+                "Il montre maintenant le mot du jour en grand, avec son sens "
+                "et une phrase d'auteur, puis deux portes : les mots les plus "
+                "courants, et les mots que vos parties vous ont fait gagner."
+            ),
+            "image": "Screenshots/nouveaute_27.8.0_dictionnaire.png",
+            "image_alt": (
+                "L'onglet Dictionnaire : un champ de recherche creus\u00e9 dans le "
+                "carton, le mot du jour r\u00e8st\u00e9 sur une carte bleue avec sa "
+                "traduction, puis les deux portes Les mots les plus courants "
+                "et Les mots de vos cartes."
+            ),
+        },
+    ],
+    "27.7.0": [
+        {
+            "emoji": "\U0001F4C8",
+            "title": "« Kr\u00e9y\u00f2l an mwen » tient en trois sujets",
+            "description": (
+                "La page empilait six blocs de m\u00eame poids et l'on y cherchait sa "
+                "propre progression. Elle dit maintenant ce qu'elle montre : ce "
+                "que vous \u00e9crivez, avec votre niveau et son rang ; le mot du "
+                "jour ; vos mots, dont les listes enti\u00e8res s'ouvrent d'un "
+                "toucher. Vos mots les plus courts, « s\u00e9 », « ka », « an », y "
+                "figurent enfin : ce sont les plus employ\u00e9s du kr\u00e9y\u00f2l."
+            ),
+            "image": "Screenshots/nouveaute_27.7.0_kreyol_an_mwen.png",
+            "image_alt": (
+                "La page Kr\u00e9y\u00f2l an mwen : le niveau D\u00e9brouya sur une carte "
+                "sarcelle avec le rang 3 dans un anneau, le mot du jour r\u00e8st\u00e9 "
+                "sur du papier, puis 480 mots d\u00e9couverts et 9 565 utilisations "
+                "sous le titre Vos mots."
+            ),
+        },
+    ],
+    "27.6.0": [
+        {
+            "emoji": "\U0001F5C2\uFE0F",
+            "title": "Vos cartes \u00e0 revoir se montrent sur l'accueil",
+            "description": (
+                "L'accueil annon\u00e7ait « 6 cartes \u00e0 revoir » sans en montrer une "
+                "seule. Les trois premi\u00e8res sont maintenant l\u00e0, en vrai : leur "
+                "paysage, leur mot, leur cadre. Un toucher ouvre la r\u00e9vision. Le "
+                "mot du jour, lui, passe en t\u00eate : c'est le geste du jour, et il "
+                "prend deux secondes."
+            ),
+            "image": "Screenshots/nouveaute_27.6.0_accueil.png",
+            "image_alt": (
+                "L'accueil du 24 d\u00e9cembre : la pochette du mot du jour \u00e0 "
+                "d\u00e9chirer, puis trois vignettes de cartes, ank\u00f2, chir\u00e9 et "
+                "sist\u00e8m, sous le titre \u00c0 revoir aujourd'hui et le compte de "
+                "sept cartes."
+            ),
+        },
+    ],
+    "27.5.0": [
+        {
+            "emoji": "\U0001F4D6",
+            "title": "L'application change de mati\u00e8re",
+            "description": (
+                "Le fond gris et le bandeau bleu laissent la place au carton et au "
+                "papier, la mati\u00e8re m\u00eame des fen\u00eatres de vos cartes. Le titre est "
+                "\u00e9crit \u00e0 l'encre, l'aide et les r\u00e9glages sont deux pastilles. Et les "
+                "quatre destinations passent en bas de l'\u00e9cran, sous le pouce, "
+                "chacune avec son dessin : celle o\u00f9 vous \u00eates porte une tuile de "
+                "kraft. Pendant une partie, tout cela s'efface et le jeu prend "
+                "l'\u00e9cran entier."
+            ),
+            "image": "Screenshots/nouveaute_27.5.0_coque.png",
+            "image_alt": (
+                "L'accueil sur fond de carton clair : le titre Klavy\u00e9 Kr\u00e9y\u00f2l \u00e0 "
+                "l'encre, deux pastilles de papier \u00e0 droite, les cartes du jour, et "
+                "en bas la barre des quatre destinations, D\u00e9kolaj sur sa tuile de "
+                "kraft."
+            ),
+        },
+    ],
+    "27.4.0": [
+        {
+            "emoji": "\U0001F31F",
+            "title": "Une carte surprise au fond de la pochette",
+            "description": (
+                "Chaque partie gagn\u00e9e glisse une carte de plus au fond du sachet, "
+                "sur un mot que le jeu ne vous a pas montr\u00e9. C\'est le plus souvent "
+                "un voisin de ce que vous venez de gagner. Elle arrive en dernier, "
+                "apr\u00e8s vos cartes, jamais sur un mot que vous avez d\u00e9j\u00e0, et elle "
+                "porte sa provenance \u00e0 elle."
+            ),
+            "image": "Screenshots/nouveaute_27.4.0_carte_surprise.png",
+            "image_alt": (
+                "La carte du mot lanmou, amour, sa fen\u00eatre sur le cimeti\u00e8re de "
+                "Morne-\u00e0-l\'Eau, sa phrase d\'auteur, et en bas le m\u00e9daillon "
+                "Gliss\u00e9e en surprise \u00e0 l\'\u00e9tincelle."
+            ),
+        },
+    ],
     "27.3.0": [
         {
             "emoji": "\U0001F3F5\uFE0F",

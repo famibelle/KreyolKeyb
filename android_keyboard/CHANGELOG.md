@@ -5,6 +5,74 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.8.0] - 2026-12-24
+
+Le Dictionnaire ne s'ouvre plus sur un champ vide : il montre le mot du jour et deux portes d'entrée.
+
+### ✨ Ajouté
+
+- **Le mot du jour en grand**, dès que vous avez ouvert sa pochette sur Dékolaj : son sens, sa nature quand nous la connaissons, une phrase d'auteur avec son crédit, et un lien vers sa fiche.
+- **Deux portes d'entrée** : « Les mots les plus courants », ceux que vous lirez et entendrez partout, et « Les mots de vos cartes », ceux que vos parties vous ont fait gagner. Le titre de la liste ramène à l'écran d'arrivée.
+
+### 🔧 Modifié
+
+- Le champ de recherche est creusé dans le carton, avec sa loupe, et le titre de la page reprend la matière de l'application.
+
+## [27.7.0] - 2026-12-24
+
+« Kréyòl an mwen » tient en trois sujets au lieu de six blocs, et vos mots les plus courts y comptent enfin.
+
+### 🔧 Modifié
+
+- **Trois sujets annoncés** : ce que vous écrivez, le mot du jour, vos mots. Votre niveau est posé sur une carte sarcelle, avec son rang dans un anneau.
+- **Les listes de mots attendent derrière leur ligne** : la première ligne de vos mots découverts, un chevron, et elles s'ouvrent entières.
+- Les titres se résument à une ligne, « Mes titres », avec le compte de ceux que vous avez gagnés.
+
+### 🐛 Corrigé
+
+- **Vos mots de une ou deux lettres étaient comptés mais jamais montrés** : « 480 mots découverts » surmontait une liste qui les écartait, alors que `sé`, `ka` et `an` sont parmi les plus employés du kréyòl. La liste et le classement les montrent maintenant tous.
+
+## [27.6.0] - 2026-12-24
+
+Vos cartes à revoir se montrent sur l'accueil au lieu d'être comptées, et le mot du jour passe en tête.
+
+### 🔧 Modifié
+
+- **Les trois premières cartes à revoir sont là, en vrai** : leur paysage, leur mot, leur cadre, sous le titre « À revoir aujourd'hui » et le nombre du jour. L'accueil est le seul endroit où le carnet se voit sans qu'on l'ouvre.
+- **Le mot du jour passe en premier** : c'est le geste du jour, et il prend deux secondes.
+- **Les cartes de l'accueil sont en papier** sur le carton, et leurs titres sont écrits en petites capitales plutôt qu'en orange, qui se lisait mal.
+- La progression quitte l'accueil : elle est le sujet entier de « Kréyòl an mwen », où elle est complète.
+
+## [27.5.0] - 2026-12-24
+
+L'application change de matière : un carton clair, du papier pour les cartes, et les quatre destinations passées en bas de l'écran, sous le pouce.
+
+### 🔧 Modifié
+
+- **Une matière plutôt qu'une palette** : le fond gris et le bandeau bleu vif laissent la place au carton et au papier, la matière même des fenêtres des cartes du carnet. Le titre est écrit à l'encre, et l'aide comme les réglages sont deux pastilles de papier.
+- **Les quatre destinations sont en bas**, à portée du pouce, chacune avec son dessin au trait et, pour celle où vous êtes, une tuile de kraft. Sur tablette couchée, le rail de gauche ne bouge pas.
+- **Une partie prend tout l'écran** : le bandeau et la barre s'effacent le temps du jeu, et reviennent quand vous en sortez.
+
+## [27.4.0] - 2026-12-24
+
+Une carte de plus au fond de chaque pochette, et un sachet qui ne saccade plus.
+
+### ✨ Ajouté
+
+- **Une carte surprise au fond de la pochette** : chaque partie gagnée glisse
+  une carte de plus, sur un mot que le jeu ne vous a pas montré. C'est le
+  plus souvent un voisin de ce que vous venez de gagner : vous trouvez
+  *kou*, la pochette vous donne *gaté*. Elle arrive en dernier, après vos
+  cartes, et jamais sur un mot que vous avez déjà.
+
+### ⚡ Rapidité
+
+- **Le sachet madras va à pleine vitesse** : il redécoupait son contour
+  dentelé et retissait son madras à chaque image, et c'est l'opération que
+  les téléphones modestes paient le plus cher. Le tissage, l'étiquette et le
+  médaillon sont maintenant peints une fois pour toutes : le sachet respire
+  sans à-coups et la carte en sort sans accrocher.
+
 ## [27.3.0] - 2026-12-19
 
 La pochette de cartes arrive en madras.

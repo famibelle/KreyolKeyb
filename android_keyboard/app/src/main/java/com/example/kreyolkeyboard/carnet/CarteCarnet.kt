@@ -174,6 +174,9 @@ object CarteCarnet {
         return when (val jeu = carte.origine) {
             JeuCarte.ACCUEIL -> context.getString(R.string.carte_provenance_accueil, date)
             JeuCarte.CADEAU -> context.getString(R.string.carte_provenance_cadeau, date)
+            // Une carte de surprise n'a pas été gagnée : elle a été glissée
+            // au fond de la pochette, sur un mot que le jeu n'a pas montré.
+            JeuCarte.SURPRISE -> context.getString(R.string.carte_provenance_surprise, date)
             else -> context.getString(R.string.carte_provenance_jeu, date, jeu.libelle(context))
         }
     }
