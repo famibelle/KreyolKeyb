@@ -5,6 +5,19 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.8.0] - 2026-12-24
+
+Le Dictionnaire ne s'ouvre plus sur un champ vide : il montre le mot du jour et deux portes d'entrée.
+
+### ✨ Ajouté
+
+- **Le mot du jour en grand**, dès que vous avez ouvert sa pochette sur Dékolaj : son sens, sa nature quand nous la connaissons, une phrase d'auteur avec son crédit, et un lien vers sa fiche.
+- **Deux portes d'entrée** : « Les mots les plus courants », ceux que vous lirez et entendrez partout, et « Les mots de vos cartes », ceux que vos parties vous ont fait gagner. Le titre de la liste ramène à l'écran d'arrivée.
+
+### 🔧 Modifié
+
+- Le champ de recherche est creusé dans le carton, avec sa loupe, et le titre de la page reprend la matière de l'application.
+
 ## [27.7.0] - 2026-12-24
 
 « Kréyòl an mwen » tient en trois sujets au lieu de six blocs, et vos mots les plus courts y comptent enfin.

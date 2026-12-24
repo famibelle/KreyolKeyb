@@ -48,6 +48,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.8.0": [
+        {
+            "emoji": "\U0001F50D",
+            "title": "Le Dictionnaire vous accueille au lieu d'attendre",
+            "description": (
+                "Il s'ouvrait sur un champ vide et deux lignes de mode "
+                "d'emploi : rien \u00e0 lire, et aucune id\u00e9e de ce qu'il sait. "
+                "Il montre maintenant le mot du jour en grand, avec son sens "
+                "et une phrase d'auteur, puis deux portes : les mots les plus "
+                "courants, et les mots que vos parties vous ont fait gagner."
+            ),
+            "image": "Screenshots/nouveaute_27.8.0_dictionnaire.png",
+            "image_alt": (
+                "L'onglet Dictionnaire : un champ de recherche creus\u00e9 dans le "
+                "carton, le mot du jour r\u00e8st\u00e9 sur une carte bleue avec sa "
+                "traduction, puis les deux portes Les mots les plus courants "
+                "et Les mots de vos cartes."
+            ),
+        },
+    ],
     "27.7.0": [
         {
             "emoji": "\U0001F4C8",

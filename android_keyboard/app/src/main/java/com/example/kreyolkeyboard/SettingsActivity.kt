@@ -5930,7 +5930,7 @@ class SettingsActivity : AppCompatActivity() {
      */
     private var motsParFrequence: List<String>? = null
 
-    private fun motsParFrequence(): List<String> = motsParFrequence ?: try {
+    internal fun motsParFrequence(): List<String> = motsParFrequence ?: try {
         val json = assets.open("creole_dict.json").bufferedReader().use { it.readText() }
         val tableau = org.json.JSONArray(json)
         val mots = ArrayList<String>(tableau.length())
@@ -5950,7 +5950,7 @@ class SettingsActivity : AppCompatActivity() {
      * ligne « en français » resterait vide sous un mot de quarante-huit
      * points.
      */
-    private fun getWordOfTheDay(): Pair<String, Int> {
+    internal fun getWordOfTheDay(): Pair<String, Int> {
         return try {
             val mots = motsParFrequence()
             if (mots.isEmpty()) return Pair("Bonjou", 0)
@@ -11012,6 +11012,19 @@ class SettingsActivity : AppCompatActivity() {
             androidx.lifecycle.ViewModelProvider(this)[FicheOuverte::class.java]
         }
         private lateinit var conteneurResultats: LinearLayout
+
+        /** L'écran d'arrivée, montré tant que le champ est vide (27.8.0). */
+        private lateinit var accueilDico: LinearLayout
+
+        /**
+         * Le bleu de la carte du mot du jour, et son encre pâle sur lui.
+         * Mesurés : le blanc fait 8,63:1 et ce bleu pâle 6,79:1.
+         */
+        private val BLEU_DICO = "#0D47A1"
+        private val BLEU_DICO_PALE = "#D6E6F7"
+
+        /** L'écran d'arrivée est en train de se préparer sur un fil de fond. */
+        private var accueilEnPreparation = false
         private lateinit var tvEtat: TextView
 
         // La recherche parcourt toute la table : à la vitesse de frappe, c'est
@@ -11046,11 +11059,12 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             colonne.addView(TextView(activity).apply {
-                text = "📚 Dictionnaire"
-                textSize = 22f
+                text = "Dictionnaire"
+                textSize = 24f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#FF8C00"))
-                setPadding(0, 0, 0, 8)
+                // L'orange #FF8C00 faisait 2,20:1 sur le carton.
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setPadding(0, 0, 0, enDp(2))
             })
 
             // Le chargement se fait ici et non à la première frappe : analyser
@@ -11058,14 +11072,11 @@ class SettingsActivity : AppCompatActivity() {
             TranslationDictionary.charger(activity)
 
             colonne.addView(TextView(activity).apply {
-                text = "Tapez un mot kréyòl ou un mot français : la recherche " +
-                        "fonctionne dans les deux sens.\n" +
-                        "Touchez un mot pour ouvrir sa fiche ; appui long pour " +
-                        "le copier."
+                text = "Kréyòl ou français : la recherche fonctionne dans les deux sens."
                 textSize = 14f
-                setTextColor(Color.parseColor("#666666"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 setLineSpacing(0f, 1.2f)
-                setPadding(0, 0, 0, 20)
+                setPadding(0, 0, 0, enDp(14))
             })
 
             champRecherche = EditText(activity).apply {
@@ -11074,12 +11085,19 @@ class SettingsActivity : AppCompatActivity() {
                 // Couleurs explicites : sur fond blanc imposé, la couleur de
                 // texte héritée du thème est elle-même claire, et le champ
                 // paraissait vide alors qu'il contenait la requête.
-                setTextColor(Color.parseColor("#1C1C1C"))
-                setHintTextColor(Color.parseColor("#BBBBBB"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setHintTextColor(Color.parseColor("#9A9384"))
                 setSingleLine(true)
                 imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
-                setPadding(24, 20, 24, 20)
-                setBackgroundColor(Color.WHITE)
+                setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+                background = Matiere.creux(activity, 14f)
+                compoundDrawablePadding = enDp(10)
+                setCompoundDrawablesRelativeWithIntrinsicBounds(
+                    R.drawable.ic_recherche, 0, 0, 0
+                )
+                compoundDrawableTintList = android.content.res.ColorStateList.valueOf(
+                    Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+                )
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -11099,6 +11117,18 @@ class SettingsActivity : AppCompatActivity() {
             }
             colonne.addView(champRecherche)
 
+            // L'écran d'arrivée : ce qu'on voit tant qu'on n'a rien tapé.
+            // Un dictionnaire ouvert sur un champ vide ne dit pas ce qu'il
+            // sait ; celui-ci montre le mot du jour et deux portes d'entrée.
+            accueilDico = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(16) }
+            }
+            colonne.addView(accueilDico)
+
             tvEtat = TextView(activity).apply {
                 textSize = 15f
                 setTextColor(Color.parseColor("#999999"))
@@ -11109,7 +11139,6 @@ class SettingsActivity : AppCompatActivity() {
 
             conteneurResultats = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundColor(Color.WHITE)
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
@@ -11130,7 +11159,7 @@ class SettingsActivity : AppCompatActivity() {
                         TranslationDictionary.attribution(activity) +
                         "\nPartage à l'identique."
                 textSize = 12f
-                setTextColor(Color.parseColor("#AAAAAA"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 setLineSpacing(0f, 1.2f)
                 setPadding(4, 28, 4, 8)
             })
@@ -11217,6 +11246,17 @@ class SettingsActivity : AppCompatActivity() {
             val activity = activity as? SettingsActivity ?: return
             conteneurResultats.removeAllViews()
 
+            // Rien de tapé : l'écran d'arrivée prend la place de la liste.
+            accueilDico.visibility =
+                if (requete.isBlank()) View.VISIBLE else View.GONE
+            if (requete.isBlank()) {
+                tvEtat.text = ""
+                tvEtat.setOnClickListener(null)
+                tvEtat.setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                construireAccueil(activity)
+                return
+            }
+
             // Débarrassée de ce que le clavier ou le doigt ajoutent autour du
             // mot : « kaz. » cherchait « kaz. » et ne trouvait rien
             val nettoyee = TranslationDictionary.nettoyerRequete(requete)
@@ -11242,6 +11282,243 @@ class SettingsActivity : AppCompatActivity() {
                 conteneurResultats.addView(ligneResultat(activity, entree, rang))
             }
         }
+
+        /**
+         * L'écran d'arrivée du dictionnaire (27.8.0, porté de LuxKeyb 74.5.0).
+         *
+         * Il ne montre que ce que les actifs portent vraiment : la glose, la
+         * nature quand Chalviraj la donne, et une phrase d'auteur avec son
+         * crédit. Ni prononciation, ni niveau, ni enregistrement : nous ne les
+         * avons pas, et un dictionnaire qui invente ces lignes-là ne vaut plus
+         * rien.
+         */
+        private fun construireAccueil(activity: SettingsActivity) {
+            if (accueilDico.childCount > 0 || accueilEnPreparation) return
+            accueilEnPreparation = true
+            // Ce qui ne demande rien aux actifs paraît tout de suite : les
+            // gloses et les 188 Ko de phrases s'analysent encore pendant que
+            // le ViewPager construit cet onglet à côté de l'accueil.
+            garnirAccueil(activity)
+            // Tout ce qui lit les actifs se fait à côté, et seules les vues
+            // reviennent : chercher une fiche ici, sur le fil principal,
+            // attendrait le verrou de `charger`.
+            val ctx = activity.applicationContext
+            Thread {
+                val forme = activity.getWordOfTheDay().first
+                    .takeIf { MotDuJour.estOuverte(ctx, it) }
+                val duJour = forme?.let { TranslationDictionary.entree(ctx, it) }
+                val phrase = duJour?.let {
+                    TranslationDictionary.chargerExemples(ctx)
+                    TranslationDictionary.exemples(ctx, it.mot).firstOrNull()
+                }
+                val cartes = com.example.kreyolkeyboard.carnet.Carnet.cartes(ctx).size
+                activity.runOnUiThread {
+                    if (!isAdded) return@runOnUiThread
+                    // La carte du mot du jour passe en tête, la porte des
+                    // cartes juste avant le conseil, qui ferme l'écran.
+                    if (duJour != null) {
+                        accueilDico.addView(carteMotDuJour(activity, duJour, phrase), 0)
+                    }
+                    if (cartes > 0) accueilDico.addView(
+                        porteDesCartes(activity, cartes),
+                        maxOf(0, accueilDico.childCount - 1)
+                    )
+                }
+            }.start()
+        }
+
+        /** Ce que l'écran d'arrivée montre sans rien lire : les portes. */
+        private fun garnirAccueil(activity: SettingsActivity) {
+            val ctx = activity.applicationContext
+
+            accueilDico.addView(Matiere.surtitre(activity, "Par où commencer").apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.topMargin = enDp(20)
+            })
+
+            accueilDico.addView(porte(
+                activity,
+                "Les mots les plus courants",
+                "Ceux que vous lirez et entendrez partout"
+            ) {
+                val mots = activity.motsParFrequence().take(300)
+                    .mapNotNull { TranslationDictionary.entree(ctx, it) }
+                    .filter { it.glose.isNotBlank() }
+                    .take(40)
+                afficherListe(activity, "Les mots les plus courants", mots)
+            })
+
+            accueilDico.addView(TextView(activity).apply {
+                text = "Touchez un mot pour ouvrir sa fiche ; appui long pour le copier."
+                textSize = 13f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                setLineSpacing(0f, 1.2f)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(14) }
+            })
+        }
+
+        /** La porte des mots gagnés dans les jeux, quand il y en a. */
+        private fun porteDesCartes(activity: SettingsActivity, cartes: Int): View {
+            val ctx = activity.applicationContext
+            return porte(
+                activity,
+                "Les mots de vos cartes",
+                "$cartes carte${if (cartes > 1) "s" else ""} dans Sanblé"
+            ) {
+                val mots = com.example.kreyolkeyboard.carnet.Carnet.cartes(ctx)
+                    .sortedByDescending { it.premiereFois }.take(40)
+                    .mapNotNull { TranslationDictionary.entree(ctx, it.forme) }
+                afficherListe(activity, "Les mots de vos cartes", mots)
+            }
+        }
+
+        /** Une porte d'entrée : un titre, une ligne de détail, un chevron. */
+        private fun porte(
+            activity: SettingsActivity,
+            titre: String,
+            detail: String,
+            action: () -> Unit
+        ): View = LinearLayout(activity).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = Matiere.papier(activity, 14f)
+            setPadding(enDp(16), enDp(14), enDp(16), enDp(14))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(10) }
+            isClickable = true
+            setOnClickListener { action() }
+            addView(LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(TextView(activity).apply {
+                    text = titre
+                    textSize = 16f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                addView(TextView(activity).apply {
+                    text = detail
+                    textSize = 14f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                })
+            })
+            addView(TextView(activity).apply {
+                text = "\u203a"
+                textSize = 20f
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+            })
+        }
+
+        /** Une liste toute faite, à la place des résultats d'une recherche. */
+        private fun afficherListe(
+            activity: SettingsActivity,
+            titre: String,
+            entrees: List<TranslationDictionary.Entree>
+        ) {
+            accueilDico.visibility = View.GONE
+            conteneurResultats.removeAllViews()
+            // Le titre de la liste ramène à l'écran d'arrivée : le champ est
+            // vide, rien d'autre ne l'y ramènerait.
+            tvEtat.text = "\u2039  " + titre
+            tvEtat.setTextColor(Matiere.couleur(Matiere.ENCRE))
+            tvEtat.setOnClickListener {
+                tvEtat.setOnClickListener(null)
+                afficherResultats("")
+            }
+            entrees.forEachIndexed { rang, entree ->
+                conteneurResultats.addView(ligneResultat(activity, entree, rang))
+            }
+            rootView?.post { rootView?.fullScroll(View.FOCUS_UP) }
+        }
+
+        /**
+         * Le mot du jour, en grand, une fois sa pochette ouverte à l'accueil.
+         *
+         * Avant qu'elle le soit, rien ici : le mot se découvre sur Dékolaj, et
+         * le dictionnaire n'a pas à vendre la mèche.
+         */
+        private fun carteMotDuJour(
+            activity: SettingsActivity,
+            entree: TranslationDictionary.Entree,
+            phrase: TranslationDictionary.Exemple?
+        ): View {
+            val bleu = Color.parseColor(BLEU_DICO)
+            val pale = Color.parseColor(BLEU_DICO_PALE)
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                background = GradientDrawable().apply {
+                    cornerRadius = enDp(16).toFloat()
+                    setColor(bleu)
+                }
+                setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                isClickable = true
+                setOnClickListener { ouvrirFiche(activity, entree) }
+
+                addView(TextView(activity).apply {
+                    text = "MOT DU JOUR"
+                    textSize = 12f
+                    letterSpacing = 0.1f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(pale)
+                })
+                addView(TextView(activity).apply {
+                    text = entree.mot
+                    textSize = 34f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(0, enDp(6), 0, 0)
+                })
+                if (entree.glose.isNotBlank()) addView(TextView(activity).apply {
+                    text = entree.glose
+                    textSize = 18f
+                    setTextColor(pale)
+                    setLineSpacing(0f, 1.15f)
+                })
+                entree.complement?.nature?.takeIf { it.isNotBlank() }?.let { nature ->
+                    addView(TextView(activity).apply {
+                        text = nature
+                        textSize = 14f
+                        setTextColor(pale)
+                        setPadding(0, enDp(2), 0, 0)
+                    })
+                }
+                // La phrase est l'extrait d'un auteur : son crédit la suit,
+                // c'est une obligation et non une politesse.
+                phrase?.let { ex ->
+                    addView(TextView(activity).apply {
+                        text = ex.phrase
+                        textSize = 16f
+                        setTextColor(Color.WHITE)
+                        setLineSpacing(0f, 1.2f)
+                        setPadding(0, enDp(14), 0, 0)
+                    })
+                    if (ex.credit.isNotBlank()) addView(TextView(activity).apply {
+                        text = ex.credit
+                        textSize = 13f
+                        setTextColor(pale)
+                    })
+                }
+                addView(TextView(activity).apply {
+                    text = "Ouvrir la fiche"
+                    textSize = 16f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Color.WHITE)
+                    setPadding(0, enDp(16), 0, 0)
+                })
+            }
+        }
+
+        private fun enDp(valeur: Int): Int =
+            (valeur * resources.displayMetrics.density).toInt()
 
         private fun ligneResultat(
             activity: SettingsActivity,

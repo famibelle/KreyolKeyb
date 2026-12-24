@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.7.0",
+  "latest_version": "27.8.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.8.0",
+      "emoji": "🔍",
+      "title": "Le Dictionnaire vous accueille au lieu d'attendre",
+      "description": "Il s'ouvrait sur un champ vide et deux lignes de mode d'emploi : rien à lire, et aucune idée de ce qu'il sait. Il montre maintenant le mot du jour en grand, avec son sens et une phrase d'auteur, puis deux portes : les mots les plus courants, et les mots que vos parties vous ont fait gagner.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.8.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.8.0_dictionnaire.png",
+      "image_alt": "L'onglet Dictionnaire : un champ de recherche creusé dans le carton, le mot du jour rèsté sur une carte bleue avec sa traduction, puis les deux portes Les mots les plus courants et Les mots de vos cartes."
+    },
     {
       "version": "27.7.0",
       "emoji": "📈",
