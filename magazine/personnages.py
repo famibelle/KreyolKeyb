@@ -17,7 +17,8 @@ def fil(d, c, w, o=1): return f'<path d="{d}" fill="none" stroke="{c}" stroke-wi
 def fondu(formes, c, l=.3, bords=None):
     """Plusieurs formes d'une seule pièce : les ombres, puis les arêtes, puis les aplats, sans couture entre elles."""
     b = bords or formes; tous = lambda f, a: ''.join(f'<path d="{d}" {a}/>' for d in f)
-    return ''.join(f'<g transform="translate({x} {y})" opacity="{o}">{tous(b, 'fill="#10202A"')}</g>' for x, y, o in ((.8, .9, .1), (.35, .45, .18))) + tous(b, f'fill="none" stroke="{eclaircir(c, l)}" stroke-width=".5"') + tous(formes, f'fill="{c}"')
+    noir = tous(b, 'fill="#10202A"')      # sorti du f-string : imbriquer la même apostrophe demande Python 3.12
+    return ''.join(f'<g transform="translate({x} {y})" opacity="{o}">{noir}</g>' for x, y, o in ((.8, .9, .1), (.35, .45, .18))) + tous(b, f'fill="none" stroke="{eclaircir(c, l)}" stroke-width=".5"') + tous(formes, f'fill="{c}"')
 def boudin(a, b, ra, rb):
     """Un segment arrondi qui s'affine, de [a] (rayon ra) à [b] (rayon rb)."""
     n = math.hypot(b[0]-a[0], b[1]-a[1]) or 1; ux, uy = -(b[1]-a[1])/n, (b[0]-a[0])/n

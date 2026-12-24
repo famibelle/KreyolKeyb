@@ -220,7 +220,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] machann fwi
 - [ ] machann lèt
 
-**Page 12**
+**Page 14**
 
 - [ ] Jòdila sé dimanch. Man Titin ka kuit manjé.
 - [ ] A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »
@@ -230,14 +230,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
 - [ ] Dimanch a Man Titin
 
-**Page 13**
+**Page 15**
 
 - [ ] An enmé manjé
 - [ ] Bonmaten, an ka bwè
 - [ ] Dimanch, nou ka manjé
 - [ ] A midi, an ka manjé
 
-**Page 14**
+**Page 16**
 
 - [ ] An pa enmé kafé.
 - [ ] Ou pa fen ?
@@ -251,11 +251,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Man Titin cho
 - [ ] Yo kontan
 
-**Page 15**
+**Page 17**
 
 - [ ] Ban-mwen kilibibi, souplé.
 
-**Page 16**
+**Page 18**
 
 - [ ] Ka ou vlé manjé ?
 
@@ -770,6 +770,164 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Ou ni rézon, mé fò nou
 - [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.
+
+## B1, n° 2 : Le travail
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Lè an té piti, papa an mwen té ka travay tè.
+- [ ] I té ka travay jis a midi.
+- [ ] Apré sa, i té ka manjé, é i té ka pozé kò a-y.
+- [ ] Pannan i té ka dòmi, nou té ka jwé.
+- [ ] I pa ka travay ankò dépi dis lanné.
+- [ ] An té ké vlé palé ba-w, souplé.
+- [ ] An pé ké pé vini dèmen.
+- [ ] Ès an pé pati pli bonnè ?
+- [ ] An bizwen on jou pou fanmi an mwen.
+- [ ] An pa dakò èvè sa.
+
+**Page 4**
+
+- [ ] An ké touvé on travay !
+- [ ] Wi, mé ki lè ou ké vwè timoun a-w ?
+- [ ] Sa ki vlé travay pé travay.
+- [ ] Moun ké pé achté pen touléjou.
+- [ ] Magazen-la ké vann plis.
+- [ ] An bizwen lajan-la.
+- [ ] Dimanch, sé jou a fanmi.
+- [ ] Fò nou pozé kò an nou.
+- [ ] Timoun bizwen fanmi a-yo.
+- [ ] Lajan sé pa tout biten.
+- [ ] Dapré mwen, sé on bon lidé.
+- [ ] Ou ni rézon, mé sé pa tout.
+- [ ] Mwen, an pa dakò.
+
+**Page 5**
+
+- [ ] Bonjou, madanm. An vini pou travay-la.
+- [ ] Byen bonjou ! Sizé, souplé. Ki travay ou té ka fè avan ?
+- [ ] An té ka vann an on magazen.
+- [ ] Poukwa ou vlé travay èvè nou ?
+- [ ] Davwa an enmé palé èvè moun.
+- [ ] Ki lè ou pé koumansé ?
+- [ ] Lendi, si ou vlé !
+- [ ] Ki travay ou té ka fè avan ?
+- [ ] An ni on kèsyon.
+- [ ] Ki jou an ké ka travay ?
+- [ ] Mèsi pou tan a-w.
+- [ ] Avan, an té ka
+- [ ] an té ka vann
+- [ ] Ki travay ou té ka fè ?
+
+**Page 6**
+
+- [ ] An té ka travay adan kann.
+- [ ] Nou ka maché pou ay lékòl.
+- [ ] Nou té ka maché pou ay lékòl.
+- [ ] Yo ka chanté lè yo ka travay.
+- [ ] Yo té ka chanté lè yo té ka travay.
+- [ ] I pa ka dòmi ta.
+- [ ] I pa té ka dòmi ta.
+- [ ] Touléjou, an té ka lévé bonnè.
+- [ ] I té ka vann pwason.
+- [ ] Nou té ka travay ansanm.
+- [ ] Yè, an lévé bonnè.
+- [ ] an pa té ka travay
+- [ ] an té ka travay
+- [ ] an té ka lévé
+- [ ] ou té ka travay
+- [ ] nou té ka travay
+
+**Page 7**
+
+- [ ] Yè, an achté on chapo.
+- [ ] Touléjou, nou té ka maché.
+- [ ] Lè an té piti, an té ka rété Bastè.
+- [ ] Lanné pasé, nou pati Dézirad.
+- [ ] Avan, an té ka travay isit.
+- [ ] On jou, i tonbé.
+- [ ] Souvan, yo té ka chanté.
+- [ ] Bonmaten-la, i vann tout pwason a-y.
+- [ ] Lè an té piti, nou té ka
+- [ ] Mé on jou,
+- [ ] lanné pasé
+
+**Page 8**
+
+- [ ] Apré sa,
+- [ ] an té piti, papa an mwen té ka travay tè.
+- [ ] I té ka travay
+- [ ] a midi.
+- [ ] i té ka manjé, é i té ka pozé kò a-y.
+- [ ] i té ka dòmi, nou té ka jwé.
+- [ ] I pa ka travay ankò
+- [ ] dis lanné.
+- [ ] ou té ka vann
+- [ ] ou té ka lévé
+- [ ] i té ka travay
+- [ ] nou té ka vann
+- [ ] nou té ka lévé
+- [ ] zòt té ka travay
+- [ ] zòt té ka vann
+- [ ] zòt té ka lévé
+- [ ] yo té ka fè
+- [ ] yo té ka lévé
+- [ ] Ès ou té ka travay isit ?
+
+**Page 9**
+
+- [ ] palé ba-w, souplé.
+- [ ] vini dèmen.
+- [ ] pati pli bonnè ?
+- [ ] on jou pou fanmi an mwen.
+- [ ] Èspliké-mwen sa ankò, souplé.
+- [ ] Èskizé-mwen, pa té ni bis.
+- [ ] Ou fè on bèl travay !
+- [ ] An pé ké pé fè tousa jòdi-la.
+
+**Page 11**
+
+- [ ] Avan, nou té ka planté
+- [ ] Jòdi-la, ni
+- [ ] Zouti an mwen, sé
+
+**Page 13**
+
+- [ ] I té ka lévé avan solèy-la.
+- [ ] Granpapa an mwen té ka travay tè.
+- [ ] I té ka maché pou ay travay.
+- [ ] I té ka di nou : « Annou ! »
+- [ ] Mwen, an pa té ké pé fè sa.
+
+**Page 14**
+
+- [ ] chapo-la
+
+**Page 15**
+
+- [ ] Fanm té ka maré kann-la.
+- [ ] Bèf té ka halé kann-la.
+- [ ] Tren-la té ka rivé an lizin-la.
+- [ ] Fanm ka maré kann-la.
+- [ ] Bèf ka halé kann-la.
+- [ ] Tren-la ka rivé an lizin-la.
+- [ ] Dapré mwen, travay-lasa té
+
+**Page 16**
+
+- [ ] sé la ki ni bon fréchè
+- [ ] bò on rivyè
+- [ ] onpil kalité pwa
+- [ ] asi on mòn ou byen adan on fon
+
+**Page 17**
+
+- [ ] Ou ka vann pen !
+
+**Page 18**
+
+- [ ] Ki travay granpapa a-w té ka fè ?
+- [ ] I té ka travay adan kann.
 
 ## Klavyé Kréyòl, spécial 31 décembre : Les vœux en kréyòl
 
