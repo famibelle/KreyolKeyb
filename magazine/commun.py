@@ -102,15 +102,19 @@ def issn():
     cle = -sum(int(x) * k for x, k in zip(c, range(8, 1, -1))) % 11
     assert c[7] == ('X' if cle == 10 else str(cle)), f'ISSN faux, clé attendue {cle} : {n}'
     return 'ISSN ' + n
+# ---------- la licence : le texte de Médhi, le même partout (le site le reprend en entier) ----------
+LICENCE = [("Licence d'utilisation", "Les magazines Klavyé Kréyòl (KreyolKeyb) demeurent la propriété de leur auteur, Médhi Famibelle. Le lecteur bénéficie d'une autorisation gratuite d'usage."),
+           ('Permis', 'télécharger les PDF des numéros publiés sur le site officiel ; les imprimer pour sa consultation personnelle.'),
+           ('Interdit', "vendre, même partiellement, les fichiers ou les exemplaires imprimés ; modifier les contenus, les couvertures ou les mentions d'auteur."),
+           ('Exceptions', 'les photos anciennes, les textes cités et les sources gardent leurs propres droits.')]
 # ---------- les mentions légales, les mêmes dans les trois magazines ----------
 def mentions(y, h, sources, polices, x=12, w=186, classe='ours'):
-    L = [('Éditeur', 'Potomitan™, Médhi Famibelle, Guadeloupe.'),
-         ('Contact', 'contact@potomitan.io'),
+    L = [('Éditeur', 'Potomitan™, Médhi Famibelle, Guadeloupe. contact@potomitan.io'),
          *([('ISSN', f'<span style="white-space:nowrap">{issn()[5:]}</span> (en ligne).')] if issn() else []),
-         ('Droits', 'Magazine gratuit. Cartes et visuels : tous droits réservés. Usage scolaire et personnel libre, vente interdite sans accord écrit.'),
          ('Sources', sources),
          ('Polices', f'{polices}, licence SIL OFL.'),
          ('Langue', '<b>Le kréyòl est en cours de relecture.</b> Une remarque ? Écrivez-nous.')]
+    L += LICENCE
     return boite(x, y, w, h, '<h2>Mentions légales</h2><div class="leg">' + ''.join(f'<p><b>{a} :</b> {b}</p>' for a, b in L) + '</div>', classe)
 def qr(texte, but):
     """Un code à scanner ordinaire, vers une adresse."""

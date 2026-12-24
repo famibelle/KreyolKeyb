@@ -30,7 +30,7 @@ pages.append('<div class="colonne">' + decor('marie_galante', 'width:100%;height
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>dire ce que vous ferez</li><li>comparer deux choses</li><li>parler du temps qu'il fait</li></ul>", 'clair')
  + boite(10, 132, 52, 88, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 16.</p>', 'clair')
- + mentions(227, 52, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
+ + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 l'invitation
 SMS = [('g', 'Bonjou Ludo ! Ou vlé vin Marigalant èvè mwen sanmdi ?', 'Bonjour Ludo ! Tu veux venir à Marie-Galante avec moi samedi ?'), ('d', 'Wi, an dakò ! Ki lè bato-la ka pati ?', "Oui, d'accord ! À quelle heure part le bateau ?"),

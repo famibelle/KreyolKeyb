@@ -96,7 +96,7 @@ Un magazine, pas une planche de cartes : on reprend l'univers des cartes (papier
 
 Medhi a corrigé ces deux points après parution : les regarder en gros plan à chaque fois.
 
-**Personnages** (`personnages.py`, `pp()`) : Nina (bandeau turquoise), Ludo (barbe), Man Titin (coiffe madras), Albè (chapeau de paille). Garder leurs traits d'un numéro à l'autre. Gestes : `bas`, `salut`, `parler`, `montrer`.
+**Personnages** (`personnages.py`, `pp()`) : Nina (bandeau turquoise), Ludo (barbe), Man Titin (coiffe madras), Albè (chapeau de paille), et la personne qui soigne (`dokte`, blouse blanche). Garder leurs traits d'un numéro à l'autre. Gestes : `bas`, `salut`, `parler`, `montrer`.
 
 - **Le coude est un vrai coude** : un bras levé s'écarte du corps, le pli est net, et les deux segments gardent la même longueur que l'autre bras. Pour un nouveau geste, placer le coude et le poignet dans `geste_bras()`, puis regarder les quatre personnages.
 
@@ -173,6 +173,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | S'appuyer sur le livre qu'il a donné pour « An tan lontan » | Scènes et explications tirées de ses pages, § 2 |
 | Une rubrique sur la vie d'autrefois dans chaque magazine | « An tan lontan », § 2 |
 | « Bon lanné » pour souhaiter la bonne année | Cette forme partout, pas « Bòn ané » |
+| Une licence d'utilisation | Le texte de Médhi est dans `LICENCE` de `commun.py`, `LICENCE.md`, la page « Vos magazines », l'EPUB et les PDF. Ne pas le changer sans lui. `tag_assets.py` interdit la modification des PDF |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 

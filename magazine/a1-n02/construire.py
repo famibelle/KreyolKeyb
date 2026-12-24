@@ -50,7 +50,7 @@ pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:1
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>demander ce qui manque à table</li><li>commander au restaurant</li><li>dire ce que vous n'aimez pas</li><li>dire que vous avez faim</li><li>payer l'addition</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 14.</p>', 'clair')
- + mentions(231, 50, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
+ + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 mettre la table
 COUCHES = dict(kuiye=58, couteau=-46)      # le couvert est couché sur la table : de combien le tourner

@@ -450,6 +450,161 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] sa lwen.
 - [ ] dlo-la fwèt.
 
+## A2, n° 2 : Chez le médecin
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Jounou a-y ka fè-y mal.
+- [ ] Zyé a-w ka fè-w mal ?
+- [ ] Bra an nou ka fè nou mal.
+- [ ] Do a-yo ka fè yo mal.
+- [ ] Fò ou dòmi, ou las.
+- [ ] Pa bwè dlo-la, i pa bon.
+- [ ] Pa kouri, ou ni lafyèv !
+- [ ] Fò ou bwè dlo, ka fè cho.
+
+**Page 3**
+
+- [ ] Bonjou ! Ès ou té ké pé ban-mwen on randévou ?
+- [ ] Byen bonjou, misyé ! Ki koté ou ni mal ?
+- [ ] Gòj an mwen ka fè mwen mal, é an ni lafyèv.
+- [ ] Dépi yè.
+- [ ] Doktè-la ké vwè-w dèmen, a dizè.
+- [ ] Kò an mwen pa bon.
+- [ ] Bonjou, misyé ! Ki koté ou ni mal ?
+- [ ] Gòj an mwen ka fè mwen mal.
+
+**Page 4**
+
+- [ ] Gòj an mwen ka fè mwen mal, é an ka tousé.
+- [ ] Wouvè bouch a-w, souplé. Ès ou ka dòmi byen ?
+- [ ] Awa, an pa ka dòmi. An las !
+- [ ] Ès ou ka dòmi byen ?
+
+**Page 5**
+
+- [ ] Fò ou rété kouché pannan dé jou.
+- [ ] Dé jou ! Mèsi, doktè. Ovwa !
+- [ ] Wi, touléjou.
+- [ ] Vant an mwen ka fè mwen mal.
+- [ ] An ni swasant an.
+- [ ] Awa, an pa ni.
+- [ ] Dépi lendi.
+
+**Page 6**
+
+- [ ] Tèt an mwen ka fè mwen mal
+- [ ] Tèt a-w ka fè-w mal
+- [ ] Tèt a-y ka fè-y mal
+- [ ] Tèt an nou ka fè nou mal
+- [ ] Tèt a-zòt ka fè zòt mal
+- [ ] Tèt a-yo ka fè yo mal
+- [ ] Vant a-w ka fè-w mal ?
+- [ ] Do a-y ka fè-y mal.
+- [ ] Pyé an nou ka fè nou mal.
+- [ ] Zyé a-yo ka fè yo mal.
+- [ ] An ni on maltèt.
+
+**Page 8**
+
+- [ ] Fò ou dòmi.
+- [ ] Fò ou bwè dlo.
+- [ ] Fò ou vwè on doktè.
+- [ ] Pa kouri !
+- [ ] Pa bwè dlo-la !
+- [ ] Pa ay travay !
+- [ ] Solèy-la cho.
+- [ ] Fò ou manjé.
+- [ ] Pwan chapo a-w !
+- [ ] Pa manjé sik !
+
+**Page 9**
+
+- [ ] zòrèy-la
+- [ ] bouch-la
+- [ ] linèt-la
+- [ ] lopital-la
+- [ ] randévou-la
+- [ ] lòdonans-la
+
+**Page 10**
+
+- [ ] Dan-lasa ka fè mwen soufè.
+- [ ] Lavé men a-w !
+- [ ] An blésé pyé an mwen.
+- [ ] Zòrèy a-y ka fè-y mal.
+- [ ] An kasé linèt an mwen.
+- [ ] Ola lopital-la yé ?
+- [ ] An ni on randévou dèmen.
+- [ ] Mi lòdonans a-w.
+- [ ] Soup-la cho !
+
+**Page 11**
+
+- [ ] I pé pa respiwé byen.
+- [ ] Kriyé on doktè, vitman !
+- [ ] Moun-la ka palé ?
+- [ ] I tonbé an lari-la.
+- [ ] Rété èvè-y, nou ka vin.
+- [ ] An Bastè, bò mawché-la.
+
+**Page 12**
+
+- [ ] Ludo malad
+- [ ] Lendi maten, Ludo pa lévé. Tèt a-y té ka fè-y mal, é i té ni lafyèv.
+- [ ] Nina vin vwè-y. « Rété kouché ! », i di. I ba-y dlo, é i kriyé on doktè.
+- [ ] Doktè-la gadé zyé a-y, zòrèy a-y é gòj a-y. « Sé lagrip », i di. « Fò ou dòmi ! »
+- [ ] Mawdi, Man Titin rivé èvè on soup. « Manjé ! Soup-la cho, i bon pou gòj a-w ! » Ludo manjé tout soup-la.
+- [ ] Mèwkrédi, i bwè onlo dlo, é i dòmi. Nina té ka li on liv bò kabann-la.
+- [ ] Jédi maten, Ludo lévé, i ri, é i mandé on bokit ! Lafyèv-la pati. Nina té kontan.
+- [ ] vin vwè-y
+- [ ] i kriyé
+- [ ] onlo dlo
+- [ ] té ka li
+- [ ] bò kabann-la
+
+**Page 13**
+
+- [ ] Ki moun ki malad ?
+- [ ] Ka doktè-la di ?
+- [ ] Ka Man Titin pòté ?
+- [ ] Ki jou Ludo lévé ?
+- [ ] Ka i mandé ?
+- [ ] Doktè-la di mwen
+- [ ] Apwé, an
+- [ ] Rimèd razyé
+
+**Page 14**
+
+- [ ] Ès ou ka vwè sa ?
+- [ ] moun an dlo-la
+- [ ] on gwo wòch
+
+**Page 15**
+
+- [ ] Do a-y té ka fè-y mal.
+- [ ] Pyé a-yo té ka fè yo mal.
+- [ ] Moun té ka bengné èvè chapo.
+- [ ] Dlo-la té cho.
+- [ ] dlo-la bèl, dlo-la té bèl
+- [ ] Pyé a-yo ka fè yo mal.
+- [ ] Moun ka bengné èvè chapo.
+- [ ] Dlo-la cho.
+
+**Page 17**
+
+- [ ] Pongnèt an mwen ka fè mwen mal.
+- [ ] dòmi, ou las.
+- [ ] bwè dlo-la, i pa bon.
+- [ ] kouri, ou ni lafyèv !
+- [ ] bwè dlo, ka fè cho.
+
+**Page 18**
+
+- [ ] Bonjou Ludo ! Ki jan a-w ?
+- [ ] Awa, tèt an mwen ka fè mwen mal.
+- [ ] Awa, tèt an mwen ka
+
 ## B1, n° 1 : Sauver la mangrove
 
 **Exercices, page 14 et phrases à compléter**

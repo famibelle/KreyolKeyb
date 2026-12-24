@@ -33,7 +33,7 @@ pages.append('<div class="colonne">' + decor('grande_anse', 'width:100%;height:1
  + boite(76, 70, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>faire vos courses et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une petite histoire entière</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
- + mentions(231, 50, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
+ + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots
 SAL = [('Bonjou', 'bonjour'), ('Bonswa', 'bonsoir'), ('Souplé', "s'il vous plaît, s'il te plaît"), ('Mèsi', 'merci'), ('Wi', 'oui'), ('Awa', 'non')]

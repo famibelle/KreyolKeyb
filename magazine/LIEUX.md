@@ -43,3 +43,12 @@ Le fond vient de *Scènes des Antilles antan lontan*, HC Éditions, 2009, redit 
 - **Spécial 31 décembre, p. 4 et 5** : paquebot, goélette, hydravion postal et attente des lettres, p. 74 et 75. Photos : « La Guadeloupe illustrée », n° 182 à confirmer (le « Normandie ») et n° 85 (le « Lillian »).
 
 Droits : « La Guadeloupe illustrée », 1907 à 1910, sans photographe connu. Pour les quatre cartes sans série identifiée, aucun nom n'est lisible sur la reproduction : **chercher l'éditeur au dos ou aux Archives départementales** (cote 5 FI). Phos (mort en 1931) serait libre ; Boisel a réédité ses clichés.
+
+## A2, numéro 2 : Chez le médecin
+
+- **Pages 14 et 15, les bains de Dolé.** Les scènes et leur explication viennent de « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 16 et 17 (baigneurs habillés, chapeaux gardés, cabanes, escaliers, paniers et dame-jeanne pour la journée), redites avec nos mots.
+- **33 degrés à Dolé, la Ravine Chaude un peu plus chaude** : Éric T. Jennings, « À la cure, les coloniaux ! », Presses universitaires de Rennes, chap. III (books.openedition.org/pur/109707). Lu dans un extrait de recherche, pas dans le livre : à relire à la source.
+- **Dolé est à Gourbeyre** : maisonscreoles.net, « Hôtel Pichon à Dolé » (extrait).
+- **Droits des photos.** « Lamentin, la source thermale de la Ravine Chaude », n° 86, et deux vues de « Guadeloupe, les eaux thermales de Dolé » : cartes postales du début du XXe siècle, éditeur illisible sur la page. À confirmer aux Archives départementales (série 5 FI). La grande vue du bassin (p. 16) montre des enfants dévêtus : seul son escalier est imprimé.
+- **Page 11, l'urgence** : 15, 112 et 114, d'après sante.fr, « Guadeloupe, conseils et numéros utiles en cas d'urgence ». À revérifier avant chaque réimpression.
+- **Page 17, la Cascade aux Écrevisses** : Petit-Bourg, Parc national, rivière Corossol, sentier court et aménagé, montée des eaux, baignade non surveillée : fiche Rando Guadeloupe (randoguadeloupe.gp, n° 2752) et randonnons.com, lus dans des extraits. La hauteur (8 ou 10 m) varie selon les sources : non imprimée. Un site parle d'une interdiction municipale : non confirmée, d'où « vérifiez que le site est ouvert ».
