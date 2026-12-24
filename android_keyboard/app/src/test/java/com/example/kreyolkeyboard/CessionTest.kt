@@ -92,6 +92,8 @@ class CessionTest {
         assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:pasunjeton000000:1000000::0:kréyòl"))
         assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:demain::0:kréyòl"))
         assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:1000000::999:kréyòl"))
+        // Un lieu d'une version à venir : la carte passe, sans lui.
+        assertEquals(Cession.Remise("3333abcdef012345", "kréyòl", null, 1000000L), Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:1000000::200:kréyòl"))
         assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:1000000::0:"))
         assertNull(Cession.lirePorteur(bon.substringBeforeLast(":")))
         assertEquals("kréyòl", Cession.lirePorteur(bon)?.forme)
@@ -115,6 +117,10 @@ class CessionTest {
     fun leTrainNePartQueVersUnTelephoneQuiLeConnait() {
         val aJour = Cession.lireDemande(Cession.demande(Cession.nouveauJeton()))!!
         assertEquals(Lieu.TRAIN_CANNE.ordinal, aJour.lieuPour(Lieu.TRAIN_CANNE))
+        assertEquals(Lieu.TAMBOURS.ordinal, aJour.lieuPour(Lieu.TAMBOURS))
+        val aQuarante = Cession.Demande("3333abcdef012345", avecLieu = true)
+        assertEquals(Lieu.COURSE_CANOTS.ordinal, aQuarante.lieuPour(Lieu.COURSE_CANOTS))
+        assertNull(aQuarante.lieuPour(Lieu.DEPART_PECHE))
         val enVersion3 = Cession.Demande("0123456789abcdef", avecLieu = true)
         assertNull(enVersion3.lieuPour(Lieu.TRAIN_CANNE))
         assertEquals(Lieu.MAMELLES.ordinal, enVersion3.lieuPour(Lieu.MAMELLES))

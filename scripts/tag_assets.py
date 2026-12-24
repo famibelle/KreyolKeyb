@@ -26,6 +26,7 @@ segments sont retirés avant d'être réécrits.
 produit des PNG neufs et donc sans métadonnées.
 """
 
+import secrets
 import struct
 import sys
 import zlib
@@ -60,6 +61,8 @@ PRODUIT = "Klavyé Kréyòl Karukera"
 ANNEE = date.today().year
 AUTEUR = MARQUE
 COPYRIGHT = f"© {ANNEE} {MARQUE} · {PRODUIT}"
+LICENCE_MAGAZINE = (f"© {ANNEE} Médhi Famibelle. Téléchargement et impression permis pour la consultation "
+                    "personnelle. Vente et modification interdites.")
 DESCRIPTION = f"Visuel de {PRODUIT}, le clavier kréyòl guadeloupéen publié par {MARQUE}."
 SITE = "https://potomitan.io/"
 OUTIL = "scripts/tag_assets.py · Potomitan™"
@@ -415,7 +418,20 @@ def marquer_pdf(chemin: Path) -> bool:
         pdf.docinfo["/Subject"] = DESCRIPTION
         pdf.docinfo["/Creator"] = MARQUE
         pdf.docinfo["/Keywords"] = f"{PRODUIT}, {MARQUE}, {COPYRIGHT}"
-        pdf.save(chemin)
+        if chemin.parent.name == "magazine":
+            # La licence du magazine : lire et imprimer oui, modifier non. Le mot de
+            # passe du propriétaire est tiré au hasard et n'est gardé nulle part : le
+            # PDF se refabrique avec magazine/fabriquer.py. C'est un signal pour les
+            # logiciels qui respectent ces droits, pas un verrou.
+            pdf.docinfo["/Copyright"] = LICENCE_MAGAZINE
+            with pdf.open_metadata(set_pikepdf_as_editor=False) as meta:
+                meta["dc:rights"] = LICENCE_MAGAZINE
+            droits = pikepdf.Permissions(modify_other=False, modify_assembly=False,
+                                         modify_annotation=True, modify_form=True, extract=True,
+                                         accessibility=True, print_lowres=True, print_highres=True)
+            pdf.save(chemin, encryption=pikepdf.Encryption(owner=secrets.token_hex(16), user="", allow=droits))
+        else:
+            pdf.save(chemin)
     return True
 
 

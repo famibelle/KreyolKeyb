@@ -50,11 +50,11 @@ SOM = [(3, 'Premiers mots', 'Mettre la table'), (4, 'Une scène, six répliques'
        (9, 'Douze cartes à découper', 'Tout ce qui va sur la table'), (11, 'An tan lontan', 'La vie des marchandes'), (12, 'La plante du mois', 'Mannyòk, le manioc'), (13, 'La bête du mois', 'Krab, le crabe de terre'),
        (14, 'La lecture', 'Dimanche chez Man Titin'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kilibibi, et la Datcha'), (18, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kilibibi')
-pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', pp(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("An fen !")}</div><p class="gd">« J\'ai faim ! » Deux mots, et toute la famille vous entend. Ce mois-ci, nous passons à table : au restaurant, chez Man Titin, et au marché d\'autrefois. Vous apprendrez aussi à dire non, ce qui sert quand le piment arrive. Deux rubriques s\'ajoutent aussi, et reviendront chaque mois : la plante, et la bête.</p>')
+pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', pp(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("An fen !")}</div><p class="gd">« J\'ai faim ! » Deux mots, et toute la famille vous entend. Ce mois-ci, nous passons à table : au restaurant, chez Man Titin, et au marché d\'autrefois. Vous apprendrez aussi à dire non, ce qui sert quand le piment arrive. Deux rubriques commencent : la plante, et la bête.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>demander ce qui manque à table</li><li>commander au restaurant</li><li>dire ce que vous n'aimez pas</li><li>dire que vous avez faim</li><li>payer l'addition</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
- + mentions(231, 50, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
+ + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 mettre la table
 COUCHES = dict(kuiye=58, couteau=-46)      # le couvert est couché sur la table : de combien le tourner

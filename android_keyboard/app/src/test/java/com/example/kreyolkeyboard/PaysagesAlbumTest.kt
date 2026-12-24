@@ -39,7 +39,9 @@ class PaysagesAlbumTest {
         val chalviraj = JSONObject(actif("creole_gloses_chalviraj.json"))
         val vivier = HashSet(glosees)
         (chalviraj.optJSONObject("translations") ?: chalviraj).keys().forEach { vivier.add(plier(it)) }
-        // Les cartes gagnées depuis le train de la canne : tous les lieux.
+        // Les cartes gagnées depuis le départ pour la pêche : tous les lieux.
+        val actuelles = HashSet<Pair<Lieu, Rarete>>()
+        // Celles gagnées depuis le train de la canne : quarante lieux.
         val courantes = HashSet<Pair<Lieu, Rarete>>()
         // Les cartes gagnées après la première bascule : trente-deux lieux, cent vingt-huit cases.
         val cases = HashSet<Pair<Lieu, Rarete>>()
@@ -47,14 +49,19 @@ class PaysagesAlbumTest {
         val anciennes = HashSet<Pair<Lieu, Rarete>>()
         for (i in 0 until dico.length()) {
             val forme = dico.getJSONArray(i).getString(0)
-            if (plier(forme) in vivier) courantes += Lieu.courant(forme) to Rarete.pourRang(i)
+            if (plier(forme) in vivier) {
+                courantes += Lieu.courant(forme) to Rarete.pourRang(i)
+                actuelles += Lieu.actuel(forme) to Rarete.pourRang(i)
+            }
             if (plier(forme) in glosees) {
                 cases += Lieu.nouveau(forme) to Rarete.pourRang(i)
                 anciennes += Lieu.du(forme) to Rarete.pourRang(i)
             }
         }
-        val courantesManquantes = Lieu.values().flatMap { l -> Rarete.values().map { l to it } }.filter { it !in courantes }
-        assertEquals("cases de l'album sans aucun mot : $courantesManquantes", emptyList<Pair<Lieu, Rarete>>(), courantesManquantes)
+        val actuellesManquantes = Lieu.values().flatMap { l -> Rarete.values().map { l to it } }.filter { it !in actuelles }
+        assertEquals("cases de l'album sans aucun mot : $actuellesManquantes", emptyList<Pair<Lieu, Rarete>>(), actuellesManquantes)
+        val courantesManquantes = Lieu.values().take(Lieu.COURANTS).flatMap { l -> Rarete.values().map { l to it } }.filter { it !in courantes }
+        assertEquals("cases des quarante lieux sans aucun mot : $courantesManquantes", emptyList<Pair<Lieu, Rarete>>(), courantesManquantes)
         val manquantes = Lieu.values().take(32).flatMap { l -> Rarete.values().map { l to it } }.filter { it !in cases }
         assertEquals("cases des trente-deux lieux sans aucun mot : $manquantes", emptyList<Pair<Lieu, Rarete>>(), manquantes)
         val anciennesManquantes = Lieu.values().take(Lieu.ANCIENS).flatMap { l -> Rarete.values().map { l to it } }.filter { it !in anciennes }

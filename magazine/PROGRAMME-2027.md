@@ -13,7 +13,7 @@ Tiré du livre de cartes postales *Scènes des Antilles antan lontan* (HC Éditi
 | Mars | 4 | **La terre nourrit** (Pâques tombe le 28 mars) | **Une.** Le cacao et le café (p. 42 à 45). L'ordre des étapes, de l'arbre à la tasse. | Le manioc, de la racine à la cassave (p. 36, 37). Suivre et donner une recette. | L'ananas en boîte (p. 38, 39). Expliquer un travail, en discuter. |
 | Avril | 5 | **La mer** (la suite de Pâques, au bord de l'eau) | La marchande de poisson (p. 108, 109). Compter, peser, choisir. | **Une.** Départ pour la pêche à Pointe-Noire (p. 22 à 25). Raconter une matinée. | Le port et les porteuses de charbon (p. 20, 21, 26, 27). Parler de l'injustice avec des mots justes. |
 | Mai | 6 | **Se souvenir** (27 mai, l'abolition de l'esclavage) | **Une.** Le tambour parle (p. 138, 139). Les verbes d'action : jouer, danser, chanter. | La case d'autrefois (p. 34, 35). Décrire une maison et ses pièces. | Des citoyens dans la rue (p. 118 à 121). Dire ce que l'on veut, et pourquoi. |
-| Juin | 7 | **L'eau** (les mois chauds) | Chercher l'eau à la fontaine (p. 78, 79). Les tâches du jour. | **Une.** La lessive à la rivière (p. 18, 19). Comparer avant et maintenant. | L'eau, une richesse (p. 12, 13, 78, 79). Proposer des solutions. |
+| Juin | 7 | **L'eau** (les mois chauds) | Chercher l'eau à la fontaine (p. 78, 79). Les tâches du jour. | **Une.** La lessive et le repassage (p. 18 ; la porteuse, p. 19, est de Fort-de-France). Comparer avant et maintenant. | L'eau, une richesse (p. 12, 13, 78, 79). Proposer des solutions. |
 | Juillet | 8 | **En route** (les vacances) | **Une.** La course de canots du 14 juillet (p. 134, 135). Se situer : devant, derrière, premier. | La rue, hier et aujourd'hui (p. 66, 67, 72, 73). « ka » et « té ka ». | Le pont de la Rivière Salée (p. 70, 71). Débattre : la voiture, le bus, le bateau. |
 | Août | 9 | **Les beaux habits** (la fête des cuisinières, vers le 10 août) | **Une.** Les habits de Man Titin (p. 86 à 89). Les vêtements, les bijoux, les couleurs. | La fête de la commune (p. 130, 131). Inviter, accepter, refuser. | Une noce à Pointe-à-Pitre (p. 126, 127). Raconter un grand jour. |
 | Septembre | 10 | **La rentrée** (le retour à l'école) | À la sortie du lycée Carnot (p. 76, 77). Se présenter, l'heure, les jours. | **Une.** Se coiffer avant l'école (p. 90, 91). La famille et les gestes tendres. | Le kréyòl à l'école ? (p. 76, 77). Pour ou contre, avec des arguments. |
@@ -25,7 +25,7 @@ Tiré du livre de cartes postales *Scènes des Antilles antan lontan* (HC Éditi
 
 Déjà dans l'application : Le train de la canne (p. 56, 57), Les cabrouets (p. 54, 55), Les chalands de canne (p. 58), Le pont de la Rivière Salée (p. 70), La rue Schœlcher (p. 66), L'hydravion de la poste (p. 74), Le marché de Trois-Rivières (p. 94, 95), La course de canots (p. 135).
 
-Huit à dessiner pour une deuxième série, dans une seule version :
+Huit pour la deuxième série, dessinées le 2026-12-24 (27.16.0) :
 
 | Décor | Pages | Mots qui l'appelleraient |
 |---|---|---|
@@ -33,10 +33,10 @@ Huit à dessiner pour une deuxième série, dans une seule version :
 | La case au toit de paille | 34, 35 | kaz |
 | Les bains de Dolé | 16, 17 | ben, bengné |
 | Le marché de Pointe-à-Pitre et sa fontaine | 97 | lajan |
-| La lessive à la rivière, au Baillif | 18 | rivyè, lenj |
+| La rivière des Pères et son pont, au Baillif (la photo montre des baigneurs, pas une lessive : ne dessiner que le lieu) | 18 | rivyè, wòch |
 | La récolte du cacao | 44, 45 | kako, chokola |
 | La mascarade à Basse-Terre | 140, 141 | kannaval |
-| Les tambours | 138 | tanbou, gwoka |
+| Les tambours | 138 | tanbou, gwoka (les deux batteurs en grand sont de Martinique : partir de la petite vue « Martinique et Guadeloupe ») |
 
 ## En réserve
 

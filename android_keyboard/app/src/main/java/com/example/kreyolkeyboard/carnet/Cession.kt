@@ -113,11 +113,16 @@ object Cession {
          * refuserait un lieu qu'elle ne connaît pas, et la carte avec : on ne
          * le lui envoie pas.
          */
-        fun lieuPour(lieu: Lieu): Int? = lieu.ordinal.takeIf { avecLieu && (it < LIEUX_V3 || jeton.startsWith(MARQUE_ANTAN)) }
+        fun lieuPour(lieu: Lieu): Int? = lieu.ordinal.takeIf {
+            avecLieu && (it < LIEUX_V3 || jeton.startsWith(MARQUE_SCENES) || it < LIEUX_ANTAN && jeton.startsWith(MARQUE_ANTAN))
+        }
     }
 
     /** Les lieux que lit un téléphone qui a la version 3 du code, mais pas encore le train de la canne. */
     private const val LIEUX_V3 = 32
+
+    /** Et ceux que lit un téléphone qui a le train de la canne, mais pas encore le départ pour la pêche. */
+    private const val LIEUX_ANTAN = 40
 
     /**
      * Le début du jeton d'un receveur qui connaît les quarante lieux. Le
@@ -126,11 +131,14 @@ object Cession {
      */
     private const val MARQUE_ANTAN = "3333"
 
+    /** Le même, pour les quarante-huit. Il commence par [MARQUE_ANTAN], que lisent les versions d'avant. */
+    private const val MARQUE_SCENES = MARQUE_ANTAN + "4444"
+
     private val alea = SecureRandom()
 
     fun nouveauJeton(): String = buildString {
-        append(MARQUE_ANTAN)
-        repeat(6) { append("%02x".format(alea.nextInt(256))) }
+        append(MARQUE_SCENES)
+        repeat(4) { append("%02x".format(alea.nextInt(256))) }
     }
 
     // ------------------------------------------------- le code au porteur
@@ -138,7 +146,7 @@ object Cession {
     /**
      * Le texte d'un code au porteur. Le lieu y est toujours écrit : ce code
      * n'est lu que par une version qui connaît les quarante lieux, celle qui
-     * sait le lire. La forme vient en dernier, elle peut contenir « : ».
+     * sait le lire. Un lieu trop récent pour elle est oublié, la carte passe. La forme vient en dernier, elle peut contenir « : ».
      */
     fun porteur(r: Remise): String = listOf(
         PREFIXE, "P", VERSION_PORTEUR, r.jeton, r.depuis.toString(),
@@ -154,9 +162,10 @@ object Cession {
         val jeton = parts[3].takeIf { estJeton(it) } ?: return null
         val depuis = parts[4].toLongOrNull() ?: return null
         val nombre = if (parts[5].isEmpty()) null else parts[5].toIntOrNull() ?: return null
-        val lieu = parts[6].toIntOrNull()?.takeIf { it == -1 || it in Lieu.values().indices } ?: return null
+        val lieu = parts[6].toIntOrNull()?.takeIf { it in -1..255 } ?: return null
         val forme = parts[7].takeIf { it.isNotBlank() && it.length <= 64 } ?: return null
-        return Remise(jeton, forme, nombre, depuis, lieu.takeIf { it >= 0 })
+        // Un lieu qu'une version plus récente a ajouté : la carte passe quand même, sans lui.
+        return Remise(jeton, forme, nombre, depuis, lieu.takeIf { it in Lieu.values().indices })
     }
 
     /**

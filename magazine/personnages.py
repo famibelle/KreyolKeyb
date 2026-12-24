@@ -193,6 +193,18 @@ def albe(geste='bas'):
     v += fil('M-7.4-52Q0-55.6 9-55M-6.6-56Q0-58.6 8-57.8M-13-45.4Q-4-44.4 4-47.4M8-48.6L14-50.2', '#B8903F', .3, .8)
     o += tete(v) + geste_bras(geste, p, h)
     return o
+def dokte(geste='bas'):
+    """La personne qui soigne : blouse blanche, stéthoscope, un chignon."""
+    p, c, h, b = '#7C4A2C', '#1A1311', '#FFFDF5', '#2F8F83'; f, ff = '#E4E6E2', '#A9B1AE'; pf = eclaircir(p, -.14)
+    o = tete(touffu(.4, -58.2, 6.6, 5.6, 22, c) + touffu(-.2, -44.6, 10.6, 11, 28, c))
+    o += pose('M-14 24L-15.6 60H15L13.6 24Z', '#33475C') + membre((13, -10.8), (17, 8.8), (14.6, 27.4), pf, f, l=15)
+    o += cou(p, 4.4) + plat('M-8-20L-10 40H10L8-20Q0-10-8-20Z', b) + plat('M-7-20Q0-9 7-20L4-9H-4Z', p)
+    o += pose('M-7-19.8C-10.4-17.4-15-17-17-12.2C-18-7-15-1-14.4 7L-17.4 46Q-9 48.6-2.4 47.6L-2.2 4Z M7-19.8C10-17.4 14.6-16.8 16-11.6C17-7 14.8-1 14.4 7L17.4 45Q9 48.6 2.6 47.6L2.2 4Z', h, .18)
+    o += pose('M-7-20.6L-11-13L-7.4-9.6L-9-7L-2.2 6L-3-4Z M7-20.6L11-13L7.6-9.6L9-7L2.2 6L3-4Z', f, .2) + fil('M5.4 20H12.6V28H5.8Z', ff, .5) + fil('M-12.4 20H-5.6V28H-12Z', ff, .5) + fil('M7.4 21V16.6', '#C41627', .9) + fil('M9.6 21V17.4', '#1B4A8A', .9)
+    o += fil('M-6.4-19.4C-8-6-5 3 0 4C5 3 8-6 6.4-19.4M0 4C0 12 6 13 6.4 8', '#2B3440', 1.1) + '<circle cx="6.4" cy="7.4" r="2.2" fill="#C9D1D6" stroke="#2B3440" stroke-width=".6"/>'
+    v = visage(p, '#2A170E', '#9A353A', '#17100E', cils=True, forme='fine', nez=1.3, pleines=True, joue='#C2452E')
+    v += plat('M-8.6-41.6C-10-49-6.4-55 .8-55.2C7.4-55 10.4-49.4 9.2-43.4Q6.6-49 .6-49.2Q-5.6-48.6-8.6-41.6Z', c) + creole(-6.6, -33.4, 1.2)
+    return o + tete(v) + geste_bras(geste, p, h, 15)
 def boucles(contour, c):
     """Des cheveux crépus : un contour de petites touffes, et des spires serrées dedans."""
     o = pose(contour, c, .16); cl, cm = eclaircir(c, .34), eclaircir(c, .17); n = 0
@@ -206,6 +218,6 @@ def boucles(contour, c):
 COUPE = (lambda t, d: f'M{t[0][0]} {t[0][1]}' + ''.join(f'A1.35 1.35 0 0 1 {x} {y}' for x, y in t[1:]) + ''.join(f'A1.5 1.5 0 0 1 {x} {y}' for x, y in d) + 'Z')(
     [(-7.6, -40.2), (-9, -42.2), (-9.4, -44.6), (-9.7, -47), (-9.2, -49.4), (-8.1, -51.6), (-6.4, -53.5), (-4.3, -54.9), (-1.9, -55.7), (.6, -55.9), (3.1, -55.4), (5.3, -54.2), (7.1, -52.5), (8.4, -50.4), (9, -48), (8.8, -45.7), (8, -44)],
     [(6.9, -45), (5, -46.2), (2.8, -46.6), (.6, -46.7), (-1.6, -46.4), (-3.4, -45.4), (-4.6, -43.6), (-5.2, -41.6), (-7.6, -40.2)])
-QUI = dict(nina=nina, ludo=ludo, titin=titin, albe=albe)
+QUI = dict(nina=nina, ludo=ludo, titin=titin, albe=albe, dokte=dokte)
 def perso(qui, x, y, k=1, inv=False, geste='bas'):
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{QUI[qui](geste)}</g>'

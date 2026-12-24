@@ -267,6 +267,9 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
                 enPlans && lieu == Lieu.PONT_RIVIERE_SALEE -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_PONT, eclatsDuJour = 12, plan = Paysages.DEVANT)
                 enPlans && lieu == Lieu.HYDRAVION -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_HYDRAVION, eclatsDuJour = 16, plan = Paysages.DEVANT)
                 enPlans && lieu == Lieu.COURSE_CANOTS -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_CANOTS, eclatsDuJour = 18, plan = Paysages.DEVANT)
+                enPlans && lieu == Lieu.DEPART_PECHE -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_PECHE, eclatsDuJour = 10, plan = Paysages.DEVANT)
+                enPlans && lieu == Lieu.BAINS_DOLE -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_DOLE, eclatsDuJour = 12, plan = Paysages.DEVANT)
+                enPlans && lieu == Lieu.RIVIERE_PERES -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_PERES, eclatsDuJour = 16, plan = Paysages.DEVANT)
                 // La locomotive fume ; une secousse fait voler des feuilles sèches du chargement de cannes.
                 enPlans && lieu == Lieu.TRAIN_CANNE && heure != null -> Ensemble(
                     Vapeurs(zone, graine, Paysages.FUMEE_TRAIN, plan = Paysages.DEVANT, nappe = null, force = 0.8f),
@@ -1361,7 +1364,7 @@ internal object Faune {
         Lieu.DESIRADE, Lieu.BOUILLANTE, Lieu.ILET_MACOU, Lieu.GRANDE_VIGIE, Lieu.PORTE_ENFER,
         Lieu.PETITE_TERRE, Lieu.ILET_GOSIER, Lieu.GRAND_CUL_DE_SAC, Lieu.GUEULE_GRAND_GOUFFRE,
         Lieu.FORT_DELGRES, Lieu.MEMORIAL_ACTE, Lieu.DATCHA, Lieu.HYDRAVION,
-        Lieu.MARCHE_TROIS_RIVIERES, Lieu.COURSE_CANOTS)
+        Lieu.MARCHE_TROIS_RIVIERES, Lieu.COURSE_CANOTS, Lieu.DEPART_PECHE)
     private val FORET = setOf(Lieu.MAMELLES, Lieu.SOUFRIERE, Lieu.CHUTES_CARBET, Lieu.SOFAIA,
         Lieu.RAVINE_CHAUDE, Lieu.ROCHES_GRAVEES, Lieu.FIGUIER_MAUDIT, Lieu.GRAND_ETANG,
         Lieu.BAINS_JAUNES, Lieu.CASCADE_ECREVISSES, Lieu.SAUT_LEZARDE, Lieu.TRAVERSEE,

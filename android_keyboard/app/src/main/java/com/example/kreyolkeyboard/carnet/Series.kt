@@ -25,7 +25,7 @@ import org.json.JSONObject
  *   carnet ne l'affiche pas ;
  * - [JEUX] : une carte de chacun des six jeux ;
  * - [PAYSAGES] : chaque lieu des cartes à chacune de ses quatre heures ;
- * - [ANTAN] : l'édition spéciale « An tan lontan », les huit scènes d'autrefois
+ * - [ANTAN] : l'édition spéciale « An tan lontan », les seize scènes d'autrefois
  *   à leurs quatre heures, hors de l'album des paysages (27.10.0). Ses cartes
  *   ont leur propre habit : voir [Antan].
  *
@@ -93,7 +93,7 @@ object Series {
      */
     val PAYSAGES: List<String> = cases { !it.antan }
 
-    /** Les trente-deux cases d'« An tan lontan », rangées de même. */
+    /** Les soixante-quatre cases d'« An tan lontan », rangées de même. */
     val ANTAN: List<String> = cases { it.antan }
 
     private fun cases(garde: (Lieu) -> Boolean): List<String> =

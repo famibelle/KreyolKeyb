@@ -70,10 +70,10 @@ class SeriesTest {
         assertEquals(null, com.example.kreyolkeyboard.carnet.Etapes.franchi(300, 250))
     }
 
-    /** L'édition spéciale a ses trente-deux cases à elle, et l'album des paysages garde les cent vingt-huit siennes. */
+    /** L'édition spéciale a ses soixante-quatre cases à elle, et l'album des paysages garde les cent vingt-huit siennes. */
     @Test
     fun lesScenesDAntanOntLeurSerie() {
-        assertEquals(32, Series.ANTAN.size)
+        assertEquals(64, Series.ANTAN.size)
         assertEquals(128, Series.PAYSAGES.size)
         assertTrue(Series.ANTAN.none { it in Series.PAYSAGES })
         assertEquals(Lieu.values().size * Rarete.values().size, (Series.ANTAN + Series.PAYSAGES).toSet().size)

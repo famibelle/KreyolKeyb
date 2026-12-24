@@ -60,7 +60,7 @@ class DecorsEtCartesTest {
         voulus.forEach { (mot, _) ->
             // Une carte gagnée au carême, hors fête : son lieu est celui des cartes d'aujourd'hui.
             val jour = java.util.Calendar.getInstance().apply { set(2027, java.util.Calendar.APRIL, 10, 12, 0, 0) }.timeInMillis
-            val carte = CarteMot(mot, jour, 1, 1, setOf(voulus.first { it.first == mot }.second), lieuRecu = Lieu.courant(mot).ordinal)
+            val carte = CarteMot(mot, jour, 1, 1, setOf(voulus.first { it.first == mot }.second), lieuRecu = Lieu.actuel(mot).ordinal)
             val contenu = CarteCarnet.contenu(ctx, carte)
             println("CARTE $mot | ${contenu.rarete} | rang ${contenu.rang} | ${Carnet.lieuDe(carte)} | ${contenu.glose} | ${contenu.exemple} | ${contenu.creditExemple}")
             val v = CarteCarnet.complete(ctx, contenu).also { (it as? CarteOrnee)?.enTheatre() }
