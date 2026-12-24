@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.9.0] - 2026-12-24
+
+Les sept jeux ont chacun leur vignette peinte : on reconnaît le jeu avant d'avoir lu son nom.
+
+### 🔧 Modifié
+
+- **Une scène du jeu à la place de son emoji** : la grille de Mots Mêlés avec « kaz » surligné, les lettres de bois de Mots Mélangés, la phrase à trou de Fraz a twou, la croix de Mokwaré. Tout est dessiné dans l'application, donc net sur n'importe quel écran, et les mots montrés sont ceux du dictionnaire livré.
+- Le nom du jeu est posé sur une plaque de kraft, le brun des cartes et des portes de Chanté Nwèl.
+- La tuile laisse son résumé à la fiche du jeu, qu'un ⓘ ouvre dans le coin de la plaque.
+
 ## [27.8.0] - 2026-12-24
 
 Le Dictionnaire ne s'ouvre plus sur un champ vide : il montre le mot du jour et deux portes d'entrée.

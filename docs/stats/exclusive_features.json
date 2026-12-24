@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.8.0",
+  "latest_version": "27.9.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.9.0",
+      "emoji": "🎨",
+      "title": "Chaque jeu a sa vignette peinte",
+      "description": "Les sept cartes portaient un emoji, dessiné par la police du téléphone, différent d'un appareil à l'autre, et qui ne disait pas de quoi le jeu a l'air. Chacun montre maintenant une scène : la grille de Mots Mêlés, les lettres de bois de Mots Mélangés, la phrase à trou de Fraz a twou. On reconnaît le jeu avant d'avoir lu son nom.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.9.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.9.0_vignettes.png",
+      "image_alt": "L'onglet Jé : sept vignettes peintes sur deux colonnes, chacune sur la couleur de son jeu avec son nom sur une plaque de kraft."
+    },
     {
       "version": "27.8.0",
       "emoji": "🔍",

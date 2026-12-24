@@ -48,6 +48,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.9.0": [
+        {
+            "emoji": "\U0001F3A8",
+            "title": "Chaque jeu a sa vignette peinte",
+            "description": (
+                "Les sept cartes portaient un emoji, dessin\u00e9 par la police du "
+                "t\u00e9l\u00e9phone, diff\u00e9rent d'un appareil \u00e0 l'autre, et qui ne "
+                "disait pas de quoi le jeu a l'air. Chacun montre maintenant "
+                "une sc\u00e8ne : la grille de Mots M\u00eal\u00e9s, les lettres de bois de "
+                "Mots M\u00e9lang\u00e9s, la phrase \u00e0 trou de Fraz a twou. On "
+                "reconna\u00eet le jeu avant d'avoir lu son nom."
+            ),
+            "image": "Screenshots/nouveaute_27.9.0_vignettes.png",
+            "image_alt": (
+                "L'onglet J\u00e9 : sept vignettes peintes sur deux colonnes, "
+                "chacune sur la couleur de son jeu avec son nom sur une "
+                "plaque de kraft."
+            ),
+        },
+    ],
     "27.8.0": [
         {
             "emoji": "\U0001F50D",
