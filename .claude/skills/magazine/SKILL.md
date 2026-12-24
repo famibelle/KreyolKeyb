@@ -147,7 +147,7 @@ Contrôlés : débordements, EPUB, 16 pages, codes à scanner, pages changées p
 
 **Mettre en ligne un nouveau numéro** :
 
-1. `docs/feuilleter.html` : aujourd'hui la page ne connaît que les n° 1. `src()` contient `-n01` en dur, `TITRES` et l'expression de `lire()` ne portent que la série. Les étendre à `#a1-n02`, et garder `#a1` et `#a1-5` valables : ces liens ont été envoyés à des lecteurs.
+1. `docs/feuilleter.html` : une ligne par numéro dans `NUMEROS` (titre, dossier, nombre de pages), et sa clé dans l'expression de `lire()`. Le spécial du 31 décembre est `#voeux`. Pour un n° 2, étendre l'expression à `#a1-n02`, et garder `#a1` et `#a1-5` valables : ces liens ont été envoyés à des lecteurs.
 2. `docs/magazine.html` : la fiche du numéro, dans la section `#a1`, `#a2` ou `#b1`. « Feuilleter » est le bouton principal, « Imprimer le PDF » et « Télécharger l'EPUB » viennent après. L'image de la carte est `docs/magazine/carte-<mot>.webp`, à copier à la main. Le numéro précédent reste en ligne, à la même adresse.
 3. `docs/index.html` : la bande « Vos magazines » (couverture, titre, niveau).
 4. Ouvrir ces pages dans Chromium, à 1 280, 390 et 320 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html`, essayer « Avant », « Après », le glissé du doigt, l'agrandissement et le retour.
@@ -167,6 +167,7 @@ Contrôlés : débordements, EPUB, 16 pages, codes à scanner, pages changées p
 | Des queues harmonieuses | Une seule forme, courte et courbée |
 | Feuilleter directement sur le site | « Feuilleter » en premier, sans téléchargement |
 | Pas d'yeux sur les animaux | Silhouettes pleines |
+| « Bon lanné » pour souhaiter la bonne année | Cette forme partout, pas « Bòn ané » |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 
