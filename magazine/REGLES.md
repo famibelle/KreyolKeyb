@@ -4,18 +4,18 @@ Des règles données par Medhi, pour la page 6 des prochains numéros (une seule
 
 ## 1. On écrit comme on entend
 
-**Proposée pour :** A1, n° 2. **Parue :** non.
+**Proposée pour :** A1, n° 2. Maquette : `magazine/maquettes/a1-n02-p6.py`. **Parue :** non.
 
-| On écrit | On entend | Exemples attestés |
+| On écrit | Repère français | Exemples attestés |
 |---|---|---|
 | an | an | ankò (encore), mango (mangue), lajan (argent) |
 | en | « in » ou « un » | byen (bien), jaden (jardin), maten (matin) |
 | wa | « oi » | vwa (voix), bwa (bois), twa (trois) |
-| è | « eur » | kè (cœur), sè (sœur), doktè (docteur) |
+| è | le « eur » français devient è | kè (cœur), sè (sœur), doktè (docteur) |
 | ay | « ail » | travay (travail) |
 | èy | « eil » | solèy (soleil), zòrèy (oreille), boutèy (bouteille) |
 | yé | « ié » ou « yeux » | zyé (yeux), pyé (pied), kriyé (crier) |
-| i | le « u » français | lari (rue), diri (riz), plim (plume) |
+| i | le « u » français devient i | lari (rue), diri (riz), plim (plume) |
 
 - **Le c n'existe qu'avec h** : chimen (chemin), chyen (chien). Sinon, k : krikèt, kabrit.
 - **Pas de q** : k le remplace.
@@ -23,7 +23,7 @@ Des règles données par Medhi, pour la page 6 des prochains numéros (une seule
 
 À savoir avant d'écrire la page :
 
-- Le « u » français devient i, mais la lettre u reste devant une voyelle : lannuit (22 fois), kuizin, uit. Ne pas écrire « le u n'existe pas ».
+- Le « u » français devient i, mais la lettre u reste devant une voyelle : lannuit (22 fois), kuizin, kuit, uit. Ne pas écrire « le u n'existe pas ».
 - « Je n'ai pas d'argent » : la note de départ porte `pani` en un mot. Le corpus écrit `pa ni` 63 fois et `pani` une fois.
 
 ## 2. R ou W ?
