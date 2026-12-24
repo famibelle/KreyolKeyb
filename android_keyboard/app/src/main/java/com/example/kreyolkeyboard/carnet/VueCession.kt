@@ -10,12 +10,16 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * L'écran d'un échange : un code QR, ce qu'il faut en faire, deux boutons.
+ * L'écran d'un échange : un code QR, ce qu'il faut en faire, des boutons.
  *
- * Le même pour les deux côtés, parce que c'est le même geste : le donneur
- * montre son offre puis scanne la réception, le receveur montre la réception.
  * Le code est dessiné en grand, sur fond blanc, sans rien qui le recouvre :
  * c'est un autre téléphone qui doit le lire, parfois de biais.
+ *
+ * Depuis la 27.15.0 il porte aussi le compte à rebours du code au porteur
+ * ([minuterie]), une troisième action facultative pour retomber sur l'ancien
+ * protocole, et il sait s'afficher **sans code** : un code périmé laisse la
+ * place au pavé gris qui le dit, plutôt qu'à un carré que rien n'empêcherait
+ * de scanner.
  */
 internal class VueCession(private val hote: FrameLayout) {
 
@@ -28,11 +32,15 @@ internal class VueCession(private val hote: FrameLayout) {
     fun montrer(
         titre: String,
         etapes: String,
-        code: String,
+        code: String?,
         principal: String,
         surPrincipal: () -> Unit,
         secondaire: String,
-        surSecondaire: () -> Unit
+        surSecondaire: () -> Unit,
+        tertiaire: String? = null,
+        surTertiaire: (() -> Unit)? = null,
+        /** Les secondes restantes, relues à chaque seconde, et quoi faire à zéro. */
+        minuterie: Pair<() -> Long, () -> Unit>? = null
     ) {
         fermer()
         fun dp(v: Float) = (v * d).toInt()
@@ -65,13 +73,50 @@ internal class VueCession(private val hote: FrameLayout) {
 
         val cote = minOf(ctx.resources.displayMetrics.widthPixels, ctx.resources.displayMetrics.heightPixels) -
             dp(100f)
-        colonne.addView(ImageView(ctx).apply {
+        if (code != null) colonne.addView(ImageView(ctx).apply {
             setImageBitmap(Cession.codeQR(code, cote))
             contentDescription = titre
             layoutParams = LinearLayout.LayoutParams(cote, cote).apply {
                 topMargin = dp(14f); bottomMargin = dp(10f)
             }
+        }) else colonne.addView(TextView(ctx).apply {
+            // La place du code, sans le code : l'écran garde sa taille, et
+            // rien ne reste à viser.
+            text = "⏳"
+            textSize = 56f
+            gravity = Gravity.CENTER
+            setBackgroundColor(Color.parseColor("#EEEEEE"))
+            layoutParams = LinearLayout.LayoutParams(cote, cote / 2).apply {
+                topMargin = dp(14f); bottomMargin = dp(10f)
+            }
         })
+
+        // Le compte à rebours, sous le code : c'est lui qui dit que le code
+        // ne vaut pas toute la journée.
+        if (minuterie != null) {
+            val (reste, surFin) = minuterie
+            val vue = TextView(ctx).apply {
+                textSize = 15f
+                setTypeface(null, Typeface.BOLD)
+                gravity = Gravity.CENTER
+                setTextColor(Carnet.COULEUR)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(8f) }
+            }
+            colonne.addView(vue)
+            val battement = object : Runnable {
+                override fun run() {
+                    if (vue.parent == null) return
+                    val s = reste()
+                    vue.text = ctx.getString(
+                        com.example.kreyolkeyboard.R.string.porteur_reste, s / 60, s % 60
+                    )
+                    if (s <= 0L) surFin() else vue.postDelayed(this, 1000L)
+                }
+            }
+            vue.post(battement)
+        }
 
         colonne.addView(TextView(ctx).apply {
             text = etapes
@@ -84,6 +129,12 @@ internal class VueCession(private val hote: FrameLayout) {
             (layoutParams as LinearLayout.LayoutParams).topMargin = dp(18f)
         })
         colonne.addView(bouton(secondaire, plein = false, action = surSecondaire))
+        if (tertiaire != null && surTertiaire != null) colonne.addView(
+            bouton(tertiaire, plein = false, action = surTertiaire).apply {
+                textSize = 13.5f
+                setTextColor(Color.parseColor("#757575"))
+            }
+        )
 
         v.addView(colonne)
         voile = v

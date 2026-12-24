@@ -12,7 +12,32 @@ import org.json.JSONObject
 import java.security.SecureRandom
 
 /**
- * Céder une carte de la main à la main, par deux codes QR, **définitivement**.
+ * Céder une carte de la main à la main, par un code QR, **définitivement**.
+ *
+ * **Depuis la 27.15.0, un seul code** (version 4, « au porteur »). Le donneur
+ * ouvre sa carte, touche « Céder » : elle quitte son carnet à cet instant, et
+ * un code s'affiche pour cinq minutes, avec son compte à rebours. Le receveur
+ * touche « Recevoir », son appareil photo s'ouvre, il scanne, la carte entre.
+ * Un geste, un code, un scan.
+ *
+ * **Ce que ce choix coûte, et qui l'a fait.** Le second code était la seule
+ * preuve de réception : une remise ne s'ouvrait que sur le téléphone qui avait
+ * fait la demande, donc trois téléphones qui scannaient la même remise ne
+ * faisaient qu'une carte. Un code au porteur n'a pas ce retour : deux
+ * téléphones qui le scannent dans la fenêtre font deux cartes. Le propriétaire
+ * a tranché pour le geste, la fenêtre de cinq minutes étant ce qui borne le
+ * risque. Ce qui ne bouge pas : la carte part **avant** d'arriver, donc elle
+ * n'est jamais chez le donneur et chez un receveur à la fois.
+ *
+ * **L'ancien protocole reste lisible**, et les deux côtés savent y retomber,
+ * sans quoi aucune carte ne passerait plus vers un téléphone pas encore à
+ * jour : le donneur par « L'autre téléphone n'a pas la mise à jour », le
+ * receveur par l'écran qui s'affiche quand son scan n'a rien donné. Il est
+ * décrit ci-dessous et dans `CESSION-CARTES.md`.
+ *
+ * ---
+ *
+ * L'ancien protocole, deux codes QR :
  *
  * Celui qui reçoit commence : il affiche une **demande**, qui porte un jeton
  * tiré au hasard sur son téléphone. Le donneur la scanne ; la carte quitte
@@ -53,6 +78,24 @@ object Cession {
      */
     private const val VERSION_LIEU = "3"
 
+    /**
+     * Le code au porteur : il ne nomme aucun destinataire, donc il n'y a plus
+     * de jeton à demander. Son jeton est tiré par le **donneur**, et ne sert
+     * plus qu'à ce qu'un même code n'entre pas deux fois dans le même carnet.
+     */
+    private const val VERSION_PORTEUR = "4"
+
+    /**
+     * Un code au porteur vaut cinq minutes.
+     *
+     * C'est la seule chose qui borne la copie : passé ce délai le receveur
+     * refuse, et le donneur en montre un nouveau. Assez long pour chercher le
+     * carnet de l'autre et viser, assez court pour qu'un code photographié
+     * dans la journée ne vaille plus rien. Le refus ne perd aucune carte : la
+     * carte attend sous « À remettre », et son code se refait.
+     */
+    const val VIE_PORTEUR_S = 300L
+
     /** Une demande attend une semaine : assez pour une remise faite plus tard dans la journée. */
     const val VIE_DEMANDE_S = 7 * 24 * 3600L
 
@@ -89,6 +132,44 @@ object Cession {
         append(MARQUE_ANTAN)
         repeat(6) { append("%02x".format(alea.nextInt(256))) }
     }
+
+    // ------------------------------------------------- le code au porteur
+
+    /**
+     * Le texte d'un code au porteur. Le lieu y est toujours écrit : ce code
+     * n'est lu que par une version qui connaît les quarante lieux, celle qui
+     * sait le lire. La forme vient en dernier, elle peut contenir « : ».
+     */
+    fun porteur(r: Remise): String = listOf(
+        PREFIXE, "P", VERSION_PORTEUR, r.jeton, r.depuis.toString(),
+        r.nombre?.toString() ?: "", (r.lieu ?: -1).toString(), r.forme
+    ).joinToString(":")
+
+    /** Un code au porteur, ou `null`. [Remise.depuis] y porte l'instant de sa fabrication. */
+    fun lirePorteur(texte: String): Remise? {
+        val t = texte.trim()
+        if (!t.startsWith("$PREFIXE:P:$VERSION_PORTEUR:")) return null
+        val parts = t.split(":", limit = 8)
+        if (parts.size != 8) return null
+        val jeton = parts[3].takeIf { estJeton(it) } ?: return null
+        val depuis = parts[4].toLongOrNull() ?: return null
+        val nombre = if (parts[5].isEmpty()) null else parts[5].toIntOrNull() ?: return null
+        val lieu = parts[6].toIntOrNull()?.takeIf { it == -1 || it in Lieu.values().indices } ?: return null
+        val forme = parts[7].takeIf { it.isNotBlank() && it.length <= 64 } ?: return null
+        return Remise(jeton, forme, nombre, depuis, lieu.takeIf { it >= 0 })
+    }
+
+    /**
+     * Vrai si le code n'a plus cours. L'écart compte **dans les deux sens** :
+     * un code daté du futur vient d'un téléphone dont l'horloge est fausse, et
+     * le croire sur parole ouvrirait une fenêtre sans fin.
+     */
+    fun porteurPerime(r: Remise, maintenant: Long = secondes()): Boolean =
+        kotlin.math.abs(maintenant - r.depuis) > VIE_PORTEUR_S
+
+    /** Les secondes qu'il reste à un code, zéro s'il est fini. */
+    fun resteAuPorteur(r: Remise, maintenant: Long = secondes()): Long =
+        (r.depuis + VIE_PORTEUR_S - maintenant).coerceIn(0L, VIE_PORTEUR_S)
 
     // ---------------------------------------------------------- les textes
 
@@ -200,6 +281,20 @@ object Cession {
         ecrire(context, CLE_REMISES, encoderRemises(toutes))
     }
 
+    /**
+     * Un nouveau code pour une carte déjà sortie : nouveau jeton, nouvel
+     * instant, même carte. L'ancien code reste lisible le temps qu'il lui
+     * restait, ce qui est sans effet : les deux mènent à la même carte, et un
+     * carnet qui la reçoit deux fois en fait un doublon, comme un cadeau reçu
+     * deux fois.
+     */
+    fun rafraichirPorteur(context: Context, r: Remise, maintenant: Long = secondes()): Remise {
+        val neuve = r.copy(jeton = nouveauJeton(), depuis = maintenant)
+        oublierRemise(context, r.jeton)
+        ajouterRemise(context, neuve)
+        return neuve
+    }
+
     fun oublierRemise(context: Context, jeton: String) {
         ecrire(context, CLE_REMISES, encoderRemises(remisesEnAttente(context).filter { it.jeton != jeton }))
     }
@@ -228,7 +323,7 @@ object Cession {
         emptyList()
     }
 
-    private fun secondes() = System.currentTimeMillis() / 1000
+    internal fun secondes() = System.currentTimeMillis() / 1000
 
     private fun prefs(context: Context) = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
     private fun lire(context: Context, cle: String) = prefs(context).getString(cle, "").orEmpty()

@@ -5,6 +5,17 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.15.0] - 2026-12-24
+
+Donner une carte tient en un code et un scan.
+
+### 🔧 Modifié
+
+- **Un seul code pour donner une carte** : vous ouvrez la carte, touchez « Céder », et votre téléphone affiche le code. L'autre personne touche « Recevoir » : son appareil photo s'ouvre, elle vise, la carte arrive. Il n'y a plus de code à montrer de son côté ni de premier scan du vôtre.
+- **Le code vaut cinq minutes**, avec son compte à rebours sous lui, pour qu'un seul téléphone le lise. Passé le délai, la carte vous attend toujours sous « À remettre » et un nouveau code se montre d'un toucher.
+- **Les échanges avec un téléphone pas encore à jour continuent** : « L'autre téléphone n'a pas la mise à jour » sur l'écran du code, et de l'autre côté l'ancien code paraît tout seul si le scan n'a rien donné.
+- La visite guidée du carnet et son animation à deux téléphones suivent le nouveau geste.
+
 ## [27.14.0] - 2026-12-24
 
 Le carnet ouvre sur vos cartes, et les nouvelles du jour tiennent sur une seule.

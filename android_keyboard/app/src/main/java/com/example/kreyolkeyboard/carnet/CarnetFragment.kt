@@ -234,8 +234,12 @@ class CarnetFragment : DialogFragment() {
 
     private var scanEnCours = Scan.REMISE
 
-    /** La carte qu'on s'apprête à céder, le temps de scanner la demande. */
-    private var aCeder: ContenuCarte? = null
+    /**
+     * La carte déjà sortie du carnet, le temps de scanner la demande d'un
+     * téléphone resté à l'ancien protocole. Ce n'est plus la carte qu'on
+     * s'apprête à céder : depuis la 27.15.0 elle est partie avant.
+     */
+    private var aCeder: Cession.Remise? = null
 
     /** « À remettre » : visible tant qu'une carte cédée n'a pas été dite arrivée. */
     private var boutonARemettre: TextView? = null
@@ -270,7 +274,13 @@ class CarnetFragment : DialogFragment() {
     private var premiereVignette: Pair<View, ContenuCarte>? = null
 
     private val lanceurScan = registerForActivityResult(ScanContract()) { resultat ->
-        resultat.contents?.let { surScan(it) }
+        val lu = resultat.contents
+        // Un scan abandonné côté receveur ouvre l'écran de secours : c'est le
+        // seul moment où l'on sait que le code attendu n'est pas venu, et
+        // c'est là qu'un téléphone pas encore à jour a besoin d'un code à
+        // scanner. Côté donneur, l'abandon ne fait rien : sa carte est déjà
+        // sortie et son code l'attend sous « À remettre ».
+        if (lu != null) surScan(lu) else if (scanEnCours == Scan.REMISE) montrerDemande()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -467,7 +477,7 @@ class CarnetFragment : DialogFragment() {
             setTextColor(assombrir(Carnet.COULEUR, 0.15f))
             setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
             isClickable = true
-            setOnClickListener { montrerDemande() }
+            setOnClickListener { scanner(Scan.REMISE) }
             boutonRecevoir = this
         })
         colonne.addView(com.example.kreyolkeyboard.Matiere
@@ -1797,7 +1807,7 @@ class CarnetFragment : DialogFragment() {
         activite.allerAOnglet(com.example.kreyolkeyboard.SettingsActivity.TAB_DICO)
     }
 
-    /** Explique l'échange, puis ouvre le scanner sur la demande de l'autre téléphone. */
+    /** Explique l'échange, puis sort la carte et montre son code. */
     private fun proposerCession(c: ContenuCarte) {
         val ctx = context ?: return
         // Le lecteur refuse déjà une carte verrouillée ; tout autre chemin aussi.
@@ -1808,10 +1818,7 @@ class CarnetFragment : DialogFragment() {
         android.app.AlertDialog.Builder(ctx)
             .setTitle(getString(R.string.ceder_titre, c.carte.forme))
             .setMessage(R.string.ceder_message)
-            .setPositiveButton(R.string.ceder_oui) { _, _ ->
-                aCeder = c
-                scanner(Scan.DEMANDE)
-            }
+            .setPositiveButton(R.string.ceder_oui) { _, _ -> donner(c) }
             .setNegativeButton(android.R.string.cancel, null)
             .show()
     }
@@ -1976,20 +1983,17 @@ class CarnetFragment : DialogFragment() {
     }
 
     /**
-     * Le donneur a scanné la demande de l'autre téléphone : la carte quitte
-     * son carnet **tout de suite**, et la remise s'affiche. C'est le cœur de
-     * la version 2 de [Cession] : la carte part avant d'arriver, donc elle
-     * n'existe jamais des deux côtés.
+     * La carte quitte le carnet **tout de suite**, et son code au porteur
+     * s'affiche (27.15.0). C'est ce qui ne change pas depuis la version 2 de
+     * [Cession] : la carte part avant d'arriver, donc elle n'existe jamais
+     * des deux côtés.
      */
-    private fun ceder(texte: String) {
+    private fun donner(c: ContenuCarte) {
         val ctx = context?.applicatifDansLaLangue() ?: return
-        val c = aCeder ?: return
-        aCeder = null
-        if (Cession.estAncienneVersion(texte)) return dire(getString(R.string.cession_version))
-        val demande = Cession.lireDemande(texte) ?: return dire(getString(R.string.demande_invalide))
-        // Le lieu voyage si l'autre téléphone sait le recevoir : la carte garde son paysage.
-        val remise = Cession.Remise(demande.jeton, c.carte.forme, c.carte.nombre, System.currentTimeMillis() / 1000,
-            lieu = demande.lieuPour(Carnet.lieuDe(c.carte)))
+        val remise = Cession.Remise(
+            Cession.nouveauJeton(), c.carte.forme, c.carte.nombre,
+            System.currentTimeMillis() / 1000, lieu = Carnet.lieuDe(c.carte).ordinal
+        )
         lecteur?.fermer()
         Thread {
             // La remise d'abord : si l'appli s'arrêtait entre les deux, mieux
@@ -2006,24 +2010,78 @@ class CarnetFragment : DialogFragment() {
         }.start()
     }
 
-    /** La remise d'une carte cédée, à faire scanner par le téléphone qui l'a demandée. */
-    private fun montrerRemise(r: Cession.Remise) {
+    /**
+     * Le secours : l'autre téléphone n'a pas la mise à jour et attend qu'on
+     * scanne sa demande. La carte est **déjà sortie** du carnet, on ne fait
+     * que réécrire son code dans l'ancien format, au nom du jeton demandé.
+     */
+    private fun ceder(texte: String) {
         val ctx = context ?: return
+        val sortie = aCeder ?: return
+        aCeder = null
+        if (Cession.estAncienneVersion(texte)) return dire(getString(R.string.cession_version))
+        val demande = Cession.lireDemande(texte) ?: return dire(getString(R.string.demande_invalide))
+        val ancienne = sortie.copy(
+            jeton = demande.jeton,
+            lieu = Lieu.values().getOrNull(sortie.lieu ?: -1)?.let { demande.lieuPour(it) }
+        )
+        Cession.oublierRemise(ctx, sortie.jeton)
+        Cession.ajouterRemise(ctx, ancienne)
+        montrerRemise(ancienne, ancien = true)
+        majARemettre()
+    }
+
+    /**
+     * Le code d'une carte sortie du carnet.
+     *
+     * Au porteur par défaut (27.15.0) : un code, cinq minutes, un compte à
+     * rebours, et à zéro l'écran dit que le code est fini plutôt que de
+     * laisser un carré que rien n'empêcherait de scanner. Avec [ancien], le
+     * code de l'ancien protocole, préparé pour un seul téléphone : pas de
+     * minuterie, il ne vaut que pour lui.
+     */
+    private fun montrerRemise(r: Cession.Remise, ancien: Boolean = false) {
+        val ctx = context ?: return
+        val fini = !ancien && Cession.porteurPerime(r)
         cession().montrer(
             titre = getString(R.string.remise_titre, r.forme),
-            etapes = getString(R.string.remise_etapes),
-            code = Cession.remise(r),
-            principal = getString(R.string.remise_faite),
+            etapes = getString(
+                when {
+                    ancien -> R.string.remise_etapes
+                    fini -> R.string.porteur_fini_etapes
+                    else -> R.string.porteur_etapes
+                }
+            ),
+            code = when {
+                ancien -> Cession.remise(r)
+                fini -> null
+                else -> Cession.porteur(r)
+            },
+            principal = getString(if (fini) R.string.porteur_refaire else R.string.remise_faite),
             surPrincipal = {
-                Cession.oublierRemise(ctx, r.jeton)
-                vueCession?.fermer()
-                majARemettre()
+                if (fini) {
+                    montrerRemise(Cession.rafraichirPorteur(ctx, r))
+                } else {
+                    Cession.oublierRemise(ctx, r.jeton)
+                    vueCession?.fermer()
+                    majARemettre()
+                }
             },
             secondaire = getString(R.string.remise_plus_tard),
             surSecondaire = {
                 vueCession?.fermer()
                 majARemettre()
-            }
+            },
+            // Sans ce secours, une carte ne passerait plus vers un téléphone
+            // resté à l'ancien protocole, qui attend qu'on scanne sa demande.
+            tertiaire = if (ancien || fini) null else getString(R.string.porteur_ancienne),
+            surTertiaire = if (ancien || fini) null else ({
+                aCeder = r
+                scanner(Scan.DEMANDE)
+            }),
+            minuterie = if (ancien || fini) null else (
+                { Cession.resteAuPorteur(r) } to { montrerRemise(r) }
+            )
         )
     }
 
@@ -2084,13 +2142,21 @@ class CarnetFragment : DialogFragment() {
         majCarteAujourdhui()
     }
 
-    /** Celui qui reçoit montre sa demande, puis scanne la remise que le donneur affichera. */
+    /**
+     * L'écran de secours du receveur (27.15.0).
+     *
+     * Il ne s'ouvre plus en premier : « Recevoir » ouvre l'appareil photo,
+     * puisqu'un seul code circule et que c'est le donneur qui le montre. Il
+     * paraît quand le scan n'a rien donné, c'est-à-dire exactement quand
+     * l'autre téléphone, resté à l'ancien protocole, attend qu'on lui montre
+     * une demande à scanner.
+     */
     private fun montrerDemande() {
         val ctx = context ?: return
         val jeton = Cession.nouvelleDemande(ctx)
         cession().montrer(
-            titre = getString(R.string.demande_titre),
-            etapes = getString(R.string.demande_etapes),
+            titre = getString(R.string.demande_secours_titre),
+            etapes = getString(R.string.demande_secours_etapes),
             code = Cession.demande(jeton),
             principal = getString(R.string.demande_scanner),
             surPrincipal = { scanner(Scan.REMISE) },
@@ -2100,15 +2166,22 @@ class CarnetFragment : DialogFragment() {
     }
 
     /**
-     * Le receveur a scanné une remise : elle n'ouvre que si elle répond à une
-     * demande de ce téléphone, et une seule fois.
+     * Le receveur a scanné un code.
+     *
+     * Un code au porteur (27.15.0) n'a pas de destinataire : il suffit qu'il
+     * ne soit pas périmé et qu'il ne soit pas déjà entré dans ce carnet. Un
+     * code de l'ancien protocole garde sa règle, plus stricte : il ne s'ouvre
+     * que s'il répond à une demande de ce téléphone.
      */
     private fun recevoir(texte: String) {
         val ctx = context?.applicatifDansLaLangue() ?: return
         if (Cession.estAncienneVersion(texte)) return dire(getString(R.string.cession_version))
-        val r = Cession.lireRemise(texte) ?: return dire(getString(R.string.remise_invalide))
+        val porteur = Cession.lirePorteur(texte)
+        val r = porteur ?: Cession.lireRemise(texte) ?: return dire(getString(R.string.remise_invalide))
         if (Cession.dejaRecue(ctx, r.jeton)) return dire(getString(R.string.remise_deja, r.forme))
-        if (!Cession.demandeEnAttente(ctx, r.jeton)) return dire(getString(R.string.remise_autre))
+        if (porteur != null) {
+            if (Cession.porteurPerime(r)) return dire(getString(R.string.porteur_expire))
+        } else if (!Cession.demandeEnAttente(ctx, r.jeton)) return dire(getString(R.string.remise_autre))
         if (!cartePossible(r)) return dire(getString(R.string.reception_impossible))
         Thread {
             // Une remise en version 2 vient d'un donneur qui n'avait que trente lieux.

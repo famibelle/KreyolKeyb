@@ -1,10 +1,14 @@
-# Céder une carte : de la main à la main, par deux codes QR
+# Céder une carte : de la main à la main, par un code QR
 
 Reprise de LuxKeyb (35.0.0 à 36.0.0), portée en 23.0.0 avec la cession
 elle-même. La note d'origine date du 10 octobre 2026 et a été écrite avant le
 code ; elle est gardée telle quelle, sauf le préfixe des codes et ce qui
 concerne le jeu de nombres luxembourgeois (Zuelwuert), sans équivalent ici.
 À la racine, elle ne déclenche pas le build APK.
+
+**La version 4 (27.15.0, 24 décembre 2026) ramène l'échange à un seul code.**
+Elle est décrite au § 3 bis, qui est ce que fait l'application aujourd'hui ;
+le § 3 décrit l'ancien protocole, que les deux côtés savent encore jouer.
 
 ---
 
@@ -88,6 +92,64 @@ KREYOLKEYB:C:2:<jeton>:<nombre>:<forme>      remise
 - **Une remise peut toujours être fabriquée** par qui lit cette note, à
   condition de connaître un jeton en attente du receveur : rien ne la signe.
   L'enjeu, un mot de plus dans un carnet, ne vaut pas un serveur.
+
+## 3 bis. Le code unique (version 4, 27.15.0)
+
+Demandé par le propriétaire le 24 décembre 2026 : « fais l'échange à un seul
+QR Code ». L'arbitrage lui a été posé avant d'écrire une ligne, parce qu'il
+revient sur la décision du 10 octobre, et il a choisi le code au porteur avec
+une fenêtre courte.
+
+1. Le **donneur** ouvre la carte, touche « Céder », lit l'explication. La
+   carte **quitte son carnet à cet instant** et son téléphone affiche un
+   **code au porteur** avec son compte à rebours.
+2. Le **receveur** touche « Recevoir » : son appareil photo s'ouvre
+   directement. Il vise le code. La carte entre.
+
+```
+KREYOLKEYB:P:4:<jeton>:<instant>:<nombre>:<lieu>:<forme>
+```
+
+- `<jeton>` : 16 caractères hexadécimaux tirés par le **donneur**. Il ne
+  nomme plus personne : il ne sert qu'à ce qu'un même code n'entre pas deux
+  fois dans le même carnet (`dejaRecue`).
+- `<instant>` : la seconde où le code a été fabriqué. Le receveur refuse
+  au-delà de cinq minutes (`VIE_PORTEUR_S`) **dans les deux sens** : un code
+  daté du futur vient d'une horloge fausse, et le croire ouvrirait une
+  fenêtre sans fin.
+- `<lieu>` est toujours écrit : ce code n'est lu que par une version qui
+  connaît les quarante lieux, celle-là même qui sait le lire.
+- `<forme>` reste en dernier, elle peut contenir « : ».
+
+### Ce que la version 4 garde, et ce qu'elle lâche
+
+- **Gardé : la carte n'existe jamais des deux côtés.** Elle quitte le donneur
+  avant qu'aucun code n'existe, comme en version 2.
+- **Gardé : une remise jamais scannée n'est pas perdue.** Elle est écrite sur
+  le disque avant que la carte quitte le carnet, le bandeau « À remettre » la
+  remontre pendant trente jours, et un code périmé se refait d'un toucher
+  (`rafraichirPorteur`, nouveau jeton, nouvel instant).
+- **Lâché : la preuve de réception.** Le second code était la seule chose qui
+  liait une remise à un téléphone. Sans lui, **deux téléphones qui scannent le
+  même code dans la fenêtre font deux cartes**. C'est le trou de la version 1,
+  rouvert sciemment, et la fenêtre de cinq minutes est tout ce qui le borne :
+  elle ne protège pas d'une duplication voulue, elle évite qu'un code traîne.
+- **Inchangé : rien ne signe un code.** Qui lit cette note peut en fabriquer
+  un. L'enjeu, un mot de plus dans un carnet, ne vaut pas un serveur.
+
+### Les téléphones pas encore à jour
+
+Les deux côtés savent retomber sur l'ancien protocole, sans quoi plus aucune
+carte ne passerait vers une version antérieure :
+
+- **le donneur** : « L'autre téléphone n'a pas la mise à jour », sous le code.
+  Il scanne la demande de l'autre et réécrit **la même carte, déjà sortie**,
+  en remise v2 ou v3 au nom du jeton demandé ;
+- **le receveur** : l'écran de l'ancien protocole paraît tout seul quand le
+  scan n'a rien rendu, c'est-à-dire exactement quand l'autre téléphone attend
+  qu'on lui montre un code.
+
+Un code de la version 1 reste reconnu et refusé par son message.
 
 ## 4. Ce qui voyage avec la carte
 

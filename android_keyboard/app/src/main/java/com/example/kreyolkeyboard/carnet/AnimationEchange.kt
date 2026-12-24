@@ -21,11 +21,15 @@ import kotlin.math.sin
  *
  * Demandée par le propriétaire : la bulle seule passait vite sur ce qui est
  * le geste le moins évident de l'application. La boucle suit les quatre temps
- * numérotés du texte, et le numéro du temps en cours s'allume dessous :
- * 1. le téléphone qui reçoit affiche son code ;
- * 2. celui qui donne le vise, le code passe au vert ;
- * 3. la carte quitte le téléphone qui donne, qui affiche à son tour un code ;
- * 4. celui qui reçoit le vise, et la carte passe d'un écran à l'autre.
+ * numérotés du texte, et le numéro du temps en cours s'allume dessous.
+ *
+ * Refaite pour le code unique (27.15.0). Un seul code circule, et c'est le
+ * donneur qui le montre : le téléphone de droite n'affiche plus de code du
+ * tout, il ouvre son appareil photo.
+ * 1. la carte quitte le téléphone qui donne, qui affiche son code ;
+ * 2. celui qui reçoit touche « Recevoir » : son viseur s'ouvre ;
+ * 3. il vise le code, qui passe au vert ;
+ * 4. la carte passe d'un écran à l'autre.
  *
  * Animations désactivées dans le système : la dernière image, carte arrivée.
  */
@@ -116,15 +120,10 @@ class AnimationEchange(context: Context) : View(context) {
         else if (t < T_CODE_B) carte(canvas, eg, 1f - (t - T_DEPART) / (T_CODE_B - T_DEPART))
         if (t >= T_CODE_B && t < T_VOL) code(canvas, eg, GRAINE_B, fondu(t, T_CODE_B, 0.04f))
 
-        // Écran du téléphone qui reçoit : son code, puis la carte arrivée.
-        if (t < T_VOL) code(canvas, ed, GRAINE_A, fondu(t, 0f, 0.05f))
+        // Écran du téléphone qui reçoit : rien, puis son viseur, puis la carte.
+        if (t >= T_VISEUR && t < T_VOL) viseur(canvas, ed, fondu(t, T_VISEUR, 0.05f))
         if (t >= T_ARRIVEE) carte(canvas, ed, fondu(t, T_ARRIVEE, 0.04f))
 
-        // 2. Vous visez son code ; 4. elle vise le vôtre.
-        if (t >= T_SCAN_A && t < T_DEPART) {
-            val p = (t - T_SCAN_A) / (T_DEPART - T_SCAN_A)
-            if (p < 0.75f) viser(canvas, gauche, ed, p / 0.75f) else valide(canvas, ed)
-        }
         if (t >= T_SCAN_B && t < T_VOL) {
             val p = (t - T_SCAN_B) / (T_VOL - T_SCAN_B)
             if (p < 0.75f) viser(canvas, droite, eg, p / 0.75f) else valide(canvas, eg)
@@ -205,6 +204,25 @@ class AnimationEchange(context: Context) : View(context) {
         c.drawLine(cible.left + 2f * d, y, cible.right - 2f * d, y, ligne)
     }
 
+    /** Le viseur de l'appareil photo : un cadre à coins, sur l'écran qui reçoit. */
+    private fun viseur(c: Canvas, ecr: RectF, f: Float) {
+        if (f <= 0f) return
+        val m = 7f * d
+        val cadre = RectF(ecr.left + m, ecr.top + m, ecr.right - m, ecr.bottom - m)
+        val b = 7f * d
+        ligne.alpha = (255 * f).toInt().coerceIn(0, 255)
+        listOf(
+            Triple(cadre.left, cadre.top, 1f to 1f),
+            Triple(cadre.right, cadre.top, -1f to 1f),
+            Triple(cadre.left, cadre.bottom, 1f to -1f),
+            Triple(cadre.right, cadre.bottom, -1f to -1f)
+        ).forEach { (x, y, sens) ->
+            c.drawLine(x, y, x + b * sens.first, y, ligne)
+            c.drawLine(x, y, x, y + b * sens.second, ligne)
+        }
+        ligne.alpha = 255
+    }
+
     /** Le code lu : une pastille verte cochée par-dessus. */
     private fun valide(c: Canvas, ecr: RectF) {
         val cx = ecr.centerX()
@@ -221,9 +239,9 @@ class AnimationEchange(context: Context) : View(context) {
     /** Les quatre temps du texte, le temps en cours allumé. */
     private fun temps(c: Canvas, cx: Float, cy: Float) {
         val courant = when {
-            t < T_SCAN_A -> 1
-            t < T_DEPART -> 2
-            t < T_SCAN_B -> 3
+            t < T_VISEUR -> 1
+            t < T_SCAN_B -> 2
+            t < T_VOL -> 3
             else -> 4
         }
         val pas = 26f * d
@@ -244,13 +262,12 @@ class AnimationEchange(context: Context) : View(context) {
     private companion object {
         const val DUREE_MS = 10_000L
         const val HAUTEUR_DP = 124f
-        const val GRAINE_A = 20261021
         const val GRAINE_B = 8576
 
         // Le déroulé, en fraction de la boucle.
-        const val T_SCAN_A = 0.12f
-        const val T_DEPART = 0.34f
-        const val T_CODE_B = 0.42f
+        const val T_DEPART = 0.10f
+        const val T_CODE_B = 0.18f
+        const val T_VISEUR = 0.34f
         const val T_SCAN_B = 0.50f
         const val T_VOL = 0.70f
         const val T_ARRIVEE = 0.82f

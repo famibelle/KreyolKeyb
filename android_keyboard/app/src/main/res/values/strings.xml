@@ -195,8 +195,8 @@
     <string name="casier_vide_premier">Ce casier est vide pour le moment. Les cartes gagnées dans les jeux arrivent ici, et y reviennent après une erreur.</string>
     <string name="casier_vide_suivant">Ce casier est vide pour le moment. Les cartes y montent depuis le casier précédent, une révision réussie à la fois.</string>
     <string name="cat_salutation">Salutation</string>
-    <string name="ceder_message">Demandez à l\'autre personne de toucher « Recevoir » dans son carnet, puis scannez le code qu\'elle affiche. La carte quittera votre carnet à ce moment-là, définitivement. Son apprentissage et sa plume restent avec vous.</string>
-    <string name="ceder_oui">📷 Scanner son code</string>
+    <string name="ceder_message">La carte quittera votre carnet tout de suite, définitivement, et un code s\'affichera pendant cinq minutes. Demandez à l\'autre personne de toucher « Recevoir » dans son carnet et de le scanner. Son apprentissage et sa plume restent avec vous.</string>
+    <string name="ceder_oui">Donner la carte</string>
     <string name="ceder_titre">Céder « %1$s » ?</string>
     <string name="cession_version">L\'autre téléphone a une ancienne version du clavier. Mettez-le à jour pour échanger des cartes.</string>
     <string name="demande_etapes">1. Le donneur ouvre sa carte, touche « Céder » et scanne ce code.\n2. Scannez ensuite le code qu\'il affichera : la carte arrivera dans votre carnet.</string>
@@ -280,6 +280,16 @@
     <string name="remise_invalide">Ce code n\'est pas une carte.</string>
     <string name="remise_plus_tard">Plus tard</string>
     <string name="remise_titre">« %1$s » a quitté votre carnet</string>
+
+    <!-- Le code au porteur : un seul code, cinq minutes (27.15.0) -->
+    <string name="porteur_etapes">Faites scanner ce code par l\'autre téléphone : « Recevoir », dans son carnet. Un seul téléphone doit le scanner. Si vous fermez cet écran, le code reste en haut de votre carnet.</string>
+    <string name="porteur_reste">Ce code vaut encore %1$d:%2$02d</string>
+    <string name="porteur_fini_etapes">Ce code a passé ses cinq minutes. La carte vous attend toujours : montrez-en un nouveau quand l\'autre téléphone est prêt.</string>
+    <string name="porteur_refaire">Montrer un nouveau code</string>
+    <string name="porteur_expire">Ce code a passé ses cinq minutes. Demandez-en un nouveau à l\'autre téléphone.</string>
+    <string name="porteur_ancienne">L\'autre téléphone n\'a pas la mise à jour</string>
+    <string name="demande_secours_titre">L\'autre téléphone n\'a pas la mise à jour ?</string>
+    <string name="demande_secours_etapes">S\'il affiche un seul code, touchez « Recevoir » et scannez-le.\n\nS\'il vous demande de montrer un code, c\'est une version plus ancienne : montrez-lui celui-ci, puis scannez celui qu\'il affichera.</string>
     <plurals name="reviser_cartes">
         <item quantity="one">Réviser %d carte</item>
         <item quantity="other">Réviser %d cartes</item>
@@ -391,11 +401,11 @@
     <string name="visite_ceder_titre">Céder</string>
     <string name="visite_ceder_texte">Pour donner cette carte à quelqu\'un, mettez vos deux téléphones côte à côte. Elle quittera votre carnet pour le sien. Son apprentissage et sa plume restent avec vous.</string>
     <string name="visite_echange_titre">Donner, étape par étape</string>
-    <string name="visite_echange_texte">1. La personne qui reçoit touche « Recevoir » dans son carnet : un code s\'affiche sur son téléphone.\n2. Vous touchez « Céder », puis « Scanner son code », et vous visez ce code.\n3. La carte quitte votre carnet, et un code s\'affiche à son tour sur votre téléphone.\n4. L\'autre personne le scanne : la carte arrive chez elle.</string>
+    <string name="visite_echange_texte">1. Vous ouvrez la carte et touchez « Céder » : elle quitte votre carnet, et un code s\'affiche pendant cinq minutes.\n2. L\'autre personne touche « Recevoir » dans son carnet : son appareil photo s\'ouvre.\n3. Elle vise votre code.\n4. La carte arrive chez elle. Un seul téléphone doit scanner ce code.</string>
     <string name="echange_vous">Vous</string>
     <string name="echange_autre">L\'autre personne</string>
     <string name="visite_recevoir_titre">Recevoir</string>
-    <string name="visite_recevoir_texte">Pour recevoir une carte, touchez « Recevoir » : un code s\'affiche. Quand la personne qui donne l\'a scanné, touchez « Scanner la carte » et visez le code qu\'elle affiche.</string>
+    <string name="visite_recevoir_texte">Pour recevoir une carte, touchez « Recevoir » : l\'appareil photo s\'ouvre, et vous visez le code que l\'autre téléphone affiche. Il n\'y a rien à montrer de votre côté.</string>
     <string name="visite_camera_titre">L\'appareil photo</string>
-    <string name="visite_camera_texte">La première fois, le téléphone demande l\'accès à l\'appareil photo : acceptez, il sert seulement à lire le code. Tout se passe entre les deux téléphones, sans internet. Si vous fermez l\'écran avant la fin, le code reste en haut de votre carnet.</string>
+    <string name="visite_camera_texte">La première fois, le téléphone demande l\'accès à l\'appareil photo : acceptez, il sert seulement à lire le code. Tout se passe entre les deux téléphones, sans internet. Si vous donnez une carte et que son code n\'est pas scanné, elle vous attend en haut de votre carnet.</string>
 </resources>
