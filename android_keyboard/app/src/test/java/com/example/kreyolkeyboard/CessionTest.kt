@@ -11,8 +11,10 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Le protocole de cession par codes QR, version 2 (`CESSION-CARTES.md`) :
- * le receveur demande, le donneur lâche la carte et remet, le receveur prend.
+ * Le protocole de cession par codes QR (`CESSION-CARTES.md`) : depuis la
+ * 27.15.0 un seul code, au porteur (version 4), le donneur lâche la carte et
+ * montre, le receveur scanne. L'ancien, à deux codes, reste lisible des deux
+ * côtés pour les téléphones pas encore à jour.
  *
  * Une faute ici ne casse rien à l'écran : un code mal lu affiche un refus
  * poli, un code trop permissif fait exister une carte deux fois. Les deux se
@@ -21,6 +23,81 @@ import org.junit.Test
 class CessionTest {
 
     private val jeton = "0123456789abcdef"
+
+    // ------------------------------------------- le code au porteur (v4)
+
+    private fun auPorteur(depuis: Long = 1_000_000L) =
+        Cession.Remise("3333abcdef012345", "kréyòl", null, depuis, Lieu.TRAIN_CANNE.ordinal)
+
+    @Test
+    fun unCodeAuPorteurSeRelitTelQuel() {
+        val r = auPorteur()
+        assertEquals(r, Cession.lirePorteur(Cession.porteur(r)))
+    }
+
+    /** Le lieu part toujours : ce code n'est lu que par une version qui connaît les quarante. */
+    @Test
+    fun leLieuVoyageToujoursAuPorteur() {
+        val r = auPorteur().copy(forme = "kann", lieu = Lieu.values().lastIndex)
+        assertEquals(Lieu.values().lastIndex, Cession.lirePorteur(Cession.porteur(r))?.lieu)
+        assertNull(Cession.lirePorteur(Cession.porteur(auPorteur().copy(lieu = null)))?.lieu)
+    }
+
+    /** Les deux-points et les accents d'une forme passent : elle est écrite en dernier. */
+    @Test
+    fun lesFormesCompliqueesPassentAuPorteur() {
+        for (forme in listOf("bèl-mè", "an : ka", "kréyòl")) {
+            val r = auPorteur().copy(forme = forme)
+            assertEquals(forme, Cession.lirePorteur(Cession.porteur(r))?.forme)
+        }
+    }
+
+    /**
+     * Les cinq minutes sont la seule chose qui borne la copie d'un code au
+     * porteur : si ce test tombe, un code photographié vaut toute la journée.
+     */
+    @Test
+    fun unCodeAuPorteurNeVautQueCinqMinutes() {
+        val r = auPorteur(1_000_000L)
+        assertFalse(Cession.porteurPerime(r, 1_000_000L))
+        assertFalse(Cession.porteurPerime(r, 1_000_299L))
+        assertTrue(Cession.porteurPerime(r, 1_000_301L))
+        assertEquals(300L, Cession.resteAuPorteur(r, 1_000_000L))
+        assertEquals(1L, Cession.resteAuPorteur(r, 1_000_299L))
+        assertEquals(0L, Cession.resteAuPorteur(r, 1_000_400L))
+    }
+
+    /** Un code daté du futur vient d'une horloge fausse : la fenêtre compte des deux côtés. */
+    @Test
+    fun uneHorlogeEnAvanceNOuvrePasUneFenetreSansFin() {
+        assertTrue(Cession.porteurPerime(auPorteur(1_000_000L), 999_000L))
+        assertFalse(Cession.porteurPerime(auPorteur(1_000_000L), 999_800L))
+    }
+
+    /** Les trois familles de codes ne se confondent pas. */
+    @Test
+    fun porteurDemandeEtRemiseNeSeConfondentPas() {
+        val r = auPorteur()
+        assertNull(Cession.lirePorteur(Cession.demande(jeton)))
+        assertNull(Cession.lirePorteur(Cession.remise(r)))
+        assertNull(Cession.lireRemise(Cession.porteur(r)))
+        assertNull(Cession.lireDemande(Cession.porteur(r)))
+        assertFalse(Cession.estAncienneVersion(Cession.porteur(r)))
+    }
+
+    @Test
+    fun unCodeAuPorteurAbimeNestPasUneCarte() {
+        val bon = Cession.porteur(auPorteur())
+        assertNull(Cession.lirePorteur("LUXKEYB:P:4:3333abcdef012345:1000000::0:kréyòl"))
+        assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:pasunjeton000000:1000000::0:kréyòl"))
+        assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:demain::0:kréyòl"))
+        assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:1000000::999:kréyòl"))
+        assertNull(Cession.lirePorteur("KREYOLKEYB:P:4:3333abcdef012345:1000000::0:"))
+        assertNull(Cession.lirePorteur(bon.substringBeforeLast(":")))
+        assertEquals("kréyòl", Cession.lirePorteur(bon)?.forme)
+    }
+
+    // ------------------------------------------- l'ancien protocole (v2/v3)
 
     @Test
     fun uneDemandeSeRelitTelleQuelle() {

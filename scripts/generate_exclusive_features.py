@@ -52,6 +52,27 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.15.0": [
+        {
+            "emoji": "\U0001F4F2",
+            "title": "Donner une carte : un code, un scan",
+            "description": (
+                "Vous ouvrez la carte, touchez « C\u00e9der », et votre "
+                "t\u00e9l\u00e9phone affiche le code. L'autre personne "
+                "touche « Recevoir » : son appareil photo s'ouvre, elle "
+                "vise, la carte arrive. Le code vaut cinq minutes, avec son "
+                "compte \u00e0 rebours, et s'il expire la carte vous attend "
+                "toujours : un nouveau code se montre d'un toucher."
+            ),
+            "image": "Screenshots/nouveaute_27.15.0_un_seul_code.png",
+            "image_alt": (
+                "L'\u00e9cran « manj\u00e9 a quitt\u00e9 votre carnet » : "
+                "un grand code QR, le compte \u00e0 rebours « Ce code vaut "
+                "encore 4:52 » et le bouton « C'est fait, elle est "
+                "arriv\u00e9e »."
+            ),
+        },
+    ],
     "27.14.0": [
         {
             "emoji": "\U0001F5C2\uFE0F",
