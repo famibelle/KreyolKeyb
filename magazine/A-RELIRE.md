@@ -578,6 +578,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Zyé a-w ka fè-w mal ?
 - [ ] Bra an nou ka fè nou mal.
 - [ ] Do a-yo ka fè yo mal.
+- [ ] bwa denn
 - [ ] Fò ou dòmi, ou las.
 - [ ] Pa bwè dlo-la, i pa bon.
 - [ ] Pa kouri, ou ni lafyèv !
@@ -711,11 +712,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Moun ka bengné èvè chapo.
 - [ ] Dlo-la cho.
 
-**Page 16**
-
-- [ ] bwa denn
-
-**Page 19**
+**Page 17**
 
 - [ ] Pongnèt an mwen ka fè mwen mal.
 - [ ] dòmi, ou las.
@@ -723,7 +720,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] kouri, ou ni lafyèv !
 - [ ] bwè dlo, ka fè cho.
 
-**Page 20**
+**Page 18**
 
 - [ ] Bonjou Ludo ! Ki jan a-w ?
 - [ ] Awa, tèt an mwen ka fè mwen mal.
@@ -1198,21 +1195,163 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Tren-la ka rivé an lizin-la.
 - [ ] Dapré mwen, travay-lasa té
 
-**Page 18**
+**Page 16**
 
 - [ ] sé la ki ni bon fréchè
 - [ ] bò on rivyè
 - [ ] onpil kalité pwa
 - [ ] asi on mòn ou byen adan on fon
 
-**Page 19**
+**Page 17**
 
 - [ ] Ou ka vann pen !
 
-**Page 20**
+**Page 18**
 
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.
+
+## B1, n° 3 : Plumes ou tambours ?
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Sé Nina ki chanté.
+- [ ] Sé yo ki fè Vaval.
+- [ ] Sé timoun-la ki ka ri.
+- [ ] Sé zòt ki ni rézon.
+- [ ] Nou dansé magré lapli-la.
+- [ ] An ka kouté-w, menm si an pa dakò.
+- [ ] Nou enmé yo davwa yo ka fè moun ri.
+- [ ] An té las. Poutan, an maché jis la.
+- [ ] I ja ta, alò an ka rantré.
+
+**Page 3**
+
+- [ ] on rézon
+
+**Page 4**
+
+- [ ] Gadé sé plim-la ! Yo ka briyé !
+- [ ] Wi, mé kouté tanbou-la !
+- [ ] Sé koulè-la bèl !
+- [ ] Tout moun ka travay ansanm asi sé had-la.
+- [ ] Timoun enmé sa onpil.
+- [ ] Moun ka vini lwen pou vwè yo.
+- [ ] Tanbou-la ka palé ba mwen.
+- [ ] Ou pa bizwen onlo lajan.
+- [ ] Sé istwa an nou yo ka rakonté.
+- [ ] Tout moun pé maché dèyè-yo.
+- [ ] Dapré mwen, yo toulédé bèl.
+- [ ] An pito tanbou-la.
+
+**Page 5**
+
+- [ ] Dapré mwen, gwoup a po pli bèl.
+- [ ] Poukwa ou ka di sa ?
+- [ ] Davwa tanbou-la ka fè kò an mwen dansé !
+- [ ] Ou ni rézon. Mé gadé sé koulè-la !
+- [ ] Sé vré, yo bèl. Mé yo chè !
+- [ ] Wi, mé nou ka travay pou sa, tout lanné.
+- [ ] An ka konprann. Annou gadé yo toulédé !
+- [ ] Poukwa ou enmé kannaval ?
+- [ ] Ka ou pa enmé ?
+- [ ] Yo bèl, mé yo chè.
+- [ ] Yo bèl,
+- [ ] Ou ni rézon, mé
+
+**Page 6**
+
+- [ ] An ka chèché on mas.
+- [ ] Sé on mas an ka chèché.
+- [ ] Nou ka dansé pou Vaval.
+- [ ] Sé pou Vaval nou ka dansé.
+- [ ] Nina ka chanté.
+- [ ] Sé Nina ki ka chanté.
+- [ ] Yo rivé yè oswa.
+- [ ] Sé yè oswa yo rivé.
+- [ ] An enmé tanbou-la.
+- [ ] Sé tanbou-la an enmé.
+- [ ] Sé Ludo ki ka jwé.
+- [ ] Sé tanbou-la an enmé
+- [ ] Sé pa lajan ki ka fè kannaval.
+- [ ] Sé Ludo.
+- [ ] Sé Nina
+- [ ] Sé on mas
+
+**Page 7**
+
+- [ ] Sé mizik-la an enmé.
+- [ ] Sé isit nou ka tann yo.
+- [ ] Sé dèmen yo ka vini.
+- [ ] Sé pou sa an la.
+- [ ] Sé dèmen.
+- [ ] Sé pou ri !
+- [ ] Sé mizik-la
+- [ ] fè Vaval.
+- [ ] Sé isit
+- [ ] nou ka tann yo.
+- [ ] Sé dèmen
+- [ ] Dapré mwen, sé
+
+**Page 8**
+
+- [ ] Nou dansé
+- [ ] lapli-la.
+- [ ] An ka kouté-w,
+- [ ] Nou enmé yo
+- [ ] yo ka fè moun ri.
+- [ ] an maché jis la.
+- [ ] I ja ta,
+- [ ] An pa asiré.
+- [ ] Kannaval ka fè twòp dézòd !
+
+**Page 9**
+
+- [ ] Ou manti !
+- [ ] An pa ka vwè sa konsa.
+- [ ] Ou pa ka konprann ayen !
+- [ ] An mal èspliké kò an mwen.
+- [ ] Lésé-mwen fin palé, souplé.
+- [ ] Annou palé dousman.
+- [ ] Tann, an pòkò fin.
+- [ ] Ou ni rézon, an té ni tò.
+- [ ] Pétèt. An pa sav.
+- [ ] Ou byen palé !
+
+**Page 11**
+
+- [ ] Vaval, ou té
+- [ ] Nou té enmé
+- [ ] Lanné ka vini,
+
+**Page 13**
+
+- [ ] Dapré mwen, tanbou-la pli fò.
+- [ ] Prèmyé rézon-la, sé mizik-la.
+- [ ] Sé pou sa moun ka vini.
+- [ ] Sé vré, sé had-la bèl.
+- [ ] Poutan, an pa ka chanjé lidé.
+
+**Page 15**
+
+- [ ] Kimoun ki ka kenbé bwabwa-la ?
+- [ ] Sé misyé-la ki an blan
+- [ ] Ka i ni asi tèt a-y ?
+- [ ] Ka moun-la ni asi figi a-yo ?
+- [ ] Dapré mwen, foto-la
+
+**Page 17**
+
+- [ ] sé ti-poul-la
+
+**Page 19**
+
+- [ ] Sé on krab !
+
+**Page 20**
+
+- [ ] Ou pito plim oben tanbou ?
+- [ ] Mwen, sé tanbou-la an enmé !
 
 ## Klavyé Kréyòl, spécial 31 décembre : Les vœux en kréyòl
 

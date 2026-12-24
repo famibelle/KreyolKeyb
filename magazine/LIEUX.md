@@ -115,3 +115,25 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Page 19, la rue Schœlcher.** Aucune source trouvée sur l'histoire de la rue : la page ne dit que ce que la photo montre. Le musée, 21 juillet 1887, 24 rue Peynier : monumentum.fr et lesilesdeguadeloupe.com. Décret du 27 avril 1848 : fait établi.
 - Tout cela a été lu dans des extraits de recherche : à relire à la source avant une réédition.
 - **La carte `bèlté`** : rang 2 229, rare, décor `RUE_SCHOELCHER`, gagnée dans Mo an plas, niveaux 2 et 3.
+
+## B1, numéro 3 : « Plumes ou tambours ? »
+
+Les articles de presse ont été lus par extraits de recherche, pas en entier : ces sites ne s'ouvrent pas depuis l'environnement de fabrication.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 4 | Groupes à po : tambours à peau, chachas, conques | outremers360.com « Carnaval 2017, l'autre carnaval » ; aircaraibes.com « Groupes à po » ; rci.fm « 5 choses à savoir sur les groupes à peaux » |
+| 4 | Groupes à caisses claires : cuivres, costumes travaillés | carnavaldeguadeloupe.fr ; guadeloupe-actu.com, lexique du carnaval |
+| 3, 9, 12, 17 | Phrases de Rupaire, et la réponse faite au proverbe | « Somanbil », dans « Gran parad ti kou baton », 1971 (corpus) |
+| 10, 12, 15, 19 | Mort de Vaval, Basse-Terre, mercredi des Cendres 1962 | Yvandoc (Edwa Coradin), La Revue guadeloupéenne, janvier à mars 1962 (corpus) |
+| 12 | Sens des quatre images | Lecture du magazine, à relire ; pour le cafard et la poule : blog.iambeezy.app |
+| 14, 15 | Photos, carnaval des riches et des pauvres | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 140-141 (carte postale « Guadeloupe, Basse-Terre, Mascarade ») |
+| 16 | Encens en tête des groupes à po | rci.fm ; figaronautisme.meteoconsult.fr, 6 février 2026 |
+| 16 | Gommier rouge : écorce qui pèle, boutures, haies vives, bois secs, résine | techno-science.net et en.wikipedia.org « Bursera simaruba » |
+| 16 | 21 février, UNESCO 1999, Dacca 1952 | unric.org ; news.un.org |
+| 17 | Coq bankiva, hiérarchie, cris, poussins dans l'œuf | vikidia ; techno-science.net « Gallus gallus domesticus » ; futura-sciences.com « La poule, oiseau qui raisonne » |
+| 19 | Akiyo, 1979 | outremers360.com, aircaraibes.com. Une source fait naître le mouvement à la fin des années 1960 : ne pas écrire « le premier » |
+| 19 | Gwoka à l'UNESCO, 2014 | ich.unesco.org, dossier 00991 ; culture.gouv.fr |
+| 19 | Léna Blou, chanceler sans tomber (bigidi) | theses.fr, 2021ANTI0643 |
+
+Non imprimé, faute de source sûre : l'encens fait de résine de gommier, la date de domestication de la poule, les costumes en feuilles de bananier.
