@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.11.0] - 2026-12-24
+
+Quand un autre clavier a pris la main, la page qui vous ramène tient en une hauteur et montre le vôtre, endormi.
+
+### 🔧 Modifié
+
+- **« Votre clavier kréyòl dort »** : trois jalons disent où vous en êtes, une note montre le nom exact à chercher dans la liste d'Android, et un seul bouton agit. La carte de configuration et « Pou ay pli lwen » s'effacent : il n'y a qu'une chose à faire.
+- **Le clavier lui-même est dessiné dessous, en gris.** C'est sa vraie disposition, lue sur le clavier et non recopiée.
+
 ## [27.10.0] - 2026-12-24
 
 « An tan lontan », une édition spéciale du carnet : la Guadeloupe d'autrefois sur des cartes qui ont l'air d'avoir voyagé.

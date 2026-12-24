@@ -1568,8 +1568,9 @@ class SettingsActivity : AppCompatActivity() {
         // chercher dans le clavier, et le seul chemin de retour passe par
         // l'application ou par la petite icône de la barre de navigation. La
         // carte est donc placée en tête, avant même la configuration rapide.
-        if (hasCompletedBefore && isEnabled && !isSelected) {
-            mainLayout.addView(createRetourClavierCard())
+        val clavierEndormi = hasCompletedBefore && isEnabled && !isSelected
+        if (clavierEndormi) {
+            mainLayout.addView(creerClavierEndormi())
             mainLayout.addView(createSpacing(16))
         }
 
@@ -1626,8 +1627,13 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
         remplirCarteConfig(conteneurConfig, isEnabled, isSelected, hasCompletedBefore, showIncompleteNudge)
-        cible.addView(conteneurConfig)
-        cible.addView(createSpacing(24))
+        // Clavier endormi : la carte de configuration redirait avec un anneau
+        // 1/3 ce que la page vient de dire. Il n'y a qu'une chose à faire, et
+        // l'écran tient alors en une hauteur, sans défilement.
+        if (!clavierEndormi) {
+            cible.addView(conteneurConfig)
+            cible.addView(createSpacing(24))
+        }
 
         // Essai du clavier : un vrai clavier interactif avec suggestions
         // bilingues, à essayer sans rien installer. Il ouvrait l'onglet, pour
@@ -1654,10 +1660,12 @@ class SettingsActivity : AppCompatActivity() {
             setTypeface(null, Typeface.BOLD)
             setPadding(0, 0, 0, 12)
         }
-        cible.addView(extrasTitle)
+        if (!clavierEndormi) {
+            cible.addView(extrasTitle)
 
-        cible.addView(createSpellCheckerCard())
-        cible.addView(createSpacing(24))
+            cible.addView(createSpellCheckerCard())
+            cible.addView(createSpacing(24))
+        }
 
         // Bascule d'un clavier à l'autre : l'aller et le retour n'utilisent
         // pas le même geste (chemins vérifiés à l'émulateur), et c'est le
@@ -4417,6 +4425,146 @@ class SettingsActivity : AppCompatActivity() {
      * l'onglet : c'est l'écran que lit quelqu'un qui a perdu son clavier et qui
      * ne sait pas pourquoi, et rien d'utile n'y descend sous 16 sp.
      */
+    /**
+     * « Votre clavier dort » (27.11.0, porté de LuxKeyb 74.2.0).
+     *
+     * Android interdit à un clavier de se remettre en service lui-même : une
+     * fois qu'un autre clavier est actif, le seul chemin de retour passe par
+     * cette page, et l'observation de terrain est que personne n'en revient
+     * tout seul. Elle portait une carte orange, trois paragraphes et un bouton
+     * bleu. Le titre dit maintenant l'état, trois jalons disent où l'on en
+     * est, une note de papier montre le nom à chercher dans la liste
+     * d'Android, et un seul bouton agit.
+     *
+     * **La ligne dessinée ne porte ni bouton radio ni coche** : la liste
+     * d'Android n'a pas la même forme d'un téléphone à l'autre. Ce qui ne
+     * change pas, c'est le nom à chercher.
+     */
+    private fun creerClavierEndormi(): LinearLayout {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val vert = "#27864D"
+
+        val colonne = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        colonne.addView(texteAccueil("Votre clavier kréyòl dort", 24f, encre, gras = true))
+        colonne.addView(texteAccueil(
+            "Il est toujours installé. C'est un autre clavier qui s'ouvre " +
+                "quand vous écrivez : il suffit de rechoisir le nôtre.",
+            16f, gris
+        ).apply { setPadding(0, 0, 0, enDp(12)) })
+
+        // Les trois jalons de l'activation. Le point plein marque celui qui
+        // reste à faire : on voit d'un coup d'œil où l'on en est.
+        colonne.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, enDp(16))
+            fun jalon(texte: String, etat: Int) {
+                addView(View(this@SettingsActivity).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        when (etat) {
+                            0 -> setColor(Color.parseColor(vert))
+                            1 -> setColor(Matiere.couleur(Matiere.KRAFT))
+                            else -> {
+                                setColor(Color.TRANSPARENT)
+                                setStroke(enDp(2), Matiere.couleur(Matiere.FILET))
+                            }
+                        }
+                    }
+                    layoutParams = LinearLayout.LayoutParams(enDp(14), enDp(14)).apply {
+                        marginEnd = enDp(6)
+                    }
+                })
+                // Les trois libellés gardent la même encre lisible : c'est la
+                // pastille, pas un gris pâle, qui dit où l'on en est.
+                addView(
+                    texteAccueil(texte, 15f, gris, gras = etat == 1),
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { marginEnd = enDp(18) }
+                )
+            }
+            jalon("Installé", 0)
+            jalon("À rechoisir", 1)
+            jalon("Correcteur", 2)
+        })
+
+        // La note de papier : la ligne à toucher, dessinée comme Android la
+        // montrera. C'est la seule chose à retenir.
+        colonne.addView(Matiere.carte(this).apply {
+            addView(texteAccueil("Dans la liste qui s'ouvre, touchez :", 16f, encre))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                background = GradientDrawable().apply {
+                    cornerRadius = enDp(12).toFloat()
+                    setColor(Color.WHITE)
+                    setStroke(enDp(2), Color.parseColor(vert))
+                }
+                setPadding(enDp(12), enDp(10), enDp(12), enDp(10))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(10); bottomMargin = enDp(10) }
+                addView(ImageView(this@SettingsActivity).apply {
+                    setImageResource(R.mipmap.ic_launcher)
+                    layoutParams = LinearLayout.LayoutParams(enDp(28), enDp(28)).apply {
+                        marginEnd = enDp(12)
+                    }
+                })
+                addView(texteAccueil("Klavyé Kréyòl Karukera", 16f, encre))
+            })
+            addView(texteAccueil(
+                "Le nom peut être présenté différemment selon le téléphone. " +
+                    "C'est le nom qui compte.", 14f, gris
+            ))
+        })
+
+        // Le seul bouton de l'écran.
+        colonne.addView(Button(this).apply {
+            text = "Rechoisir le clavier kréyòl"
+            textSize = 18f
+            isAllCaps = false
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            background = Matiere.pilule(this@SettingsActivity, vert, 28f)
+            stateListAnimator = null
+            minHeight = enDp(56)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(6) }
+            setOnClickListener { openInputMethodPicker() }
+        })
+        colonne.addView(texteAccueil(
+            "Sans passer par ici : touchez la petite icône de clavier en bas " +
+                "de l'écran pendant que vous écrivez. Le même choix s'ouvre.",
+            14f, gris
+        ).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, enDp(10), 0, enDp(18))
+        })
+
+        // Le clavier lui-même, endormi : la disposition par défaut en gris,
+        // sous la page. Il est là, il attend.
+        colonne.addView(texteAccueil("Il attend", 14f, gris).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, 0, 0, enDp(10))
+        })
+        colonne.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
+        return colonne
+    }
+
+    /** L'ancienne carte orange, gardée pour mémoire : plus personne ne l'appelle. */
+    @Suppress("unused")
     private fun createRetourClavierCard(): LinearLayout {
         val card = createRoundedCard("#FFF3E0")
 

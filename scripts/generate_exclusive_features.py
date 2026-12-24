@@ -48,6 +48,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.11.0": [
+        {
+            "emoji": "\u2328\ufe0f",
+            "title": "La page qui ram\u00e8ne au clavier tient en un \u00e9cran",
+            "description": (
+                "Quand un autre clavier a pris la main, Android interdit au "
+                "n\u00f4tre de revenir tout seul : cette page est le seul chemin. "
+                "Elle dit maintenant o\u00f9 vous en \u00eates en trois jalons, montre "
+                "le nom exact \u00e0 chercher dans la liste, et n'a plus qu'un "
+                "bouton. Dessous, votre clavier est dessin\u00e9 en gris : il est "
+                "l\u00e0, il attend."
+            ),
+            "image": "Screenshots/nouveaute_27.11.0_clavier_dort.png",
+            "image_alt": (
+                "La page « Votre clavier kr\u00e9y\u00f2l dort » : trois jalons, une "
+                "note de papier montrant Klavy\u00e9 Kr\u00e9y\u00f2l Karuk\u00e9ra cercl\u00e9 de "
+                "vert, un bouton vert, et le clavier dessin\u00e9 en gris dessous."
+            ),
+        },
+    ],
     "27.10.0": [
         {
             "emoji": "\U0001F4EE",

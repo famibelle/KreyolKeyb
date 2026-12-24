@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.10.0",
+  "latest_version": "27.11.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.11.0",
+      "emoji": "⌨️",
+      "title": "La page qui ramène au clavier tient en un écran",
+      "description": "Quand un autre clavier a pris la main, Android interdit au nôtre de revenir tout seul : cette page est le seul chemin. Elle dit maintenant où vous en êtes en trois jalons, montre le nom exact à chercher dans la liste, et n'a plus qu'un bouton. Dessous, votre clavier est dessiné en gris : il est là, il attend.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.11.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.11.0_clavier_dort.png",
+      "image_alt": "La page « Votre clavier kréyòl dort » : trois jalons, une note de papier montrant Klavyé Kréyòl Karukéra cerclé de vert, un bouton vert, et le clavier dessiné en gris dessous."
+    },
     {
       "version": "27.10.0",
       "emoji": "📮",
