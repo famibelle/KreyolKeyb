@@ -48,6 +48,25 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.12.0": [
+        {
+            "emoji": "\U0001F3B4",
+            "title": "Choisir l'apparence du clavier en la voyant",
+            "description": (
+                "Les r\u00e9glages posaient la question en boutons radio, suivis "
+                "d'un paragraphe, alors que ce qu'ils r\u00e8glent se voit. Trois "
+                "claviers en miniature les remplacent, avec les vraies "
+                "lettres : clair, sombre, et « comme le t\u00e9l\u00e9phone », dont la "
+                "moiti\u00e9 droite est sombre."
+            ),
+            "image": "Screenshots/nouveaute_27.12.0_reglages.png",
+            "image_alt": (
+                "Les r\u00e9glages du clavier : trois claviers azerty en "
+                "miniature sous le titre Apparence, celui de gauche cercl\u00e9 "
+                "de kraft, sur des cartes de papier."
+            ),
+        },
+    ],
     "27.11.0": [
         {
             "emoji": "\u2328\ufe0f",

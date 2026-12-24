@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.12.0] - 2026-12-24
+
+Dans les réglages du clavier, on choisit son apparence en la voyant.
+
+### 🔧 Modifié
+
+- **Trois claviers en miniature** à la place des trois boutons radio, avec les vraies lettres du clavier. Celui qui est choisi porte un cadre de kraft, et « Comme le téléphone » a sa moitié droite en sombre.
+- Le bandeau bleu laisse la place au titre sur le carton, et les cartes passent au papier, comme le reste de l'application. Les explications restent : elles disent ce qu'on ne devine pas.
+
 ## [27.11.0] - 2026-12-24
 
 Quand un autre clavier a pris la main, la page qui vous ramène tient en une hauteur et montre le vôtre, endormi.

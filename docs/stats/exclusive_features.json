@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.11.0",
+  "latest_version": "27.12.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.12.0",
+      "emoji": "🎴",
+      "title": "Choisir l'apparence du clavier en la voyant",
+      "description": "Les réglages posaient la question en boutons radio, suivis d'un paragraphe, alors que ce qu'ils règlent se voit. Trois claviers en miniature les remplacent, avec les vraies lettres : clair, sombre, et « comme le téléphone », dont la moitié droite est sombre.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.12.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.12.0_reglages.png",
+      "image_alt": "Les réglages du clavier : trois claviers azerty en miniature sous le titre Apparence, celui de gauche cerclé de kraft, sur des cartes de papier."
+    },
     {
       "version": "27.11.0",
       "emoji": "⌨️",
