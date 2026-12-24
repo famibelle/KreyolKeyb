@@ -138,6 +138,7 @@ object Carnet {
     private const val CLE_CARTES = "cartes"
     private const val CLE_BASCULE = "bascule_lieux"
     private const val CLE_BASCULE_ANTAN = "bascule_lieux_antan"
+    private const val CLE_BASCULE_SCENES = "bascule_lieux_scenes"
     private const val ASSET_DICO = "creole_dict.json"
     private const val TAG = "Carnet"
 
@@ -163,6 +164,10 @@ object Carnet {
     @Volatile
     private var basculeAntan = Long.MAX_VALUE
 
+    /** Et le jour où il est passé à quarante-huit, avec les huit scènes suivantes. */
+    @Volatile
+    private var basculeScenes = Long.MAX_VALUE
+
     /** Rangs de fréquence des seules formes du carnet, lus à la demande. */
     private var rangs: Map<String, Int> = emptyMap()
     private var rangsPour: Int = -1
@@ -178,6 +183,7 @@ object Carnet {
         charge = true
         bascule = jourDeBascule(context, CLE_BASCULE)
         basculeAntan = jourDeBascule(context, CLE_BASCULE_ANTAN)
+        basculeScenes = jourDeBascule(context, CLE_BASCULE_SCENES)
         try {
             val brut = prefs(context).getString(CLE_CARTES, null) ?: return
             val tableau = JSONArray(brut)
@@ -501,10 +507,10 @@ object Carnet {
     /**
      * Le lieu que montre [carte] : celui qu'elle avait chez le donneur si elle
      * a été reçue, sinon celui de son mot, sur trente lieux si elle a été
-     * gagnée avant la bascule, sur trente-deux puis quarante après.
+     * gagnée avant la bascule, sur trente-deux, quarante puis quarante-huit après.
      */
     fun lieuDe(carte: CarteMot): Lieu =
-        carte.lieuRecu?.let { Lieu.values().getOrNull(it) } ?: Lieu.pour(carte.forme, carte.premiereFois, bascule, basculeAntan)
+        carte.lieuRecu?.let { Lieu.values().getOrNull(it) } ?: Lieu.pour(carte.forme, carte.premiereFois, bascule, basculeAntan, basculeScenes)
 
     private fun enregistrer(context: Context) {
         val tableau = JSONArray()

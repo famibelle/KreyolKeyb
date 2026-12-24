@@ -50,7 +50,8 @@ class SouvenirTest {
     fun `l'empreinte est figee`() {
         // Changer l'ordre ou le nombre des lieux déplacerait les cartes déjà
         // gagnées : ce test casse avant.
-        assertEquals(40, Lieu.values().size)
+        assertEquals(48, Lieu.values().size)
+        assertEquals(48, Lieu.ACTUELS)
         assertEquals(40, Lieu.COURANTS)
         assertEquals(30, Lieu.ANCIENS)
         assertEquals("8576:", Lieu.GRAINE)
@@ -61,7 +62,8 @@ class SouvenirTest {
         assertEquals(Lieu.DATCHA, Lieu.values()[30])
         assertEquals(Lieu.MAMELLES, Lieu.values()[31])
         assertEquals(listOf(Lieu.TRAIN_CANNE, Lieu.CABROUETS, Lieu.PONT_RIVIERE_SALEE, Lieu.CHALANDS, Lieu.RUE_SCHOELCHER,
-            Lieu.HYDRAVION, Lieu.MARCHE_TROIS_RIVIERES, Lieu.COURSE_CANOTS), Lieu.values().drop(32))
+            Lieu.HYDRAVION, Lieu.MARCHE_TROIS_RIVIERES, Lieu.COURSE_CANOTS, Lieu.DEPART_PECHE, Lieu.CASE_PAILLE, Lieu.BAINS_DOLE,
+            Lieu.FONTAINE_MARCHE, Lieu.RIVIERE_PERES, Lieu.RECOLTE_CACAO, Lieu.MASCARADE, Lieu.TAMBOURS), Lieu.values().drop(32))
     }
 
     @Test
@@ -82,14 +84,30 @@ class SouvenirTest {
     }
 
     @Test
+    fun `les cartes gagnees depuis le depart pour la peche ont leur empreinte et leurs mots attitres, figes`() {
+        assertEquals("24:", Lieu.GRAINE_48)
+        val h = ("24:lanmè".hashCode() * -0x61c88647).toLong() and 0xFFFFFFFFL
+        assertEquals(Lieu.values()[((h * 48) shr 32).toInt()], Lieu.actuel("lanmè"))
+        for ((mot, lieu) in listOf("kann" to Lieu.TRAIN_CANNE, "pwason" to Lieu.DEPART_PECHE, "KAZ" to Lieu.CASE_PAILLE,
+            "bengné" to Lieu.BAINS_DOLE, "lajan" to Lieu.FONTAINE_MARCHE, "rivyè" to Lieu.RIVIERE_PERES, "kako" to Lieu.RECOLTE_CACAO,
+            "kannaval" to Lieu.MASCARADE, "tanbou" to Lieu.TAMBOURS,
+            // Ce que racontent les magazines parus.
+            "soup" to Lieu.PLACE_VICTOIRE, "papiyon" to Lieu.MARIE_GALANTE, "klendenden" to Lieu.GRAND_CUL_DE_SAC,
+            "pongnèt" to Lieu.CASCADE_ECREVISSES, "kilibibi" to Lieu.DATCHA)) assertEquals(mot, lieu, Lieu.actuel(mot))
+    }
+
+    @Test
     fun `une carte gagnee avant une bascule garde son lieu`() {
         val bascule = 1_800_000_000_000L
         val basculeAntan = bascule + 1_000_000L
+        val basculeScenes = basculeAntan + 1_000_000L
         for (mot in listOf("lanmè", "kréyòl", "manjé", "zèl")) {
-            assertEquals(Lieu.du(mot), Lieu.pour(mot, bascule - 1, bascule, basculeAntan))
-            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule, bascule, basculeAntan))
-            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, basculeAntan - 1, bascule, basculeAntan))
-            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeAntan, bascule, basculeAntan))
+            assertEquals(Lieu.du(mot), Lieu.pour(mot, bascule - 1, bascule, basculeAntan, basculeScenes))
+            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule, bascule, basculeAntan, basculeScenes))
+            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, basculeAntan - 1, bascule, basculeAntan, basculeScenes))
+            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeAntan, bascule, basculeAntan, basculeScenes))
+            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeScenes - 1, bascule, basculeAntan, basculeScenes))
+            assertEquals(Lieu.actuel(mot), Lieu.pour(mot, basculeScenes, bascule, basculeAntan, basculeScenes))
             assertTrue(Lieu.du(mot).ordinal < Lieu.ANCIENS)
         }
     }

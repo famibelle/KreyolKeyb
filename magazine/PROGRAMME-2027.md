@@ -25,7 +25,7 @@ Tiré du livre de cartes postales *Scènes des Antilles antan lontan* (HC Éditi
 
 Déjà dans l'application : Le train de la canne (p. 56, 57), Les cabrouets (p. 54, 55), Les chalands de canne (p. 58), Le pont de la Rivière Salée (p. 70), La rue Schœlcher (p. 66), L'hydravion de la poste (p. 74), Le marché de Trois-Rivières (p. 94, 95), La course de canots (p. 135).
 
-Huit à dessiner pour une deuxième série, dans une seule version :
+Huit pour la deuxième série, dessinées le 2026-12-24 (27.16.0) :
 
 | Décor | Pages | Mots qui l'appelleraient |
 |---|---|---|

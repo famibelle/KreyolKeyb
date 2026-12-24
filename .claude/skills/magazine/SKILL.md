@@ -71,7 +71,7 @@ python3 magazine/chercher.py "mangw[òo]v" 20     # les gloses, puis les phrases
 
 ## 4. La carte du numéro et son lieu
 
-Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant. `carte_du_numero(mot, jeu, niveau)` le vérifie : rang au-delà de 2 000, glose présente, grille du jeu annoncé. Un lieu différent par série, et différent des numéros précédents.
+Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant. `carte_du_numero(mot, jeu, niveau)` le vérifie : rang au-delà de 2 000, glose présente, grille du jeu annoncé. Le lieu est celui que l'application donne au mot (`Lieu.actuel`, affiché par `dessiner.sh`) : ne pas en raconter un autre. Un lieu différent par série, et différent des numéros précédents.
 
 1. Dessiner avec le code de l'application :
    ```bash

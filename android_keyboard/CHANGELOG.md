@@ -5,6 +5,19 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.16.0] - 2026-12-24
+
+Huit scènes de plus dans « An tan lontan ».
+
+### ✨ Ajouté
+
+- **Huit scènes de la Guadeloupe d'autrefois**, dessinées d'après des cartes postales anciennes : le départ pour la pêche à Pointe-Noire, la case en paille, les bains de Dolé, la fontaine du marché de Pointe-à-Pitre, la rivière des Pères au Baillif, la récolte du cacao, la mascarade et les tambours. L'édition spéciale en compte seize, du matin à la nuit.
+- **Certains mots montrent leur propre scène** : *pwason* la pêche, *kaz* la case, *ben* les bains de Dolé, *kako* la récolte, *kannaval* la mascarade, *tanbou* les tambours.
+
+### 🔧 Modifié
+
+- Vos cartes déjà gagnées gardent leur lieu. Les mots présentés dans nos magazines montrent le lieu que la page raconte.
+
 ## [27.15.0] - 2026-12-24
 
 Donner une carte tient en un code et un scan.

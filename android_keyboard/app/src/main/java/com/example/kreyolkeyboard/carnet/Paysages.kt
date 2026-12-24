@@ -74,8 +74,11 @@ import kotlin.math.sqrt
  * Les huit scènes d'antan (demandées par le propriétaire le 2026-12-24, sur
  * une photo du train de la canne et des cartes postales anciennes) suivent la
  * même règle, avec leur propre bascule : [courant] répartit les cartes gagnées
- * depuis sur les quarante. Pour ajouter un lieu après publication :
- * l'ajouter à la fin, garder [nouveau] et [courant] tels quels, écrire une
+ * depuis sur les quarante. Les huit scènes suivantes, tirées le même jour des
+ * cartes postales du livre du propriétaire, ont la leur : [actuel], sur les
+ * quarante-huit, avec d'abord une table de mots ([ATTITRES]) qui montrent leur
+ * propre scène. Pour ajouter un lieu après publication :
+ * l'ajouter à la fin, garder [nouveau], [courant] et [actuel] tels quels, écrire une
  * fonction de plus et une bascule de plus dans [Carnet].
  *
  * Les noms sont les noms d'usage, en français, comme sur les cartes routières.
@@ -120,10 +123,18 @@ enum class Lieu(val nom: String) {
     RUE_SCHOELCHER("Rue Schœlcher"),
     HYDRAVION("L'hydravion de la poste"),
     MARCHE_TROIS_RIVIERES("Marché de Trois-Rivières"),
-    COURSE_CANOTS("La course de canots");
+    COURSE_CANOTS("La course de canots"),
+    DEPART_PECHE("Départ pour la pêche"),
+    CASE_PAILLE("La case en paille"),
+    BAINS_DOLE("Bains de Dolé"),
+    FONTAINE_MARCHE("La fontaine du marché"),
+    RIVIERE_PERES("Rivière des Pères"),
+    RECOLTE_CACAO("La récolte du cacao"),
+    MASCARADE("La mascarade"),
+    TAMBOURS("Les tambours");
 
-    /** Vrai pour les huit scènes de l'édition spéciale « An tan lontan » : voir [Serie.ANTAN] et [Antan]. */
-    val antan: Boolean get() = ordinal in TRAIN_CANNE.ordinal..COURSE_CANOTS.ordinal
+    /** Vrai pour les seize scènes de l'édition spéciale « An tan lontan » : voir [Serie.ANTAN] et [Antan]. */
+    val antan: Boolean get() = ordinal in TRAIN_CANNE.ordinal..TAMBOURS.ordinal
 
     companion object {
         /**
@@ -147,7 +158,7 @@ enum class Lieu(val nom: String) {
 
         /**
          * Le lieu d'un mot pour une carte gagnée après la seconde bascule,
-         * sur tous les lieux d'aujourd'hui. Même mélange que [nouveau], mais
+         * sur quarante lieux. Même mélange que [nouveau], mais
          * la part entière d'une multiplication : quarante n'est pas une
          * puissance de deux. Avec [GRAINE_ANTAN], `kann` (la canne) montre le
          * train, `pon` le pont de la Rivière Salée, `avyon` l'hydravion,
@@ -161,14 +172,40 @@ enum class Lieu(val nom: String) {
         }
 
         /**
-         * Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui est passé
-         * à trente-deux lieux le [bascule], et à quarante le [basculeAntan].
+         * Le lieu d'un mot pour une carte gagnée après la troisième bascule :
+         * la scène qui le montre s'il en a une ([ATTITRES]), sinon une
+         * empreinte sur les quarante-huit lieux.
          */
-        fun pour(forme: String, gagneeLe: Long, bascule: Long, basculeAntan: Long): Lieu = when {
+        fun actuel(forme: String): Lieu = ATTITRES[cle(forme)] ?: run {
+            val h = ((GRAINE_48 + cle(forme)).hashCode() * FIBONACCI).toLong() and 0xFFFFFFFFL
+            values()[((h * ACTUELS) ushr 32).toInt()]
+        }
+
+        /**
+         * Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui est passé
+         * à trente-deux lieux le [bascule], à quarante le [basculeAntan] et à
+         * quarante-huit le [basculeScenes].
+         */
+        fun pour(forme: String, gagneeLe: Long, bascule: Long, basculeAntan: Long, basculeScenes: Long): Lieu = when {
             gagneeLe < bascule -> du(forme)
             gagneeLe < basculeAntan -> nouveau(forme)
-            else -> courant(forme)
+            gagneeLe < basculeScenes -> courant(forme)
+            else -> actuel(forme)
         }
+
+        /** Les mots qui montrent leur propre scène d'antan. Figée, comme les graines : la changer déplacerait des cartes gagnées. */
+        private val ATTITRES = mapOf(
+            "kann" to TRAIN_CANNE, "pon" to PONT_RIVIERE_SALEE, "avyon" to HYDRAVION,
+            "machann" to MARCHE_TROIS_RIVIERES, "kannòt" to COURSE_CANOTS,
+            "pwason" to DEPART_PECHE, "lapèch" to DEPART_PECHE, "péchè" to DEPART_PECHE,
+            "kaz" to CASE_PAILLE, "pay" to CASE_PAILLE, "ben" to BAINS_DOLE, "bengné" to BAINS_DOLE,
+            "lajan" to FONTAINE_MARCHE, "rivyè" to RIVIERE_PERES, "wòch" to RIVIERE_PERES,
+            "kako" to RECOLTE_CACAO, "chokola" to RECOLTE_CACAO,
+            "kannaval" to MASCARADE, "mas" to MASCARADE, "maské" to MASCARADE,
+            "tanbou" to TAMBOURS, "gwoka" to TAMBOURS, "dansé" to TAMBOURS,
+            // Les cartes des magazines déjà parus : la carte gagnée montre le lieu que la page raconte.
+            "soup" to PLACE_VICTOIRE, "papiyon" to MARIE_GALANTE, "klendenden" to GRAND_CUL_DE_SAC,
+            "pongnèt" to CASCADE_ECREVISSES, "kilibibi" to DATCHA)
 
         private fun cle(forme: String) =
             java.text.Normalizer.normalize(forme.lowercase(), java.text.Normalizer.Form.NFC)
@@ -185,7 +222,13 @@ enum class Lieu(val nom: String) {
         /** Le sel des cartes gagnées après la seconde bascule. */
         const val GRAINE_ANTAN = "298063619:"
 
-        /** Les lieux que [courant] distribue : tous. Figé dès qu'une version les publie. */
+        /** Le sel des cartes gagnées après la troisième bascule. */
+        const val GRAINE_48 = "24:"
+
+        /** Les lieux que [actuel] distribue : tous. Figé dès qu'une version les publie. */
+        const val ACTUELS = 48
+
+        /** Les lieux que [courant] distribue. Figé dès qu'une version les publie. */
         const val COURANTS = 40
 
         private const val FIBONACCI = -0x61c88647
@@ -1241,6 +1284,9 @@ object Paysages {
     internal val EAU_PONT = floatArrayOf(-2f, 71f, 59.6f, 65f)
     internal val EAU_HYDRAVION = floatArrayOf(31f, 100f, 54.6f, 64f)
     internal val EAU_CANOTS = floatArrayOf(31f, 64f, 37f, 64f)
+    internal val EAU_PECHE = floatArrayOf(38f, 100f, 35.6f, 39.4f)
+    internal val EAU_DOLE = floatArrayOf(30f, 62f, 54f, 64f)
+    internal val EAU_PERES = floatArrayOf(40f, 76f, 53f, 64f)
 
     /** Le centre de la peau du ka de Vélo, une fois la statue retournée et placée : d'où il résonne. */
     internal val PEAU_KA = floatArrayOf(16.8f, 46.4f)
@@ -1939,6 +1985,14 @@ object Paysages {
             Lieu.HYDRAVION -> p.hydravion()
             Lieu.MARCHE_TROIS_RIVIERES -> p.marcheTroisRivieres()
             Lieu.COURSE_CANOTS -> p.courseDeCanots()
+            Lieu.DEPART_PECHE -> p.departPeche()
+            Lieu.CASE_PAILLE -> p.casePaille()
+            Lieu.BAINS_DOLE -> p.bainsDole()
+            Lieu.FONTAINE_MARCHE -> p.fontaineMarche()
+            Lieu.RIVIERE_PERES -> p.rivierePeres()
+            Lieu.RECOLTE_CACAO -> p.recolteCacao()
+            Lieu.MASCARADE -> p.mascarade()
+            Lieu.TAMBOURS -> p.tambours()
         }
         // Les bêtes au repos, par-dessus le lieu. La carte ouverte les tait
         // ici et les fait vivre dans son ambiance (voir [Atelier]).
@@ -11056,6 +11110,598 @@ object Paysages {
         fun courseDeCanots() {
             if (PAPIER) { courseDeCanotsPapier(); return }
             forme("M0 23L100 23L100 66L0 66Z", P.eau); forme("M22 16L4 41L20 43Z", blanc()); forme("M86 14L64 48L84 50Z", blanc())
+        }
+
+        // ------------------------------------------- la seconde série d'antan (2026-12-24)
+
+        private fun pc(v: Long) = papier(v.toInt())
+
+        /** Un membre plié : deux segments d'épaisseur [e], le pli arrondi. */
+        private fun membre(ax: Float, ay: Float, bx: Float, by: Float, cx: Float, cy: Float, e: Float, col: Int, bout: Int = col) {
+            barre(ax, ay, bx, by, e, col, 0.2f); barre(bx, by, cx, cy, e * 0.86f, bout, 0.2f); ovalePapier(bx, by, e * 0.5f, e * 0.5f, col)
+        }
+
+        private fun tete(x: Float, y: Float, chapeau: Int) {
+            ovalePapier(x, y, 5.6f, 6.8f, pc(0xFF6B4226), 0.2f)
+            pieceD("M${x - 6} ${y - 3}Q${x - 6} ${y - 11} $x ${y - 11.6f}Q${x + 6} ${y - 11} ${x + 6} ${y - 3}Z", chapeau, 0.2f); ovalePapier(x, y - 3f, 11.6f, 2.6f, chapeau, 0.3f)
+        }
+
+        /** Un homme qui pousse vers la droite, arc-bouté, haut de [h] s'il se redressait ; les pieds en ([x], [y]). */
+        private fun pousseur(x: Float, y: Float, h: Float, haut: Int, bas: Int) = poserEn(x, y, h / 104f) {
+            val peau = pc(0xFF6B4226); val veste = papier(haut); val pantalon = papier(bas)
+            membre(20f, -78f, 34f, -66f, 50f, -64f, 6f, mix(veste, 0xFF000000.toInt(), 0.12f), peau)
+            membre(0f, -48f, -10f, -26f, -30f, -2f, 9f, mix(pantalon, 0xFF000000.toInt(), 0.12f), peau); ovalePapier(-28f, -1.4f, 6f, 2.4f, peau)
+            membre(2f, -48f, 14f, -27f, 2f, -2f, 9.6f, pantalon, peau); ovalePapier(5f, -1.4f, 6f, 2.4f, peau)
+            barre(24f, -84f, 30f, -92f, 6f, peau, 0f)
+            pieceD("M-7 -50Q-2 -70 14 -87Q24 -89 28 -80Q18 -64 9 -45Q0 -42 -7 -50Z", veste, 0.4f)
+            tete(33f, -96f, pc(0xFFE3C27A))
+            membre(18f, -80f, 30f, -70f, 49f, -72f, 6.4f, veste, peau)
+        }
+
+        /** Un buste assis dans une barque ou dans l'eau, haut de [h], coupé en ([x], [y]). */
+        private fun buste(x: Float, y: Float, h: Float, haut: Int, chapeau: Int = 0xFFE3C27A.toInt()) = poserEn(x, y, h / 60f) {
+            val veste = papier(haut); val peau = pc(0xFF6B4226)
+            pieceD("M-10 0L-11 -26Q-10 -37 0 -39Q10 -37 11 -26L10 0Z", veste, 0.4f)
+            membre(-10f, -31f, -17f, -17f, -4f, -9f, 6f, veste, peau); membre(10f, -31f, 20f, -20f, 30f, -14f, 6f, veste, peau)
+            barre(0f, -36f, 0f, -44f, 6f, pc(0xFF6B4226), 0f); tete(0f, -47f, papier(chapeau))
+        }
+
+        /** Une personne dans l'eau jusqu'aux épaules, son chapeau sur la tête ; l'eau est à [y]. */
+        private fun baigneur(x: Float, y: Float, h: Float, haut: Int, eau: Int) = poserEn(x, y, h / 40f) {
+            val veste = papier(haut); val peau = pc(0xFF6B4226)
+            pieceD("M-17 1Q-16 -11 -5 -14L5 -14Q16 -11 17 1Q0 5 -17 1Z", veste, 0.4f)
+            barre(0f, -13f, 0f, -20f, 6f, peau, 0f); tete(0f, -24f, pc(0xFFE3C27A))
+            membre(15f, -4f, 25f, -3f, 32f, -1f, 5f, veste, peau)
+            pieceD("M-24 1Q0 -3 34 0Q0 8 -24 1Z", eau, 0f); pieceD("M-28 2Q0 7 38 1Q0 12 -28 2Z", pc(0xFFA8DCD0), 0.1f)
+        }
+
+        /**
+         * Le départ pour la pêche en papier découpé, d'après une carte postale
+         * ancienne de Pointe-Noire : la plage de galets, les cordages, le canot
+         * que l'équipage pousse à l'eau, et le morne qui ferme la baie.
+         */
+        fun departPechePapier() {
+            cumulus(56f, 13f, 19f, 3601); cumulus(86f, 20f, 13f, 3602)
+            piece(sousLaCrete(-2f, 70f, brisee(-2f, 14f, 10f, 17f, 24f, 22f, 36f, 23f, 50f, 29f, 62f, 32f, 70f, 34.4f)), mix(pc(0xFF6A8EA0), P.cielBas, 0.42f), 0.3f)
+            plan(1)
+            piece(sousLaCrete(-2f, 36f, brisee(-2f, 22f, 10f, 24f, 22f, 29f, 36f, 35f)), pc(0xFF56854A), 0.4f)
+            piece(bosses(-3f, 33f, { x -> 23f + (x + 3f) * 0.3f }, 0.9f, 2.2f, Alea(3603)), pc(0xFF4A7A42), 0.3f)
+            pieceD("M-2 34.6L102 34.6L102 68L-2 68Z", pc(0xFF2F8FB4), 0.3f)
+            lanieresMer(35.6f, 62f, 3604, intArrayOf(pc(0xFF46A4C4), pc(0xFF6CC0D0), pc(0xFF2A7EA6)))
+            pieceD("M-2 40Q26 43 48 50Q74 57 102 58.4L102 60.4Q72 59.6 46 52.6Q24 45 -2 42.6Z", blanc(), 0.3f)
+            pieceD("M-2 41.4Q26 44.4 47 51.6Q72 59 102 60L102 68L-2 68Z", pc(0xFFA99C88), 0.5f)
+            plan(2)
+            mineral {
+                val r = Alea(3605)
+                val gris = intArrayOf(pc(0xFFC9BEAA), pc(0xFF948876), pc(0xFFB3A58F), pc(0xFF7F7568), pc(0xFFDCD3C2))
+                fun bordHaut(x: Float) = if (x < 47f) 42.8f + (x + 2f) * 0.19f else 52.4f + (x - 47f) * 0.15f
+                var y = 43f
+                while (y < 66f) {
+                    val t = (y - 42f) / 24f; var x = -2f + r() * 2f
+                    while (x < 102f) {
+                        val rx = 0.7f + 1.1f * t + r() * 0.5f
+                        if (y > bordHaut(x) + 1f) ovalePapier(x, y, rx, rx * 0.6f, gris[min((r() * 5f).toInt(), 4)], 0.25f)
+                        x += rx * 2.1f
+                    }
+                    y += 1f + 0.7f * t
+                }
+                // Les hommes à bord, les avirons, puis la coque et ceux qui poussent.
+                val bois = pc(0xFF8A5A34)
+                barre(78f, 41f, 101f, 37.4f, 0.8f, pc(0xFFD8B070), 0.3f); barre(68f, 42f, 99f, 41.4f, 0.8f, pc(0xFFC49A5C), 0.3f)
+                buste(35f, 43f, 13f, 0xFFF4EEDD.toInt()); buste(64f, 44.4f, 11.6f, 0xFF5E7E9A.toInt()); buste(74f, 44.6f, 11.4f, 0xFFF4EEDD.toInt()); buste(84f, 44.4f, 11f, 0xFFC8503A.toInt())
+                pieceD("M30 53.4Q52 50.6 84 52.6Q80 56 54 56.4Q34 56 30 53.4Z", pc(0xFF6A6056), 0f)
+                pieceD("M27 40.6Q58 46 95 40.4Q97.4 40 96 43Q91 50 82 52.6L38 53Q30 51 27 40.6Z", bois, 0.7f)
+                pieceD("M27 40.6Q58 46 95 40.4L95.8 42.4Q58 48.2 27.6 43Z", pc(0xFFC9584A), 0.2f)
+                pieceD("M28.6 46Q60 50.6 93 46L91.6 47.6Q60 52 29.4 47.4Z", mix(bois, 0xFF000000.toInt(), 0.2f), 0f)
+                pieceD("M80 53.4Q90 53.4 98 48.6Q96 52.6 89 54.4Q83 55 80 53.4Z", blanc(), 0.2f)
+                pousseur(8f, 57f, 18f, 0xFF8FB0BC.toInt(), 0xFF5E6E86.toInt())
+                pousseur(18.6f, 59f, 19.6f, 0xFFF4EEDD.toInt(), 0xFF7A6248.toInt())
+                pousseur(66f, 60f, 18.6f, 0xFFE8C46A.toInt(), 0xFF5E6E86.toInt())
+                // Le cordage lové sur les galets.
+                val corde = pc(0xFFE2CB98)
+                for (k in 0..2) anneauPlat(44f, 62.4f - k * 0.7f, 6.4f - k * 0.9f, 1.9f - k * 0.2f, 0.7f, corde)
+                pieceD("M50 62Q60 66 72 63.4Q84 61.4 92 65L91.6 65.7Q83 62.4 72 64.3Q60 66.8 49.6 62.8Z", corde, 0.3f)
+            }
+        }
+
+        private fun anneauPlat(x: Float, y: Float, rx: Float, ry: Float, e: Float, col: Int) = piece(Path().apply {
+            addOval(RectF(x - rx, y - ry, x + rx, y + ry), Path.Direction.CW)
+            op(Path().apply { addOval(RectF(x - rx + e, y - ry + e * 0.6f, x + rx - e, y + ry - e * 0.6f), Path.Direction.CW) }, Path.Op.DIFFERENCE)
+        }, col, 0.4f)
+
+        fun departPeche() {
+            if (PAPIER) { departPechePapier(); return }
+            forme("M0 34L100 34L100 66L0 66Z", P.eau); forme("M0 41L47 51L100 60L100 66L0 66Z", P.sol); forme("M27 41L95 41L82 53L38 53Z", P.toit)
+        }
+
+        /** Un toit de paille : du faîte ([a] à [b], en [haut]) à l'égout ([c] à [d], en [bas]), en rangs de brins qui retombent. */
+        private fun toitDePaille(a: Float, b: Float, haut: Float, c: Float, d: Float, bas: Float, graine: Int) {
+            val r = Alea(graine); val l = bas - haut
+            fun gauche(t: Float) = a + (c - a) * t.pow(0.8f)
+            fun droite(t: Float) = b + (d - b) * t.pow(0.8f)
+            pieceD("M$a ${haut}Q${(a + b) / 2} ${haut - l * 0.09f} $b ${haut}Q${b + (d - b) * 0.72f} ${haut + l * 0.4f} $d ${bas}L$c ${bas}Q${a + (c - a) * 0.72f} ${haut + l * 0.4f} $a ${haut}Z", pc(0xFFA88448), 0.8f)
+            val tons = intArrayOf(pc(0xFFD9BC78), pc(0xFFC6A35C), pc(0xFFB28E4C), pc(0xFFE6CE90), pc(0xFF957338))
+            val rangs = 7
+            for (i in rangs - 1 downTo 0) {
+                val t0 = i / rangs.toFloat(); val t1 = (i + 1.35f) / rangs
+                val n = (26 + 34 * t0).toInt()
+                for (k in 0..n) {
+                    val u = (k + (r() - 0.5f) * 0.7f) / n
+                    val x0 = gauche(t0) + (droite(t0) - gauche(t0)) * u; val x1 = gauche(min(t1, 1.04f)) + (droite(min(t1, 1.04f)) - gauche(min(t1, 1.04f))) * u
+                    val y0 = haut + l * t0; val y1 = haut + l * min(t1, 1.05f) + r() * l * 0.05f
+                    barre(x0, y0, x1, y1, 0.62f, tons[min((r() * 5f).toInt(), 4)], 0.12f)
+                }
+            }
+            barre(a - 0.6f, haut + 0.2f, b + 0.6f, haut + 0.2f, 1.5f, pc(0xFFB28E4C), 0.5f)
+        }
+
+        /**
+         * La case au toit de paille en papier découpé, d'après la carte postale
+         * ancienne « Chaumière guadeloupéenne » : le grand toit qui descend bas,
+         * les murs de planches de récupération, la porte et le jardin autour.
+         */
+        fun casePaillePapier() {
+            cumulus(76f, 13f, 20f, 3611)
+            morneBoise(27f, 3f, 3612, mix(pc(0xFF5E8E58), P.cielBas, 0.3f), 2.4f)
+            plan(1)
+            arbreRond(92f, 45f, 9f, pc(0xFF4A7E3C), pc(0xFF6A4A35))
+            houppier(2f, 26f, 9f, 9f, pc(0xFF3F7038), 3613)
+            pieceD("M-2 43Q50 40 102 43.4L102 68L-2 68Z", pc(0xFF86AC56), 0.4f)
+            for ((x, a) in arrayOf(76f to -122f, 77f to -96f, 77.4f to -70f, 78f to -44f, 76f to -148f)) feuilleBananier(x + 2f, 47f, 15f, a, pc(0xFF6FA84A))
+            barre(79f, 54f, 79f, 46f, 2.4f, pc(0xFF9AA85A), 0.4f)
+            mineral {
+                // Le mur : des planches de toutes tailles, clouées les unes sur les autres.
+                val r = Alea(3614); val bois = intArrayOf(pc(0xFFA9845C), pc(0xFF927050), pc(0xFFBE9A70), pc(0xFF84644A), pc(0xFFB09074))
+                pieceD("M11 33L63 33L62 56L12 56Z", pc(0xFF6A4E38), 0.6f)
+                var y = 33f
+                while (y < 55.4f) {
+                    var x = 11.4f
+                    while (x < 62f) {
+                        val w = 4f + r() * 9f; val x1 = min(x + w, 62.4f)
+                        pieceD("M$x ${y}L$x1 ${y}L$x1 ${y + 2.7f}L$x ${y + 2.7f}Z", bois[min((r() * 5f).toInt(), 4)], 0.18f); x = x1 + 0.2f
+                    }
+                    y += 2.9f
+                }
+                pieceD("M21 40L30 40L30 47L21 47Z", if (P.allume) P.fenetre else pc(0xFF3E302A), 0.2f)
+                pieceD("M15.6 39.6L20.8 39.8L20.8 47.2L15.6 47.6Z", pc(0xFF6E9A92), 0.4f)
+                pieceD("M46 37L56 37L56 56L46 56Z", if (P.allume) P.fenetre else pc(0xFF3E302A), 0.2f)
+                pieceD("M56 37L63 38.4L63 57.6L56 56Z", pc(0xFF6E9A92), 0.5f); barre(56.6f, 43f, 62.6f, 44.2f, 0.7f, pc(0xFF4E7A74), 0f); barre(56.6f, 51f, 62.6f, 52.4f, 0.7f, pc(0xFF4E7A74), 0f)
+                toitDePaille(26f, 47f, 9f, 4f, 70f, 36.4f, 3615)
+            }
+            plan(2)
+            pieceD("M-2 56Q40 53.6 70 56.4Q88 57.4 102 55.6L102 68L-2 68Z", pc(0xFFD2AE74), 0.4f)
+            mineral {
+                femme(69f, 60f, 21f, 0xFFC8503A.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt())
+                panierPlein(59f, 62f, 8f, 0xFFE8842E.toInt())
+            }
+            // Le jardin : les madères aux larges feuilles, de chaque côté.
+            val r = Alea(3616); val verts = intArrayOf(pc(0xFF4E8A3A), pc(0xFF6FA84A), pc(0xFF3E7634))
+            for (base in floatArrayOf(2f, 10f, 19f, 86f, 95f, 102f)) repeat(5) { k ->
+                val a = -150f + k * 30f + r() * 14f; val l = 5f + r() * 5f
+                val bx = base + cos(Math.toRadians(a.toDouble())).toFloat() * l; val by = 65f + sin(Math.toRadians(a.toDouble())).toFloat() * l
+                barre(base, 66f, bx, by, 0.5f, verts[2], 0.2f); feuilleCoeur(bx, by, 3f + r() * 1.2f, a + 90f, verts[k % 3])
+            }
+        }
+
+        fun casePaille() {
+            if (PAPIER) { casePaillePapier(); return }
+            forme("M0 43L100 43L100 66L0 66Z", P.pres); rect(11f, 33f, 52f, 23f, P.sol); forme("M26 9L47 9L70 36L4 36Z", P.toit)
+        }
+
+        /** Un gros rocher rond, modelé : la face au jour, une ombre au pied, un peu de mousse. */
+        private fun rocher(x: Float, pied: Float, l: Float, h: Float, col: Int, graine: Int, mousse: Boolean = false) {
+            val r = Alea(graine)
+            fun j() = (r() - 0.5f) * h * 0.14f
+            val g = x - l / 2; val d = x + l / 2; val s = pied - h
+            pieceD("M$g ${pied}Q${g - l * 0.05f} ${pied - h * 0.6f + j()} ${g + l * 0.2f} ${s + h * 0.16f + j()}Q${g + l * 0.42f} ${s - h * 0.04f} ${g + l * 0.64f} ${s + h * 0.03f + j()}Q${d - l * 0.02f} ${s + h * 0.2f} ${d + l * 0.02f} ${pied - h * 0.3f}L$d ${pied}Z", col, 0.7f)
+            pieceD("M${g + l * 0.1f} ${pied - h * 0.52f}Q${g + l * 0.22f} ${s + h * 0.2f} ${g + l * 0.46f} ${s + h * 0.1f}Q${g + l * 0.7f} ${s + h * 0.08f} ${g + l * 0.74f} ${s + h * 0.24f}Q${g + l * 0.4f} ${s + h * 0.3f} ${g + l * 0.1f} ${pied - h * 0.52f}Z", mix(col, 0xFFFFFFFF.toInt(), 0.2f), 0f)
+            pieceD("M$g ${pied}Q${x} ${pied - h * 0.26f} ${d + l * 0.02f} ${pied - h * 0.3f}L$d ${pied}Z", mix(col, 0xFF000000.toInt(), 0.16f), 0f)
+            if (mousse) pieceD("M${g + l * 0.2f} ${s + h * 0.2f}Q${g + l * 0.42f} ${s - h * 0.08f} ${g + l * 0.7f} ${s + h * 0.05f}Q${g + l * 0.6f} ${s + h * 0.24f} ${g + l * 0.44f} ${s + h * 0.16f}Q${g + l * 0.32f} ${s + h * 0.34f} ${g + l * 0.2f} ${s + h * 0.2f}Z", pc(0xFF6E9A4A), 0.2f)
+        }
+
+        /**
+         * Les bains de Dolé en papier découpé, d'après une carte postale
+         * ancienne de Gourbeyre : la cabane de bain au toit de tôle, le gros
+         * rocher, le bassin sous les arbres et les baigneurs qui ont gardé
+         * leur chapeau.
+         */
+        fun bainsDolePapier() {
+            morneBoise(15f, 3f, 3621, mix(pc(0xFF4E8248), P.cielBas, 0.2f), 3f)
+            piece(bosses(-3f, 103f, { x -> 25f + sin(x * 0.12f) * 2f }, 4f, 4.6f, Alea(3622)), pc(0xFF3E7038), 0.4f)
+            pieceD("M-2 26L102 26L102 68L-2 68Z", pc(0xFF35602F), 0f)
+            for ((x, y, k) in arrayOf(Triple(46f, 27f, 0), Triple(60f, 24f, 1), Triple(88f, 23f, 2), Triple(4f, 25f, 1), Triple(24f, 24f, 2), Triple(74f, 27f, 0), Triple(98f, 30f, 1), Triple(52f, 38f, 2), Triple(42f, 40f, 1)))
+                houppier(x, y, 8.6f, 7.4f, pc(longArrayOf(0xFF3E7634, 0xFF4E8A3A, 0xFF5E9A48)[k]), 3630 + x.toInt())
+            plan(1)
+            mineral {
+                rocher(98f, 54f, 26f, 27f, pc(0xFF7E7464), 3624, true); rocher(73f, 52f, 30f, 25f, pc(0xFF978B78), 3625, true); rocher(56f, 52f, 13f, 8f, pc(0xFFAA9E8A), 3626)
+                // La cabane : des planches debout, le toit de tôle, la porte sur l'eau.
+                pieceD("M-2 32L37 34L37 50L-2 51Z", pc(0xFF7E5A3E), 0.6f)
+                for (k in 0 until 14) barre(k * 2.8f - 1f, 32.4f + k * 0.13f, k * 2.8f - 1f, 50.6f, 0.3f, pc(0xFF5E422E), 0f)
+                pieceD("M6 38L15 38.4L15 50.6L6 50.8Z", if (P.allume) P.fenetre else pc(0xFF33261E), 0.2f); pieceD("M22 39L33 39.4L33 44.4L22 44.4Z", if (P.allume) P.fenetre else pc(0xFF33261E), 0.2f)
+                pieceD("M-2 24.6L33 27.6L41 35.6L-2 34.6Z", pc(0xFFB9BDB6), 0.8f)
+                for (k in 0 until 17) { val x = -1f + k * 2.1f; barre(x, 24.8f + k * 0.18f, x * 1.21f + 1f, 34.7f + k * 0.05f, 0.42f, pc(if (k % 4 == 1) 0xFFB07850 else 0xFF8E948E), 0f) }
+                // Un couple assis sur le rocher, de loin.
+                poserEn(69f, 28.6f, 0.13f) { pieceD("M-14 0Q-12 -40 0 -44Q12 -40 14 0Z", pc(0xFF4A5A74), 0.3f); tete(0f, -53f, pc(0xFFE3C27A)) }
+                poserEn(74.4f, 28.8f, 0.13f) { pieceD("M-18 4Q-12 -40 0 -44Q12 -40 22 4Z", pc(0xFFF4EEDD), 0.3f); tete(0f, -53f, pc(0xFFE3C27A)) }
+            }
+            plan(2)
+            val eau = pc(0xFF4FA39A)
+            pieceD("M-2 50.6Q30 49 56 51Q80 53 102 51L102 68L-2 68Z", eau, 0.5f)
+            pieceD("M-2 50.6Q30 49 56 51Q80 53 102 51L102 54Q80 56 56 54Q30 52.4 -2 54Z", mix(eau, pc(0xFF2E5A3A), 0.45f), 0f)
+            lanieresMer(55f, 66f, 3627, intArrayOf(pc(0xFF66B8AC), pc(0xFF83CABC), pc(0xFF43948C)))
+            mineral {
+                for ((x, y, h) in arrayOf(Triple(24f, 56.6f, 9.4f), Triple(11f, 59.6f, 11f), Triple(66f, 57f, 9.4f), Triple(83f, 60.6f, 11.6f)))
+                    baigneur(x, y, h, if (x < 20f || x > 80f) 0xFFF4EEDD.toInt() else 0xFFE8C46A.toInt(), eau)
+            }
+            for (x in floatArrayOf(-1f, 101f)) for (k in 0 until 4) feuilleBananier(x, 69f, 13f, if (x < 0f) -84f + k * 24f else -96f - k * 24f, pc(if (k % 2 == 0) 0xFF4E8A3A else 0xFF6FA84A))
+        }
+
+        fun bainsDole() {
+            if (PAPIER) { bainsDolePapier(); return }
+            forme("M0 20L100 20L100 66L0 66Z", P.milieu); forme("M0 51L100 51L100 66L0 66Z", P.eau); forme("M0 25L33 28L41 35L37 50L0 50Z", P.toit)
+        }
+
+        /**
+         * Le marché de Pointe-à-Pitre et sa fontaine en papier découpé,
+         * d'après une carte postale ancienne : la halle sur ses poteaux de
+         * fonte, la fontaine à trois vasques, les arbres et les maisons à
+         * balcon, les marchandes autour.
+         */
+        fun fontaineMarchePapier() {
+            cumulus(50f, 11f, 17f, 3631)
+            plan(1)
+            mineral {
+                facadeCreole(40f, 58f, floatArrayOf(20f, 33f, 48f), 3, 0xFFE8D6B0.toInt(), 0xFF3E7E8E.toInt()) { n, _ -> n }
+                facadeCreole(58f, 80f, floatArrayOf(15f, 31f, 48f), 3, 0xFFE0A488.toInt(), 0xFFF1E8D2.toInt()) { n, _ -> n }
+                facadeCreole(80f, 104f, floatArrayOf(18f, 32f, 48f), 4, 0xFF9CC0C4.toInt(), 0xFFB8563E.toInt()) { n, _ -> n }
+            }
+            arbreRond(97f, 50f, 9.6f, pc(0xFF4A7E3C), pc(0xFF6A4A35)); arbreRond(49f, 49f, 6.6f, pc(0xFF5B8C46), pc(0xFF6A4A35))
+            pieceD("M-2 48L102 48L102 68L-2 68Z", pc(0xFFDCC49A), 0.4f)
+            mineral {
+                // La halle : le toit à deux pentes, les poteaux de fonte et leurs consoles.
+                pieceD("M-2 30L38 30L38 49L-2 49Z", pc(0xFF6A5648), 0.2f)
+                if (P.allume) for (x in floatArrayOf(6f, 18f, 30f)) { ovalePapier(x, 34.4f, 2.4f, 2.4f, mix(P.fenetre, pc(0xFF6A5648), 0.5f)); ovalePapier(x, 34.4f, 1.1f, 1.1f, P.fenetre) }
+                homme(5f, 49f, 12f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt()); femme(16f, 49f, 12f, 0xFF6E9AA8.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt()); homme(33f, 49f, 12f, 0xFFC8A070.toInt(), 0xFF6E5A48.toInt())
+                pieceD("M-2 13L22 13L44 29.6L44 31.4L-2 31.4Z", pc(0xFF9A4A3A), 0.8f)
+                for (k in 0 until 16) { val x = -1f + k * 1.55f; barre(x, 13f, -1f + k * 3f, 30f, 0.3f, pc(0xFF7C382C), 0f) }
+                var f = -1f
+                while (f < 43.6f) { pieceD("M$f 31.2L${f + 1.6f} 31.2L${f + 0.8f} 33Z", pc(0xFFF1E8D2), 0f); f += 1.8f }
+                for (x in floatArrayOf(1f, 13f, 25f, 38f)) {
+                    barre(x, 31f, x, 52f, 1f, pc(0xFF3E5E58), 0.4f); pieceD("M${x - 1f} 51L${x + 1f} 51L${x + 1.6f} 53L${x - 1.6f} 53Z", pc(0xFF3E5E58), 0.2f)
+                    pieceD("M${x + 0.4f} 36.6Q${x + 1f} 32.6 ${x + 5f} 31.6L${x + 5f} 32.4Q${x + 1.8f} 33.4 ${x + 0.8f} 37.6Z", pc(0xFF3E5E58), 0f)
+                }
+            }
+            plan(2)
+            mineral {
+                // La fontaine : le bassin, le fût, deux vasques et la petite figure du sommet.
+                val fonte = pc(0xFF4E7468); val clair = pc(0xFF75988A); val sombre = pc(0xFF365248); val eau = pc(0xFFA9DCE4)
+                val x = 76f
+                ovalePapier(x, 57.6f, 14.6f, 3.6f, pc(0xFFC2B196), 0.5f); ovalePapier(x, 56.4f, 13f, 2.7f, pc(0xFF5FB0BE))
+                pieceD("M${x - 14.4f} 56.6Q$x 62 ${x + 14.4f} 56.6L${x + 13.8f} 60.4Q$x 65.4 ${x - 13.8f} 60.4Z", pc(0xFFDCCDB2), 0.5f)
+                pieceD("M${x - 2.6f} 57L${x - 1.4f} 45L${x + 1.4f} 45L${x + 2.6f} 57Z", fonte, 0.5f); ovalePapier(x, 51f, 2.3f, 1.4f, clair, 0.2f)
+                for (s in floatArrayOf(-1f, 1f)) for (d in floatArrayOf(5f, 7.8f)) pieceD("M${x + s * d} 43.4Q${x + s * (d + 1.6f)} 47 ${x + s * (d + 1.7f)} 56.4L${x + s * (d + 1f)} 56.4Q${x + s * (d + 0.9f)} 48 ${x + s * (d - 0.4f)} 43.8Z", eau, 0.1f)
+                pieceD("M${x - 9.4f} 42.6L${x + 9.4f} 42.6Q${x + 5f} 46.6 $x 46.6Q${x - 5f} 46.6 ${x - 9.4f} 42.6Z", fonte, 0.6f); ovalePapier(x, 42.6f, 9.4f, 1.5f, clair); ovalePapier(x, 42.7f, 8f, 1f, eau)
+                pieceD("M${x - 1.6f} 42.6L${x - 1f} 34L${x + 1f} 34L${x + 1.6f} 42.6Z", fonte, 0.4f)
+                for (s in floatArrayOf(-1f, 1f)) pieceD("M${x + s * 4f} 32.4Q${x + s * 5.6f} 35 ${x + s * 5.6f} 42.4L${x + s * 5f} 42.4Q${x + s * 4.8f} 36 ${x + s * 3.6f} 32.8Z", eau, 0.1f)
+                pieceD("M${x - 5.4f} 31.8L${x + 5.4f} 31.8Q${x + 3f} 34.8 $x 34.8Q${x - 3f} 34.8 ${x - 5.4f} 31.8Z", fonte, 0.5f); ovalePapier(x, 31.8f, 5.4f, 0.9f, clair)
+                pieceD("M${x - 2f} 31.6Q${x - 1.4f} 26 ${x - 1.2f} 22.4Q$x 21.4 ${x + 1.2f} 22.4Q${x + 1.4f} 26 ${x + 2f} 31.6Z", sombre, 0.4f); ovalePapier(x, 20.4f, 1.1f, 1.4f, sombre, 0.2f)
+                membre(x + 1f, 23f, x + 2.6f, 20.6f, x + 2f, 17.6f, 0.7f, sombre); ovalePapier(x + 2f, 16.8f, 1.2f, 0.9f, clair, 0.2f)
+                femme(58.4f, 61.6f, 19f, 0xFFC8503A.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt(), 0xFFD8C030.toInt())
+                femme(95f, 62f, 19f, 0xFF3E7E6E.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8742E.toInt())
+                femme(9f, 61f, 18.6f, 0xFFF1E8D2.toInt(), 0xFF6E9AA8.toInt(), 0xFFC8503A.toInt(), 0xFFE8842E.toInt())
+                homme(28f, 61f, 19f, 0xFFF4EEDD.toInt(), 0xFFE9DDBE.toInt())
+                panierPlein(18.6f, 64f, 9f, 0xFFE8842E.toInt()); panierPlein(2f, 64.4f, 8f, 0xFF86A03A.toInt()); regime(36.6f, 64f, 8f, 0xFF9AAE3E.toInt(), 3632); panierPlein(48.4f, 64.4f, 8.6f, 0xFFC43A2E.toInt()); panierPlein(86f, 65.4f, 8f, 0xFFE8B030.toInt())
+            }
+        }
+
+        fun fontaineMarche() {
+            if (PAPIER) { fontaineMarchePapier(); return }
+            forme("M0 48L100 48L100 66L0 66Z", P.sol); forme("M0 13L22 13L44 31L0 31Z", P.toit); rect(62f, 56f, 28f, 6f, P.pierre); rect(75f, 22f, 2f, 34f, P.pierre)
+        }
+
+        /**
+         * La rivière des Pères au Baillif en papier découpé, d'après une carte
+         * postale ancienne : le pont de pierre à une arche, les gros rochers
+         * clairs, l'eau qui file entre eux et les arbres des deux rives. Les
+         * baigneurs de la photo ne sont pas repris.
+         */
+        fun rivierePeresPapier() {
+            cumulus(56f, 10f, 16f, 3641)
+            morneBoise(24f, 2.4f, 3642, mix(pc(0xFF6A9A62), P.cielBas, 0.36f), 2f)
+            plan(1)
+            piece(bosses(-3f, 54f, { x -> 17f + (x + 3f) * 0.24f }, 2.6f, 5.4f, Alea(3643)), pc(0xFF4A7E3C), 0.4f)
+            piece(bosses(103f, 74f, { x -> 17f + (103f - x) * 0.3f }, 2.6f, 5.4f, Alea(3644)), pc(0xFF558A44), 0.4f)
+            pieceD("M-2 20L30 28L58 33L58 46L-2 60Z", pc(0xFF3F7034), 0f); pieceD("M102 20L82 28L76 33L76 46L102 58Z", pc(0xFF487A3A), 0f)
+            for ((x, y, k) in arrayOf(Triple(38f, 35f, 7f), Triple(12f, 31f, 9f), Triple(26f, 38f, 8.6f), Triple(2f, 42f, 9f), Triple(98f, 33f, 8f)))
+                houppier(x, y, k, k * 0.86f, pc(if (x % 4f == 2f) 0xFF558A44 else 0xFF477A3A), 3670 + x.toInt())
+            pieceD("M46 29L90 29L90 46L46 46Z", mix(pc(0xFF4A7E3C), P.cielBas, 0.12f), 0f)
+            mineral {
+                // Le pont : une arche, ses claveaux et son parapet, posés sur deux culées.
+                val pierre = pc(0xFFC9B898); val joint = pc(0xFFA08E70)
+                val corps = chemin("M44 27.4Q67 23.6 92 27.4L92 45L44 45Z").apply { op(chemin("M56.6 46L56.6 39Q58 30.6 68 30.4Q78 30.6 79.4 39L79.4 46Z"), Path.Op.DIFFERENCE) }
+                piece(corps, pierre, 0.7f)
+                val r = Alea(3645)
+                repeat(46) { val x = 45f + r() * 45f; val y = 28.6f + r() * 15f; if (x < 55f || x > 81f) pieceD("M$x ${y}L${x + 2f} ${y}L${x + 2f} ${y + 1f}L$x ${y + 1f}Z", mix(pierre, if (r() < 0.5f) 0xFFFFFFFF.toInt() else joint, 0.35f), 0f) }
+                for (k in 0..14) { val a = PI.toFloat() * k / 14f; barre(68f - cos(a) * 11.6f, 39f - sin(a) * 8.8f, 68f - cos(a) * 13.4f, 39f - sin(a) * 10.8f, 0.4f, joint, 0f) }
+                pieceD("M43 25.8Q67 22 93 25.8L93 28Q67 24.2 43 28Z", pc(0xFFDDCFB2), 0.5f)
+            }
+            plan(1)
+            val eau = pc(0xFF3E8C94)
+            pieceD("M57 44Q68 42.6 79.4 44Q92 50 102 53L102 68L-2 68L-2 55Q34 51 57 44Z", eau, 0.4f)
+            mineral {
+                val clairs = intArrayOf(pc(0xFFC6BEAE), pc(0xFFAFA695), pc(0xFFD6CFC0), pc(0xFF9A9182))
+                val r = Alea(3646)
+                for ((x, y, l) in arrayOf(Triple(53f, 46f, 7f), Triple(82f, 46f, 7f), Triple(60f, 47f, 4f), Triple(75f, 47.4f, 4.6f), Triple(44f, 50f, 9f), Triple(90f, 50f, 10f), Triple(67f, 49.6f, 5f), Triple(33f, 52f, 11f), Triple(55f, 52f, 6.4f), Triple(80f, 53f, 7.6f)))
+                    rocher(x, y, l, l * 0.6f, clairs[min((r() * 4f).toInt(), 3)], (x * 7f).toInt())
+            }
+            plan(2)
+            val r = Alea(3647)
+            var y = 53f
+            while (y < 66f) {
+                val t = (y - 50f) / 16f; var x = -2f + r() * 5f
+                while (x < 102f) {
+                    val l = (3f + r() * 8f) * (0.5f + t); val e = 0.4f + 0.5f * t
+                    piece(Path().apply { addRoundRect(RectF(x, y, x + l, y + e), e / 2f, e / 2f, Path.Direction.CW) }, if (r() < 0.45f) blanc() else pc(0xFF6CB6B8), 0.2f)
+                    x += l + 2f + r() * 5f
+                }
+                y += 1.5f + 0.5f * t
+            }
+            mineral {
+                val c = longArrayOf(0xFFC6BEAE, 0xFFAFA695, 0xFFD6CFC0, 0xFF9A9182)
+                for ((i, q) in arrayOf(floatArrayOf(6f, 59f, 24f, 15f), floatArrayOf(26f, 60f, 15f, 8f), floatArrayOf(95f, 60f, 21f, 13f), floatArrayOf(78f, 60f, 12f, 6.4f), floatArrayOf(-1f, 67f, 18f, 10f), floatArrayOf(17f, 67.4f, 17f, 7.6f), floatArrayOf(57f, 66f, 11f, 5f), floatArrayOf(88f, 68f, 22f, 9f)).withIndex()) {
+                    rocher(q[0], q[1], q[2], q[3], pc(c[i % 4]), 3650 + i, i == 0 || i == 2)
+                    pieceD("M${q[0] - q[2] * 0.52f} ${q[1] - 0.4f}Q${q[0]} ${q[1] + 1.4f} ${q[0] + q[2] * 0.54f} ${q[1] - 0.6f}Q${q[0]} ${q[1] + 2.6f} ${q[0] - q[2] * 0.52f} ${q[1] - 0.4f}Z", blanc(), 0.1f)
+                }
+            }
+        }
+
+        fun rivierePeres() {
+            if (PAPIER) { rivierePeresPapier(); return }
+            forme("M0 20L58 34L76 34L100 20L100 66L0 66Z", P.milieu); rect(44f, 27f, 48f, 16f, P.pierre); forme("M57 44L79 44L100 53L100 66L0 66L0 55Z", P.eau)
+        }
+
+        /** Une cabosse de cacao, longue de [l], pendue ou couchée selon [angle], avec ses côtes. */
+        private fun cabosse(x: Float, y: Float, l: Float, angle: Float, col: Int) {
+            fun fuseau(w: Float) = Path().apply { moveTo(0f, 0f); cubicTo(l * 0.16f, -w, l * 0.66f, -w, l, 0f); cubicTo(l * 0.66f, w, l * 0.16f, w, 0f, 0f); close() }
+            val m = Matrix().apply { setRotate(angle); postTranslate(x, y) }
+            piece(fuseau(l * 0.36f).apply { transform(m) }, col, 0.4f); piece(fuseau(l * 0.2f).apply { transform(m) }, mix(col, 0xFF000000.toInt(), 0.14f), 0f); piece(fuseau(l * 0.08f).apply { transform(m) }, mix(col, 0xFFFFFFFF.toInt(), 0.24f), 0f)
+        }
+
+        private val tonsCabosse = longArrayOf(0xFFE0A030, 0xFFC8582E, 0xFFD8B83A, 0xFFA83E2E, 0xFFB8862E)
+
+        /** Un cacaoyer : le tronc fourchu, les cabosses qui poussent à même le bois, et ses longues feuilles pendantes. */
+        private fun cacaoyer(x: Float, pied: Float, haut: Float, graine: Int) {
+            val r = Alea(graine); val bois = pc(0xFF6E5444); val s = pied - haut * 0.55f
+            barre(x, s + 1f, x - haut * 0.26f, pied - haut, 1.7f, bois, 0.4f); barre(x, s + 1f, x + haut * 0.24f, pied - haut * 1.02f, 1.7f, bois, 0.4f)
+            pieceD("M${x - 2f} ${pied}Q${x - 1f} ${pied - 4f} ${x - 1.2f} ${s}L${x + 1.3f} ${s}Q${x + 1f} ${pied - 4f} ${x + 2.2f} ${pied}Z", bois, 0.5f)
+            val verts = intArrayOf(pc(0xFF3E7634), pc(0xFF5A9640), pc(0xFF4A843A), pc(0xFF7AA84E))
+            repeat(46) {
+                val u = r(); val a = r() * 2f * PI.toFloat()
+                feuillePliee(x + cos(a) * haut * 0.44f * u.pow(0.5f), pied - haut * 0.98f + sin(a) * haut * 0.22f * u.pow(0.5f), 4.6f + r() * 2.6f, 40f + r() * 100f, verts[min((r() * 4f).toInt(), 3)], 0.36f)
+            }
+            for (k in 0 until 5) { val g = if (k % 2 == 0) -1f else 1f; cabosse(x + g * 1.2f, pied - haut * (0.22f + k * 0.1f), 4.2f, 90f - g * 22f, pc(tonsCabosse[k])) }
+        }
+
+        /** Un âne de bât, tourné vers la droite, dans une boîte de 100 × 100 dont les sabots touchent le bas. */
+        private fun ane() {
+            val poil = pc(0xFFB4A898); val ombre = pc(0xFF8E8274); val clair = pc(0xFFE6DDCE); val sabot = pc(0xFF3A2E28)
+            for (p in arrayOf("M24 56L33 56L31 76L32 96L27 96L25 77Z", "M62 58L70 58L69 78L70 96L65 96L64 78Z")) pieceD(p, ombre, 0.2f)
+            for (x in floatArrayOf(26.6f, 64.8f)) pieceD("M$x 95L${x + 5.6f} 95L${x + 6f} 100L${x - 0.6f} 100Z", sabot, 0f)
+            barre(15f, 41f, 8f, 62f, 3.4f, ombre, 0.3f); pieceD("M5.4 60L11 60L10.4 74L5 73Z", sabot, 0f)
+            pieceD("M12 40Q16 34 28 35Q46 38 62 34Q68 26 74 14Q78 8 84 10L98 25Q101 30 97 33Q92 35 87 29L82 27Q79 36 75 46Q74 58 62 61Q44 65 24 60Q10 56 12 40Z", poil, 0.6f)
+            pieceD("M90 20L98 25Q101 30 97 33Q92 35 88 30Z", clair, 0f)
+            pieceD("M24 60Q44 65 62 61Q50 57 40 57Q30 57 24 60Z", clair, 0f)
+            pieceD("M62 34Q68 26 74 14L70 12Q64 22 58 34Z", sabot, 0.1f)
+            pieceD("M75 13Q68 2 71 -10Q79 -2 80 11Z", poil, 0.3f); pieceD("M81 11Q80 -2 86 -12Q90 0 86 12Z", poil, 0.3f)
+            for (p in arrayOf("M14 46L28 50L22 66L23 95L17.6 95L15 68Z", "M66 48L76 46L75 72L76 95L70.6 95L69 74Z")) pieceD(p, poil, 0.4f)
+            for (x in floatArrayOf(17f, 70f)) pieceD("M$x 94L${x + 6.2f} 94L${x + 6.8f} 100L${x - 0.6f} 100Z", sabot, 0f)
+            // Le licol, puis le bât : une couverture et le grand panier.
+            barre(84f, 11f, 87f, 29f, 1.4f, pc(0xFFA83E2E), 0f); barre(92f, 19f, 88f, 30f, 1.4f, pc(0xFFA83E2E), 0f)
+            pieceD("M28 33Q44 37 60 33L61 44L27 44Z", pc(0xFFC8503A), 0.3f)
+            for (k in 0 until 6) cabosse(25f + k * 5.4f, 31f - (k % 2) * 3f, 12f, -20f + k * 8f, pc(tonsCabosse[k % 5]))
+            pieceD("M22 32L62 32L58 60L27 60Z", pc(0xFFC99A5A), 0.6f)
+            for (k in 1..3) barre(22f + k * 1.2f, 32f + k * 6.6f, 62f - k, 32f + k * 6.6f, 1.2f, pc(0xFF8E6434), 0f)
+            for (k in 1..5) barre(22f + k * 6.6f, 32f, 27f + k * 5.2f, 60f, 0.8f, pc(0xFFA87840), 0f)
+        }
+
+        /** Une femme assise par terre, la jupe étalée, penchée sur son ouvrage vers la droite. */
+        private fun femmeAssise(x: Float, y: Float, h: Float, robe: Int, corsage: Int, madras: Int, miroir: Boolean = false) = poserEn(x, y, h / 70f, miroir) {
+            val peau = pc(0xFF6B4226); val jupe = papier(robe); val haut = papier(corsage)
+            pieceD("M-22 0Q-26 -14 -14 -24Q0 -30 12 -22Q32 -14 36 0Q8 5 -22 0Z", jupe, 0.6f)
+            for (k in 0 until 4) barre(-6f + k * 6f, -22f, -10f + k * 13f, 0f, 0.9f, mix(jupe, 0xFF000000.toInt(), 0.16f), 0f)
+            ovalePapier(36f, -2f, 5f, 2.2f, peau)
+            pieceD("M-13 -22Q-14 -42 -4 -50Q8 -52 11 -44Q12 -32 8 -21Z", haut, 0.4f)
+            barre(3f, -49f, 6f, -56f, 5f, peau, 0f); ovalePapier(8f, -59f, 5.2f, 6.4f, peau, 0.2f)
+            pieceD("M1.4 -60Q0 -69 8 -70Q15.6 -69 14.4 -61Q8 -65 1.4 -60Z", papier(madras), 0.3f); pieceD("M3 -67L-4 -74L-3 -66L-6 -62L2 -63Z", papier(madras), 0.2f)
+            membre(4f, -45f, 13f, -33f, 26f, -29f, 6f, haut, peau)
+        }
+
+        /**
+         * La récolte du cacao en papier découpé, d'après la carte postale
+         * ancienne « Le cacao, le concassement des fruits » : le tas de
+         * cabosses, les femmes qui les ouvrent, l'âne bâté, sous les cacaoyers.
+         */
+        fun recolteCacaoPapier() {
+            morneBoise(18f, 3f, 3661, mix(pc(0xFF5E8E58), P.cielBas, 0.26f), 3f)
+            pieceD("M-2 30Q50 27 102 30L102 68L-2 68Z", pc(0xFF4A7A40), 0.3f)
+            for (k in 0 until 9) houppier(1f + k * 12.4f, 33f + (k % 2) * 3f, 8f, 6.6f, mix(pc(if (k % 2 == 0) 0xFF4A843A else 0xFF5A9640), P.cielBas, 0.16f), 3670 + k)
+            plan(1)
+            pieceD("M-2 43Q50 40.6 102 43L102 68L-2 68Z", pc(0xFF9A8450), 0.4f)
+            cacaoyer(6f, 48f, 32f, 3663); cacaoyer(33f, 46f, 28f, 3664); cacaoyer(61f, 46f, 29f, 3665); cacaoyer(95f, 48f, 33f, 3666)
+            plan(2)
+            pieceD("M-2 52Q50 49 102 52L102 68L-2 68Z", pc(0xFFC9A46A), 0.4f)
+            val rs = Alea(3667)
+            repeat(34) { feuillePliee(rs() * 100f, 54f + rs() * 12f, 1.8f + rs() * 1.6f, rs() * 360f, pc(if (rs() < 0.5f) 0xFFB07C3E else 0xFF9A8A44), 0.36f) }
+            mineral {
+                homme(40f, 54.6f, 18f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt())
+                poserEn(68f, 31.6f, 0.29f) { ane() }
+                // Le tas de cabosses, rangée sur rangée, du haut vers soi.
+                val r = Alea(3668)
+                for (rang in 0 until 7) { val n = 2 + rang; for (k in 0 until n) cabosse(8f + (k - (n - 1) / 2f) * 3.5f - 2f + r(), 47f + rang * 2.7f, 4.8f, -50f + r() * 100f, pc(tonsCabosse[min((r() * 5f).toInt(), 4)])) }
+                femmeAssise(29f, 64f, 17f, 0xFFC8503A.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt()); panierPlein(40.6f, 65f, 9f, 0xFFF1E6D0.toInt())
+                femmeAssise(61f, 65f, 17f, 0xFF6E9AA8.toInt(), 0xFFF4EEDD.toInt(), 0xFFC8503A.toInt(), true); panierPlein(50.4f, 65.4f, 9f, 0xFFE0A030.toInt())
+            }
+        }
+
+        fun recolteCacao() {
+            if (PAPIER) { recolteCacaoPapier(); return }
+            forme("M0 25L100 25L100 66L0 66Z", P.milieu); forme("M0 52L100 52L100 66L0 66Z", P.sol); forme("M0 62L8 46L20 62Z", P.toit)
+        }
+
+        /** Un masque de carnaval, haut de [h] : la tunique et le pantalon larges, à raies ou à pièces, le masque uni et sa coiffe. */
+        private fun masque(x: Float, y: Float, h: Float, c1: Long, c2: Long, coiffe: Int, graine: Int, brasLeve: Boolean = false) = poserEn(x, y, h / 104f) {
+            val a = pc(c1); val b = pc(c2); val r = Alea(graine); val rayures = graine % 2 == 0
+            for (s in floatArrayOf(-1f, 1f)) {
+                ovalePapier(s * 9f, -1.6f, 7f, 2.6f, pc(0xFF3A2A22)); pieceD("M${s * 1f} -48L${s * 15f} -48L${s * 17f} -8Q${s * 10f} -3 ${s * 3f} -8Z", if (s < 0f) a else b, 0.3f)
+                for (k in 0..2) if (rayures) barre(s * 2.6f, -16f - k * 11f, s * 15.6f, -16f - k * 11f, 3.4f, if (s < 0f) b else a, 0f)
+            }
+            membre(-13f, -78f, -23f, -64f, -20f, -48f, 9f, b, a); ovalePapier(-20f, -46f, 3.4f, 3.4f, pc(0xFFF1E8D2))
+            if (brasLeve) { membre(13f, -78f, 25f, -86f, 24f, -104f, 9f, a, b); ovalePapier(24f, -107f, 3.4f, 3.4f, pc(0xFFF1E8D2)) }
+            else { membre(13f, -78f, 23f, -64f, 20f, -48f, 9f, a, b); ovalePapier(20f, -46f, 3.4f, 3.4f, pc(0xFFF1E8D2)) }
+            pieceD("M-14 -84Q0 -88 14 -84L19 -38Q0 -33 -19 -38Z", a, 0.5f)
+            if (rayures) for (k in 0..3) barre(-15f - k, -77f + k * 11f, 15f + k, -77f + k * 11f, 4f, b, 0f)
+            else repeat(13) { val px = (r() - 0.5f) * 26f; val py = -80f + r() * 38f; val t = pc(longArrayOf(c2, 0xFFE8B030, 0xFFF1E8D2, 0xFF3E7E8E)[min((r() * 4f).toInt(), 3)]); pieceD("M${px - 3} ${py - 3}L${px + 3} ${py - 2.6f}L${px + 2.6f} ${py + 3}L${px - 3} ${py + 2.8f}Z", t, 0.15f) }
+            for (k in -3..3) ovalePapier(k * 4.4f, -84f + abs(k) * 0.8f, 3.4f, 3f, pc(0xFFF1E8D2), 0.2f)
+            when (coiffe) {
+                0 -> for (k in -3..3) { val t = Math.toRadians(-90.0 + k * 22).toFloat(); feuillePliee(cos(t) * 5f, -98f + sin(t) * 5f, 17f, -90f + k * 22f, pc(longArrayOf(0xFFC43A2E, 0xFFE8B030, 0xFF2E8E6A)[(k + 3) % 3]), 0.2f) }
+                1 -> { pieceD("M-9 -100L-1 -128L8 -100Z", b, 0.4f); for (k in 0..2) ovalePapier(0f, -105f - k * 7f, 1.8f, 1.8f, pc(0xFFF1E8D2)); ovalePapier(-1f, -128f, 3.4f, 3.4f, pc(0xFFF1E8D2), 0.2f) }
+                else -> for (s in floatArrayOf(-1f, 1f)) pieceD("M${s * 3f} -102Q${s * 16f} -106 ${s * 15f} -122Q${s * 9f} -112 ${s * 0.6f} -110Z", pc(0xFFF1E8D2), 0.4f)
+            }
+            ovalePapier(0f, -96f, 8f, 9.4f, pc(if (graine % 3 == 0) 0xFFF1E8D2 else if (graine % 3 == 1) 0xFFE0A070 else 0xFFC43A2E), 0.5f)
+            pieceD("M-1.6 -98L1.6 -98L2.4 -92Q0 -90.4 -2.4 -92Z", mix(pc(0xFFF1E8D2), 0xFF000000.toInt(), 0.24f), 0f)
+        }
+
+        /** L'échassier : les longues échasses sous le pantalon rayé, la tunique claire, les bras ouverts. */
+        private fun echassier(x: Float, y: Float, h: Float) = poserEn(x, y, h / 200f) {
+            val peau = pc(0xFF6B4226); val blanche = pc(0xFFF4EEDD); val rouge = pc(0xFFC43A2E); val bois = pc(0xFFB98650)
+            for (s in floatArrayOf(-1f, 1f)) {
+                barre(s * 11f, -40f, s * 14f, 0f, 4f, bois, 0.4f)
+                pieceD("M${s * 0.6f} -128L${s * 13f} -128L${s * 17f} -26L${s * 7f} -26Z", pc(0xFFE8B030), 0.4f)
+                for (k in 0..5) { val yy = -120f + k * 16f; val u = (yy + 128f) / 102f; pieceD("M${s * (0.6f + 6.4f * u)} ${yy}L${s * (13f + 4f * u)} ${yy}L${s * (13.8f + 4f * u)} ${yy + 7f}L${s * (1f + 6.4f * u)} ${yy + 7f}Z", rouge, 0f) }
+            }
+            for (s in floatArrayOf(-1f, 1f)) { membre(s * 11f, -164f, s * 30f, -154f, s * 42f, -172f, 8f, blanche, blanche); ovalePapier(s * 43f, -175f, 3.6f, 4f, peau) }
+            pieceD("M-12 -168Q0 -172 12 -168L17 -118Q0 -112 -17 -118Z", blanche, 0.6f); barre(-14f, -136f, 14f, -136f, 5f, rouge, 0.2f)
+            barre(0f, -170f, 0f, -176f, 6f, peau, 0f); ovalePapier(0f, -181f, 6.4f, 8f, peau, 0.2f)
+            pieceD("M-7 -184L-5 -204L5 -204L7 -184Z", rouge, 0.4f); ovalePapier(0f, -184f, 13f, 3f, rouge, 0.3f); barre(-6.4f, -189f, 6.4f, -189f, 3.4f, pc(0xFFE8B030), 0f)
+        }
+
+        /**
+         * La mascarade à Basse-Terre en papier découpé, d'après une carte
+         * postale ancienne : la rue en pente et ses balcons, la troupe de
+         * masques en costumes rayés ou à pièces, et l'échassier qui les
+         * dépasse. Les masques sont unis, sans yeux.
+         */
+        fun mascaradePapier() {
+            cumulus(34f, 14f, 17f, 3681)
+            piece(sousLaCrete(20f, 80f, brisee(20f, 38f, 34f, 32f, 48f, 28f, 62f, 32f, 80f, 38f)), mix(pc(0xFF6A8EA0), P.cielBas, 0.36f), 0.3f)
+            plan(1)
+            // Tout fuit vers (48, 44).
+            fun droite(n: Float, x: Float) = 44f + (n - 44f) * (x - 48f) / 54f
+            fun gauche(n: Float, x: Float) = 44f + (n - 44f) * (48f - x) / 50f
+            houppier(48f, 40f, 6f, 5f, pc(0xFF4E7F3F), 3682)
+            mineral {
+                facadeCreole(29f, 40f, floatArrayOf(-2f, 27f, 58f), 2, 0xFFE0A488.toInt(), 0xFF2F6B62.toInt(), ::gauche)
+                facadeCreole(15f, 29f, floatArrayOf(6f, 30f, 58f), 2, 0xFFF0D890.toInt(), 0xFF3E7E8E.toInt(), ::gauche)
+                facadeCreole(-2f, 15f, floatArrayOf(-4f, 26f, 58f), 2, 0xFF9CC0C4.toInt(), 0xFFB8563E.toInt(), ::gauche)
+                facadeCreole(56f, 66f, floatArrayOf(0f, 28f, 60f), 2, 0xFFE8D6B0.toInt(), 0xFF8A4A36.toInt(), ::droite)
+                facadeCreole(66f, 82f, floatArrayOf(-10f, 25f, 60f), 2, 0xFFC98A6A.toInt(), 0xFFF1E8D2.toInt(), ::droite)
+                facadeCreole(82f, 104f, floatArrayOf(-2f, 27f, 60f), 2, 0xFFA8C89E.toInt(), 0xFF3E7E8E.toInt(), ::droite)
+                val fer = pc(0xFF3A3E46)
+                pieceD("M66 ${droite(28f, 66f)}L104 ${droite(28f, 104f)}L104 ${droite(30.6f, 104f)}L65 ${droite(30.6f, 65f)}Z", pc(0xFFF1E8D2), 0.5f)
+                barre(65.6f, droite(18f, 65.6f), 104f, droite(18f, 104f), 0.5f, fer, 0.2f)
+                var x = 65.6f
+                while (x < 104f) { barre(x, droite(18f, x), x, droite(28f, x), 0.28f, fer, 0f); x += 1.4f }
+            }
+            plan(2)
+            pieceD("M-2 57.4L42 45L54 45L102 59.4L102 68L-2 68Z", pc(0xFFDCC9A0), 0.4f)
+            mineral {
+                for ((k, x) in floatArrayOf(39f, 44f, 54f, 59f).withIndex()) masque(x, 53f + (k % 2), 11f, longArrayOf(0xFF2F6B62, 0xFFC8503A, 0xFFE8B030, 0xFF6E5A9A)[k], longArrayOf(0xFFE8B030, 0xFFF1E8D2, 0xFFC43A2E, 0xFFE8842E)[k], k % 3, 3690 + k)
+                echassier(76f, 61.6f, 48f)
+                masque(8f, 62f, 24f, 0xFFF1E8D2, 0xFF3E7E8E, 1, 3700, true)
+                masque(21f, 63f, 24f, 0xFFC43A2E, 0xFFE8B030, 2, 3703)
+                masque(33.4f, 62f, 21f, 0xFF2E8E6A, 0xFFE8842E, 0, 3705)
+                masque(62f, 62.6f, 21f, 0xFFE8842E, 0xFF6E5A9A, 0, 3706, true)
+                masque(93f, 64f, 25f, 0xFF6E5A9A, 0xFFE8B030, 1, 3709)
+                // Le tambour du masque à raies, porté à la ceinture.
+                pieceD("M12.6 49.4L29 49.4L28 56.4Q20.8 58.6 13.6 56.4Z", pc(0xFF8A5A34), 0.5f); ovalePapier(20.8f, 49.4f, 8.2f, 1.9f, pc(0xFFF1E6D0), 0.3f)
+                for (k in 0..4) { barre(13.4f + k * 3.7f, 50.6f, 15f + k * 3f, 57f, 0.4f, pc(0xFFE8B030), 0f) }
+            }
+            val r = Alea(3711); val tons = longArrayOf(0xFFC43A2E, 0xFFE8B030, 0xFF2E8E6A, 0xFF3E7E8E, 0xFFF1E8D2)
+            repeat(40) { val x = r() * 100f; val y = 60f + r() * 6f; barre(x, y, x + 0.9f, y + 0.3f, 0.6f, pc(tons[min((r() * 5f).toInt(), 4)]), 0.1f) }
+        }
+
+        fun mascarade() {
+            if (PAPIER) { mascaradePapier(); return }
+            forme("M0 57L42 45L54 45L100 59L100 66L0 66Z", P.sol); forme("M0 0L40 36L40 46L0 58Z", P.toit); forme("M56 38L100 -6L100 60L56 47Z", P.milieu)
+        }
+
+        /** Un tambouyé assis à califourchon sur son ka couché, la peau vers nous ; [miroir] le tourne de l'autre côté. */
+        private fun tambouye(x: Float, y: Float, h: Float, haut: Int, bas: Int, miroir: Boolean = false) = poserEn(x, y, h / 90f, miroir) {
+            val peau = pc(0xFF6B4226); val veste = papier(haut); val pantalon = papier(bas); val fut = pc(0xFF9A5E34); val corde = pc(0xFFE8D8B0)
+            // Le fût couché s'éloigne vers la gauche ; la peau le ferme devant.
+            pieceD("M-34 -33Q-16 -42 6 -38L6 2Q-16 4 -34 -4Z", fut, 0.6f)
+            for (k in 0..3) barre(-32f, -30f + k * 8.4f, 6f, -35f + k * 11.6f, 0.8f, mix(fut, 0xFF000000.toInt(), 0.24f), 0f)
+            for (k in 0..4) barre(-22f, -34f + k * 7.4f, 4f, -33f + k * 8.4f + (if (k % 2 == 0) 4f else -4f), 0.7f, corde, 0f)
+            membre(-20f, -44f, -34f, -34f, -38f, -4f, 11f, mix(pantalon, 0xFF000000.toInt(), 0.14f)); ovalePapier(-39f, -2f, 7f, 2.8f, peau)
+            ovalePapier(8f, -18f, 13f, 20.6f, pc(0xFF6E4024), 0.5f); ovalePapier(8.6f, -18f, 11.4f, 18.4f, pc(0xFFF1E6D0), 0.2f); ovalePapier(9.4f, -17f, 6f, 9.6f, pc(0xFFE2D2B2))
+            pieceD("M-26 -46Q-28 -72 -18 -82Q-6 -86 0 -80Q4 -62 -4 -44Z", veste, 0.5f)
+            membre(-12f, -45f, 16f, -46f, 24f, -4f, 11f, pantalon); ovalePapier(27f, -2f, 8f, 2.8f, peau)
+            barre(-10f, -82f, -8f, -90f, 6f, peau, 0f); tete(-7f, -95f, pc(0xFFE3C27A))
+            membre(-20f, -76f, -14f, -56f, 4f, -36f, 6.4f, mix(veste, 0xFF000000.toInt(), 0.1f), peau); membre(-2f, -76f, 10f, -60f, 11f, -38f, 6.4f, veste, peau)
+            ovalePapier(5f, -34f, 4f, 3f, peau); ovalePapier(11f, -36f, 4f, 3f, peau, 0.2f)
+        }
+
+        /** Une danseuse, la jupe ouverte des deux mains. */
+        private fun danseuse(x: Float, y: Float, h: Float, robe: Int, volant: Int) = poserEn(x, y, h / 104f) {
+            val peau = pc(0xFF6B4226); val jupe = papier(robe); val bas = papier(volant); val blouse = pc(0xFFF4EEDD)
+            ovalePapier(-8f, -1f, 5f, 2f, peau); ovalePapier(9f, -3f, 5f, 2f, peau)
+            pieceD("M-8 -58L8 -58Q28 -54 52 -46Q44 -22 28 -6Q4 0 -24 -5Q-40 -22 -50 -42Q-28 -52 -8 -58Z", jupe, 0.6f)
+            for (t in floatArrayOf(-34f, -18f, -2f, 14f, 32f)) pieceD("M${t * 0.16f - 0.6f} -56L${t * 0.16f + 0.6f} -56L${t + 1.4f} ${-9f - abs(t) * 0.5f}L${t - 1.4f} ${-9f - abs(t) * 0.5f}Z", mix(jupe, 0xFF000000.toInt(), 0.15f), 0f)
+            pieceD("M52 -46Q44 -22 28 -6Q4 0 -24 -5Q-40 -22 -50 -42L-46 -44Q-36 -26 -22 -11Q4 -6 26 -12Q40 -26 47.6 -47.4Z", bas, 0.3f)
+            membre(-9f, -79f, -25f, -66f, -45f, -46f, 6f, blouse, peau); membre(9f, -79f, 26f, -68f, 47f, -49f, 6f, blouse, peau)
+            pieceD("M-10 -84Q0 -88 10 -84L9 -55L-9 -55Z", blouse, 0.4f); barre(-9f, -57f, 9f, -57f, 3f, bas, 0.2f)
+            barre(0f, -84f, 1f, -90f, 5f, peau, 0f); ovalePapier(1.4f, -94f, 5.2f, 6.6f, peau, 0.2f)
+            pieceD("M-5 -95Q-6.4 -104 1.4 -105Q9 -104 7.8 -95Q1.4 -99.6 -5 -95Z", bas, 0.3f); pieceD("M3 -103L11 -111L10 -102L13 -98L6 -100Z", bas, 0.2f)
+        }
+
+        /**
+         * Les tambours en papier découpé, d'après une carte postale ancienne :
+         * la ronde debout sous les arbres, les tambouyé assis sur leurs ka et
+         * la danseuse au milieu.
+         */
+        fun tamboursPapier() {
+            cumulus(38f, 11f, 17f, 3721)
+            morneBoise(25f, 2.6f, 3722, mix(pc(0xFF5E8E58), P.cielBas, 0.34f), 2.4f)
+            plan(1)
+            arbreRond(6f, 46f, 12f, pc(0xFF4A7E3C), pc(0xFF6A4A35))
+            pieceD("M-2 43Q50 40.6 102 43L102 68L-2 68Z", pc(0xFF8FAE58), 0.4f)
+            mineral {
+                pieceD("M75 31L98 31L98 47L75 47Z", pc(0xFF8A6A4E), 0.5f)
+                for (k in 1..6) barre(75f, 31f + k * 2.4f, 98f, 31f + k * 2.4f, 0.24f, pc(0xFF6A4E38), 0f)
+                pieceD("M84 35L90 35L90 47L84 47Z", if (P.allume) P.fenetre else pc(0xFF3E302A), 0.2f)
+                toitDePaille(82f, 92f, 14f, 70f, 104f, 33f, 3723)
+                // La ronde, debout au fond.
+                val robes = longArrayOf(0xFFC8503A, 0xFFF1E8D2, 0xFF6E9AA8, 0xFFE8C46A, 0xFF3E7E6E, 0xFF9A3A5A)
+                val r = Alea(3724)
+                for (k in 0 until 15) {
+                    val x = 3f + k * 6.8f; val y = 51f - sin(PI.toFloat() * k / 14f) * 2.4f; val h = 15f + r() * 1.6f
+                    if (k % 2 == 0) femme(x, y, h, robes[(k / 2) % 6].toInt(), 0xFFF4EEDD.toInt(), robes[(k / 2 + 3) % 6].toInt())
+                    else homme(x, y, h, if (k % 4 == 1) 0xFFF4EEDD.toInt() else 0xFF8FB0BC.toInt(), 0xFF5E6E86.toInt())
+                }
+            }
+            plan(2)
+            pieceD("M-2 53Q50 48.6 102 53L102 68L-2 68Z", pc(0xFFD2AE74), 0.4f)
+            pieceD("M58 63.4Q76 61 94 63.6Q90 66 76 66Q62 65.8 58 63.4Z", pc(0xFFB8935C), 0f)
+            mineral {
+                tambouye(16f, 63.4f, 20f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt()); tambouye(38f, 64.4f, 20.6f, 0xFFC8503A.toInt(), 0xFFE9DDBE.toInt())
+                danseuse(77f, 64f, 26f, 0xFFE8842E.toInt(), 0xFFC43A2E.toInt())
+                if (P.allume) for (x in floatArrayOf(54f, 97f)) { barre(x, 63f, x, 50f, 0.7f, pc(0xFF6A4A35), 0.3f); ovalePapier(x, 47.6f, 3f, 3.6f, mix(P.fenetre, P.milieu, 0.5f)); pieceD("M${x - 1.2f} 50Q${x - 2f} 47 $x 44Q${x + 2f} 47 ${x + 1.2f} 50Z", P.fenetre, 0.2f) }
+            }
+        }
+
+        fun tambours() {
+            if (PAPIER) { tamboursPapier(); return }
+            forme("M0 43L100 43L100 66L0 66Z", P.milieu); forme("M0 53L100 53L100 66L0 66Z", P.sol); forme("M82 14L92 14L104 33L70 33Z", P.toit)
         }
 
         // ------------------------------------------- le Mémorial ACTe en papier
