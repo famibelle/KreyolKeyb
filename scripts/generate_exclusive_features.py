@@ -48,6 +48,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.13.0": [
+        {
+            "emoji": "\U0001F9ED",
+            "title": "L'aide est un \u00e9cran, et le guide s'ouvre depuis elle",
+            "description": (
+                "Le sommaire de l'aide \u00e9tait une bo\u00eete de dialogue du "
+                "syst\u00e8me : quatre lignes de texte nu et un bouton "
+                "« ANNULER ». Les quatre chapitres de la visite prennent "
+                "maintenant le papier des cartes, « Toute la visite » passe "
+                "en t\u00eate, et le guide d'utilisation comme \u00c0 propos se "
+                "trouvent l\u00e0 o\u00f9 on les cherche."
+            ),
+            "image": "Screenshots/nouveaute_27.13.0_aide.png",
+            "image_alt": (
+                "L'\u00e9cran d'aide : un bouton vert « Toute la visite », "
+                "puis quatre chapitres et deux lignes de lecture sur des "
+                "cartes de papier."
+            ),
+        },
+    ],
     "27.12.0": [
         {
             "emoji": "\U0001F3B4",

@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.13.0] - 2026-12-24
+
+L'aide est un écran, et le guide s'ouvre depuis elle.
+
+### 🔧 Modifié
+
+- **Le sommaire de l'aide** quitte la boîte de dialogue du système : les quatre chapitres de la visite prennent le papier des cartes, un dessin et un chevron, et « Toute la visite » passe en tête, sur une pilule verte.
+- **Le guide d'utilisation et À propos rejoignent l'aide** : c'est là qu'on les cherche. Ils restent aussi au pied de Dékolaj.
+- Leur en-tête bleu laisse la place au titre sur le carton, comme le reste de l'application.
+
 ## [27.12.0] - 2026-12-24
 
 Dans les réglages du clavier, on choisit son apparence en la voyant.
