@@ -5,6 +5,20 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.7.0] - 2026-12-24
+
+« Kréyòl an mwen » tient en trois sujets au lieu de six blocs, et vos mots les plus courts y comptent enfin.
+
+### 🔧 Modifié
+
+- **Trois sujets annoncés** : ce que vous écrivez, le mot du jour, vos mots. Votre niveau est posé sur une carte sarcelle, avec son rang dans un anneau.
+- **Les listes de mots attendent derrière leur ligne** : la première ligne de vos mots découverts, un chevron, et elles s'ouvrent entières.
+- Les titres se résument à une ligne, « Mes titres », avec le compte de ceux que vous avez gagnés.
+
+### 🐛 Corrigé
+
+- **Vos mots de une ou deux lettres étaient comptés mais jamais montrés** : « 480 mots découverts » surmontait une liste qui les écartait, alors que `sé`, `ka` et `an` sont parmi les plus employés du kréyòl. La liste et le classement les montrent maintenant tous.
+
 ## [27.6.0] - 2026-12-24
 
 Vos cartes à revoir se montrent sur l'accueil au lieu d'être comptées, et le mot du jour passe en tête.

@@ -48,6 +48,27 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.7.0": [
+        {
+            "emoji": "\U0001F4C8",
+            "title": "« Kr\u00e9y\u00f2l an mwen » tient en trois sujets",
+            "description": (
+                "La page empilait six blocs de m\u00eame poids et l'on y cherchait sa "
+                "propre progression. Elle dit maintenant ce qu'elle montre : ce "
+                "que vous \u00e9crivez, avec votre niveau et son rang ; le mot du "
+                "jour ; vos mots, dont les listes enti\u00e8res s'ouvrent d'un "
+                "toucher. Vos mots les plus courts, « s\u00e9 », « ka », « an », y "
+                "figurent enfin : ce sont les plus employ\u00e9s du kr\u00e9y\u00f2l."
+            ),
+            "image": "Screenshots/nouveaute_27.7.0_kreyol_an_mwen.png",
+            "image_alt": (
+                "La page Kr\u00e9y\u00f2l an mwen : le niveau D\u00e9brouya sur une carte "
+                "sarcelle avec le rang 3 dans un anneau, le mot du jour r\u00e8st\u00e9 "
+                "sur du papier, puis 480 mots d\u00e9couverts et 9 565 utilisations "
+                "sous le titre Vos mots."
+            ),
+        },
+    ],
     "27.6.0": [
         {
             "emoji": "\U0001F5C2\uFE0F",

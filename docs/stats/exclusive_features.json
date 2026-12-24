@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.6.0",
+  "latest_version": "27.7.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.7.0",
+      "emoji": "📈",
+      "title": "« Kréyòl an mwen » tient en trois sujets",
+      "description": "La page empilait six blocs de même poids et l'on y cherchait sa propre progression. Elle dit maintenant ce qu'elle montre : ce que vous écrivez, avec votre niveau et son rang ; le mot du jour ; vos mots, dont les listes entières s'ouvrent d'un toucher. Vos mots les plus courts, « sé », « ka », « an », y figurent enfin : ce sont les plus employés du kréyòl.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.7.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.7.0_kreyol_an_mwen.png",
+      "image_alt": "La page Kréyòl an mwen : le niveau Débrouya sur une carte sarcelle avec le rang 3 dans un anneau, le mot du jour rèsté sur du papier, puis 480 mots découverts et 9 565 utilisations sous le titre Vos mots."
+    },
     {
       "version": "27.6.0",
       "emoji": "🗂️",
