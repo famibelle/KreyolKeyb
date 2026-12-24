@@ -139,3 +139,30 @@ if __name__ == '__main__':
     corps = masque(75, 75, 1) + pantin(190, 85, .95, {}) + pantin(290, 85, .95) + branche_roucou(60, 205, 1.3) + f'<g transform="translate(130 225)">{cosse(34, ouverte=True)}</g>' + cabri(200, 230, 1.1) + tambour(255, 230, 1.1)
     corps += f'<g transform="translate(300 175)">{loups}</g>' + f'<g transform="translate(330 260) scale(1.1)">{perso("nina", 0, 0)}{chapeau(ROUGE)}</g><g transform="translate(400 260) scale(1.1)">{perso("ludo", 0, 0)}{loup(3, -39.4, .3, JAUNE)}</g>'
     open(sys.argv[1], 'w').write(f'<body style="margin:0;background:#CFE3E0">{svg("0 0 450 330", corps, 1800)}</body>')
+
+
+# ---------- A2 n° 3 : ce qu'on voit et ce qu'on entend dans le défilé ----------
+def calebasse(x, y, r, c='#6E9A3A'):
+    """Le fruit entier : une boule verte et lisse, et son reflet."""
+    return (pose(f'M{x-r} {y}A{r} {r*.96} 0 1 1 {x+r} {y}A{r} {r*.96} 0 1 1 {x-r} {y}Z', c) + plat(f'M{x-r*.66} {y-r*.1}Q{x-r*.6} {y-r*.68} {x-r*.02} {y-r*.74}Q{x-r*.42} {y-r*.42} {x-r*.66} {y-r*.1}Z', '#A9C466')
+            + plat(f'M{x-1.2} {y-r-.4}h2.4l.5 2.2h-3.4Z', '#5B4020'))
+def calebassier(x, y, k=1.0):
+    """Une branche de calebassier : les feuilles en touffes serrées, les fruits pendus au bois."""
+    f = lambda a, b, r, l, c: f'<g transform="translate({a} {b}) rotate({r})">' + pose(f'M0 0C{l*.2} {-l*.1} {l*.34} {-l*.6} {l*.1} {-l}Q0 {-l*1.06} {-l*.1} {-l}C{-l*.34} {-l*.6} {-l*.2} {-l*.1} 0 0Z', c) + fil(f'M0 -1V{-l*.86}', '#DCE7A8', .35, .7) + '</g>'
+    touffe = lambda a, b, l: ''.join(f(a, b, r, l * (1 - abs(r) / 260), c) for r, c in ((-78, '#2F6B34'), (72, '#2F6B34'), (-46, '#3E8442'), (42, '#3E8442'), (-14, '#59A04A'), (14, '#4B9345')))
+    bois_ = pose('M-46 -9C-26-15-6-13 12-9C24-6 34-8 46-14L47-11C35-4 25-2 12-4.6C-6-8-24-9-46-3Z', '#7A5A36')
+    return f'<g transform="translate({x} {y}) scale({k})">' + touffe(-30, -11, 15) + touffe(2, -11, 17) + touffe(32, -8, 15) + bois_ + fil('M-16-9V1M20-4V6', '#7A5A36', 1.1) + calebasse(-16, 11, 11) + calebasse(20, 13.4, 8.6, '#7FA746') + '</g>'
+def kwi(x, y, r):
+    """Le coui : la calebasse coupée en deux et vidée."""
+    return pose(f'M{x-r} {y}Q{x-r} {y+r*.94} {x} {y+r*.94}Q{x+r} {y+r*.94} {x+r} {y}Z', '#A8733A') + pose(f'M{x-r} {y}A{r} {r*.27} 0 1 1 {x+r} {y}A{r} {r*.27} 0 1 1 {x-r} {y}Z', '#E2B878') + plat(f'M{x-r*.8} {y+r*.05}A{r*.8} {r*.17} 0 1 1 {x+r*.8} {y+r*.05}A{r*.8} {r*.17} 0 1 1 {x-r*.8} {y+r*.05}Z', '#B98A4C')
+def chacha(x, y, k=1.0, r=0):
+    """Le chacha : une petite calebasse sèche sur son manche."""
+    return f'<g transform="translate({x} {y}) rotate({r}) scale({k})">' + pose('M-1.5 6H1.5L2 24H-2Z', '#7A4A24') + pose('M-9.4-2C-9.4-12 9.4-12 9.4-2C9.4 5 4 7 1.8 9H-1.8C-4 7-9.4 5-9.4-2Z', '#C98A3E') + fil('M-9-1Q0 3.4 9-1', ROUGE, 1.3) + fil('M-8.4 1.6Q0 6 8.4 1.6', JAUNE, 1) + plat('M-6-4Q-5-8.4-.8-8.8Q-4-6.6-6-4Z', '#F0C98A') + '</g>'
+def coquille(x, y, k=1.0, r=0, inv=False):
+    """Kal a lanbi : la coquille du lambi vue du côté de l'ouverture, une fente étroite et la grande aile rose. La bête n'est pas montrée."""
+    corps = 'M0-52L5-42L13-41L10-34L22-31L14-23C10-6 8 22 3 50Q-1 54-4 49C-16 32-24 12-25-5L-35-13L-23-17L-26-28L-14-28L-14-38L-5-40Z'
+    aile = 'M6-25C14-37 34-39 43-27C51-12 47 14 35 29C25 41 13 48 2 50C7 26 0 4 6-25Z'
+    return (f'<g transform="translate({x} {y}) rotate({r}) scale({-k if inv else k} {k})">' + pose(aile, '#F4B3A2') + plat('M9-22C17-31 31-32 37-23C44-9 40 12 30 24C22 34 13 41 5 44C10 22 4 2 9-22Z', '#EA8C84')
+            + pose(corps, '#E6C48E') + plat('M-35-13L-23-17L-20-8Z M-26-28L-14-28L-14-19Z M-14-38L-5-40L-5-31Z M22-31L10-34L8-25Z M13-41L5-42L4-35Z', '#F7E3BC')
+            + fil('M-14-38Q-2-32 10-34M-24-26Q-6-18 16-24M-24-6Q-10 0 4-4M-19 14Q-8 20 2 17M-12 31Q-5 36 2 33', '#BD9358', 1, .75)
+            + plat('M9-20C5 0 11 22 3.6 45C1.6 24-1 2 9-20Z', '#8E3B40') + fil('M36-24Q43-8 35 13M29 24Q22 33 14 38', '#FFE0D6', 1.2, .9) + '</g>')

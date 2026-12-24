@@ -725,6 +725,167 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Awa, tèt an mwen ka fè mwen mal.
 - [ ] Awa, tèt an mwen ka
 
+## A2, n° 3 : Le défilé
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Yo dansé
+- [ ] Kitan ou rivé ? A minui.
+- [ ] Kimoun ki kriyé ? Ludo.
+- [ ] Poukwa ou pa dansé ? An té las.
+- [ ] Ka ou manjé ? On bokit.
+- [ ] Ola Vaval té yé ? Douvan nou.
+
+**Page 2**
+
+- [ ] kalbas-la
+
+**Page 3**
+
+- [ ] Ola ou yé ? An pa ka vwè-w !
+- [ ] Douvan légliz-la. Ni onlo moun !
+- [ ] Ka ou ka vwè ?
+- [ ] On gwoup ka pasé. Yo ka dansé, yo ka chanté.
+- [ ] An ka tann tanbou-la !
+- [ ] Vini vitman ! Vaval ka rivé !
+- [ ] An bò légliz-la.
+- [ ] Vaval ka rivé.
+- [ ] An manjé on bokit.
+- [ ] Nina pati.
+- [ ] Douvan légliz-la.
+- [ ] Yo ka dansé
+
+**Page 4**
+
+- [ ] Bonjou Nina ! Ou vwè défilé-la yè ?
+- [ ] Wi ! An vwè onlo mas an lari-la.
+- [ ] É Vaval ? Yo brilé-y ?
+- [ ] Awa ! I ka dansé toujou.
+- [ ] Ou vwè défilé-la ?
+
+**Page 5**
+
+- [ ] Ola Ludo ? I dansé osi ?
+- [ ] Mi Ludo ! I pa tiré mas a-y !
+- [ ] Kimoun ki chanté ?
+- [ ] Ola ou pran foto-la ?
+- [ ] Ka ou manjé ?
+- [ ] Kitan Vaval pasé ?
+- [ ] Awa, an dòmi !
+- [ ] Ka ou fè yè ?
+- [ ] I pa tiré mas a-y.
+- [ ] on mas
+
+**Page 6**
+
+- [ ] an té enmé
+- [ ] nou té las
+- [ ] An pa vwè Ludo.
+- [ ] An pa ka vwè Ludo.
+
+**Page 7**
+
+- [ ] Défilé-la ka pasé.
+- [ ] Nina ka chanté.
+- [ ] An ka pran on foto.
+- [ ] Nou ka kouri dèyè-y.
+- [ ] An enmé mizik-la.
+- [ ] I ni on bèl chapo.
+- [ ] A minui, nou té las.
+- [ ] Avan, nou mété mas an nou.
+- [ ] Nou rantré, é nou dòmi !
+- [ ] Tanbou-la rivé, é nou dansé.
+- [ ] Alò, nou désann an lari-la.
+- [ ] apwé sa
+
+**Page 8**
+
+- [ ] I ni on chapo wouj é on wòb jòn.
+- [ ] Figi a-y blan toubonman.
+- [ ] Pantalon a-y blé, é i pa ka palé !
+- [ ] Moun-la ki ni on mas vyolèt sé on granmoun.
+- [ ] Sé misyé-la ki ni on mas jòn.
+- [ ] moun-la ki ni on mas
+
+**Page 9**
+
+- [ ] mas-la
+- [ ] bwabwa-la
+- [ ] plim-la
+- [ ] lanbi-la
+- [ ] zétwal-la
+
+**Page 10**
+
+- [ ] An pran on foto.
+- [ ] Bwabwa-la ka dansé !
+- [ ] Dyab-la pasé douvan nou.
+- [ ] I té ni on bèl plim vè.
+- [ ] Mi on bèl kal a lanbi.
+- [ ] Kalbas-la sèk.
+- [ ] Ni dlo adan kwi-la.
+- [ ] Nou té enmé mizik-la.
+- [ ] Yo mété difé an pay-la.
+- [ ] Nou dansé tout lannuit !
+- [ ] An vwè on zétwal.
+
+**Page 11**
+
+- [ ] Kimoun ou vwè ?
+- [ ] Kitan ou rantré ?
+- [ ] Poukwa ou pati ?
+- [ ] ki kriyé ?
+- [ ] ou pa dansé ?
+- [ ] Vaval té yé ?
+- [ ] É apwé ?
+- [ ] Pa vré !
+
+**Page 12**
+
+- [ ] I té ni on bèl chapo.
+- [ ] Vaval pati
+- [ ] Yè oswa, nou ay gadé Vaval. Nina té la, Ludo té la osi. Tout moun té an nwè é an blan.
+- [ ] Vaval té gran, i té gwo, é i té ni on bèl chapo jòn. I pa té ka palé !
+- [ ] Nou maché dèyè-y an tout lari-la. Nina pléré, Ludo ri, tanbou-la pa arété.
+- [ ] Nou rivé bò lanmè-la. On misyé mété difé an pyé a Vaval.
+- [ ] Difé-la monté. Sann-la tonbé an dlo-la, é tanbou-la arété.
+- [ ] Apwé sa, pon moun pa palé. Alò, on timoun di : « I ké viré ! » É nou tout ri.
+- [ ] i ké viré
+
+**Page 13**
+
+- [ ] Kitan yo ay gadé Vaval ?
+- [ ] Ki koulè a chapo a Vaval ?
+- [ ] Kimoun ki pléré ?
+- [ ] Ola yo rivé ?
+- [ ] Ka timoun-la di ?
+- [ ] Yè, an vwè
+- [ ] Apwé sa, nou
+
+**Page 15**
+
+- [ ] asi balkon-la
+- [ ] Awa, i ni on mas
+- [ ] Ola madanm-la yé ?
+- [ ] Ola tout moun yé ?
+- [ ] Ès ou ka vwè figi a-y ?
+- [ ] Ka misyé-la ni ?
+
+**Page 18**
+
+- [ ] An vwè Vaval.
+- [ ] Nina chanté.
+- [ ] I té ni on chapo.
+- [ ] Nou pa dòmi.
+- [ ] Défilé-la pasé.
+- [ ] Nou kouri dèyè-y.
+- [ ] An té enmé mizik-la.
+
+**Page 20**
+
+- [ ] Wi, nou
+- [ ] Wi, nou dansé tout lannuit !
+
 ## B1, n° 1 : Sauver la mangrove
 
 **Exercices, page 14 et phrases à compléter**

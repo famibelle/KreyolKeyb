@@ -87,3 +87,14 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Le cabri créole** (petit, issu de chèvres d'Afrique et d'Europe, adapté au climat, plus tolérant aux parasites) : capgenes.com, fiche « Créole », et hal.inrae.fr, hal-04738625.
 - Tout cela a été lu dans des extraits de recherche : à relire à la source avant une réédition.
 - **La carte `kannaval` est commune** (rang 698) : dispense voulue, parce qu'elle montre la mascarade de la page 11. La page 17 le dit.
+
+## A2, numéro 3 : Le défilé
+
+- **Pages 14 et 15, la rue des masques.** Photos : « Pointe-à-Pitre, La Rue Schœlcher et l'Automobile public », p. 66 de « Scènes des Antilles antan lontan », HC Éditions, 2009 ; la date du 21 avril 1904 est écrite à la main sur la carte (hors de notre cadrage). « Guadeloupe, Basse-Terre, Mascarade », p. 140 et 141 : le bord gauche, jamais montré, et le détail du tambour. **Éditeurs inconnus** : à chercher aux Archives départementales (5 FI). Du texte, redits : la foule sur les trottoirs, les dames au balcon, riches et pauvres, la liberté sous le masque.
+- **Les vieux habits après Noël, le mas a rannyon** : kariculture.net/en/?p=2511, et lesilesdeguadeloupe.com, « Carnival ».
+- **Page 16, le calebassier** : fleurs sur le tronc et les branches, jardindebalata.fr ; fruit rond à coque dure, ask.ifas.ufl.edu, ST216 ; le coui des Kalinagos, décoré au roucou, techno-science.net, « Calebassier ». **Le chacha**, hochet de calebasse évidée rempli de grains durs, à côté du boula : dossier Unesco du gwoka, 20458-FR ; au carnaval : Wikipédia, « Music of Guadeloupe ».
+- **4 février 1794** : futura-sciences.com, « Première abolition » (Victor Hugues proclame l'abolition, le travail forcé continue) ; napoleon.org, « Le rétablissement de l'esclavage » (1802, par la force).
+- **Page 17, le lambi** : nourriture, herbiers, lèvre vers 3 ou 4 ans, 30 cm, techno-science.net, « Strombus gigas », et core.ac.uk, 84318534 ; pêche réservée aux professionnels, même étude ; commerce surveillé (CITES), douane.gouv.fr. **Les dates de pêche se contredisent d'une source à l'autre : non imprimées.** La conque dans les groupes à po : figaronautisme.meteoconsult.fr, 6 février 2026 ; l'annonce d'un décès ou d'une catastrophe : un seul article, touristique, à confirmer.
+- **Page 19, la rue Schœlcher.** Aucune source trouvée sur l'histoire de la rue : la page ne dit que ce que la photo montre. Le musée, 21 juillet 1887, 24 rue Peynier : monumentum.fr et lesilesdeguadeloupe.com. Décret du 27 avril 1848 : fait établi.
+- Tout cela a été lu dans des extraits de recherche : à relire à la source avant une réédition.
+- **La carte `bèlté`** : rang 2 229, rare, décor `RUE_SCHOELCHER`, gagnée dans Mo an plas, niveaux 2 et 3.
