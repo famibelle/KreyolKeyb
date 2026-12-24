@@ -206,6 +206,9 @@ object BilanPartie {
 
     private fun poserPied(dialogue: Dialog, pied: LinearLayout) {
         val ctx = pied.context
+        // Alignés sur leur texte, les deux boutons se décaleraient d'un cheveu
+        // et le bas de « Fermer » serait rogné.
+        pied.isBaselineAligned = false
         pied.setPadding(dp(ctx, 20f), dp(ctx, 10f), dp(ctx, 20f), dp(ctx, 14f))
         dialogue.findViewById<LinearLayout>(R.id.feuille_bilan).addView(pied, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, dp(ctx, 72f)
