@@ -1018,6 +1018,179 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Wi, nou
 - [ ] Wi, nou dansé tout lannuit !
 
+## A2, n° 4 : Le manioc
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Fo pa ou atann
+
+**Page 2**
+
+- [ ] Annou fè kasav !
+- [ ] foumi-la
+
+**Page 3**
+
+- [ ] Kijan ou ka fè kasav ?
+- [ ] Bonjou Titin ! Kijan ou ka fè kasav ?
+- [ ] Vini an kaz an mwen dèmen. An ké montré-w.
+- [ ] Dakò ! Ka fò an pòté ?
+- [ ] Pòté koko é sik. An ja ni mannyòk-la.
+- [ ] A sizè. Fò ou lévé bonnè !
+- [ ] Kijan ou ka di sa ?
+- [ ] mannyòk-la
+
+**Page 4**
+
+- [ ] Mi rasin-la, Ludo ! Fò ou kalé-y.
+- [ ] É apré ? An pé manjé-y ?
+- [ ] Awa ! Fo pa ou manjé-y konsa !
+- [ ] Poukwa ? I pa bon ?
+- [ ] rasin-la
+- [ ] rasin-la.
+
+**Page 5**
+
+- [ ] Sé pwazon ! Fò ou chofé-y byen.
+- [ ] Mi kasav-la ! I bèl, é i cho !
+- [ ] Kimoun ka kalé rasin-la ?
+- [ ] Poukwa i pa ka manjé-y ?
+- [ ] Ka fò yo fè ?
+- [ ] Kijan kasav-la yé ?
+- [ ] An kaz a Titin.
+- [ ] Sé pwazon.
+- [ ] I bèl é i cho.
+- [ ] Chofé-y byen.
+- [ ] Chofé-y.
+- [ ] kasav-la
+
+**Page 6**
+
+- [ ] Fò ou atann
+- [ ] fò zòt
+- [ ] Fò ou atann.
+
+**Page 7**
+
+- [ ] Fo pa ou bwè jus-la.
+- [ ] Lavé rasin-la.
+- [ ] Lavé-y.
+- [ ] Chofé farin-la.
+- [ ] Kalé sé rasin-la.
+- [ ] Kalé-yo.
+- [ ] Lavé kouto-la.
+- [ ] Koupé sé fèy-la.
+- [ ] Fò ou manjé kasav-la.
+- [ ] Pòté sé pannyé-la.
+- [ ] ou ka lavé-y
+- [ ] lavé-y
+- [ ] gadé-mwen
+- [ ] an ka gadé-w
+- [ ] gadé-nou
+- [ ] farin-la
+
+**Page 8**
+
+- [ ] Raché mannyòk-la.
+- [ ] Kalé-y, é lavé-y.
+- [ ] Pijé-y : jus-la ka sòti.
+- [ ] Mété farin-la asi difé.
+- [ ] Mété koko, é manjé-y !
+- [ ] Fò ou chofé farin-la.
+- [ ] Fò ou kalé rasin-la.
+- [ ] Fò ou raché mannyòk-la.
+- [ ] Fò ou pijé-y byen.
+
+**Page 9**
+
+- [ ] konfiti-la
+- [ ] wou-la
+- [ ] sak-la
+- [ ] fwomajé-la
+
+**Page 10**
+
+- [ ] Annou planté mannyòk.
+- [ ] Farin-la blan.
+- [ ] Kasav-la won.
+- [ ] Mété koko adan-y.
+- [ ] An enmé konfiti gouyav.
+- [ ] Lavé kouto-la, souplé.
+- [ ] Pran wou-la, annou ay !
+- [ ] Sak-la lou toubonman.
+- [ ] Foumi-la ka chayé on fèy.
+- [ ] Fwomajé-la gran.
+- [ ] Mété tij-la an tè.
+
+**Page 11**
+
+- [ ] Prèmyé biten, lavé sitwon-la.
+- [ ] Épi koupé-y, é pijé-y.
+- [ ] Aprésa, mété dlo é sik.
+- [ ] Pou fini, touné-y byen.
+- [ ] Lavé-y avan ou koupé-y.
+- [ ] Touné jous i byen dou.
+- [ ] An vlé-y san sik.
+- [ ] Pou fini,
+- [ ] Di sa ankò, souplé.
+
+**Page 12**
+
+- [ ] Kimoun ki pran fèy-la ?
+- [ ] Yè maten, Albè ay an jaden a-y. I kriyé : « Pyé mannyòk an mwen ! I pa ni fèy ankò ! »
+- [ ] I gadé kabrit a Ludo. « Sé vou ! » Mé kabrit-la té maré, é i té ka dòmi.
+- [ ] Oswa, Albè pran on chèz é on limyè. I di : « Fò an véyé ! »
+- [ ] A minui, i vwè fèy-la ka maché ! Albè pè. « Ka sa yé ? On zonbi ? »
+- [ ] I gadé byen. Anba chak fèy, té ni on foumi. Onlo foumi, yonn dèyè lòt !
+- [ ] Albè ri. « Alò, sé zòt ! » É i ay di kabrit-la : « Padon ! »
+- [ ] yonn dèyè lòt
+- [ ] Albè pran on chèz.
+- [ ] an jaden a-y
+- [ ] i té ka dòmi
+- [ ] on chèz é on limyè
+
+**Page 13**
+
+- [ ] Ola Albè ay yè maten ?
+- [ ] Ka kabrit-la té ka fè ?
+- [ ] Ka Albè pran ?
+- [ ] A ki lè i vwè fèy-la ka maché ?
+- [ ] Kabrit-la té ka dòmi.
+
+**Page 15**
+
+- [ ] on pannyé
+- [ ] Awa, ansanm
+- [ ] Ka ki asi tèt a madanm-la ?
+- [ ] Ki bèt ou ka vwè ?
+- [ ] Ka ki asi kaz-la ?
+- [ ] Ès moun-la ka travay yonn yonn ?
+
+**Page 17**
+
+- [ ] Atansyon foumi-la !
+
+**Page 18**
+
+- [ ] Fò nou atann.
+- [ ] Fò i pati.
+- [ ] Fò an lévé bonnè.
+- [ ] Koupé-yo.
+- [ ] Fò ou manjé-y.
+- [ ] Fo pa ou bwè-y.
+- [ ] Pòté-yo.
+- [ ] sé foumi-la
+
+**Page 19**
+
+- [ ] Fò nou wouplanté tij-la.
+- [ ] Fo pa an
+
+**Page 20**
+
+- [ ] Ka fò nou achté ?
+- [ ] Fò nou achté kasav !
+
 ## B1, n° 1 : Sauver la mangrove
 
 **Exercices, page 14 et phrases à compléter**

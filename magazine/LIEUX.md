@@ -157,3 +157,32 @@ Les pages web ont été lues par extraits de recherche, pas en entier.
 | 17 | La Grivelière, bâtons façonnés à la main | geotrek.guadeloupe-parcnational.fr |
 
 Non imprimé, faute de source sûre : la protection légale de l'agouti (les textes ont changé en 2018), l'année d'ouverture de la Maison du Cacao (1993 ou 2010), un chiffre de production du cacao.
+
+## A2, numéro 4 : « Le manioc »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 14, 15 | Abri de paille, platine, petits groupes où les femmes sont nombreuses, chants, le verbe « grajé », le rythme « graj », le nom du groupe Kassav' | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 36 et 37 : faits redits, aucun passage repris. **Le livre est la seule source** du lien entre « grajé » et le « graj » ; en.wikipedia.org, « Gwo ka », dit seulement que ce rythme accompagne le travail agricole |
+| 14, 15 | Photos : « Fabrication de la farine de manioc (Guadeloupe) », « Guadeloupe, Récolte du Manioc », « Guadeloupe, Bananier, Un groupe travaillant à la fabrication de la farine de Manioc » | même livre ; éditeurs à confirmer aux Archives départementales |
+| 8 | « Grajé » est **absent du corpus** : imprimé d'après le livre (« grajer »), graphie à relire | même livre, p. 36 |
+| 5, 8 | Manioc amer toxique cru, détoxifié en râpant, pressant et chauffant ; savoir des premiers habitants | voir « A1, numéro 2 » ; fao.org, i3278f |
+| 8 | Kassaverie de Capesterre-Belle-Eau, feu de bois, visite le matin | madeinguadeloupe.fr, janvier 2016 ; voyageguadeloupe.fr |
+| 16 | Fromager : 40 mètres, épines, contreforts, « arbre à soukougnan » | pedagogie.ac-guadeloupe.fr, document de ressources locales 2012-2013 |
+| 16 | Kapok ; coton qui trouble le sommeil (légende) | techno-science.net, « Ceiba pentandra » |
+| 16 | Soukougnan : quitte sa peau, devient boule de feu | en.wikipedia.org, « Soucouyant » et « Loogaroo ». La peau dans l'arbre : fiche de Medhi, `faune_guadeloupe_ref.md` du dépôt horoscope-ia ; imprimée comme une légende |
+| 17 | Fourmi-manioc : pas originaire de l'île, vue en 1954 à Morne-à-l'Eau, presque toute l'île, cultive un champignon | lasef.org, Célini et al., Bulletin de la Société entomologique de France, 117-2 |
+| 17 | Enjamber la file porte bonheur | fiche de Medhi, `faune_guadeloupe_ref.md` : **imprimé comme une croyance** |
+| 19 | Récolte 8 à 10 mois après la plantation, multiplication par boutures | fao.org, i3278f |
+| 19 | 68 hectares en 2020 | terre-net.fr, « réhabiliter le manioc » |
+| 19 | UNESCO, 2024, cinq pays | voir « A1, numéro 2 » |
+
+### Les fiches de Medhi (dépôt horoscope-ia, `lib/private/*_ref.md`)
+
+Faune, flore, lieux spirituels, histoire, symboles de résistance. **Elles donnent des sujets et des croyances, pas des preuves** : chaque fait se vérifie ailleurs avant l'impression, et une croyance s'imprime comme une croyance.
+
+- Écarté ici : la fourmi-manioc observée par les Arawaks et symbole de la résistance des esclaves. L'espèce n'est signalée qu'en 1954.
+- Écarté faute de source sûre : les supplices au pied du fromager.
+- Pour l'agouti (A1, n° 4), la fiche le dit introduit par les Arawaks ; le magazine dit seulement « d'Amérique du Sud ».
+- La fiche « vaudou » mêle beaucoup de traditions haïtiennes : ne pas les présenter comme guadeloupéennes.
