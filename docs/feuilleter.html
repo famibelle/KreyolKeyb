@@ -10,10 +10,10 @@
 <meta property="og:site_name" content="Klavyé Kréyòl Karukera">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Feuilleter le magazine Klavyé Kréyòl">
-<meta property="og:description" content="Seize pages pour lire, écrire et jouer en kréyòl guadeloupéen, à feuilleter sur le site.">
+<meta property="og:description" content="Des pages pour lire, écrire et jouer en kréyòl guadeloupéen, à feuilleter sur le site.">
 <meta property="og:url" content="https://famibelle.github.io/KreyolKeyb/feuilleter.html">
 <meta property="og:image" content="https://famibelle.github.io/KreyolKeyb/magazine/klavye-kreyol-a1-n01.jpg">
-<!-- Adresse : feuilleter.html#a1, ou feuilleter.html#a1-5 pour ouvrir à la page 5.
+<!-- Adresse : feuilleter.html#a1, ou feuilleter.html#a1-5 pour ouvrir à la page 5 ; feuilleter.html#voeux pour le spécial du 31 décembre.
      Les images de magazine/pages/ viennent de python3 magazine/fabriquer.py --site a1-n01. -->
 <style>
 *{box-sizing:border-box}
@@ -58,14 +58,18 @@ a,button{font:inherit;font-weight:700;color:inherit}
 <button type="button" class="fermer" id="reduire" hidden>Revenir à la page</button>
 <script>
 (function () {
-  var TITRES = { a1: 'Un samedi au marché', a2: 'Cap sur Marie-Galante', b1: 'Sauver la mangrove' }, N = 16;
+  var NUMEROS = {        // titre, dossier de magazine/pages/, nombre de pages
+    a1: ['Un samedi au marché', 'a1-n01', 16], a2: ['Cap sur Marie-Galante', 'a2-n01', 16], b1: ['Sauver la mangrove', 'b1-n01', 16],
+    voeux: ['Les vœux en kréyòl', 'hs-n01', 4]
+  }, N = 16;
   var $ = function (i) { return document.getElementById(i); }, pages = $('pages'), loupe = $('loupe'), grande = $('grande');
   var num, page, vues = [], v = 0, attente;
   function lire() {
-    var m = /^#(a1|a2|b1)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
+    var m = /^#(a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
+    N = NUMEROS[m[1]][2];
     return [m[1], Math.min(N, Math.max(1, +m[2] || 1))];
   }
-  function src(p) { return 'magazine/pages/' + num + '-n01/' + (p < 10 ? '0' : '') + p + '.webp'; }
+  function src(p) { return 'magazine/pages/' + NUMEROS[num][1] + '/' + (p < 10 ? '0' : '') + p + '.webp'; }
   function large() { return innerWidth > innerHeight && innerWidth >= 900; }        // deux pages côte à côte, comme un vrai magazine ouvert
   function charger() {
     [v, v + 1, v - 1, v + 2].forEach(function (i) {
@@ -97,7 +101,7 @@ a,button{font:inherit;font-weight:700;color:inherit}
   }
   function ouvrir() {
     var l = lire(); num = l[0]; page = l[1];
-    $('titre').textContent = TITRES[num]; document.title = TITRES[num] + ' : feuilleter Klavyé Kréyòl'; $('retour').href = 'magazine.html#' + num;
+    $('titre').textContent = NUMEROS[num][0]; document.title = NUMEROS[num][0] + ' : feuilleter Klavyé Kréyòl'; $('retour').href = 'magazine.html#' + num;
     reduire(); monter();
   }
   function agrandir(n, fx, fy) {
