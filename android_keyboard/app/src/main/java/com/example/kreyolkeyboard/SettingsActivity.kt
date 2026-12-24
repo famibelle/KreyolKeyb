@@ -90,6 +90,7 @@ import java.io.FileOutputStream
 import android.widget.Toast
 import android.widget.GridView
 import android.widget.ScrollView
+import com.example.kreyolkeyboard.carnet.BilanPartie
 import com.example.kreyolkeyboard.carnet.BoiteFragment
 import com.example.kreyolkeyboard.carnet.Booster
 import com.example.kreyolkeyboard.carnet.CarteAccueil
@@ -98,6 +99,12 @@ import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.CarnetFragment
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Pochette
+import com.example.kreyolkeyboard.carnet.Sensations
+import com.example.kreyolkeyboard.table.Gerbe
+import com.example.kreyolkeyboard.table.Glisser
+import com.example.kreyolkeyboard.table.Perles
+import com.example.kreyolkeyboard.table.TableDeJeu
+import com.example.kreyolkeyboard.table.Trou
 
 class SettingsActivity : AppCompatActivity() {
     /**
@@ -312,7 +319,7 @@ class SettingsActivity : AppCompatActivity() {
             "Le correcteur se choisit dans les réglages Android sous « Clavier », et non sous « Langues ». Le bouton de l'étape 4 vous y mène directement.",
             "Après une mise à jour de l'application, le correcteur peut rester muet jusqu'au redémarrage du téléphone : cela vient d'Android, pas du clavier.",
             "Le guide, en bas de l'onglet Dékolaj, reprend toutes les étapes en images, suivies des questions fréquentes.",
-            "« Fraz a twou » vous montre une vraie phrase kréyòl à laquelle il manque un mot : sur les quatre propositions, une seule est celle qu'a écrite l'auteur.",
+            "« Fraz a twou » vous montre une vraie phrase kréyòl à laquelle il manque un mot : glissez dans le trou le mot qu'a écrit l'auteur, un seul sur quatre.",
             "L'onglet « Dictionnaire » cherche dans les deux sens : tapez « kaz » ou tapez « maison ». Les jeux, eux, vous disent maintenant ce que veut dire le mot qu'ils vous font chercher.",
             "Glissez le doigt le long de la barre d'espace pour promener le curseur lettre par lettre : plus besoin de viser entre deux caractères pour corriger un mot.",
             "Le panneau emoji s'ouvre sur ceux que vous venez d'employer : les 30 derniers vous attendent dans le premier onglet.",
@@ -7687,29 +7694,54 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    // Fragment pour Fraz a twou : une phrase authentique dont un mot
-    // manque, et quatre propositions. Les phrases, la réponse et les leurres
-    // viennent tels quels de l'actif ; ce fragment ne fait que présenter et
-    // compter.
+    /**
+     * Fragment « Fraz a twou » : une phrase authentique dont un mot manque, et
+     * quatre tuiles de bois. Les phrases, la réponse et les leurres viennent
+     * tels quels de l'actif ; ce fragment ne fait que présenter et compter.
+     *
+     * Depuis la 27.17.0 (d'après LuxKeyb 70.5.0 à 70.7.0) c'est une table et
+     * non plus un questionnaire. Une tuile se glisse ou se touche ; celle qui
+     * n'entre pas revient et s'éteint, sans rouge ni son, et l'on réessaie ;
+     * la phrase suivante vient seule. Un mot trouvé **après un essai** complète
+     * la phrase sans point ni carte : il a été cherché par élimination, comme
+     * une réponse manquée l'était avant.
+     *
+     * Le combo, le joker et les bonus tirés au hasard de LuxKeyb ne sont pas
+     * portés : décision du propriétaire, 2026-12-24.
+     */
     class ClozeFragment : Fragment() {
         private var rootView: ScrollView? = null
 
         private lateinit var tvScore: TextView
         private lateinit var tvProgress: TextView
-        private lateinit var progressBar: ProgressBar
+        private lateinit var perles: Perles
         private lateinit var tvSentence: TextView
         private lateinit var tvSource: TextView
-        private lateinit var tvFeedback: TextView
-        private lateinit var optionsContainer: LinearLayout
-        private lateinit var btnNext: Button
+        /** Le mot retrouvé et son sens, sous la phrase. */
+        private lateinit var tvGlose: TextView
+        private lateinit var grilleTuiles: LinearLayout
+        /** « Phrase suivante » pour un lecteur d'écran, « Rejouer » après le bilan. */
+        private lateinit var btnSuite: Button
         private lateinit var difficultyRow: LinearLayout
 
-        private val optionButtons = mutableListOf<Button>()
+        private val tuiles = mutableListOf<Button>()
+
+        /** Le trou de la phrase en cours, et sa place dans le texte. */
+        private var trou: Trou? = null
+        private var debutTrou = 0
+
+        /** Une tuile vole vers le trou, ou en revient : on attend. */
+        private var enVol = false
+
+        /** La phrase suivante, programmée après une bonne réponse. */
+        private var avance: Runnable? = null
+        private var bilan: android.app.Dialog? = null
+        private var phrases: android.app.Dialog? = null
 
         /**
          * Ce qui doit survivre à une rotation : la manche, la question en
-         * cours, le score et la réponse déjà donnée (v23.0.0, repris de
-         * LuxKeyb 34.1.0). Même raison que pour les Mots Mêlés, voir
+         * cours, les essais, les perles et la fin de partie (v23.0.0, repris
+         * de LuxKeyb 34.1.0). Même raison que pour les Mots Mêlés, voir
          * [WordSearchFragment.Partie].
          */
         class Partie : androidx.lifecycle.ViewModel() {
@@ -7717,11 +7749,19 @@ class SettingsActivity : AppCompatActivity() {
             var questionIndex = 0
             var score = 0
             var answered = false
-            /** La proposition touchée à la question en cours, -1 avant. */
-            var choisi = -1
             var difficulty = ClozeDifficulty.NORMALE
             val gagnes = mutableListOf<String>()
             val neuves = mutableSetOf<String>()
+            /** Les tuiles de la question en cours qui ne sont pas entrées. */
+            val essais = mutableListOf<Int>()
+            /** Toutes celles de la manche, pour la précision du bilan. */
+            var ratees = 0
+            /** Une perle par question. */
+            val perles = mutableListOf<Perles.Etat>()
+            /** La dernière phrase est passée : pochette, puis bilan. */
+            var finie = false
+            /** Le joueur a refermé le bilan : une rotation ne le rouvre pas. */
+            var bilanFerme = false
         }
 
         private val memoire by lazy {
@@ -7749,10 +7789,8 @@ class SettingsActivity : AppCompatActivity() {
             get() = memoire.difficulty
             set(valeur) { memoire.difficulty = valeur }
 
-        private val couleurNeutre = Color.parseColor("#FF8C00")
-        private val couleurJuste = Color.parseColor("#4CAF50")
-        private val couleurFausse = Color.parseColor("#E53935")
-        private val couleurInerte = Color.parseColor("#BDBDBD")
+        /** L'orange du jeu, dans la version qui porte du texte : voir [Encres]. */
+        private val couleurJeu = Color.parseColor(Encres.ORANGE)
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -7760,313 +7798,239 @@ class SettingsActivity : AppCompatActivity() {
             savedInstanceState: Bundle?
         ): View {
             val activity = requireActivity() as SettingsActivity
+            val dp = { v: Float -> TableDeJeu.dp(activity, v) }
+
+            val mainLayout = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(16f), dp(4f), dp(16f), dp(16f))
+                clipChildren = false
+            }
+
+            mainLayout.addView(TableDeJeu.enTete(
+                activity, "📝 Fraz a twou", couleurJeu,
+                regles = { montrerRegles() },
+                nouvelle = { demanderNouvellePartie(difficulty) }
+            ))
+
+            // La difficulté porte sur la fréquence du mot masqué, pas sur le
+            // nombre de propositions.
+            difficultyRow = TableDeJeu.segments(activity)
+            ClozeDifficulty.values().forEach { niveau ->
+                difficultyRow.addView(TableDeJeu.segment(activity).apply {
+                    text = niveau.label
+                    tag = niveau
+                    setOnClickListener { demanderNouvellePartie(niveau) }
+                })
+            }
+            mainLayout.addView(difficultyRow)
+
+            tvProgress = TextView(activity).apply {
+                textSize = 13f
+                setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                maxLines = 1
+            }
+            perles = Perles(activity, couleurJeu)
+            tvScore = TextView(activity).apply {
+                textSize = 14f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                maxLines = 1
+            }
+            mainLayout.addView(TableDeJeu.ligneProgression(activity, tvProgress, perles, tvScore))
+
+            // Le tapis : la phrase en carte blanche, le sens du mot, les tuiles.
+            val tapis = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(12f) }
+                TableDeJeu.poserTapis(this, couleurJeu)
+                // Une tuile qui vole vers le trou sort de sa grille.
+                clipChildren = false
+                clipToPadding = false
+                // Après une bonne réponse, toucher la table appelle la suite.
+                setOnClickListener { passer() }
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            }
+
+            val carte = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(12f) }
+                setPadding(dp(16f), dp(16f), dp(16f), dp(12f))
+                TableDeJeu.carte(this)
+            }
+            tvSentence = TextView(activity).apply {
+                textSize = 20f
+                setLineSpacing(0f, 1.45f)
+                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+            }
+            carte.addView(tvSentence)
+            // La source est affichée phrase par phrase : ce sont des extraits
+            // d'œuvres d'auteurs identifiés, pas du texte anonyme.
+            tvSource = TextView(activity).apply {
+                textSize = 12f
+                setTextColor(Color.parseColor(TableDeJeu.ENCRE_ATTENUEE))
+                setPadding(0, dp(10f), 0, 0)
+            }
+            carte.addView(tvSource)
+            tapis.addView(carte)
+
+            tvGlose = TextView(activity).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.WRAP_CONTENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { gravity = Gravity.CENTER_HORIZONTAL; bottomMargin = dp(12f) }
+                textSize = 15f
+                gravity = Gravity.CENTER
+                setTextColor(Color.parseColor(TableDeJeu.ENCRE))
+                setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
+                background = GradientDrawable().apply {
+                    cornerRadius = dp(16f).toFloat()
+                    setColor(Color.WHITE)
+                    setStroke(dp(1f), Color.parseColor(TableDeJeu.FILET))
+                }
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+                visibility = View.INVISIBLE
+            }
+            tapis.addView(tvGlose)
+
+            // Les tuiles, deux par deux sous le pouce, dessinées au-dessus de
+            // la carte de la phrase, qui a son élévation.
+            grilleTuiles = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                clipChildren = false
+                clipToPadding = false
+                translationZ = dp(4f).toFloat()
+            }
+            repeat(4) { position ->
+                val tuile = TableDeJeu.tuileBois(activity)
+                Glisser.brancher(
+                    tuile,
+                    cible = { boiteDuTrou() },
+                    survol = { vise -> trou?.let { it.vise = vise; tvSentence.invalidate() } },
+                    poser = { poserTuile(position) },
+                    actif = { peutJouer() },
+                    prise = { view?.let { Sensations.jouer(it, Sensations.Geste.LETTRE) } }
+                )
+                tuiles.add(tuile)
+            }
+            tapis.addView(grilleTuiles)
+            mainLayout.addView(tapis)
+
+            btnSuite = TableDeJeu.boutonPlein(activity, getString(R.string.cloze_suivante), couleurJeu).apply {
+                visibility = View.GONE
+            }
+            mainLayout.addView(btnSuite)
 
             rootView = ScrollView(activity).apply {
                 layoutParams = ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Matiere.couleur(Matiere.FOND))
-
-                val mainLayout = LinearLayout(activity).apply {
-                    layoutParams = ViewGroup.LayoutParams(
-                        ViewGroup.LayoutParams.MATCH_PARENT,
-                        ViewGroup.LayoutParams.WRAP_CONTENT
-                    )
-                    orientation = LinearLayout.VERTICAL
-                    setPadding(32, 16, 32, 16)
-
-                    // Titre et score sur une ligne : la phrase à trous a besoin
-                    // de toute la hauteur qu'on peut lui laisser.
-                    val headerRow = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 12 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER_VERTICAL
-
-                        val title = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            )
-                            text = "📝 Fraz a twou"
-                            textSize = 18f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(couleurNeutre)
-                        }
-                        addView(title)
-
-                        tvScore = TextView(activity).apply {
-                            text = "0 / ${ClozeData.QUESTIONS_PER_ROUND}"
-                            textSize = 14f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(Color.parseColor("#333333"))
-                        }
-                        addView(tvScore)
-                    }
-                    addView(headerRow)
-
-                    // Choix de la difficulté : elle porte sur la fréquence du
-                    // mot masqué, pas sur le nombre de propositions.
-                    difficultyRow = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
-                        orientation = LinearLayout.HORIZONTAL
-                        gravity = Gravity.CENTER
-                    }
-                    ClozeDifficulty.values().forEach { niveau ->
-                        val bouton = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                            ).apply { setMargins(4, 0, 4, 0) }
-                            text = niveau.label
-                            textSize = 12f
-                            isAllCaps = false
-                            setTextColor(Color.WHITE)
-                            tag = niveau
-                            setOnClickListener {
-                                difficulty = niveau
-                                startNewRound()
-                            }
-                        }
-                        difficultyRow.addView(bouton)
-                    }
-                    addView(difficultyRow)
-
-                    tvProgress = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 6 }
-                        text = "Question 1 / ${ClozeData.QUESTIONS_PER_ROUND}"
-                        textSize = 13f
-                        setTextColor(Color.parseColor("#666666"))
-                    }
-                    addView(tvProgress)
-
-                    progressBar = ProgressBar(
-                        activity, null, android.R.attr.progressBarStyleHorizontal
-                    ).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 16 }
-                        max = ClozeData.QUESTIONS_PER_ROUND
-                        progress = 0
-                    }
-                    addView(progressBar)
-
-                    // Carte de la phrase
-                    val sentenceCard = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { bottomMargin = 20 }
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(28, 28, 28, 24)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
-
-                        tvSentence = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            )
-                            textSize = 18f
-                            setLineSpacing(0f, 1.25f)
-                            setTextColor(Color.parseColor("#212121"))
-                        }
-                        addView(tvSentence)
-
-                        // La source est affichée phrase par phrase : ce sont des
-                        // extraits d'œuvres d'auteurs identifiés, pas du texte
-                        // anonyme.
-                        tvSource = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { topMargin = 14 }
-                            textSize = 11f
-                            setTextColor(Color.parseColor("#9E9E9E"))
-                        }
-                        addView(tvSource)
-                    }
-                    addView(sentenceCard)
-
-                    // Les quatre propositions, une par ligne : deux colonnes
-                    // couperaient les formes agglutinées comme « an-mwen ».
-                    optionsContainer = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        )
-                        orientation = LinearLayout.VERTICAL
-                    }
-                    repeat(4) { position ->
-                        val bouton = Button(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { bottomMargin = 12 }
-                            textSize = 16f
-                            setTextColor(Color.WHITE)
-                            setTypeface(null, Typeface.BOLD)
-                            isAllCaps = false
-                            setOnClickListener { onOptionChosen(position) }
-                        }
-                        optionButtons.add(bouton)
-                        optionsContainer.addView(bouton)
-                    }
-                    addView(optionsContainer)
-
-                    tvFeedback = TextView(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 4; bottomMargin = 8 }
-                        textSize = 14f
-                        setTypeface(null, Typeface.BOLD)
-                        gravity = Gravity.CENTER
-                        visibility = View.GONE
-                    }
-                    addView(tvFeedback)
-
-                    btnNext = Button(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 4 }
-                        text = "➡️ Question suivante"
-                        setBackgroundColor(couleurNeutre)
-                        setTextColor(Color.WHITE)
-                        setTypeface(null, Typeface.BOLD)
-                        isAllCaps = false
-                        visibility = View.INVISIBLE
-                        setOnClickListener { goToNextQuestion() }
-                    }
-                    addView(btnNext)
-
-                    val btnRestart = Button(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { setMargins(0, 16, 0, 8) }
-                        text = "🔄 Nouvelle partie"
-                        textSize = 14f
-                        setBackgroundColor(Color.parseColor("#9C27B0"))
-                        setTextColor(Color.WHITE)
-                        setTypeface(null, Typeface.BOLD)
-                        isAllCaps = false
-                        setOnClickListener { startNewRound() }
-                    }
-                    addView(btnRestart)
-
-                    // Règles + crédits du corpus
-                    val rulesCard = LinearLayout(activity).apply {
-                        layoutParams = LinearLayout.LayoutParams(
-                            LinearLayout.LayoutParams.MATCH_PARENT,
-                            LinearLayout.LayoutParams.WRAP_CONTENT
-                        ).apply { topMargin = 16 }
-                        orientation = LinearLayout.VERTICAL
-                        setPadding(24, 20, 24, 20)
-                        background = GradientDrawable().apply {
-                            cornerRadius = 12f
-                            setColor(Color.WHITE)
-                        }
-
-                        val rulesTitle = TextView(activity).apply {
-                            text = "📜 Règles du jeu"
-                            textSize = 16f
-                            setTypeface(null, Typeface.BOLD)
-                            setTextColor(couleurNeutre)
-                            setPadding(0, 0, 0, 12)
-                        }
-                        addView(rulesTitle)
-
-                        val rulesText = TextView(activity).apply {
-                            text = "Chaque phrase est une phrase kréyòl réelle, à laquelle " +
-                                "il manque un mot. Parmi les quatre propositions, une seule " +
-                                "est celle qu'a écrite l'auteur : les trois autres sont des " +
-                                "mots que le corpus atteste au même endroit, elles sonnent " +
-                                "donc juste tant qu'on ne lit pas toute la phrase.\n\n" +
-                                "La difficulté porte sur la fréquence du mot manquant : " +
-                                "courant en « Facile », rare en « Difficile »."
-                            textSize = 14f
-                            setTextColor(Color.parseColor("#333333"))
-                        }
-                        addView(rulesText)
-
-                        val creditsText = TextView(activity).apply {
-                            layoutParams = LinearLayout.LayoutParams(
-                                LinearLayout.LayoutParams.MATCH_PARENT,
-                                LinearLayout.LayoutParams.WRAP_CONTENT
-                            ).apply { topMargin = 16 }
-                            text = "Phrases extraites du corpus :\n" +
-                                ClozeData.attribution(activity)
-                            textSize = 11f
-                            setTextColor(Color.parseColor("#757575"))
-                        }
-                        addView(creditsText)
-                    }
-                    addView(rulesCard)
-                }
-
+                setBackgroundColor(Color.parseColor(TableDeJeu.PAPIER))
                 addView(mainLayout)
-
                 post {
                     // Même précaution que les autres jeux : ce post() peut
                     // s'exécuter après un changement d'onglet.
-                    if (isAdded) {
+                    if (isAdded && rootView != null) {
                         if (round.isEmpty()) startNewRound() else reprendre()
                     }
                 }
             }
-
             return rootView!!
         }
 
+        /** Les règles et les crédits du corpus, derrière le « ? ». */
+        private fun montrerRegles() {
+            AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.jeu_regles))
+                .setMessage(
+                    "Chaque phrase est une phrase kréyòl réelle, à laquelle il manque un mot. " +
+                        "Glissez une tuile dans le trou, ou touchez-la. Une seule est le mot " +
+                        "qu'a écrit l'auteur : les trois autres sont des mots que le corpus " +
+                        "atteste au même endroit, elles sonnent donc juste tant qu'on ne lit " +
+                        "pas toute la phrase.\n\n" +
+                        "Une tuile qui n'entre pas s'éteint, et vous réessayez. Le mot trouvé " +
+                        "du premier coup compte un point et rejoint votre carnet quand son " +
+                        "sens est connu.\n\n" +
+                        "La difficulté porte sur la fréquence du mot manquant : courant en " +
+                        "« Facile », rare en « Difficile ».\n\n" +
+                        "Phrases extraites du corpus :\n" + ClozeData.attribution(requireContext())
+                )
+                .setPositiveButton(android.R.string.ok, null)
+                .show()
+        }
+
+        /**
+         * Une nouvelle partie ne jette pas celle en cours sans le demander :
+         * l'icône et les segments sont en haut, là où la main passe.
+         */
+        private fun demanderNouvellePartie(niveau: ClozeDifficulty) {
+            val commencee = round.isNotEmpty() && !memoire.finie &&
+                (questionIndex > 0 || answered || memoire.essais.isNotEmpty())
+            if (!commencee) {
+                difficulty = niveau
+                startNewRound()
+                return
+            }
+            // La phrase suivante n'arrive pas pendant que la question est posée.
+            annulerAvance()
+            AlertDialog.Builder(requireContext())
+                .setTitle(getString(R.string.jeu_nouvelle_partie) + " ?")
+                .setMessage(getString(R.string.jeu_abandonner))
+                .setPositiveButton(getString(R.string.jeu_nouvelle_partie)) { _, _ ->
+                    difficulty = niveau
+                    startNewRound()
+                }
+                .setNegativeButton(getString(R.string.jeu_continuer)) { d, _ -> d.cancel() }
+                .setOnCancelListener { if (isAdded && answered && !memoire.finie) programmerAvance() }
+                .show()
+        }
+
         private fun startNewRound() {
-            val activity = requireActivity()
-            round = ClozeData.newRound(activity, difficulty)
+            annulerAvance()
+            enVol = false
+            enleverPochette()
+            round = ClozeData.newRound(requireActivity(), difficulty)
             questionIndex = 0
             score = 0
             answered = false
-            enleverPochette()
             gagnes.clear()
             neuves.clear()
-            tvScore.text = "0 / ${ClozeData.QUESTIONS_PER_ROUND}"
-            progressBar.max = maxOf(1, round.size)
-            progressBar.progress = 0
+            memoire.essais.clear()
+            memoire.ratees = 0
+            memoire.perles.clear()
+            repeat(round.size) { memoire.perles += Perles.Etat.A_VENIR }
+            memoire.finie = false
+            memoire.bilanFerme = false
             highlightDifficulty()
-
-            if (round.isEmpty()) {
-                showMissingAsset()
-                return
-            }
-            renderQuestion()
+            if (round.isEmpty()) showMissingAsset() else renderQuestion()
         }
 
         /** Redessine la manche qu'une rotation a laissée en mémoire. */
         private fun reprendre() {
-            tvScore.text = "$score / ${round.size}"
-            progressBar.max = maxOf(1, round.size)
-            progressBar.progress = questionIndex + (if (answered) 1 else 0)
             highlightDifficulty()
-            val choisi = memoire.choisi
             renderQuestion()
-            if (choisi >= 0) montrerReponse(choisi)
+            memoire.essais.forEach { TableDeJeu.peindreTuile(tuiles[it], TableDeJeu.EtatTuile.ETEINTE) }
+            if (!answered) return
+            montrerReponse()
+            when {
+                !memoire.finie -> programmerAvance()
+                memoire.bilanFerme -> proposerDeRejouer()
+                // La pochette ne se rouvre pas : ses cartes sont au carnet.
+                else -> montrerLeBilan()
+            }
         }
 
         private fun highlightDifficulty() {
             for (i in 0 until difficultyRow.childCount) {
                 val bouton = difficultyRow.getChildAt(i) as Button
-                val actif = bouton.tag == difficulty
-                bouton.setBackgroundColor(if (actif) couleurNeutre else couleurInerte)
+                TableDeJeu.marquerSegment(bouton, bouton.tag == difficulty, couleurJeu)
+                bouton.isSelected = bouton.tag == difficulty
             }
         }
 
@@ -8078,157 +8042,232 @@ class SettingsActivity : AppCompatActivity() {
             tvSentence.text = "Les phrases de Fraz a twou n'ont pas pu être chargées."
             tvSource.text = ""
             tvProgress.text = ""
-            tvFeedback.visibility = View.GONE
-            btnNext.visibility = View.INVISIBLE
-            optionButtons.forEach {
-                it.visibility = View.GONE
+            tvScore.text = ""
+            tvGlose.visibility = View.GONE
+            grilleTuiles.visibility = View.GONE
+            btnSuite.visibility = View.GONE
+        }
+
+        /** Pose la question en cours, vierge ; ne touche à aucun décompte. */
+        private fun renderQuestion() {
+            val question = round[questionIndex]
+            tvProgress.text = "Question ${questionIndex + 1} / ${round.size}"
+            tvScore.text = "$score / ${round.size}"
+            tvSource.text = question.source
+            tvSentence.text = sentenceWithBlank(question)
+            tvSentence.contentDescription =
+                question.before + " " + getString(R.string.cloze_vide) + " " + question.after
+            tvGlose.visibility = View.INVISIBLE
+            btnSuite.visibility = View.GONE
+            grilleTuiles.visibility = View.VISIBLE
+            poserLesTuiles(question.options)
+            majPerles()
+        }
+
+        /**
+         * Pose les tuiles deux par deux. Le mot le plus long de l'actif a
+         * douze lettres et la tuile rétrécit son texte : rien ne se coupe.
+         */
+        private fun poserLesTuiles(propositions: List<String>) {
+            val ctx = requireContext()
+            grilleTuiles.removeAllViews()
+            tuiles.forEach { (it.parent as? ViewGroup)?.removeView(it) }
+            propositions.take(tuiles.size).chunked(2).forEachIndexed { l, paire ->
+                val ligne = LinearLayout(ctx).apply {
+                    clipChildren = false
+                    clipToPadding = false
+                }
+                paire.forEachIndexed { c, mot ->
+                    val tuile = tuiles[l * 2 + c]
+                    Glisser.remettre(tuile)
+                    tuile.text = mot
+                    TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.LIBRE)
+                    ligne.addView(tuile, LinearLayout.LayoutParams(0, TableDeJeu.dp(ctx, 60f), 1f).apply {
+                        if (c > 0) marginStart = TableDeJeu.dp(ctx, 10f)
+                    })
+                }
+                grilleTuiles.addView(ligne, LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { if (l > 0) topMargin = TableDeJeu.dp(ctx, 10f) })
             }
         }
 
-        private fun renderQuestion() {
-            val question = round[questionIndex]
-            answered = false
-            memoire.choisi = -1
+        private fun majPerles() =
+            perles.montrer(memoire.perles.toList(), if (answered) -1 else questionIndex)
 
-            tvProgress.text = "Question ${questionIndex + 1} / ${round.size}"
-            tvSource.text = question.source
-            tvSentence.text = sentenceWithBlank(question)
-            tvFeedback.visibility = View.GONE
-            btnNext.visibility = View.INVISIBLE
+        private fun peutJouer(): Boolean = round.isNotEmpty() && !answered && !enVol
 
-            optionButtons.forEachIndexed { position, bouton ->
-                val proposition = question.options.getOrNull(position)
-                if (proposition == null) {
-                    bouton.visibility = View.GONE
-                } else {
-                    bouton.visibility = View.VISIBLE
-                    bouton.text = proposition
-                    bouton.isEnabled = true
-                    bouton.setBackgroundColor(couleurNeutre)
+        /** La boîte du trou, en coordonnées de fenêtre. */
+        private fun boiteDuTrou(): android.graphics.RectF? =
+            if (trou == null) null else Trou.boite(tvSentence, debutTrou)
+
+        /** La phrase avec son trou creusé, de la largeur du plus long mot proposé. */
+        private fun sentenceWithBlank(question: ClozeQuestion): CharSequence {
+            val creux = Trou(requireContext(), question.options, couleurJeu)
+            trou = creux
+            debutTrou = question.before.length
+            return SpannableString(question.before + "\uFFFC" + question.after).apply {
+                setSpan(creux, debutTrou, debutTrou + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            }
+        }
+
+        /** La tuile [position] vole jusqu'au trou, puis la réponse se juge. */
+        private fun poserTuile(position: Int) {
+            if (!peutJouer() || position in memoire.essais) return
+            val boite = boiteDuTrou()
+            if (boite == null || Pochette.animationsReduites(requireContext())) {
+                juger(position)
+                return
+            }
+            enVol = true
+            val question = questionIndex
+            Glisser.voler(tuiles[position], boite, anime = true) {
+                // Une nouvelle partie a pu remplacer la manche pendant le vol.
+                if (enVol && isAdded && rootView != null && question == questionIndex) {
+                    enVol = false
+                    juger(position)
                 }
             }
         }
 
-        /** La phrase avec son trou matérialisé, en gras et en couleur. */
-        private fun sentenceWithBlank(question: ClozeQuestion): CharSequence {
-            val trou = "_____"
-            val texte = question.before + trou + question.after
-            return SpannableString(texte).apply {
-                val debut = question.before.length
-                setSpan(
-                    ForegroundColorSpan(couleurNeutre),
-                    debut, debut + trou.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-                setSpan(
-                    StyleSpan(Typeface.BOLD),
-                    debut, debut + trou.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-        }
-
-        /** La phrase complétée, le mot retrouvé mis en évidence. */
-        private fun sentenceWithAnswer(question: ClozeQuestion): CharSequence {
-            val texte = question.completed
-            return SpannableString(texte).apply {
-                val debut = question.before.length
-                setSpan(
-                    ForegroundColorSpan(couleurJuste),
-                    debut, debut + question.answer.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-                setSpan(
-                    StyleSpan(Typeface.BOLD),
-                    debut, debut + question.answer.length,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
-                )
-            }
-        }
-
-        private fun onOptionChosen(position: Int) {
+        private fun juger(position: Int) {
             if (answered || round.isEmpty()) return
             val question = round[questionIndex]
-            val choix = question.options.getOrNull(position) ?: return
-            val juste = choix == question.answer
-            view?.let {
-                com.example.kreyolkeyboard.carnet.Sensations.jouer(
-                    it,
-                    if (juste) com.example.kreyolkeyboard.carnet.Sensations.Geste.MOT_TROUVE else com.example.kreyolkeyboard.carnet.Sensations.Geste.ESSAI_RATE
-                )
+            val racine = view ?: return
+
+            if (question.options.getOrNull(position) != question.answer) {
+                // Elle n'entre pas : la tuile revient et s'éteint, on réessaie.
+                // Ni rouge ni son, juste la secousse muette d'un essai raté.
+                memoire.essais += position
+                memoire.ratees++
+                Sensations.jouer(racine, Sensations.Geste.ESSAI_RATE)
+                eteindre(position)
+                return
             }
-            if (choix == question.answer) {
+
+            answered = true
+            val duPremierCoup = memoire.essais.isEmpty()
+            memoire.perles[questionIndex] =
+                if (duPremierCoup) Perles.Etat.JUSTE else Perles.Etat.APRES_ESSAI
+            if (duPremierCoup) {
                 score++
-                tvScore.text = "$score / ${round.size}"
                 encarter(question.answer)
             }
-            montrerReponse(position)
+            Sensations.jouer(
+                racine, if (duPremierCoup) Sensations.Geste.MOT_TROUVE else Sensations.Geste.LETTRE
+            )
+            montrerReponse()
+            if (duPremierCoup) recompenser()
+            programmerAvance()
+        }
+
+        private fun eteindre(position: Int) {
+            val tuile = tuiles[position]
+            // Une tuile éteinte ne se joue plus dès maintenant, pas à son retour.
+            enVol = true
+            val question = questionIndex
+            Glisser.refuser(tuile, anime = !Pochette.animationsReduites(requireContext())) {
+                if (enVol && isAdded && question == questionIndex) {
+                    enVol = false
+                    TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.ETEINTE)
+                }
+            }
         }
 
         /**
-         * Fige les propositions et révèle la phrase, après un choix. Séparé du
-         * décompte des points pour qu'une rotation le redessine sans les
-         * compter deux fois.
+         * La phrase complétée. Séparé du décompte des points pour qu'une
+         * rotation le redessine sans les compter deux fois.
          */
-        private fun montrerReponse(position: Int) {
+        private fun montrerReponse() {
             val question = round[questionIndex]
-            val juste = question.options.getOrNull(position) == question.answer
-            answered = true
-            memoire.choisi = position
-
-            // Toutes les propositions se figent : la bonne en vert, celle qu'on
-            // a touchée en rouge si elle était fausse. Voir la bonne réponse
-            // compte autant que marquer le point.
-            optionButtons.forEachIndexed { i, bouton ->
-                val proposition = question.options.getOrNull(i)
-                bouton.isEnabled = false
-                bouton.setBackgroundColor(
-                    when {
-                        proposition == question.answer -> couleurJuste
-                        i == position -> couleurFausse
-                        else -> couleurInerte
-                    }
-                )
+            trou?.mot = question.answer
+            tvSentence.invalidate()
+            tvSentence.contentDescription = question.completed
+            tvScore.text = "$score / ${round.size}"
+            tuiles.forEachIndexed { i, tuile ->
+                if (question.options.getOrNull(i) == question.answer) {
+                    Glisser.remettre(tuile)
+                    TableDeJeu.peindreTuile(tuile, TableDeJeu.EtatTuile.VIDE)
+                }
             }
-
-            tvSentence.text = sentenceWithAnswer(question)
-            // La réponse est révélée dans les deux cas — juste, elle est déjà en
-            // vert dans la grille — donc sa traduction ne dévoile plus rien.
-            // Elle n'arrive que si l'actif la connaît : 77 des 240 réponses du
-            // jeu sont glosées, les autres s'affichent sans.
-            val glose = TranslationDictionary.libelle(
-                requireContext(), question.answer, prefixe = " — "
-            )
-            tvFeedback.apply {
-                text = if (juste) "✅ Ou touvé ! ${question.answer}$glose"
-                       else "❌ La phrase disait « ${question.answer} »$glose"
-                setTextColor(if (juste) couleurJuste else couleurFausse)
-                visibility = View.VISIBLE
+            // La récompense est la leçon. Les réponses sans glose connue
+            // s'affichent sans : la phrase complétée suffit.
+            val sens = TranslationDictionary.traduire(requireContext(), question.answer)
+            if (sens != null) {
+                tvGlose.text = SpannableString("${question.answer} · $sens").apply {
+                    setSpan(ForegroundColorSpan(Color.parseColor(Encres.VERT)), 0, question.answer.length, 0)
+                    setSpan(StyleSpan(Typeface.BOLD), 0, question.answer.length, 0)
+                }
+                tvGlose.visibility = View.VISIBLE
             }
+            majPerles()
+        }
 
-            progressBar.progress = questionIndex + 1
-            btnNext.visibility = View.VISIBLE
-            btnNext.text =
-                if (questionIndex + 1 >= round.size) "🏁 Voir le résultat"
-                else "➡️ Question suivante"
+        /** La gerbe de papier au trou, et le point qui file vers le score. */
+        private fun recompenser() {
+            if (Pochette.animationsReduites(requireContext())) return
+            val hote = activity?.findViewById<ViewGroup>(android.R.id.content) ?: return
+            val boite = boiteDuTrou() ?: return
+            Gerbe.lancer(hote, boite.centerX(), boite.centerY(), Gerbe.couleursJuste(couleurJeu))
+            Gerbe.envoler(hote, "+1", boite, tvScore)
+        }
+
+        /**
+         * La phrase suivante vient seule, plus tard quand un sens est à lire ;
+         * un toucher sur la table l'appelle plus tôt. Avec un lecteur d'écran,
+         * rien ne bouge sans qu'on le demande : un bouton prend la place.
+         */
+        private fun programmerAvance() {
+            annulerAvance()
+            if (lecteurDecran()) {
+                btnSuite.text = getString(R.string.cloze_suivante)
+                btnSuite.setOnClickListener { goToNextQuestion() }
+                btnSuite.visibility = View.VISIBLE
+                return
+            }
+            val r = Runnable {
+                avance = null
+                if (isAdded && answered) goToNextQuestion()
+            }
+            avance = r
+            rootView?.postDelayed(r, if (tvGlose.visibility == View.VISIBLE) 2_400L else 1_700L)
+        }
+
+        private fun annulerAvance() {
+            avance?.let { rootView?.removeCallbacks(it) }
+            avance = null
+        }
+
+        private fun lecteurDecran(): Boolean =
+            (context?.getSystemService(Context.ACCESSIBILITY_SERVICE) as? android.view.accessibility.AccessibilityManager)
+                ?.isTouchExplorationEnabled == true
+
+        private fun passer() {
+            if (avance != null) goToNextQuestion()
         }
 
         private fun goToNextQuestion() {
+            annulerAvance()
+            if (memoire.finie) return
             if (questionIndex + 1 >= round.size) {
                 endRound()
                 return
             }
             questionIndex++
+            answered = false
+            memoire.essais.clear()
             renderQuestion()
         }
 
         /**
-         * La fin de manche : les cartes d'abord, le bilan ensuite.
-         *
-         * Une réponse trouvée verse sa carte, une réponse manquée non : la
-         * bonne proposition est alors affichée en vert, donc montrée et pas
-         * devinée, exactement comme le mot perdu de Mo an Karénaj.
+         * La fin de manche : les cartes d'abord, le bilan ensuite. Un mot
+         * trouvé du premier coup verse sa carte, un mot trouvé par élimination
+         * non, exactement comme le mot perdu de Mo an Karénaj.
          */
         private fun endRound() {
             val manche = round
+            memoire.finie = true
+            btnSuite.visibility = View.GONE
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -8255,26 +8294,68 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         private fun montrerLeBilan() {
+            val ctx = context ?: return
             val total = round.size
-            val message = when {
-                score == total -> "Sans faute : $score sur $total !"
-                score == 0 -> "Aucune bonne réponse cette fois. Une autre manche ?"
-                score == 1 -> "1 bonne réponse sur $total. Une autre manche ?"
-                score * 2 >= total -> "$score bonnes réponses sur $total."
-                else -> "$score bonnes réponses sur $total. Une autre manche ?"
-            }
-            AlertDialog.Builder(requireContext())
-                .setTitle(if (score * 2 >= total) "🎉 Bravo !" else "💪 Encore un effort")
-                .setMessage(message)
-                .setPositiveButton("Rejouer") { _, _ -> startNewRound() }
-                .setNegativeButton("OK", null)
-                .show()
+            bilan?.dismiss()
+            bilan = BilanPartie.montrer(
+                context = ctx,
+                titre = if (score * 2 >= total) "Bravo !" else "Encore un effort",
+                message = when {
+                    score == total -> "Sans faute, tout du premier coup."
+                    score == 0 -> "Aucun mot du premier coup cette fois."
+                    score == 1 -> "Un mot trouvé du premier coup."
+                    else -> "$score mots trouvés du premier coup."
+                },
+                score = score,
+                sur = total,
+                cases = listOf(
+                    BilanPartie.Case(
+                        "${BilanPartie.precision(total, memoire.ratees)}\u00A0%", getString(R.string.bilan_precision)
+                    ),
+                    BilanPartie.Case(
+                        "${memoire.perles.count { it == Perles.Etat.APRES_ESSAI }}", getString(R.string.bilan_apres_essai)
+                    ),
+                    BilanPartie.Case("${neuves.size}", getString(R.string.bilan_cartes_neuves))
+                ),
+                mots = gagnes.distinct().mapNotNull { mot ->
+                    TranslationDictionary.traduire(ctx, mot)?.let { BilanPartie.Mot(mot, it) }
+                },
+                relire = { relireLesPhrases() },
+                rejouer = { if (isAdded) startNewRound() },
+                fermer = {
+                    memoire.bilanFerme = true
+                    if (isAdded && rootView != null) proposerDeRejouer()
+                }
+            )
+        }
+
+        private fun relireLesPhrases() {
+            val ctx = context ?: return
+            phrases = BilanPartie.montrerPhrases(ctx, round.map { q ->
+                BilanPartie.Phrase(
+                    q.completed, q.before.length, q.answer,
+                    TranslationDictionary.traduire(ctx, q.answer).orEmpty(), q.source
+                )
+            })
+        }
+
+        /** Le bilan refermé, la table reste sur la dernière phrase : de quoi repartir. */
+        private fun proposerDeRejouer() {
+            btnSuite.text = getString(R.string.bilan_rejouer)
+            btnSuite.setOnClickListener { startNewRound() }
+            btnSuite.visibility = View.VISIBLE
         }
 
         override fun onDestroyView() {
             super.onDestroyView()
+            annulerAvance()
+            enVol = false
+            phrases?.dismiss()
+            bilan?.dismiss()
+            phrases = null
+            bilan = null
             enleverPochette()
-            optionButtons.clear()
+            tuiles.clear()
             rootView = null
         }
     }
