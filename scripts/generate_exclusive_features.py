@@ -82,7 +82,7 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "Le départ pour la pêche à Pointe-Noire, la case en paille, "
                 "les bains de Dolé, la fontaine du marché de Pointe-à-Pitre, "
                 "la rivière des Pères, la récolte du cacao, la mascarade et "
-                "les tambours, dessinés d'après des cartes postales "
+                "les ka, dessinés d'après des cartes postales "
                 "anciennes. L'édition spéciale compte maintenant seize "
                 "scènes, du matin à la nuit. Vos cartes déjà gagnées gardent "
                 "leur décor."

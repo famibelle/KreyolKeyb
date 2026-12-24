@@ -612,7 +612,7 @@ Tout ce bloc est sans langue et se porte bien. Rien n'existe ici.
     gloses, jamais de ma main, et `ChanteNwelTest` le revérifie sur les
     actifs, accents compris. L'ordre raconte la soirée : le mois, la lumière,
     la maison, les gens, la table, ce qu'on y mange, les épices, ce qu'on
-    boit, le tambour, le chant, le chœur qui répond, la danse, et `nwèl`.
+    boit, le ka, le chant, le chœur qui répond, la danse, et `nwèl`.
     Quatorze sont communs et dix peu communs, aucun n'est rare : ce sont les
     mots de tous les jours, donc les plus fréquents du corpus, et choisir plus
     rare aurait voulu dire choisir sur le rang plutôt que sur le sens.

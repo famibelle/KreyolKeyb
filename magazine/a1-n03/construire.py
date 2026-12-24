@@ -12,7 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes
-from kannaval import masque, loup, chapeau, pantin, branche_roucou, cosse, cabri, tambour
+from kannaval import masque, loup, chapeau, pantin, branche_roucou, cosse, cabri, ka
 from kannaval import ROUGE as R_, JAUNE as J_, BLEU as B_, VERT as V_, VIOLET as VI, BLANC as BL, ORANGE as OR, NOIR as N_
 from antan import photo
 from personnages import pose, plat, fil
@@ -44,7 +44,7 @@ def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
     """Un personnage costumé : [dessus] se dessine dans son repère, sur sa tête."""
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{perso(qui, 0, 0, 1, geste=geste)}{dessus}</g>'
 CH, LU = chapeau(R_), loup(3, -39.4, .3, J_)
-pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', coiffe(NINA, 35, 277, 1.05, CH), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Annou dansé !")}</div><p class="gd">« Dansons ! » Le tambour approche, et la rue change de couleur. Ce mois-ci, vous vous habillez pour le carnaval : un chapeau, un masque, et les mots pour le dire. Avec huit couleurs, vous décrirez déjà tout ce qui passe.</p>')
+pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', coiffe(NINA, 35, 277, 1.05, CH), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Annou dansé !")}</div><p class="gd">« Dansons ! » Le ka approche, et la rue change de couleur. Ce mois-ci, vous vous habillez pour le carnaval : un chapeau, un masque, et les mots pour le dire. Avec huit couleurs, vous décrirez déjà tout ce qui passe.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer huit couleurs</li><li>choisir un vêtement</li><li>dire comment quelqu'un est habillé</li><li>nommer les parties du corps</li><li>demander qui est là</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
@@ -68,7 +68,7 @@ for *_, c in MEL + DEQ: kr(c)
 # 4-5 la scène : on s'habille chez Man Titin
 PAN = [('g', NINA, 'Bonjou Titin ! An bizwen on chapo.', "Bonjour Titin ! J'ai besoin d'un chapeau."), ('d', TITIN, 'Ki koulè ou vlé ?', 'Quelle couleur veux-tu ?'),
        ('g', NINA, 'On chapo wouj, souplé !', "Un chapeau rouge, s'il te plaît !"), ('d', TITIN, 'Mi on bèl chapo wouj !', 'Voici un beau chapeau rouge !'),
-       ('g', LUDO, 'É mwen ? Ès an bèl ?', 'Et moi ? Est-ce que je suis beau ?'), ('d', TITIN, 'Wi ! Tanbou-la ka rivé. Annou dansé !', 'Oui ! Le tambour arrive. Dansons !')]
+       ('g', LUDO, 'É mwen ? Ès an bèl ?', 'Et moi ? Est-ce que je suis beau ?'), ('d', TITIN, 'Wi ! Tanbou-la ka rivé. Annou dansé !', 'Oui ! Le ka arrive. Dansons !')]
 def etal(o=''):
     """La table de Man Titin : les tissus pliés, et ce qui se dit dans la case."""
     pile = ''.join(f'<path d="M{x} {51-j*3.1}h15v3.1h-15Z" fill="{c}" stroke="#10202A" stroke-width=".18" stroke-opacity=".4"/>' for x, cs in ((8, (B_, J_, V_)), (66, (OR, BL, VI))) for j, c in enumerate(cs))
@@ -140,12 +140,12 @@ D_ = dict(
     kolye='<path d="M-40-34Q-34 34 0 38Q34 34 40-34" fill="none" stroke="#8A5A34" stroke-width="2"/>' + ''.join(pose(f'M{x-r} {y}a{r} {r} 0 1 1 {2*r} 0a{r} {r} 0 1 1 {-2*r} 0Z', c) for x, y, r, c in ((-39.6, -24, 6, J_), (-36, -8, 6.6, R_), (-29.4, 8, 7.2, J_), (-19, 23, 8, R_), (19, 23, 8, R_), (29.4, 8, 7.2, J_), (36, -8, 6.6, R_), (39.6, -24, 6, J_), (0, 34, 11, V_))),
     zye=pose('M-50 4Q0-44 50 4Q0 44-50 4Z', '#FFFDF5') + '<circle cy="2" r="19.5" fill="#6B3D22"/><circle cy="2" r="9.4" fill="#17110E"/><circle cx="-6" cy="-5" r="4" fill="#fff"/>' + fil('M-50 4Q0-44 50 4M-42-7L-51-17M-24-19L-30-31M0-23V-37M24-19L30-31M42-7L51-17', '#2A1A12', 3.4),
     bouch=pose('M-48 0C-30-22-12-26 0-17C12-26 30-22 48 0C32 30-32 30-48 0Z', '#B5303A') + plat('M-40 0C-20-9 20-9 40 0C22 15-22 15-40 0Z', '#4A1218') + plat('M-32-3Q0-9 32-3Q0 6-32-3Z', '#FFFDF5') + fil('M-22 17Q0 23 22 17', '#E07A80', 2),
-    tanbou=tambour(0, 46, 2.7), kabrit=cabri(-6, 47, 1.75))
+    tanbou=ka(0, 46, 2.7), kabrit=cabri(-6, 47, 1.75))
 ICO = dict(wob=('robe', '#C41627'), chimiz=('chemise', J_), soulye=('chaussure', '#7A4A2C'), linet=('lunettes', '#17404F'), men=('salut_main', '#8E5532'))
 CARTES = [('chapo', 'chapo', 'le chapeau', 'On chapo wouj, souplé.'), ('wob', 'wòb', 'la robe', 'I ni on wòb blé.'), ('chimiz', 'chimiz', 'la chemise', 'Chimiz-la jòn.'),
           ('pantalon', 'pantalon', 'le pantalon', 'Ki pri a pantalon-lasa ?'), ('soulye', 'soulyé', 'la chaussure', 'Ola soulyé an mwen ?'), ('linet', 'linèt', 'les lunettes', 'An ni on linèt nwè.'),
           ('kolye', 'kolyé', 'le collier', 'Mi on bèl kolyé !'), ('zye', 'zyé', "l'œil, les yeux", 'Zyé a-w bèl.'), ('bouch', 'bouch', 'la bouche', 'Bouch a-y wouj.'),
-          ('men', 'men', 'la main', 'Ban-mwen men a-w.'), ('tanbou', 'tanbou', 'le tambour', 'An enmé tanbou.'), ('kabrit', 'kabrit', 'le cabri', 'Kabrit-la nwè é blan.')]
+          ('men', 'men', 'la main', 'Ban-mwen men a-w.'), ('tanbou', 'tanbou', 'le ka', 'An enmé tanbou.'), ('kabrit', 'kabrit', 'le cabri', 'Kabrit-la nwè é blan.')]
 LIEUX = ['mini_mascarade', 'mini_place_victoire', 'mini_ravine_chaude', 'mini_desirade']
 def grille(dos):
     o = ''
@@ -159,7 +159,7 @@ pages.append('<div class="rub seul">À découper : douze cartes pour le carnaval
 pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
 
 # 11 an tan lontan. Le fond vient du livre de Medhi, p. 140 et 141 (magazine/LIEUX.md) : les faits, redits avec nos mots.
-CHER = [('Un tambour, tout à gauche', 'on tanbou'), ("Un chapeau d'homme, au milieu", 'on chapo'), ('Une robe blanche', 'on wòb blan')]
+CHER = [('Un ka, tout à gauche', 'on tanbou'), ("Un chapeau d'homme, au milieu", 'on chapo'), ('Une robe blanche', 'on wòb blan')]
 pages.append(rub('An tan lontan', 'La mascarade de Basse-Terre', "Ils posent un instant, puis la musique reprend. Le carnaval d'autrefois tient dans cette rue.")
  + photo('mascarade-basse-terre', 12, 62, 122, 96.3, 'Basse-Terre, la mascarade. Carte postale ancienne, détail.')
  + boite(140, 66, 58, 92, f"""<h2>Regardez bien</h2><p>Au-dessus des têtes, un <b>pantin</b> plus haut que tout le monde. L'homme en blanc le tient au bout d'une perche.</p><p>Comptez les visages cachés. Un masque de tissu, un masque peint, une capuche…</p><p style="margin:0">Et à droite, qui regarde sans masque ?</p>""", 'jaune', 'font-size:12.6pt;line-height:1.26')
@@ -182,12 +182,12 @@ pages.append(rub('La plante du mois', 'Woukou, le roucou', "Ouvrez la cosse : le
 for _, s in WEX: kr(s)
 
 # 13 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
-KAB = [('kabrit', 'le cabri'), ('kòn', 'la corne'), ('pyé', 'le pied, la patte'), ('zèb', "l'herbe"), ('mouton', 'le mouton'), ('tanbou', 'le tambour'), ('mizik', 'la musique')]
-KVF = [('Le cabri créole est une grande chèvre.', False), ('Il supporte bien la chaleur.', True), ('Sa peau sert à faire des tambours.', True), ('Akiyo est le nom du roi du carnaval.', False)]
-pages.append(rub('La bête du mois', 'Kabrit, le cabri', "Vous l'entendez au carnaval sans le voir : la voix du tambour, c'est sa peau.", h=44, pos='50% 70%')
- + fenetre(12, 66, 186, 66, 'desirade', '<path d="M-2 50Q40 45 93 48T188 46V68H-2Z" fill="#10202A" opacity=".2"/><path d="M-2 51Q40 46 93 49T188 47V68H-2Z" fill="#8FA04A"/>' + ''.join(f'<path d="M{x} {y}q-1-4-2.6-5.6M{x} {y}q0-4 .4-6.6M{x} {y}q1.2-3.4 3-4.8" stroke="#5F7A2C" stroke-width=".8" fill="none" stroke-linecap="round"/>' for x, y in ((12, 58), (32, 62), (92, 63), (104, 57), (178, 59))) + '<ellipse cx="60" cy="60" rx="27" ry="2.2" fill="#10202A" opacity=".25"/>' + cabri(62, 60, .84) + '<ellipse cx="140" cy="60.4" rx="17" ry="2.2" fill="#10202A" opacity=".25"/>' + tambour(140, 60, 1.08), '50% 60%')
- + f'<div class="etq" style="left:20mm;top:70mm;width:30mm">{KR("kabrit")}le cabri</div>' + f'<div class="etq" style="left:166mm;top:112mm;width:28mm">{KR("tanbou")}le tambour</div>'
- + boite(12, 142, 108, 64, """<h2>Petit, et solide</h2><p>Le cabri créole descend de chèvres d'Afrique et d'Europe. Il est petit, il supporte la chaleur, et il résiste mieux que d'autres aux parasites.</p><p>Au carnaval, il donne son nom à des groupes entiers : les <b>groupes à po</b>, les « groupes à peau ». Leurs tambours sont tendus de peau, de cabri surtout, parfois de mouton ou de vache.</p><p style="margin:0">Le premier, <b>Akiyo</b>, est né en 1979 du côté de Pointe-à-Pitre.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+KAB = [('kabrit', 'le cabri'), ('kòn', 'la corne'), ('pyé', 'le pied, la patte'), ('zèb', "l'herbe"), ('mouton', 'le mouton'), ('tanbou', 'le ka'), ('mizik', 'la musique')]
+KVF = [('Le cabri créole est une grande chèvre.', False), ('Il supporte bien la chaleur.', True), ('Sa peau sert à faire des ka.', True), ('Akiyo est le nom du roi du carnaval.', False)]
+pages.append(rub('La bête du mois', 'Kabrit, le cabri', "Vous l'entendez au carnaval sans le voir : la voix du ka, c'est sa peau.", h=44, pos='50% 70%')
+ + fenetre(12, 66, 186, 66, 'desirade', '<path d="M-2 50Q40 45 93 48T188 46V68H-2Z" fill="#10202A" opacity=".2"/><path d="M-2 51Q40 46 93 49T188 47V68H-2Z" fill="#8FA04A"/>' + ''.join(f'<path d="M{x} {y}q-1-4-2.6-5.6M{x} {y}q0-4 .4-6.6M{x} {y}q1.2-3.4 3-4.8" stroke="#5F7A2C" stroke-width=".8" fill="none" stroke-linecap="round"/>' for x, y in ((12, 58), (32, 62), (92, 63), (104, 57), (178, 59))) + '<ellipse cx="60" cy="60" rx="27" ry="2.2" fill="#10202A" opacity=".25"/>' + cabri(62, 60, .84) + '<ellipse cx="140" cy="60.4" rx="17" ry="2.2" fill="#10202A" opacity=".25"/>' + ka(140, 60, 1.08), '50% 60%')
+ + f'<div class="etq" style="left:20mm;top:70mm;width:30mm">{KR("kabrit")}le cabri</div>' + f'<div class="etq" style="left:166mm;top:112mm;width:28mm">{KR("tanbou")}le ka</div>'
+ + boite(12, 142, 108, 64, """<h2>Petit, et solide</h2><p>Le cabri créole descend de chèvres d'Afrique et d'Europe. Il est petit, il supporte la chaleur, et il résiste mieux que d'autres aux parasites.</p><p>Au carnaval, il donne son nom à des groupes entiers : les <b>groupes à po</b>, les « groupes à peau ». Leurs ka sont tendus de peau, de cabri surtout, parfois de mouton ou de vache.</p><p style="margin:0">Le premier, <b>Akiyo</b>, est né en 1979 du côté de Pointe-à-Pitre.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
  + boite(126, 142, 72, 64, '<h2>Les mots du cabri</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in KAB) + '</table>', 'jaune vserre', 'font-size:11.6pt')
  + boite(12, 211, 186, 28, f"""<h2>Le proverbe</h2><p style="margin:0"><b class="kr" style="font-size:16pt">{cite('Zafè kabrit pa zafè mouton.')}</b><br>Les affaires du cabri ne sont pas celles du mouton : que chacun s'occupe des siennes.</p>""", 'jaune')
  + boite(12, 244, 186, 37, '<h2><span class="cr">✎</span> Vrai ou faux ?</h2><table class="vf" style="font-size:11.6pt"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(KVF, 1)) + '</table>', 'exo vserre'))
@@ -201,7 +201,7 @@ pages.append(rub('La lecture', 'Kannaval a Nina', h=112, corps=coiffe(NINA, 42, 
  + boite(136, 126, 62, 146, '<h2>Les mots nouveaux</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair', 'font-size:12.8pt'))
 kr('Kannaval a Nina')
 JOURS = [('7 février', 'Dimanche gras : les reines défilent, et Vaval paraît.'), ('8 février', 'Lundi gras : les mariages pour rire, des couples très mal assortis.'), ('9 février', 'Mardi gras : le jour des diables rouges.'), ('10 février', 'Mercredi des Cendres : le noir et blanc.')]
-pages.append(bandeau(94, corps='<path d="M-2 14Q105 40 212 14" fill="none" stroke="#FFF6E0" stroke-width=".9"/>' + ''.join(loup(20 + 28.4*i, 29.5 - 11.6*((i-3)/3.6)**2, .36, c, w=.8, bord='#FFF6E0') for i, c in enumerate((R_, J_, V_, B_, OR, VI, R_))) + tambour(52, 92, 1.1) + tambour(105, 94, 1.3, B_) + tambour(158, 92, 1.1, V_), pos='50% 60%')
+pages.append(bandeau(94, corps='<path d="M-2 14Q105 40 212 14" fill="none" stroke="#FFF6E0" stroke-width=".9"/>' + ''.join(loup(20 + 28.4*i, 29.5 - 11.6*((i-3)/3.6)**2, .36, c, w=.8, bord='#FFF6E0') for i, c in enumerate((R_, J_, V_, B_, OR, VI, R_))) + ka(52, 92, 1.1) + ka(105, 94, 1.3, B_) + ka(158, 92, 1.1, V_), pos='50% 60%')
  + boite(12, 104, 186, 74, '<h2><span class="cr">✎</span> Avez-vous tout compris ?</h2><table class="vf"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(VF, 1)) + '</table>', 'exo')
  + boite(12, 188, 88, 93, '<h2><span class="cr">✎</span> Et vous, au carnaval ?</h2><p>Terminez ces phrases. Il n\'y a pas de mauvaise réponse.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['An enmé koulè', 'An pa enmé', 'An ka mété on', 'An ka dansé èvè']), 'exo')
  + boite(106, 188, 92, 93, '<h2>Les quatre grands jours de 2027</h2><table class="jgras">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in JOURS) + '</table><p style="margin:2mm 0 0;font-size:10.8pt;line-height:1.2">Les heures et les rues changent d\'une ville à l\'autre : demandez le programme près de chez vous.</p>', 'jaune'))
@@ -223,7 +223,7 @@ carte_du_numero('kannaval', 'chassecroise', 1, commune=True)
 pages.append(rub('La carte du numéro', 'Kannaval, à Basse-Terre', h=106, pos='0% 100%')
  + carte_lue('kannaval', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
  + legende(120, [('Le nombre : 8', 'Ses huit lettres.'), ('La scène', 'La mascarade.'), ('Le mot', KR('kannaval')), ('Le jeu', 'Mo an plas.'), ('Une étoile', 'Facile à trouver.')], '10.6pt')
- + boite(12, 141, 122, 68, """<h2>La carte postale devient une carte</h2><p>Reconnaissez-vous la rue ? C'est la mascarade de la page 11, redessinée en papier découpé : le tambour, les bonnets pointus, les maisons à balcons de Basse-Terre.</p><p>Le géant n'est pas un géant. C'est un <b>Moko-Jombi</b>, un danseur monté sur des échasses : lui aussi vient du carnaval d'autrefois.</p><p style="margin:0">Autour de la carte, le papier jauni et le cachet de la poste annoncent la série « An tan lontan ».</p>""", 'clair', 'font-size:12.4pt')
+ + boite(12, 141, 122, 68, """<h2>La carte postale devient une carte</h2><p>Reconnaissez-vous la rue ? C'est la mascarade de la page 11, redessinée en papier découpé : le ka, les bonnets pointus, les maisons à balcons de Basse-Terre.</p><p>Le géant n'est pas un géant. C'est un <b>Moko-Jombi</b>, un danseur monté sur des échasses : lui aussi vient du carnaval d'autrefois.</p><p style="margin:0">Autour de la carte, le papier jauni et le cachet de la poste annoncent la série « An tan lontan ».</p>""", 'clair', 'font-size:12.4pt')
  + boite(140, 141, 58, 68, '<h2>Le carnaval, à po</h2>' + reperes_lieu([('1979', 'Akiyo, le premier groupe à po, vers Pointe-à-Pitre.'), ('1988', 'Voukoum naît à Basse-Terre, après avoir brûlé Vaval.')], 'var(--acc)') + "<p style='margin:0;font-size:11.4pt;line-height:1.2'><b>Voukoum</b> veut dire tumulte, vacarme.</p>", 'jaune')
  + boite(12, 217, 90, 40, f"""<h2>À retenir</h2><p style='margin:0'>{KR('An enmé kannaval !')}<br>J'aime le carnaval !</p><p style='margin:1.6mm 0 0'>{KR('Annou gadé kannaval-la.')}<br>Allons regarder le carnaval.</p>""", 'jaune', 'font-size:11.8pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. C'est une carte commune : une bonne première carte pour votre carnet.</p>", 'clair', 'font-size:12pt')
