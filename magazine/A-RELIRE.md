@@ -711,7 +711,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Moun ka bengné èvè chapo.
 - [ ] Dlo-la cho.
 
-**Page 17**
+**Page 16**
+
+- [ ] bwa denn
+
+**Page 19**
 
 - [ ] Pongnèt an mwen ka fè mwen mal.
 - [ ] dòmi, ou las.
@@ -719,7 +723,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] kouri, ou ni lafyèv !
 - [ ] bwè dlo, ka fè cho.
 
-**Page 18**
+**Page 20**
 
 - [ ] Bonjou Ludo ! Ki jan a-w ?
 - [ ] Awa, tèt an mwen ka fè mwen mal.
@@ -1194,18 +1198,18 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Tren-la ka rivé an lizin-la.
 - [ ] Dapré mwen, travay-lasa té
 
-**Page 16**
+**Page 18**
 
 - [ ] sé la ki ni bon fréchè
 - [ ] bò on rivyè
 - [ ] onpil kalité pwa
 - [ ] asi on mòn ou byen adan on fon
 
-**Page 17**
+**Page 19**
 
 - [ ] Ou ka vann pen !
 
-**Page 18**
+**Page 20**
 
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.

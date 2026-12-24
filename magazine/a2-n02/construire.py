@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numéro 2 du magazine pour adultes qui avancent (A2) : écrit index.html (18 pages A4).
+"""Numéro 2 du magazine pour adultes qui avancent (A2) : écrit index.html (20 pages A4).
 
     python3 magazine/fabriquer.py a2-n02
 
@@ -14,6 +14,11 @@ import adultes as A_, une
 from une import colle
 pages = []
 A_.CSS += '.som{padding:.45mm 0}.som>b{height:9.4mm}.som>div{line-height:1.15}'      # douze articles au sommaire
+A_.CSS += ('.nappe{position:absolute;text-align:center;white-space:nowrap;font-size:9.6pt;line-height:1.2;background:#FFFDF5;'
+           'padding:1.3mm 0 1.6mm;box-shadow:.4mm .7mm 0 rgba(16,32,42,.3)}.nappe b{display:block;font-size:12.8pt}'
+           '.vserre .voc td{padding:.85mm 0}.vserre .vf td,.vserre .vf th{padding:.6mm}'
+           '.serre .som{padding:.2mm 0}.serre .som>b{height:7.8mm;font-size:14pt}'
+           '.serre .som strong{font-size:11pt}.serre .som div span{font-size:9.8pt}')   # quatorze articles
 DOK = 'dokte'
 
 # ---------- les silhouettes du numéro ----------
@@ -42,11 +47,12 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Prendre rendez-vous', 'Au téléphone, avec le cabinet'), (4, 'Une scène, six répliques', 'Au cabinet'), (6, 'La règle du numéro', "J'ai mal : la personne, deux fois"), (7, 'Le corps', 'Où avez-vous mal ?'), (8, 'Donner un conseil', 'Il faut, il ne faut pas'),
-       (9, 'Douze cartes à découper', 'Le corps et la santé'), (11, 'En cas d\'urgence', "Vite, de l'aide !"), (12, 'Lecture', 'Ludo est malade'), (14, 'An tan lontan', 'Les bains de Dolé'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Pongnèt, et la cascade'), (18, 'Notre application', 'Le défi du mois')]
+       (9, 'Douze cartes à découper', 'Le corps et la santé'), (11, 'En cas d\'urgence', "Vite, de l'aide !"), (12, 'Lecture', 'Ludo est malade'), (14, 'An tan lontan', 'Les bains de Dolé'), (16, 'La plante du mois', 'Gouyav, le goyavier'), (17, 'La bête du mois', 'Moustik, le moustique'),
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pongnèt, et la cascade'), (20, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('ravine_chaude', 'width:100%;height:100%;display:block', '0% 100%') + svg('0 0 70 297', pp(DOK, 23, 293, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ki jan a-w ?")}</div><p class="gd">« Comment vas-tu ? » D\'habitude, on répond que tout va bien. Et les autres jours ? Ce mois-ci, Ludo a mal à la gorge. Il appelle, il consulte, il se repose. Vous apprendrez à dire ce qui ne va pas, et à aider quelqu\'un.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>prendre un rendez-vous</li><li>dire où vous avez mal</li><li>répondre au médecin</li><li>donner un conseil</li><li>appeler à l'aide</li></ul>", 'clair')
- + boite(10, 122, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 16.</p><p>Ce magazine apprend des mots. <b>Il ne remplace pas un médecin.</b></p>', 'clair')
+ + boite(10, 122, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p><p>Ce magazine apprend des mots. <b>Il ne remplace pas un médecin.</b></p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 le rendez-vous
@@ -174,7 +180,39 @@ pages += double('Les bains de Dolé', "Mal au dos, mal aux genoux ? Au début du
     ('An tan lontan', '<p>Racontez comme autrefois. Glissez ' + KR('té') + ' devant ' + KR('ka') + '. Sans ' + KR('ka') + ', ' + KR('té') + ' suffit : ' + KR('dlo-la bèl, dlo-la té bèl') + ', « l\'eau était belle ».</p>' + reponses([(a, b) for a, b, _ in TEKA])),
     'Photos : cartes postales anciennes, début du XXe siècle. Température : É. Jennings, « À la cure, les coloniaux ! ».', ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(TEKA, 1)))
 
-# 16 mots croisés
+# 16 la plante du mois. Chaque fait a sa source dans LIEUX.md ; les mots viennent du corpus et des gloses.
+from nature import pied_gouyavier, herbe, feuille_ovale, fruit_gouyav, papier, moustik, soukoup, FEUILLE, FEUILLE_CLAIRE
+GOU_MOTS = [('gouyav', 'la goyave'), ('pyébwa', "l'arbre"), ('fèy', 'la feuille'), ('flè', 'la fleur'), ('grenn', 'la graine'), ('jaden', 'le jardin'), ('dou', 'doux')]
+GOU_EX = [('la feuille', 'fèy'), ('la fleur', 'flè'), ('la graine', 'grenn'), ("l'arbre", 'pyébwa')]
+for _, b in GOU_EX: kr(b)
+pages.append(rub('La plante du mois', 'Gouyav, le goyavier', "Tout le monde connaît le fruit. C'est la feuille, pourtant, qui est inscrite au registre des plantes médicinales.", h=44, pos='50% 60%')
+ + fenetre(12, 66, 186, 66, 'traversee', herbe(0, 50, 186, 16)
+           + pied_gouyavier(64, 54, 1.45)
+           + f'<g transform="translate(86 52)">{fruit_gouyav(3)}</g>'            # deux goyaves tombées au pied
+           + f'<g transform="translate(93 53.4)">{fruit_gouyav(2.6)}</g>'
+           + f'<g transform="translate(176 48) rotate(24)">{papier(feuille_ovale(9), FEUILLE_CLAIRE)}</g>')
+ + f'<div class="nappe" style="left:116mm;top:114mm;width:54mm">{KR("gouyav")}la goyave, et son arbre</div>'
+ + boite(12, 142, 108, 62, f"""<h2>Du jardin à la tisane</h2><p>Le goyavier pousse dans les jardins, au bord des chemins, et tout seul dans les friches. On en connaît le fruit, sucré, plein de graines dures.</p><p>Mais c'est sa <b>feuille</b> qui est inscrite à la Pharmacopée française, la liste officielle des plantes reconnues. Elle y est notée pour les troubles digestifs et le diabète, au titre des usages traditionnels.</p><p style="margin:0">D'autres plantes de chez nous y figurent, comme le bois d'Inde, {KR('bwa denn')}, ou le thé pays, {KR('té péyi')}.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(126, 142, 72, 62, '<h2>Les mots du goyavier</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in GOU_MOTS) + '</table>', 'jaune vserre', 'font-size:11.6pt')
+ + boite(12, 210, 186, 32, """<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">1er août 2013.</b> Des plantes de la Guadeloupe, de la Martinique et de La Réunion entrent ce jour-là à la Pharmacopée française, sur la liste de celles qu'on emploie traditionnellement. Des remèdes de jardin, écrits enfin là où les médicaments sont écrits.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(12, 248, 186, 33, '<h2><span class="cr">✎</span> Écrivez chaque partie de la plante, en kréyòl</h2><div class="duo2">' + ''.join(f'<p class="lig"><span style="width:30mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(GOU_EX, 1)) + '</div>', 'exo'))
+
+# 17 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+MOU_MOTS = [('moustik', 'le moustique'), ('dlo', "l'eau"), ('kaz', 'la maison'), ('lafyèv', 'la fièvre'), ('malad', 'malade'), ('doktè', 'le médecin'), ('bèt', "la bête")]
+MOU_VF = [('Ce moustique pique surtout la nuit.', False), ('Il se développe dans la mangrove.', False),
+          ("Il pond dans de petites eaux claires, autour de la maison.", True), ("Il s'éloigne peu de l'endroit où il est né.", True)]
+pages.append(rub('La bête du mois', 'Moustik, le moustique', "Il y a une quarantaine d'espèces de moustiques en Guadeloupe. Une seule porte la dengue et le chikungunya.", h=44, pos='50% 70%')
+ + fenetre(12, 66, 186, 66, 'place_victoire', herbe(0, 52, 186, 14) + moustik(80, 30, 1.15) + soukoup(120, 53, 1.15), '84% 100%')
+ + f'<div class="nappe" style="left:30mm;top:124mm;width:46mm">{KR("moustik")}le moustique</div>'
+ + f'<div class="nappe" style="left:150mm;top:118mm;width:44mm">{KR("dlo")}l\'eau claire</div>'
+ + boite(12, 142, 108, 62, """<h2>Une bête de la maison</h2><p>Celui qui transmet la dengue et le chikungunya ne vit ni dans la mangrove ni en forêt : il vit chez nous. Il pond dans de petites collections d'eau claire, gouttières, dessous de pots, fûts, vases.</p><p>Il pique dans la journée, surtout au lever et au coucher du soleil.</p><p style="margin:0">Son vol est court : moins de cent mètres autour de l'endroit où il est né. Celui qui vous pique a donc grandi tout près.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(126, 142, 72, 62, '<h2>Les mots du moustique</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in MOU_MOTS) + '</table>', 'jaune vserre', 'font-size:11.6pt')
+ + boite(12, 208, 90, 32, """<h2>Ce qui se vide</h2><p style="margin:0">Un dessous de pot, un seau, une bâche creuse : l'eau claire oubliée est son berceau. Ce qu'on vide chez soi fait tomber le nombre de piqûres dans la rue.</p>""", 'jaune', 'font-size:11.8pt;line-height:1.24')
+ + boite(108, 208, 90, 32, f"""<h2>Ce que dit le corpus</h2><p style="margin:0">{KR('An alèrjik a piké a moustik.')}<br>« Je suis allergique aux piqûres de moustique. »</p>""", 'clair', 'font-size:11.6pt;line-height:1.22')
+ + boite(12, 244, 186, 37, '<h2><span class="cr">✎</span> Vrai ou faux ?</h2><table class="vf" style="font-size:11.6pt"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(MOU_VF, 1)) + '</table>', 'exo vserre'))
+cite('An alèrjik a piké a moustik.')
+
+# 18 mots croisés
 DEF = dict(TÈT='Elle porte le chapeau', GÒJ='Ludo y a mal', LAFYÈV='Elle fait monter le thermomètre', DOKTÈ='On prend rendez-vous pour le voir', LOPITAL="L'ambulance y conduit", PONGNÈT='Entre la main et le bras', RIMÈD="Il est écrit sur l'ordonnance", SOUP='Man Titin en apporte une', LINÈT='Pour mieux voir', LAGRIP='Elle cloue Ludo au lit', MALDAN='On appelle le dentiste')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
@@ -185,10 +223,10 @@ EC = min(9.6, 94 / LX, 88 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et avec les accents.')
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 17', num_l(a for a, _ in WL))
-  + '<h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(60, 50*LX/HX):.1f}mm;height:{min(60, 50*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+ + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 16', num_l(b for _, b in GOU_EX)) + S('Page 17', ' · '.join(f'<b>{i}</b> {"vrai" if v else "faux"}' for i, (_, v) in enumerate(MOU_VF, 1))) + S('Page 19', num_l(a for a, _ in WL))
+  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(60, 50*LX/HX):.1f}mm;height:{min(60, 50*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 17 la carte
+# 19 la carte
 carte_du_numero('pongnèt', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Pongnèt, et la cascade', h=96, pos='40% 100%').replace('@D@', 'cascade_ecrevisses')
  + carte_lue('pongnet', 138, 36, 46, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -199,7 +237,7 @@ pages.append(rub('La carte du numéro', 'Pongnèt, et la cascade', h=96, pos='40
  + boite(116, 205, 82, 26, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 239, 186, 43, f'<h2><span class="cr">✎</span> {kr("Fò ou")} (il faut que tu) ou {kr("Pa")} (ne… pas) ?</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0">{i}. <i></i> <b class="kr">{c}</b></p>' for i, (_, c) in enumerate(WL, 1)) + f'</div><p class="lig" style="margin:0">{KR("Fò nou")} <i></i></p>', 'exo'))
 
-# 18 l'application : touches comptées par clavier.js
+# 20 l'application : touches comptées par clavier.js
 PHRASE = 'Awa, tèt an mwen ka fè mwen mal.'
 pages.append(promo('a2-n02', 'ravine_chaude_haut', 'Ça ne va pas ?<br>Dites-le.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Bonjou Ludo ! Ki jan a-w ?")}</p>', '@SAISIE@',
@@ -207,5 +245,6 @@ pages.append(promo('a2-n02', 'ravine_chaude_haut', 'Ça ne va pas ?<br>Dites-le.
     '<p><b>Le mois prochain :</b> le carnaval</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%').replace('@SAISIE@', kr('Awa, tèt an mwen ka') + ' <u>f</u>'))
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Appeler'), ('bains_jaunes', 'Lire'), ('', 'Répondre'), ('desirade', 'Comprendre'), ('grande_anse', 'Nommer'), ('ilet_gosier', 'Conseiller'), ('', 'Découper'), ('', 'Réviser'),
-         ('desirade', 'Agir'), ('grande_anse', 'Lire'), ('ravine_chaude', 'Écrire'), ('ravine_chaude', 'Regarder'), ('', 'Raconter'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 19))
+         ('desirade', 'Agir'), ('grande_anse', 'Lire'), ('ravine_chaude', 'Écrire'), ('ravine_chaude', 'Regarder'), ('', 'Raconter'),
+         ('traversee', 'Planter'), ('place_victoire', 'Observer'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 21))
