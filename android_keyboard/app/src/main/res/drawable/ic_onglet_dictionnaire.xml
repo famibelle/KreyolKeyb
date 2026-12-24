@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet Dictionnaire : un livre ouvert. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M12,6.6 C10.2,5.2 7.6,4.8 4.2,5.4 V18.2 C7.6,17.6 10.2,18 12,19.4"
+        android:strokeColor="#000000" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M12,6.6 C13.8,5.2 16.4,4.8 19.8,5.4 V18.2 C16.4,17.6 13.8,18 12,19.4"
+        android:strokeColor="#000000" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M12,6.6 V19.4"
+        android:strokeColor="#000000" android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+</vector>

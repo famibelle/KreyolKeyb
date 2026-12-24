@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.5.0] - 2026-12-24
+
+L'application change de matière : un carton clair, du papier pour les cartes, et les quatre destinations passées en bas de l'écran, sous le pouce.
+
+### 🔧 Modifié
+
+- **Une matière plutôt qu'une palette** : le fond gris et le bandeau bleu vif laissent la place au carton et au papier, la matière même des fenêtres des cartes du carnet. Le titre est écrit à l'encre, et l'aide comme les réglages sont deux pastilles de papier.
+- **Les quatre destinations sont en bas**, à portée du pouce, chacune avec son dessin au trait et, pour celle où vous êtes, une tuile de kraft. Sur tablette couchée, le rail de gauche ne bouge pas.
+- **Une partie prend tout l'écran** : le bandeau et la barre s'effacent le temps du jeu, et reviennent quand vous en sortez.
+
 ## [27.4.0] - 2026-12-24
 
 Une carte de plus au fond de chaque pochette, et un sachet qui ne saccade plus.

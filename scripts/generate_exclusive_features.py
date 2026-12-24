@@ -48,6 +48,28 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.5.0": [
+        {
+            "emoji": "\U0001F4D6",
+            "title": "L'application change de mati\u00e8re",
+            "description": (
+                "Le fond gris et le bandeau bleu laissent la place au carton et au "
+                "papier, la mati\u00e8re m\u00eame des fen\u00eatres de vos cartes. Le titre est "
+                "\u00e9crit \u00e0 l'encre, l'aide et les r\u00e9glages sont deux pastilles. Et les "
+                "quatre destinations passent en bas de l'\u00e9cran, sous le pouce, "
+                "chacune avec son dessin : celle o\u00f9 vous \u00eates porte une tuile de "
+                "kraft. Pendant une partie, tout cela s'efface et le jeu prend "
+                "l'\u00e9cran entier."
+            ),
+            "image": "Screenshots/nouveaute_27.5.0_coque.png",
+            "image_alt": (
+                "L'onglet J\u00e9 sur fond de carton clair : le titre Klavy\u00e9 Kr\u00e9y\u00f2l "
+                "\u00e0 l'encre, deux pastilles de papier \u00e0 droite, les cartes des jeux, "
+                "et en bas la barre des quatre destinations, J\u00e9 sur sa tuile de "
+                "kraft."
+            ),
+        },
+    ],
     "27.4.0": [
         {
             "emoji": "\U0001F31F",

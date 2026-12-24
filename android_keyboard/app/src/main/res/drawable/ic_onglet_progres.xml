@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet Kréyòl an mwen : trois barres qui montent, posées sur un sol. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M4,20 H20"
+        android:strokeColor="#000000" android:strokeWidth="1.8"
+        android:strokeLineCap="round" />
+    <path android:pathData="M7,20 V13.4"
+        android:strokeColor="#000000" android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+    <path android:pathData="M12,20 V7.2"
+        android:strokeColor="#000000" android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+    <path android:pathData="M17,20 V10.4"
+        android:strokeColor="#000000" android:strokeWidth="2.6"
+        android:strokeLineCap="round" />
+</vector>

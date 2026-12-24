@@ -142,6 +142,19 @@ class SettingsActivity : AppCompatActivity() {
     private lateinit var bottomInstallBanner: LinearLayout
 
     /**
+     * Le bandeau, séparé de la barre des onglets depuis la 27.5.0 : celle-ci
+     * est passée en bas de l'écran sur téléphone, le bandeau reste en haut.
+     * Les deux se cachent ensemble tant que le clavier n'a pas été activé.
+     */
+    private lateinit var enTete: LinearLayout
+
+    /**
+     * La coque est masquée parce que le clavier n'est pas encore installé :
+     * sortir d'une partie ne doit pas la faire réapparaître.
+     */
+    private var coqueMasqueeParInstallation = false
+
+    /**
      * Étape dépliée dans la carte « Configuration rapide » : null laisse
      * l'ouverture automatique décider (l'étape qui reste à faire), -1 signifie
      * que l'utilisateur les a toutes repliées.
@@ -345,10 +358,12 @@ class SettingsActivity : AppCompatActivity() {
         // Layout principal vertical : Tabs en haut, puis ViewPager
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
         }
-        
-        // Créer la barre d'onglets horizontale
+
+        // Le bandeau en haut, la barre des destinations en bas (en rail à
+        // gauche sur tablette couchée).
+        enTete = createAppHeader()
         tabBar = createTabBar()
         
         // ViewPager2 pour le contenu avec navigation swipe
@@ -388,8 +403,9 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         
+        bottomInstallBanner = createBottomInstallBanner()
         if (navigationLaterale()) {
-            mainLayout.addView(createAppHeader())
+            mainLayout.addView(enTete)
             mainLayout.addView(LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -401,27 +417,27 @@ class SettingsActivity : AppCompatActivity() {
                 )
                 addView(viewPager)
             })
+            mainLayout.addView(bottomInstallBanner)
         } else {
-            mainLayout.addView(tabBar)
+            mainLayout.addView(enTete)
             mainLayout.addView(viewPager)
+            // Le bandeau d'installation se glisse au-dessus de la barre : il
+            // ne doit pas la recouvrir, maintenant qu'elle est en bas.
+            mainLayout.addView(bottomInstallBanner)
+            mainLayout.addView(tabBar)
         }
 
-        // FrameLayout racine : mainLayout en plein écran + bandeau d'installation
-        // superposé, ancré en bas, visible dès l'onboarding (indépendant du scroll
-        // du contenu en dessous)
-        bottomInstallBanner = createBottomInstallBanner()
+        // FrameLayout racine : mainLayout en plein écran. Le bandeau
+        // d'installation n'y est plus superposé mais empilé au-dessus de la
+        // barre des destinations, qui occupe désormais le bas de l'écran.
         val rootLayout = FrameLayout(this).apply {
             // Visible sous la barre de navigation en bord à bord (Android 15+) :
             // sans fond, c'est celui du thème AppCompat, sombre, qui s'y montre.
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             addView(mainLayout, FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT
             ))
-            addView(bottomInstallBanner, FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.WRAP_CONTENT
-            ).apply { gravity = Gravity.BOTTOM })
         }
 
         setContentView(rootLayout)
@@ -433,8 +449,10 @@ class SettingsActivity : AppCompatActivity() {
         // s'écarte de la navigation et du clavier. En paysage, le bandeau et les
         // onglets s'étendent sous l'encoche et seul leur contenu s'en écarte.
         BordABord.appliquer(
-            rootLayout, haut = mainLayout, couleurHaut = Color.parseColor("#0080FF"),
-            lateraux = { (0 until tabBar.childCount).map { tabBar.getChildAt(it) } + viewPager }
+            rootLayout, haut = mainLayout, couleurHaut = Matiere.couleur(Matiere.FOND),
+            lateraux = {
+                (0 until tabBar.childCount).map { tabBar.getChildAt(it) } + enTete + viewPager
+            }
         )
 
         recordFunnelStep("funnel_first_open")
@@ -729,6 +747,8 @@ class SettingsActivity : AppCompatActivity() {
         }
         if (!aDejaActiveLeClavier()) {
             tabBar.visibility = View.GONE
+            enTete.visibility = View.GONE
+            coqueMasqueeParInstallation = true
             viewPager.isUserInputEnabled = false
         }
         majBandeauInstallation()
@@ -756,10 +776,45 @@ class SettingsActivity : AppCompatActivity() {
         majBandeauInstallation()
         if (tabBar.visibility == View.VISIBLE) return
         if (!aDejaActiveLeClavier()) return
-        tabBar.visibility = View.VISIBLE
-        tabBar.alpha = 0f
-        tabBar.animate().alpha(1f).setDuration(400).start()
+        revelerCoque()
         viewPager.isUserInputEnabled = true
+    }
+
+    /**
+     * Fait apparaître le bandeau et la barre des destinations en fondu.
+     *
+     * Les deux étaient une seule vue jusqu'à la 27.5.0 ; depuis qu'ils sont
+     * séparés, ils doivent se révéler ensemble, sans quoi l'écran
+     * d'installation garderait un bandeau sans barre.
+     */
+    private fun revelerCoque() {
+        coqueMasqueeParInstallation = false
+        listOf(enTete, tabBar).forEach { vue ->
+            if (vue.visibility == View.VISIBLE) return@forEach
+            vue.visibility = View.VISIBLE
+            vue.alpha = 0f
+            vue.animate().alpha(1f).setDuration(400).start()
+        }
+    }
+
+    /**
+     * Une partie prend tout l'écran : le bandeau et la barre des destinations
+     * s'effacent le temps du jeu (27.5.0, porté de LuxKeyb 74.4.0).
+     *
+     * Une grille de Mokwaré ou la table de Mo an plas se jouent au pouce, et
+     * les 60 dp de la barre leur manquaient ; surtout, la barre propose de
+     * partir ailleurs au moment précis où l'on vient de choisir où être. On
+     * revient par la barre « Retour aux jeux » du cadre de jeu, ou par le
+     * retour d'Android, qui faisait déjà exactement cela.
+     */
+    internal fun pleinEcranJeu(actif: Boolean) {
+        if (!::enTete.isInitialized) return
+        // Tant que le clavier n'est pas actif, la coque est déjà masquée :
+        // ne pas la faire réapparaître en sortant d'une partie.
+        if (!actif && coqueMasqueeParInstallation) return
+        val visible = if (actif) View.GONE else View.VISIBLE
+        enTete.visibility = visible
+        tabBar.visibility = visible
     }
 
     /**
@@ -795,11 +850,7 @@ class SettingsActivity : AppCompatActivity() {
             prefs.edit().putBoolean("onboarding_completed", true).apply()
         }
         viewPager.isUserInputEnabled = true
-        if (tabBar.visibility != View.VISIBLE) {
-            tabBar.visibility = View.VISIBLE
-            tabBar.alpha = 0f
-            tabBar.animate().alpha(1f).setDuration(400).start()
-        }
+        revelerCoque()
         if (bottomInstallBanner.visibility == View.VISIBLE) {
             bottomInstallBanner.animate().alpha(0f).setDuration(300)
                 .withEndAction { bottomInstallBanner.visibility = View.GONE }
@@ -1092,93 +1143,124 @@ class SettingsActivity : AppCompatActivity() {
      *
      * En haut, ils prenaient 70 dp sur les 800 de hauteur, et c'est la hauteur
      * qui manque aux jeux à grille ; la largeur, elle, est en trop. Le bandeau
-     * bleu reste en haut, sur toute la largeur.
+     * reste en haut, sur toute la largeur.
      */
     private fun navigationLaterale(): Boolean = DeuxColonnes.actives(this)
 
-    /** Le bandeau bleu : « ? » de la visite guidée, titre, engrenage des réglages du clavier. */
+    /**
+     * Le bandeau de l'application, en carton et à l'encre depuis la 27.5.0.
+     *
+     * C'était un aplat bleu `#0080FF`, hérité de la barre de suggestions du
+     * clavier, où le titre blanc faisait 3,80:1, sous le seuil d'un texte
+     * courant. Le titre est maintenant posé à l'encre sur le carton de la
+     * coque (13,74:1), aligné à gauche comme sur une page, et les deux
+     * commandes sont des pastilles de papier : on voit qu'on peut appuyer
+     * dessus sans qu'elles crient.
+     */
     private fun createAppHeader(): LinearLayout {
+        val densite = resources.displayMetrics.density
         val appHeader = LinearLayout(this@SettingsActivity).apply {
             orientation = LinearLayout.HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            setBackgroundColor(Color.parseColor("#0080FF"))
-            gravity = Gravity.CENTER
-            setPadding(16, 16, 16, 16)
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
+            gravity = Gravity.CENTER_VERTICAL
+            val marge = Matiere.dp(this@SettingsActivity, 12f)
+            setPadding(
+                Matiere.dp(this@SettingsActivity, 16f), marge,
+                Matiere.dp(this@SettingsActivity, 12f), marge
+            )
         }
-        
+
         val appTitle = TextView(this@SettingsActivity).apply {
             text = "Klavyé Kréyòl"
             textSize = 22f
-            setTextColor(Color.WHITE)
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             setTypeface(null, Typeface.BOLD)
-            gravity = Gravity.CENTER
-            // Poids 1 : le titre occupe la place laissée par l'engrenage et reste
-            // centré sur le bandeau entier.
+            gravity = Gravity.START or Gravity.CENTER_VERTICAL
+            maxLines = 1
+            ellipsize = android.text.TextUtils.TruncateAt.END
+            // Poids 1 : le titre occupe la place laissée par les deux pastilles.
             layoutParams = LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
             )
         }
 
-        // Les réglages du clavier vivent derrière cet engrenage, dans leur propre
-        // écran : c'est la convention Android, et la barre porte déjà sept onglets.
-        // Icône vectorielle blanche, et non l'emoji ⚙️ : la police emoji du
-        // système le dessine en gris bleuté, une teinte que le bandeau bleu
-        // avale. Le tracé blanc ne dépend plus de la police du téléphone et
-        // ressort de la même façon sur tous les appareils.
-        val densite = resources.displayMetrics.density
-        val settingsButton = ImageView(this@SettingsActivity).apply {
-            setImageResource(R.drawable.ic_settings_gear)
-            scaleType = ImageView.ScaleType.CENTER_INSIDE
-            contentDescription = "Réglages du clavier"
-            // 48 dp de zone tactile, icône dessinée à 26 dp au centre : c'est
-            // l'encombrement qu'avait déjà le TextView, la hauteur du bandeau
-            // ne bouge donc pas.
-            val zone = (48 * densite).toInt()
-            layoutParams = LinearLayout.LayoutParams(zone, zone)
-            val marge = (11 * densite).toInt()
-            setPadding(marge, marge, marge, marge)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener {
-                startActivity(Intent(this@SettingsActivity, KeyboardSettingsActivity::class.java))
+        /** Une commande du bandeau : une pastille de papier de 48 dp. */
+        fun pastille(etiquette: String, description: String, action: () -> Unit) =
+            FrameLayout(this@SettingsActivity).apply {
+                tag = etiquette
+                background = Matiere.papier(this@SettingsActivity, rayon = 24f)
+                contentDescription = description
+                isClickable = true
+                isFocusable = true
+                setOnClickListener { action() }
+                val zone = (48 * densite).toInt()
+                layoutParams = LinearLayout.LayoutParams(zone, zone).apply {
+                    marginStart = Matiere.dp(this@SettingsActivity, 8f)
+                }
             }
-        }
 
-        // Le « ? » de la visite guidée, en haut à gauche (23.4.0) : demandé par
-        // la mère du propriétaire, qui cherchait l'aide là où la placent la
-        // plupart des applications plutôt qu'au pied de Dékolaj. Il ouvre le
-        // même menu de chapitres que la ligne « Visite guidée ». Il a la
-        // largeur de l'engrenage, ce qui garde le titre centré sur le bandeau.
-        // Même rond que le « ? » de Sanblé, 34 dp dessiné dans 48 dp de zone.
-        appHeader.addView(FrameLayout(this@SettingsActivity).apply {
-            tag = "visite_aide"
-            layoutParams = LinearLayout.LayoutParams((48 * densite).toInt(), (48 * densite).toInt())
-            contentDescription = getString(R.string.visite_revoir)
-            isClickable = true
-            isFocusable = true
-            setOnClickListener { menuVisite() }
+        // Le « ? » de la visite guidée (23.4.0) : demandé par la mère du
+        // propriétaire, qui cherchait l'aide là où la placent la plupart des
+        // applications plutôt qu'au pied de Dékolaj. Il ouvre le même menu de
+        // chapitres que la ligne « Visite guidée ». Le point d'interrogation
+        // est écrit, et non dessiné : c'est le seul signe de l'application
+        // que tout le monde lit de la même façon.
+        appHeader.addView(pastille("visite_aide", getString(R.string.visite_revoir)) {
+            menuVisite()
+        }.apply {
             addView(TextView(this@SettingsActivity).apply {
                 text = "?"
-                textSize = 17f
+                textSize = 19f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
                 gravity = Gravity.CENTER
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-                background = GradientDrawable().apply {
-                    shape = GradientDrawable.OVAL
-                    setStroke((1.5f * densite).toInt(), 0xAAFFFFFF.toInt())
-                }
-                layoutParams = FrameLayout.LayoutParams((34 * densite).toInt(), (34 * densite).toInt(), Gravity.CENTER)
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
             })
         })
-        appHeader.addView(appTitle)
-        appHeader.addView(settingsButton)
+
+        // Les réglages du clavier vivent derrière cet engrenage, dans leur
+        // propre écran : c'est la convention Android. Icône vectorielle et non
+        // l'emoji ⚙️, que la police du système dessine à sa façon ; le tracé
+        // est teinté à l'encre, le même sur tous les appareils.
+        appHeader.addView(pastille("visite_reglages", "Réglages du clavier") {
+            startActivity(Intent(this@SettingsActivity, KeyboardSettingsActivity::class.java))
+        }.apply {
+            addView(ImageView(this@SettingsActivity).apply {
+                setImageResource(R.drawable.ic_settings_gear)
+                scaleType = ImageView.ScaleType.CENTER_INSIDE
+                imageTintList = android.content.res.ColorStateList.valueOf(
+                    Matiere.couleur(Matiere.ENCRE)
+                )
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+                val marge = (12 * densite).toInt()
+                setPadding(marge, marge, marge, marge)
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            })
+        })
+
+        appHeader.addView(appTitle, 0)
         return appHeader
     }
 
+    /**
+     * La barre des quatre destinations.
+     *
+     * Depuis la 27.5.0 elle est **en bas** sur téléphone, à portée du pouce,
+     * et ne porte plus le bandeau : celui-ci est posé séparément en haut de
+     * l'écran. Sur tablette couchée, elle reste le rail vertical de gauche
+     * ([DeuxColonnes]), et le bandeau garde sa place au-dessus.
+     */
     private fun createTabBar(): LinearLayout {
         val rail = navigationLaterale()
         return LinearLayout(this).apply {
@@ -1194,9 +1276,27 @@ class SettingsActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
             }
-            setBackgroundColor(Color.WHITE)
-            elevation = 4f // Ombre légère pour séparer du contenu
-            
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
+
+            // Le filet qui détache la barre du contenu. En bas de l'écran il
+            // passe au-dessus d'elle ; dans le rail, à sa droite. Plus
+            // d'élévation : une ombre portée sous une barre de carton la
+            // ferait flotter.
+            val separator = View(this@SettingsActivity).apply {
+                layoutParams = if (rail) {
+                    LinearLayout.LayoutParams(
+                        Matiere.dp(this@SettingsActivity, 1f),
+                        LinearLayout.LayoutParams.MATCH_PARENT
+                    )
+                } else {
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        Matiere.dp(this@SettingsActivity, 1f)
+                    )
+                }
+                setBackgroundColor(Matiere.couleur(Matiere.FILET))
+            }
+
             // Container pour les onglets
             val tabContainer = LinearLayout(this@SettingsActivity).apply {
                 orientation = if (rail) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
@@ -1216,56 +1316,48 @@ class SettingsActivity : AppCompatActivity() {
                     )
                 }
                 gravity = if (rail) Gravity.CENTER_HORIZONTAL or Gravity.TOP else Gravity.CENTER
-                if (rail) setPadding(0, (8 * resources.displayMetrics.density).toInt(), 0, 0)
+                val marge = Matiere.dp(this@SettingsActivity, 6f)
+                if (rail) setPadding(0, Matiere.dp(this@SettingsActivity, 8f), 0, 0)
+                else setPadding(marge, marge, marge, marge)
             }
-            
+
             // Tab Dékolaj (« Démarrage » jusqu'en 22.4.0, mot kréyòl donné par le
             // propriétaire du projet). Tant que le clavier n'est pas actif,
             // l'onglet mène l'installation ; ensuite il montre la journée :
             // cartes à revoir, mot du jour, dernier jeu, progression.
-            val startTab = createTab(0, "🏠", "Dékolaj")
-            tabContainer.addView(startTab)
-            Log.d("SettingsActivity", "Onglet Dékolaj créé et ajouté")
+            tabContainer.addView(createTab(0, R.drawable.ic_onglet_dekolaj, "Dékolaj"))
 
-            // Tab Jé : les trois jeux derrière une seule destination. Ils
-            // occupaient trois onglets sur sept, soit 43 % de la barre, pour
-            // une activité que l'on choisit une fois par session.
-            val gamesTab = createTab(TAB_JEUX, "🎮", "Jé")
-            tabContainer.addView(gamesTab)
-            Log.d("SettingsActivity", "Onglet Jé créé et ajouté")
+            // Tab Jé : les six jeux et le carnet derrière une seule
+            // destination. Ils occupaient trois onglets sur sept, soit 43 % de
+            // la barre, pour une activité que l'on choisit une fois par session.
+            tabContainer.addView(createTab(TAB_JEUX, R.drawable.ic_onglet_je, "Jé"))
 
             // Tab Dictionnaire : le seul onglet qui ne joue à rien. On y cherche
             // un mot, dans un sens ou dans l'autre, et on lit ce qu'il veut
             // dire. Libellé français faute de mieux : aucune des sources du
             // projet n'atteste de forme kréyòl pour « dictionnaire », et on
             // n'en invente pas.
-            val dictionaryTab = createTab(TAB_DICO, "📚", "Dictionnaire")
-            tabContainer.addView(dictionaryTab)
-            Log.d("SettingsActivity", "Onglet Dictionnaire créé et ajouté")
+            tabContainer.addView(
+                createTab(TAB_DICO, R.drawable.ic_onglet_dictionnaire, "Dictionnaire")
+            )
 
             // Tab Statistiques
-            val statsTab = createTab(TAB_STATS, "📊", "Kréyòl an mwen")
-            tabContainer.addView(statsTab)
-            Log.d("SettingsActivity", "Onglet Statistiques créé et ajouté")
+            tabContainer.addView(
+                createTab(TAB_STATS, R.drawable.ic_onglet_progres, "Kréyòl an mwen")
+            )
 
             // Guide et À Propos ne sont plus des onglets : ce sont des pages de
             // référence que l'on lit une fois, pas des destinations
             // quotidiennes. Elles s'ouvrent depuis le pied de l'onglet
             // Dékolaj, en plein écran (voir SheetFragment).
 
-            // Ligne de séparation fine : en bas de la barre, à droite du rail
-            val separator = View(this@SettingsActivity).apply {
-                layoutParams = if (rail) {
-                    LinearLayout.LayoutParams(2, LinearLayout.LayoutParams.MATCH_PARENT)
-                } else {
-                    LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 2)
-                }
-                setBackgroundColor(Color.parseColor("#E0E0E0"))
+            if (rail) {
+                addView(tabContainer)
+                addView(separator)
+            } else {
+                addView(separator)
+                addView(tabContainer)
             }
-            
-            if (!rail) addView(createAppHeader())
-            addView(tabContainer)
-            addView(separator)
         }
     }
     
@@ -1277,50 +1369,61 @@ class SettingsActivity : AppCompatActivity() {
     private fun hasPendingLevelBadge(): Boolean =
         gamificationPrefs().getBoolean(PREF_LEVEL_BADGE_PENDING, false)
 
-    private fun createTab(tabIndex: Int, emoji: String, label: String): LinearLayout {
-        Log.d("SettingsActivity", "Création onglet $tabIndex: $emoji $label")
+    /**
+     * Un onglet : le dessin au-dessus du mot, sur une tuile de kraft quand il
+     * est actif.
+     *
+     * L'emoji a disparu en 27.5.0 : quatre emojis de familles différentes
+     * (une maison en couleur, une manette grise, des livres, un graphique) ne
+     * faisaient pas une barre, et chaque téléphone les dessinait à sa façon.
+     * Quatre tracés à l'encre, de la même main, les remplacent. L'actif se lit
+     * à trois signes et non à la seule couleur : la tuile de kraft, le mot en
+     * gras et en blanc (7,61:1), le dessin en kraft clair (5,53:1).
+     */
+    private fun createTab(tabIndex: Int, icone: Int, label: String): LinearLayout {
+        val actif = tabIndex == currentTab
+        val densite = resources.displayMetrics.density
         return LinearLayout(this).apply {
             tag = "visite_onglet_$tabIndex"
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setPadding(8, 10, 8, 8)
+            val h = Matiere.dp(this@SettingsActivity, 6f)
+            setPadding(
+                h, Matiere.dp(this@SettingsActivity, 8f), h,
+                Matiere.dp(this@SettingsActivity, 6f)
+            )
             layoutParams = if (navigationLaterale()) {
                 // Dans le rail : empilés en haut, chacun à sa hauteur.
                 LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { bottomMargin = (4 * resources.displayMetrics.density).toInt() }
+                ).apply {
+                    bottomMargin = (4 * densite).toInt()
+                    marginStart = Matiere.dp(this@SettingsActivity, 6f)
+                    marginEnd = Matiere.dp(this@SettingsActivity, 6f)
+                }
             } else {
-                LinearLayout.LayoutParams(
-                    0,
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    1f
-                )
+                // Hauteur imposée, et non suivant le contenu : « Kréyòl an
+                // mwen » passe à la ligne là où « Jé » tient sur une, et sans
+                // cela sa tuile serait la seule à descendre jusqu'en bas.
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f)
+                    .apply { marginStart = 1; marginEnd = 1 }
             }
-            // Background légèrement coloré si onglet actif
-            setBackgroundColor(
-                if (tabIndex == currentTab) 
-                    Color.parseColor("#FFF5E6") // Beige clair orangé
-                else 
-                    Color.WHITE
-            )
-            
-            // Emoji du tab
-            val emojiView = TextView(this@SettingsActivity).apply {
-                text = emoji
-                textSize = 32f // Augmenté encore plus
-                gravity = Gravity.CENTER
-                setPadding(0, 4, 0, 2)
-                // Emoji légèrement teinté si actif pour plus de cohérence visuelle
-                alpha = if (tabIndex == currentTab) 1.0f else 0.6f
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                )
-                // Plus de minHeight de 60 dp : il réservait à l'emoji seul plus de
-                // hauteur que la barre n'en avait, ce qui chassait le libellé.
+            // Le plancher des quatre, quelle que soit la police du système.
+            minimumHeight = Matiere.dp(this@SettingsActivity, 60f)
+            // La tuile de l'onglet actif, en kraft : celui du dos des cartes.
+            background = if (actif) Matiere.pilule(this@SettingsActivity, Matiere.KRAFT, 14f)
+                else null
+            val encre = Matiere.couleur(if (actif) Matiere.BOIS_CLAIR else Matiere.ENCRE_ATTENUEE)
+
+            val iconeVue = ImageView(this@SettingsActivity).apply {
+                setImageResource(icone)
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                imageTintList = android.content.res.ColorStateList.valueOf(encre)
+                val cote = (26 * densite).toInt()
+                layoutParams = LinearLayout.LayoutParams(cote, cote)
             }
-            
+
             // Label du tab
             val labelView = TextView(this@SettingsActivity).apply {
                 text = label
@@ -1331,21 +1434,16 @@ class SettingsActivity : AppCompatActivity() {
                 // ci-dessous autorise ; il n'est jamais rogné.
                 textSize = 11f
                 gravity = Gravity.CENTER
-                setPadding(0, 0, 0, 2)
+                setPadding(0, Matiere.dp(this@SettingsActivity, 3f), 0, 0)
                 // Un libellé plus long que sa colonne doit passer à la ligne ou
                 // se terminer en points de suspension, jamais repousser ses
                 // voisins.
                 maxLines = 2
                 ellipsize = android.text.TextUtils.TruncateAt.END
-                setTextColor(
-                    if (tabIndex == currentTab) 
-                        Color.parseColor("#FF8C00") 
-                    else 
-                        Color.GRAY
-                )
-                setTypeface(null, if (tabIndex == currentTab) Typeface.BOLD else Typeface.NORMAL)
+                setTextColor(if (actif) Color.WHITE else encre)
+                setTypeface(null, if (actif) Typeface.BOLD else Typeface.NORMAL)
             }
-            
+
             // Pastille de niveau non vu : le franchissement d'un palier n'est
             // célébré qu'au dessin du contenu de l'onglet statistiques. Sans ce
             // repère, quelqu'un qui ouvre l'application et reste sur Dékolaj
@@ -1357,39 +1455,30 @@ class SettingsActivity : AppCompatActivity() {
                         LinearLayout.LayoutParams.WRAP_CONTENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
                     )
-                    addView(emojiView)
+                    addView(iconeVue)
                     addView(View(this@SettingsActivity).apply {
-                        val d = resources.displayMetrics.density
                         layoutParams = FrameLayout.LayoutParams(
-                            (10 * d).toInt(), (10 * d).toInt()
+                            (10 * densite).toInt(), (10 * densite).toInt()
                         ).apply { gravity = Gravity.TOP or Gravity.END }
                         background = GradientDrawable().apply {
                             shape = GradientDrawable.OVAL
                             setColor(Color.parseColor("#FF8C00"))
-                            setStroke((2 * d).toInt(), Color.WHITE)
+                            // Cerclée de ce qu'elle a derrière elle, pour se
+                            // détacher du dessin aussi bien sur la tuile que
+                            // sur le carton.
+                            setStroke(
+                                (2 * densite).toInt(),
+                                Matiere.couleur(if (actif) Matiere.KRAFT else Matiere.FOND)
+                            )
                         }
                     })
                 })
             } else {
                 if (tabIndex == TAB_STATS) levelBadgeDrawn = false
-                addView(emojiView)
+                addView(iconeVue)
             }
             addView(labelView)
 
-            // Indicateur orange en bas si tab actif
-            if (tabIndex == currentTab) {
-                val indicator = View(this@SettingsActivity).apply {
-                    layoutParams = LinearLayout.LayoutParams(
-                        60,
-                        4
-                    ).apply {
-                        topMargin = 6
-                    }
-                    setBackgroundColor(Color.parseColor("#FF8C00"))
-                }
-                addView(indicator)
-            }
-            
             setOnClickListener { allerAOnglet(tabIndex) }
         }
     }
@@ -1419,7 +1508,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 32, 24, 32)
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -3141,7 +3230,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 32, 24, 32)
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -3621,7 +3710,7 @@ class SettingsActivity : AppCompatActivity() {
         val mainLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(24, 32, 24, 32)
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
@@ -4674,7 +4763,7 @@ class SettingsActivity : AppCompatActivity() {
                     setTextColor(Color.parseColor("#999999"))
                     setTypeface(null, Typeface.ITALIC)
                     setPadding(16, 12, 16, 12)
-                    setBackgroundColor(Color.parseColor("#F5F5F5"))
+                    setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 }
                 addView(emptyMessage)
             } else {
@@ -5706,7 +5795,7 @@ class SettingsActivity : AppCompatActivity() {
             
             // ScrollView pour permettre le défilement si nécessaire
             return ScrollView(activity).apply {
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 
                 val mainLayout = LinearLayout(activity).apply {
                     orientation = LinearLayout.VERTICAL
@@ -5784,7 +5873,7 @@ class SettingsActivity : AppCompatActivity() {
                         }
                         setPadding(12, 12, 12, 12)
                         stretchMode = GridView.STRETCH_COLUMN_WIDTH
-                        setBackgroundColor(Color.parseColor("#F5F5F5")) // Fond gris très clair
+                        setBackgroundColor(Matiere.couleur(Matiere.FOND)) // Fond gris très clair
                         verticalSpacing = 4 // Espacement vertical entre les lignes
                         horizontalSpacing = 4 // Espacement horizontal entre les colonnes
                         
@@ -6132,7 +6221,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 isFillViewport = true
                 
                 val mainLayout = LinearLayout(activity).apply {
@@ -6711,7 +6800,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -7234,7 +7323,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 val mainLayout = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -8188,7 +8277,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
                 orientation = LinearLayout.VERTICAL
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 addView(defilement)
 
@@ -8839,7 +8928,7 @@ class SettingsActivity : AppCompatActivity() {
 
             val colonne = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.MATCH_PARENT
@@ -9267,6 +9356,9 @@ class SettingsActivity : AppCompatActivity() {
             grilleChoix?.visibility = View.GONE
             conteneur.visibility = View.VISIBLE
             barreRetour?.visibility = View.VISIBLE
+            // Le bandeau et la barre des destinations s'effacent : on sort par
+            // « Retour aux jeux » ou par le retour d'Android (27.5.0).
+            (activity as? SettingsActivity)?.pleinEcranJeu(true)
             retourAuChoix.isEnabled = true
         }
 
@@ -9279,6 +9371,7 @@ class SettingsActivity : AppCompatActivity() {
             conteneur.visibility = View.GONE
             barreRetour?.visibility = View.GONE
             grilleChoix?.visibility = View.VISIBLE
+            (activity as? SettingsActivity)?.pleinEcranJeu(false)
             retourAuChoix.isEnabled = false
         }
 
@@ -9389,7 +9482,7 @@ class SettingsActivity : AppCompatActivity() {
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.MATCH_PARENT
                 )
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
 
                 val colonne = LinearLayout(activity).apply {
                     layoutParams = ViewGroup.LayoutParams(
@@ -10643,7 +10736,7 @@ class SettingsActivity : AppCompatActivity() {
             Thread { TranslationDictionary.chargerExemples(ctxExemples) }.start()
 
             val racine = ScrollView(activity).apply {
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 isFillViewport = true
             }
 
@@ -10764,7 +10857,7 @@ class SettingsActivity : AppCompatActivity() {
 
             return LinearLayout(activity).apply {
                 orientation = LinearLayout.HORIZONTAL
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 addView(racine, LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.MATCH_PARENT, 1f
                 ))
@@ -11611,7 +11704,7 @@ class SettingsActivity : AppCompatActivity() {
                 id = View.generateViewId()
                 // Le fond des deux pages : en paysage, la bande de l'encoche
                 // est ce fond-là, et une bande blanche longeait le gris.
-                setBackgroundColor(Color.parseColor("#F5F5F5"))
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 layoutParams = LinearLayout.LayoutParams(
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.MATCH_PARENT

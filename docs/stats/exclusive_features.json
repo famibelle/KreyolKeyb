@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.4.0",
+  "latest_version": "27.5.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.5.0",
+      "emoji": "📖",
+      "title": "L'application change de matière",
+      "description": "Le fond gris et le bandeau bleu laissent la place au carton et au papier, la matière même des fenêtres de vos cartes. Le titre est écrit à l'encre, l'aide et les réglages sont deux pastilles. Et les quatre destinations passent en bas de l'écran, sous le pouce, chacune avec son dessin : celle où vous êtes porte une tuile de kraft. Pendant une partie, tout cela s'efface et le jeu prend l'écran entier.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.5.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.5.0_coque.png",
+      "image_alt": "L'onglet Jé sur fond de carton clair : le titre Klavyé Kréyòl à l'encre, deux pastilles de papier à droite, les cartes des jeux, et en bas la barre des quatre destinations, Jé sur sa tuile de kraft."
+    },
     {
       "version": "27.4.0",
       "emoji": "🌟",

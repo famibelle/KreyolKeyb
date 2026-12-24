@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Onglet Jé : un dé, pour les six jeux et le carnet. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <path android:pathData="M6.2,4 H17.8 A2.2,2.2 0 0,1 20,6.2 V17.8 A2.2,2.2 0 0,1 17.8,20 H6.2 A2.2,2.2 0 0,1 4,17.8 V6.2 A2.2,2.2 0 0,1 6.2,4 Z"
+        android:strokeColor="#000000" android:strokeWidth="1.8"
+        android:strokeLineJoin="round" />
+    <path android:fillColor="#000000"
+        android:pathData="M8.4,8.4 m-1.25,0 a1.25,1.25 0 1,0 2.5,0 a1.25,1.25 0 1,0 -2.5,0" />
+    <path android:fillColor="#000000"
+        android:pathData="M15.6,8.4 m-1.25,0 a1.25,1.25 0 1,0 2.5,0 a1.25,1.25 0 1,0 -2.5,0" />
+    <path android:fillColor="#000000"
+        android:pathData="M12,12 m-1.25,0 a1.25,1.25 0 1,0 2.5,0 a1.25,1.25 0 1,0 -2.5,0" />
+    <path android:fillColor="#000000"
+        android:pathData="M8.4,15.6 m-1.25,0 a1.25,1.25 0 1,0 2.5,0 a1.25,1.25 0 1,0 -2.5,0" />
+    <path android:fillColor="#000000"
+        android:pathData="M15.6,15.6 m-1.25,0 a1.25,1.25 0 1,0 2.5,0 a1.25,1.25 0 1,0 -2.5,0" />
+</vector>
