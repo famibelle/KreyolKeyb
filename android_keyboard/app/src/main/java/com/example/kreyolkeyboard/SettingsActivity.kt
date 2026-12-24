@@ -579,24 +579,19 @@ class SettingsActivity : AppCompatActivity() {
      * chapitres des cartes ouvrent le carnet sur sa visite.
      */
     private fun menuVisite() {
-        val chapitres = arrayOf(
-            getString(R.string.visite_chapitre_onglets),
-            getString(R.string.visite_chapitre_gestes),
-            getString(R.string.visite_chapitre_cartes),
-            getString(R.string.visite_chapitre_echange)
-        )
-        AlertDialog.Builder(this)
-            .setTitle(R.string.visite_revoir)
-            .setItems(chapitres) { _, choix ->
-                when (choix) {
-                    0 -> lancerVisite()
-                    1 -> lancerVisite(cle = VISITE_GESTES)
-                    2 -> CarnetFragment.avecVisite(CarnetFragment.VISITE_COLLECTION).show(supportFragmentManager, "carnet")
-                    else -> CarnetFragment.avecVisite(CarnetFragment.VISITE_PARTAGE).show(supportFragmentManager, "carnet")
-                }
-            }
-            .setNegativeButton(android.R.string.cancel, null)
-            .show()
+        SommaireAide().show(supportFragmentManager, "aide")
+    }
+
+    /** Appelé par [SommaireAide], qui est une classe à part. */
+    internal fun ouvrirChapitre(rang: Int) {
+        when (rang) {
+            0 -> lancerVisite()
+            1 -> lancerVisite(cle = VISITE_GESTES)
+            2 -> CarnetFragment.avecVisite(CarnetFragment.VISITE_COLLECTION)
+                .show(supportFragmentManager, "carnet")
+            else -> CarnetFragment.avecVisite(CarnetFragment.VISITE_PARTAGE)
+                .show(supportFragmentManager, "carnet")
+        }
     }
 
     // ────────────────────────────────────────────────────────────────────
@@ -1568,8 +1563,9 @@ class SettingsActivity : AppCompatActivity() {
         // chercher dans le clavier, et le seul chemin de retour passe par
         // l'application ou par la petite icône de la barre de navigation. La
         // carte est donc placée en tête, avant même la configuration rapide.
-        if (hasCompletedBefore && isEnabled && !isSelected) {
-            mainLayout.addView(createRetourClavierCard())
+        val clavierEndormi = hasCompletedBefore && isEnabled && !isSelected
+        if (clavierEndormi) {
+            mainLayout.addView(creerClavierEndormi())
             mainLayout.addView(createSpacing(16))
         }
 
@@ -1626,8 +1622,13 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
         remplirCarteConfig(conteneurConfig, isEnabled, isSelected, hasCompletedBefore, showIncompleteNudge)
-        cible.addView(conteneurConfig)
-        cible.addView(createSpacing(24))
+        // Clavier endormi : la carte de configuration redirait avec un anneau
+        // 1/3 ce que la page vient de dire. Il n'y a qu'une chose à faire, et
+        // l'écran tient alors en une hauteur, sans défilement.
+        if (!clavierEndormi) {
+            cible.addView(conteneurConfig)
+            cible.addView(createSpacing(24))
+        }
 
         // Essai du clavier : un vrai clavier interactif avec suggestions
         // bilingues, à essayer sans rien installer. Il ouvrait l'onglet, pour
@@ -1654,10 +1655,12 @@ class SettingsActivity : AppCompatActivity() {
             setTypeface(null, Typeface.BOLD)
             setPadding(0, 0, 0, 12)
         }
-        cible.addView(extrasTitle)
+        if (!clavierEndormi) {
+            cible.addView(extrasTitle)
 
-        cible.addView(createSpellCheckerCard())
-        cible.addView(createSpacing(24))
+            cible.addView(createSpellCheckerCard())
+            cible.addView(createSpacing(24))
+        }
 
         // Bascule d'un clavier à l'autre : l'aller et le retour n'utilisent
         // pas le même geste (chemins vérifiés à l'émulateur), et c'est le
@@ -4417,6 +4420,146 @@ class SettingsActivity : AppCompatActivity() {
      * l'onglet : c'est l'écran que lit quelqu'un qui a perdu son clavier et qui
      * ne sait pas pourquoi, et rien d'utile n'y descend sous 16 sp.
      */
+    /**
+     * « Votre clavier dort » (27.11.0, porté de LuxKeyb 74.2.0).
+     *
+     * Android interdit à un clavier de se remettre en service lui-même : une
+     * fois qu'un autre clavier est actif, le seul chemin de retour passe par
+     * cette page, et l'observation de terrain est que personne n'en revient
+     * tout seul. Elle portait une carte orange, trois paragraphes et un bouton
+     * bleu. Le titre dit maintenant l'état, trois jalons disent où l'on en
+     * est, une note de papier montre le nom à chercher dans la liste
+     * d'Android, et un seul bouton agit.
+     *
+     * **La ligne dessinée ne porte ni bouton radio ni coche** : la liste
+     * d'Android n'a pas la même forme d'un téléphone à l'autre. Ce qui ne
+     * change pas, c'est le nom à chercher.
+     */
+    private fun creerClavierEndormi(): LinearLayout {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val vert = "#27864D"
+
+        val colonne = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+
+        colonne.addView(texteAccueil("Votre clavier kréyòl dort", 24f, encre, gras = true))
+        colonne.addView(texteAccueil(
+            "Il est toujours installé. C'est un autre clavier qui s'ouvre " +
+                "quand vous écrivez : il suffit de rechoisir le nôtre.",
+            16f, gris
+        ).apply { setPadding(0, 0, 0, enDp(12)) })
+
+        // Les trois jalons de l'activation. Le point plein marque celui qui
+        // reste à faire : on voit d'un coup d'œil où l'on en est.
+        colonne.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, 0, 0, enDp(16))
+            fun jalon(texte: String, etat: Int) {
+                addView(View(this@SettingsActivity).apply {
+                    background = GradientDrawable().apply {
+                        shape = GradientDrawable.OVAL
+                        when (etat) {
+                            0 -> setColor(Color.parseColor(vert))
+                            1 -> setColor(Matiere.couleur(Matiere.KRAFT))
+                            else -> {
+                                setColor(Color.TRANSPARENT)
+                                setStroke(enDp(2), Matiere.couleur(Matiere.FILET))
+                            }
+                        }
+                    }
+                    layoutParams = LinearLayout.LayoutParams(enDp(14), enDp(14)).apply {
+                        marginEnd = enDp(6)
+                    }
+                })
+                // Les trois libellés gardent la même encre lisible : c'est la
+                // pastille, pas un gris pâle, qui dit où l'on en est.
+                addView(
+                    texteAccueil(texte, 15f, gris, gras = etat == 1),
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { marginEnd = enDp(18) }
+                )
+            }
+            jalon("Installé", 0)
+            jalon("À rechoisir", 1)
+            jalon("Correcteur", 2)
+        })
+
+        // La note de papier : la ligne à toucher, dessinée comme Android la
+        // montrera. C'est la seule chose à retenir.
+        colonne.addView(Matiere.carte(this).apply {
+            addView(texteAccueil("Dans la liste qui s'ouvre, touchez :", 16f, encre))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                background = GradientDrawable().apply {
+                    cornerRadius = enDp(12).toFloat()
+                    setColor(Color.WHITE)
+                    setStroke(enDp(2), Color.parseColor(vert))
+                }
+                setPadding(enDp(12), enDp(10), enDp(12), enDp(10))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { topMargin = enDp(10); bottomMargin = enDp(10) }
+                addView(ImageView(this@SettingsActivity).apply {
+                    setImageResource(R.mipmap.ic_launcher)
+                    layoutParams = LinearLayout.LayoutParams(enDp(28), enDp(28)).apply {
+                        marginEnd = enDp(12)
+                    }
+                })
+                addView(texteAccueil("Klavyé Kréyòl Karukera", 16f, encre))
+            })
+            addView(texteAccueil(
+                "Le nom peut être présenté différemment selon le téléphone. " +
+                    "C'est le nom qui compte.", 14f, gris
+            ))
+        })
+
+        // Le seul bouton de l'écran.
+        colonne.addView(Button(this).apply {
+            text = "Rechoisir le clavier kréyòl"
+            textSize = 18f
+            isAllCaps = false
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+            background = Matiere.pilule(this@SettingsActivity, vert, 28f)
+            stateListAnimator = null
+            minHeight = enDp(56)
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(6) }
+            setOnClickListener { openInputMethodPicker() }
+        })
+        colonne.addView(texteAccueil(
+            "Sans passer par ici : touchez la petite icône de clavier en bas " +
+                "de l'écran pendant que vous écrivez. Le même choix s'ouvre.",
+            14f, gris
+        ).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, enDp(10), 0, enDp(18))
+        })
+
+        // Le clavier lui-même, endormi : la disposition par défaut en gris,
+        // sous la page. Il est là, il attend.
+        colonne.addView(texteAccueil("Il attend", 14f, gris).apply {
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(0, 0, 0, enDp(10))
+        })
+        colonne.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ))
+        return colonne
+    }
+
+    /** L'ancienne carte orange, gardée pour mémoire : plus personne ne l'appelle. */
+    @Suppress("unused")
     private fun createRetourClavierCard(): LinearLayout {
         val card = createRoundedCard("#FFF3E0")
 
@@ -12292,7 +12435,236 @@ class SettingsActivity : AppCompatActivity() {
      * évite deux déclarations de manifeste et deux cycles de vie de plus pour
      * un contenu qu'on ouvre et qu'on referme.
      */
+    /**
+     * Le sommaire de l'aide : un écran de la matière commune (27.13.0, porté
+     * de LuxKeyb 74.10.0).
+     *
+     * C'était la boîte de dialogue grise du système, et la dernière de
+     * l'application : quatre lignes de texte nu posées au milieu de l'écran,
+     * sans un mot sur ce que chacune montre, et pour tout bouton « ANNULER »
+     * en majuscules. Les quatre chapitres n'ont pas bougé : ils prennent le
+     * carton, le papier des cartes, un emoji et un chevron, et la visite
+     * entière passe en tête sur une pilule verte, parce que c'est ce qu'il
+     * faut faire la première fois qu'on ouvre l'aide.
+     *
+     * Le guide écrit et À propos rejoignent le sommaire : c'est l'aide, et
+     * ils vivaient au pied de Dékolaj, qu'il faut d'abord trouver.
+     *
+     * Plein écran comme [SheetFragment], et pour la même raison : six lignes
+     * et trois groupes, un dialogue les couperait.
+     */
+    class SommaireAide : androidx.fragment.app.DialogFragment() {
+
+        override fun onCreate(savedInstanceState: Bundle?) {
+            super.onCreate(savedInstanceState)
+            setStyle(STYLE_NORMAL, android.R.style.Theme_DeviceDefault_Light_NoActionBar)
+        }
+
+        override fun onCreateView(
+            inflater: android.view.LayoutInflater,
+            container: ViewGroup?,
+            savedInstanceState: Bundle?
+        ): View {
+            val activite = requireActivity() as SettingsActivity
+            val ctx = activite
+            fun dp(v: Float) = (v * resources.displayMetrics.density).toInt()
+            val encre = Matiere.couleur(Matiere.ENCRE)
+            val attenuee = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+
+            val colonne = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
+            }
+
+            val entete = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(4f), dp(4f), dp(16f), dp(4f))
+                addView(TextView(ctx).apply {
+                    text = "‹"
+                    textSize = 30f
+                    setTextColor(encre)
+                    setPadding(dp(16f), 0, dp(16f), dp(6f))
+                    isClickable = true
+                    isFocusable = true
+                    contentDescription = getString(R.string.fermer)
+                    setOnClickListener { dismiss() }
+                })
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.aide_titre)
+                    textSize = 22f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(encre)
+                })
+            }
+            colonne.addView(entete)
+
+            val liste = LinearLayout(ctx).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12f), dp(4f), dp(12f), dp(12f))
+            }
+
+            // L'action qu'on recommande à qui ouvre l'aide pour la première
+            // fois : le vert Potomitan, le seul aplat de l'écran. Le blanc y
+            // mesure 4,56:1 à 17 sp gras.
+            liste.addView(TextView(ctx).apply {
+                text = "▶\uFE0F  " + getString(R.string.aide_toute_la_visite)
+                textSize = 17f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER
+                background = Matiere.pilule(ctx, "#27864D", 24f)
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                isClickable = true
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { setMargins(dp(4f), dp(4f), dp(4f), dp(6f)) }
+                setOnClickListener {
+                    dismiss()
+                    activite.ouvrirChapitre(0)
+                }
+            })
+            liste.addView(TextView(ctx).apply {
+                text = getString(R.string.aide_visite_resume)
+                textSize = 13f
+                setTextColor(attenuee)
+                gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(16f) }
+            })
+
+            fun ligne(emoji: String, titre: String, action: () -> Unit) =
+                LinearLayout(ctx).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.CENTER_VERTICAL
+                    minimumHeight = dp(52f)
+                    setPadding(dp(14f), dp(10f), dp(14f), dp(10f))
+                    isClickable = true
+                    isFocusable = true
+                    addView(TextView(ctx).apply {
+                        text = emoji
+                        textSize = 19f
+                        width = dp(46f)
+                    })
+                    addView(TextView(ctx).apply {
+                        text = titre
+                        textSize = 16f
+                        setTextColor(encre)
+                        layoutParams = LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                        )
+                    })
+                    addView(TextView(ctx).apply {
+                        text = "›"
+                        textSize = 20f
+                        setTextColor(attenuee)
+                    })
+                    setOnClickListener {
+                        dismiss()
+                        action()
+                    }
+                }
+
+            fun groupe(titre: Int, lignes: List<View>) {
+                liste.addView(Matiere.surtitre(ctx, getString(titre)).apply {
+                    setPadding(dp(8f), dp(6f), dp(8f), 0)
+                })
+                liste.addView(LinearLayout(ctx).apply {
+                    orientation = LinearLayout.VERTICAL
+                    background = Matiere.papier(ctx, 16f)
+                    setPadding(0, dp(4f), 0, dp(4f))
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { bottomMargin = dp(14f) }
+                    lignes.forEachIndexed { i, vue ->
+                        // Un filet entre deux lignes, retiré du bord gauche
+                        // pour passer sous le texte et non sous l'emoji.
+                        if (i > 0) addView(View(ctx).apply {
+                            layoutParams = LinearLayout.LayoutParams(
+                                LinearLayout.LayoutParams.MATCH_PARENT, dp(1f)
+                            ).apply { setMargins(dp(60f), 0, dp(14f), 0) }
+                            setBackgroundColor(Matiere.couleur(Matiere.FILET))
+                        })
+                        addView(vue)
+                    }
+                })
+            }
+
+            groupe(R.string.aide_groupe_visite, listOf(
+                ligne("\uD83D\uDCF1", getString(R.string.visite_chapitre_onglets)) {
+                    activite.ouvrirChapitre(0)
+                },
+                ligne("\u270B", getString(R.string.visite_chapitre_gestes)) {
+                    activite.ouvrirChapitre(1)
+                },
+                ligne("\uD83C\uDCCF", getString(R.string.visite_chapitre_cartes)) {
+                    activite.ouvrirChapitre(2)
+                },
+                ligne("\uD83E\uDD1D", getString(R.string.visite_chapitre_echange)) {
+                    activite.ouvrirChapitre(3)
+                }
+            ))
+            groupe(R.string.aide_groupe_lire, listOf(
+                ligne("\uD83D\uDCD6", getString(R.string.aide_guide_complet)) {
+                    SheetFragment.pour(SheetFragment.PAGE_GUIDE)
+                        .show(activite.supportFragmentManager, "sheet_${SheetFragment.PAGE_GUIDE}")
+                },
+                ligne("\u2139\uFE0F", getString(R.string.aide_a_propos)) {
+                    SheetFragment.pour(SheetFragment.PAGE_A_PROPOS)
+                        .show(activite.supportFragmentManager, "sheet_${SheetFragment.PAGE_A_PROPOS}")
+                }
+            ))
+
+            val defilement = ScrollView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                )
+                addView(liste)
+            }
+            colonne.addView(defilement)
+
+            val pied = LinearLayout(ctx).apply {
+                gravity = Gravity.CENTER
+                setPadding(0, dp(6f), 0, dp(12f))
+                addView(TextView(ctx).apply {
+                    text = getString(R.string.fermer)
+                    textSize = 16f
+                    setTextColor(encre)
+                    background = Matiere.creux(ctx, 24f)
+                    setPadding(dp(44f), dp(12f), dp(44f), dp(12f))
+                    isClickable = true
+                    isFocusable = true
+                    setOnClickListener { dismiss() }
+                })
+            }
+            colonne.addView(pied)
+
+            BordABord.appliquer(
+                colonne, haut = entete, bas = pied,
+                couleurHaut = Matiere.couleur(Matiere.FOND),
+                lateraux = { listOf(entete, defilement, pied) }
+            )
+            return colonne
+        }
+
+        override fun onStart() {
+            super.onStart()
+            dialog?.window?.setLayout(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
+            )
+        }
+    }
+
     class SheetFragment : androidx.fragment.app.DialogFragment() {
+
+        /** Celui de l'activité est privé, et celui-ci sert à l'en-tête. */
+        private fun enDp(valeur: Int): Int =
+            (valeur * resources.displayMetrics.density).toInt()
 
         companion object {
             private const val ARG_PAGE = "page"
@@ -12322,26 +12694,34 @@ class SettingsActivity : AppCompatActivity() {
                 setBackgroundColor(Color.WHITE)
             }
 
+            // L'en-tête sur le carton, comme le sommaire qui ouvre ces deux
+            // pages : le bandeau `#0080FF` y portait un titre blanc à 3,80:1,
+            // et faisait une bande vive entre deux écrans de papier.
             colonne.addView(LinearLayout(activity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setBackgroundColor(Color.parseColor("#0080FF"))
-                setPadding(16, 14, 16, 14)
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
+                setPadding(enDp(16), enDp(10), enDp(12), enDp(10))
                 addView(TextView(activity).apply {
                     text = if (page == PAGE_GUIDE) "📖  Guide" else "ℹ️  À propos"
-                    textSize = 18f
+                    textSize = 20f
                     setTypeface(null, Typeface.BOLD)
-                    setTextColor(Color.WHITE)
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
                     layoutParams = LinearLayout.LayoutParams(
                         0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
                     )
                 })
                 addView(TextView(activity).apply {
                     text = "✕"
-                    textSize = 22f
-                    setTextColor(Color.WHITE)
-                    setPadding(20, 0, 8, 0)
+                    textSize = 20f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                    gravity = Gravity.CENTER
+                    background = Matiere.pilule(activity, Matiere.PAPIER, 24f)
+                    minWidth = enDp(44)
+                    minHeight = enDp(44)
+                    contentDescription = getString(R.string.fermer)
                     isClickable = true
+                    isFocusable = true
                     setOnClickListener { dismiss() }
                 })
             })
@@ -12360,6 +12740,7 @@ class SettingsActivity : AppCompatActivity() {
             // Fenêtre plein écran : bord à bord comme l'activité sous Android 15.
             BordABord.appliquer(
                 colonne, haut = colonne.getChildAt(0),
+                couleurHaut = Matiere.couleur(Matiere.FOND),
                 lateraux = { listOf(colonne.getChildAt(0), colonne.getChildAt(1)) }
             )
 

@@ -1,8 +1,38 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.10.0",
+  "latest_version": "27.13.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.13.0",
+      "emoji": "🧭",
+      "title": "L'aide est un écran, et le guide s'ouvre depuis elle",
+      "description": "Le sommaire de l'aide était une boîte de dialogue du système : quatre lignes de texte nu et un bouton « ANNULER ». Les quatre chapitres de la visite prennent maintenant le papier des cartes, « Toute la visite » passe en tête, et le guide d'utilisation comme À propos se trouvent là où on les cherche.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.13.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.13.0_aide.png",
+      "image_alt": "L'écran d'aide : un bouton vert « Toute la visite », puis quatre chapitres et deux lignes de lecture sur des cartes de papier."
+    },
+    {
+      "version": "27.12.0",
+      "emoji": "🎴",
+      "title": "Choisir l'apparence du clavier en la voyant",
+      "description": "Les réglages posaient la question en boutons radio, suivis d'un paragraphe, alors que ce qu'ils règlent se voit. Trois claviers en miniature les remplacent, avec les vraies lettres : clair, sombre, et « comme le téléphone », dont la moitié droite est sombre.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.12.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.12.0_reglages.png",
+      "image_alt": "Les réglages du clavier : trois claviers azerty en miniature sous le titre Apparence, celui de gauche cerclé de kraft, sur des cartes de papier."
+    },
+    {
+      "version": "27.11.0",
+      "emoji": "⌨️",
+      "title": "La page qui ramène au clavier tient en un écran",
+      "description": "Quand un autre clavier a pris la main, Android interdit au nôtre de revenir tout seul : cette page est le seul chemin. Elle dit maintenant où vous en êtes en trois jalons, montre le nom exact à chercher dans la liste, et n'a plus qu'un bouton. Dessous, votre clavier est dessiné en gris : il est là, il attend.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.11.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.11.0_clavier_dort.png",
+      "image_alt": "La page « Votre clavier kréyòl dort » : trois jalons, une note de papier montrant Klavyé Kréyòl Karukéra cerclé de vert, un bouton vert, et le clavier dessiné en gris dessous."
+    },
     {
       "version": "27.10.0",
       "emoji": "📮",

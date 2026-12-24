@@ -5,6 +5,34 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.13.0] - 2026-12-24
+
+L'aide est un écran, et le guide s'ouvre depuis elle.
+
+### 🔧 Modifié
+
+- **Le sommaire de l'aide** quitte la boîte de dialogue du système : les quatre chapitres de la visite prennent le papier des cartes, un dessin et un chevron, et « Toute la visite » passe en tête, sur une pilule verte.
+- **Le guide d'utilisation et À propos rejoignent l'aide** : c'est là qu'on les cherche. Ils restent aussi au pied de Dékolaj.
+- Leur en-tête bleu laisse la place au titre sur le carton, comme le reste de l'application.
+
+## [27.12.0] - 2026-12-24
+
+Dans les réglages du clavier, on choisit son apparence en la voyant.
+
+### 🔧 Modifié
+
+- **Trois claviers en miniature** à la place des trois boutons radio, avec les vraies lettres du clavier. Celui qui est choisi porte un cadre de kraft, et « Comme le téléphone » a sa moitié droite en sombre.
+- Le bandeau bleu laisse la place au titre sur le carton, et les cartes passent au papier, comme le reste de l'application. Les explications restent : elles disent ce qu'on ne devine pas.
+
+## [27.11.0] - 2026-12-24
+
+Quand un autre clavier a pris la main, la page qui vous ramène tient en une hauteur et montre le vôtre, endormi.
+
+### 🔧 Modifié
+
+- **« Votre clavier kréyòl dort »** : trois jalons disent où vous en êtes, une note montre le nom exact à chercher dans la liste d'Android, et un seul bouton agit. La carte de configuration et « Pou ay pli lwen » s'effacent : il n'y a qu'une chose à faire.
+- **Le clavier lui-même est dessiné dessous, en gris.** C'est sa vraie disposition, lue sur le clavier et non recopiée.
+
 ## [27.10.0] - 2026-12-24
 
 « An tan lontan », une édition spéciale du carnet : la Guadeloupe d'autrefois sur des cartes qui ont l'air d'avoir voyagé.

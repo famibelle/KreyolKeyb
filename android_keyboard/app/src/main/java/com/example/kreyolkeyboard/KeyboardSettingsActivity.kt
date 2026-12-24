@@ -49,7 +49,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
 
         val racine = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setBackgroundColor(Color.parseColor("#F5F5F5"))
+            setBackgroundColor(Matiere.couleur(Matiere.FOND))
         }
         racine.addView(bandeau())
         racine.addView(ScrollView(this).apply {
@@ -63,26 +63,35 @@ class KeyboardSettingsActivity : AppCompatActivity() {
         // Bord à bord sous Android 15 : le bandeau bleu passe sous la barre d'état.
         BordABord.appliquer(
             racine, haut = racine.getChildAt(0),
+            couleurHaut = Matiere.couleur(Matiere.FOND),
             lateraux = { listOf(racine.getChildAt(0), racine.getChildAt(1)) }
         )
     }
 
-    /** Bandeau bleu avec la flèche de retour, repris de l'écran principal. */
+    /**
+     * L'en-tête : la flèche de retour sur une pilule de papier, le titre à
+     * l'encre sur le carton.
+     *
+     * Le bandeau `#0080FF` venait du clavier, où le bleu est la barre
+     * d'espace. Ici c'était un aplat vif en haut d'une page de réglages, et
+     * le blanc y mesurait 3,80:1, sous le seuil d'un texte courant.
+     */
     private fun bandeau(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
         )
-        setBackgroundColor(Color.parseColor(BLEU))
+        setBackgroundColor(Matiere.couleur(Matiere.FOND))
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(8), dp(12), dp(16), dp(12))
+        setPadding(dp(12), dp(12), dp(16), dp(12))
 
         addView(TextView(this@KeyboardSettingsActivity).apply {
             text = "←"
-            textSize = 24f
-            setTextColor(Color.WHITE)
+            textSize = 22f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             gravity = Gravity.CENTER
+            background = Matiere.pilule(this@KeyboardSettingsActivity, Matiere.PAPIER, 24f)
             // Cible confortable : cette flèche est le seul moyen de sortir.
             minWidth = dp(48)
             minHeight = dp(48)
@@ -94,10 +103,10 @@ class KeyboardSettingsActivity : AppCompatActivity() {
 
         addView(TextView(this@KeyboardSettingsActivity).apply {
             text = "Réglages du clavier"
-            textSize = 20f
-            setTextColor(Color.WHITE)
+            textSize = 22f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
             setTypeface(null, Typeface.BOLD)
-            setPadding(dp(8), 0, 0, 0)
+            setPadding(dp(12), 0, 0, 0)
         })
     }
 
@@ -312,13 +321,55 @@ class KeyboardSettingsActivity : AppCompatActivity() {
      * téléphone », n'est ni l'un ni l'autre des deux autres et se perdrait dans
      * une bascule à deux positions.
      */
-    private fun choixTheme(): View = groupeRadio(
-        options = KeyboardTheme.Mode.entries,
-        actuel = KeyboardPreferences.themeMode(this),
-        libelle = { it.libelle }
-    ) { mode ->
-        KeyboardPreferences.setThemeMode(this, mode)
-        Log.d(TAG, "Thème du clavier : ${mode.cle}")
+    private fun choixTheme(): View {
+        val vignettes = HashMap<KeyboardTheme.Mode, VignetteClavier>()
+        fun choisir(mode: KeyboardTheme.Mode) {
+            KeyboardPreferences.setThemeMode(this, mode)
+            vignettes.forEach { (m, v) -> v.choisie = m == mode }
+            Log.d(TAG, "Thème du clavier : ${mode.cle}")
+        }
+
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(0, dp(6), 0, dp(6))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            val actuel = KeyboardPreferences.themeMode(this@KeyboardSettingsActivity)
+            KeyboardTheme.Mode.entries.forEachIndexed { rang, mode ->
+                addView(LinearLayout(this@KeyboardSettingsActivity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    gravity = Gravity.CENTER_HORIZONTAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                    ).apply {
+                        if (rang > 0) marginStart = dp(8)
+                    }
+                    isClickable = true
+                    setOnClickListener { choisir(mode) }
+                    addView(VignetteClavier(
+                        this@KeyboardSettingsActivity,
+                        sombre = mode == KeyboardTheme.Mode.SOMBRE,
+                        mixte = mode == KeyboardTheme.Mode.SYSTEME
+                    ).apply {
+                        choisie = mode == actuel
+                        vignettes[mode] = this
+                        layoutParams = LinearLayout.LayoutParams(
+                            LinearLayout.LayoutParams.MATCH_PARENT,
+                            LinearLayout.LayoutParams.WRAP_CONTENT
+                        )
+                    })
+                    addView(TextView(this@KeyboardSettingsActivity).apply {
+                        text = mode.libelle
+                        textSize = 13f
+                        gravity = Gravity.CENTER
+                        setTextColor(Matiere.couleur(Matiere.ENCRE))
+                        setPadding(0, dp(6), 0, 0)
+                    })
+                })
+            }
+        }
     }
 
     /**
@@ -358,7 +409,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
                 id = View.generateViewId()
                 text = libelle(option)
                 textSize = 16f
-                setTextColor(Color.parseColor(ENCRE))
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
                 isChecked = option == actuel
                 setPadding(dp(8), dp(12), 0, dp(12))
                 buttonTintList = ColorStateList(
@@ -366,7 +417,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
                         intArrayOf(android.R.attr.state_checked),
                         intArrayOf(-android.R.attr.state_checked)
                     ),
-                    intArrayOf(Color.parseColor(BLEU), Color.parseColor("#757575"))
+                    intArrayOf(Matiere.couleur(Matiere.KRAFT), Color.parseColor("#9A9384"))
                 )
             })
         }
@@ -384,7 +435,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
 
     private fun carte(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setBackgroundColor(Color.WHITE)
+        background = Matiere.papier(this@KeyboardSettingsActivity, 16f)
         setPadding(dp(16), dp(16), dp(16), dp(16))
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
@@ -395,7 +446,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
     private fun titreSection(texte: String): TextView = TextView(this).apply {
         text = texte
         textSize = 17f
-        setTextColor(Color.parseColor(BLEU))
+        setTextColor(Matiere.couleur(Matiere.ENCRE))
         setTypeface(null, Typeface.BOLD)
         setPadding(0, 0, 0, dp(4))
     }
@@ -403,7 +454,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
     private fun explication(texte: String): TextView = TextView(this).apply {
         text = texte
         textSize = 14f
-        setTextColor(Color.parseColor(ENCRE_DOUCE))
+        setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
         setLineSpacing(0f, 1.3f)
         setPadding(0, dp(4), 0, dp(4))
     }
@@ -422,7 +473,7 @@ class KeyboardSettingsActivity : AppCompatActivity() {
     ): View = Switch(this).apply {
         text = libelle
         textSize = 16f
-        setTextColor(Color.parseColor(ENCRE))
+        setTextColor(Matiere.couleur(Matiere.ENCRE))
         isChecked = actifAuDepart
         setPadding(0, dp(14), 0, dp(14))
         layoutParams = LinearLayout.LayoutParams(
@@ -434,10 +485,10 @@ class KeyboardSettingsActivity : AppCompatActivity() {
             intArrayOf(-android.R.attr.state_checked)
         )
         thumbTintList = ColorStateList(
-            etats, intArrayOf(Color.parseColor(BLEU), Color.parseColor("#BDBDBD"))
+            etats, intArrayOf(Matiere.couleur(Matiere.KRAFT), Color.parseColor("#CFC8B8"))
         )
         trackTintList = ColorStateList(
-            etats, intArrayOf(Color.parseColor("#90CAF9"), Color.parseColor("#757575"))
+            etats, intArrayOf(Color.parseColor("#C3A99B"), Color.parseColor("#9A9384"))
         )
         setOnCheckedChangeListener { _, coche ->
             onChange(coche)

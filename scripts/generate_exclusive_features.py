@@ -48,6 +48,65 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.13.0": [
+        {
+            "emoji": "\U0001F9ED",
+            "title": "L'aide est un \u00e9cran, et le guide s'ouvre depuis elle",
+            "description": (
+                "Le sommaire de l'aide \u00e9tait une bo\u00eete de dialogue du "
+                "syst\u00e8me : quatre lignes de texte nu et un bouton "
+                "« ANNULER ». Les quatre chapitres de la visite prennent "
+                "maintenant le papier des cartes, « Toute la visite » passe "
+                "en t\u00eate, et le guide d'utilisation comme \u00c0 propos se "
+                "trouvent l\u00e0 o\u00f9 on les cherche."
+            ),
+            "image": "Screenshots/nouveaute_27.13.0_aide.png",
+            "image_alt": (
+                "L'\u00e9cran d'aide : un bouton vert « Toute la visite », "
+                "puis quatre chapitres et deux lignes de lecture sur des "
+                "cartes de papier."
+            ),
+        },
+    ],
+    "27.12.0": [
+        {
+            "emoji": "\U0001F3B4",
+            "title": "Choisir l'apparence du clavier en la voyant",
+            "description": (
+                "Les r\u00e9glages posaient la question en boutons radio, suivis "
+                "d'un paragraphe, alors que ce qu'ils r\u00e8glent se voit. Trois "
+                "claviers en miniature les remplacent, avec les vraies "
+                "lettres : clair, sombre, et « comme le t\u00e9l\u00e9phone », dont la "
+                "moiti\u00e9 droite est sombre."
+            ),
+            "image": "Screenshots/nouveaute_27.12.0_reglages.png",
+            "image_alt": (
+                "Les r\u00e9glages du clavier : trois claviers azerty en "
+                "miniature sous le titre Apparence, celui de gauche cercl\u00e9 "
+                "de kraft, sur des cartes de papier."
+            ),
+        },
+    ],
+    "27.11.0": [
+        {
+            "emoji": "\u2328\ufe0f",
+            "title": "La page qui ram\u00e8ne au clavier tient en un \u00e9cran",
+            "description": (
+                "Quand un autre clavier a pris la main, Android interdit au "
+                "n\u00f4tre de revenir tout seul : cette page est le seul chemin. "
+                "Elle dit maintenant o\u00f9 vous en \u00eates en trois jalons, montre "
+                "le nom exact \u00e0 chercher dans la liste, et n'a plus qu'un "
+                "bouton. Dessous, votre clavier est dessin\u00e9 en gris : il est "
+                "l\u00e0, il attend."
+            ),
+            "image": "Screenshots/nouveaute_27.11.0_clavier_dort.png",
+            "image_alt": (
+                "La page « Votre clavier kr\u00e9y\u00f2l dort » : trois jalons, une "
+                "note de papier montrant Klavy\u00e9 Kr\u00e9y\u00f2l Karuk\u00e9ra cercl\u00e9 de "
+                "vert, un bouton vert, et le clavier dessin\u00e9 en gris dessous."
+            ),
+        },
+    ],
     "27.10.0": [
         {
             "emoji": "\U0001F4EE",
