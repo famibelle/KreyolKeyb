@@ -7,17 +7,19 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [27.9.0] - 2026-12-24
 
-La Guadeloupe d'antan entre dans le carnet : huit scènes nouvelles aux fenêtres des cartes.
+« An tan lontan », une édition spéciale du carnet : la Guadeloupe d'autrefois sur des cartes qui ont l'air d'avoir voyagé.
 
 ### ✨ Ajouté
 
-- **Huit scènes d'antan**, dessinées en papier découpé : le train de la canne, les cabrouets et leurs bœufs, le pont de la Rivière Salée, les chalands de canne, la rue Schœlcher et son automobile, l'hydravion de la poste, le marché de Trois-Rivières et la course de canots. L'album des paysages compte maintenant quarante lieux.
+- **Une collection à part, « An tan lontan »** : huit scènes, du matin à la nuit, soit trente-deux cases à remplir, en tête de la page des séries. Environ une nouvelle carte sur cinq en montre une.
+- **Huit scènes dessinées en papier découpé** : le train de la canne, les cabrouets et leurs bœufs, le pont de la Rivière Salée, les chalands de canne, la rue Schœlcher et son automobile, l'hydravion de la poste, le marché de Trois-Rivières et la course de canots.
+- **Un habit de carte postale** : vieux papier, photo jaunie à bord dentelé et cachet de poste. Le métal du cadre dit toujours la rareté.
 - **Cinq mots y retrouvent leur scène** : `kann` montre le train, `pon` le pont, `avyon` l'hydravion, `machann` le marché et `kannòt` la course.
 - **Elles s'animent** quand la carte est ouverte : la locomotive et le remorqueur fument, l'eau brille, et une secousse fait voler les feuilles de canne.
 
 ### 🔧 Modifié
 
-- Les cartes gagnées à partir de cette version se partagent entre quarante lieux. **Celles que vous avez déjà gardent le leur.**
+- **Les cartes que vous avez déjà gardent leur lieu.** L'album des paysages garde ses trente-deux lieux.
 
 ## [27.8.0] - 2026-12-24
 

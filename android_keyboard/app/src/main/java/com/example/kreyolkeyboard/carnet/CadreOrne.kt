@@ -2063,6 +2063,43 @@ object Ornement {
         p.strokeJoin = Paint.Join.MITER
     }
 
+    /**
+     * Le cachet de poste des cartes d'antan, en haut à droite du panneau, sous
+     * le texte, comme au dos d'une carte postale. Sur la photo il a été
+     * essayé : il s'y perdait sur la cheminée du train et passait sur le mot.
+     * deux cercles, « AN TAN LONTAN » et « GWADLOUP » en légende, et les ondes
+     * de l'oblitération. Frappé un peu de travers et à demi encré : un texte
+     * long passe dessus et doit rester lisible.
+     */
+    fun dessinerCachetAntan(c: Canvas, p: Paint) {
+        val cx = 233f
+        val cy = 275f
+        val r = 22f
+        c.save()
+        c.rotate(-14f, cx, cy)
+        p.shader = null
+        p.color = 0x73702A1C
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.3f
+        c.drawCircle(cx, cy, r, p)
+        p.strokeWidth = 0.8f
+        c.drawCircle(cx, cy, r - 8.4f, p)
+        p.strokeWidth = 1.1f
+        for (i in -1..1) {
+            val onde = Path().apply {
+                moveTo(cx - 10f, cy + i * 5.4f)
+                for (k in 0 until 4) rQuadTo(2.5f, if (k % 2 == 0) -3.6f else 3.6f, 5f, 0f)
+            }
+            c.drawPath(onde, p)
+        }
+        p.style = Paint.Style.FILL
+        p.typeface = android.graphics.Typeface.DEFAULT_BOLD
+        texteSurArc(c, p, "AN TAN LONTAN", cx, cy, r - 6.3f, true)
+        texteSurArc(c, p, "GWADLOUP", cx, cy, r - 2.2f, false)
+        p.typeface = android.graphics.Typeface.DEFAULT
+        c.restore()
+    }
+
     /** L'émail du médaillon : une couleur bombée, claire en haut à gauche, et son ombre de bord. */
     private fun email(c: Canvas, p: Paint, couleur: Int, cx: Float, cy: Float) {
         val hsv = FloatArray(3)
@@ -4216,6 +4253,9 @@ class CarteOrnee(
     private val fenetre = if (vignette) Ornement.FENETRE_VIGNETTE else Ornement.FENETRE
     private val decoupe = Ornement.cheminFenetre(fenetre, rarete.ordinal >= 2)
     private val verre = if (vignette) null else Verre(fenetre, decoupe)
+    /** Une carte de la série « An tan lontan » porte l'habit d'une carte postale : voir [Antan]. */
+    private val antan = lieu?.antan == true
+    private val marge = if (antan) Antan.Marge(fenetre, decoupe, rarete.ordinal >= 2) else null
     private val degradeFace: android.graphics.LinearGradient
     private val degradeGemme: android.graphics.RadialGradient
     private val degradeAgrafe: android.graphics.RadialGradient
@@ -4233,7 +4273,7 @@ class CarteOrnee(
         // mot en a un : c'est ce qui fait qu'un tiroir du carnet se lit comme
         // un rangement et non comme un nuancier. Sans champ, rien ne change.
         teinte = Ornement.teinteDe(mot, blason.champ)
-        degradeFace = Ornement.degradeFace(teinte, rarete, vignette)
+        degradeFace = if (antan) Antan.degradeFace(rarete, vignette) else Ornement.degradeFace(teinte, rarete, vignette)
         degradeGemme = Ornement.degradeGemme(teinte, intensite = intensite)
         degradeAgrafe = Ornement.degradeGemme(
             teinte, Ornement.GEMME_CENTRE, Ornement.CREUX_AGRAFE, intensite
@@ -4666,6 +4706,7 @@ class CarteOrnee(
         canvas.save()
         canvas.scale(u, u)
         Ornement.dessinerFace(canvas, pinceau, degradeFace, rarete, vignette)
+        if (antan) Antan.piqures(canvas, pinceau, mot, rarete, vignette)
         canvas.restore()
 
         Ornement.rayons(rarete, width, vignette)?.let { canvas.drawBitmap(it, 0f, 0f, null) }
@@ -4683,6 +4724,12 @@ class CarteOrnee(
 
     /** Le métal et ce qui s'y pose : joyaux, médaillon, sceau, plume, saison, semis. */
     private fun dessus(canvas: Canvas, u: Float) {
+        marge?.let {
+            canvas.save()
+            canvas.scale(u, u)
+            it.dessiner(canvas)
+            canvas.restore()
+        }
         verre?.let {
             canvas.save()
             canvas.scale(u, u)
@@ -4707,6 +4754,7 @@ class CarteOrnee(
                 canvas, pinceau, degradeAgrafe, agrafe, Ornement.CREUX_AGRAFE,
                 intensite, dirX, dirY
             )
+            if (antan) Ornement.dessinerCachetAntan(canvas, pinceau)
             jeu?.let { Ornement.dessinerMedaillon(context, canvas, pinceau, it, Ornement.metal(rarete)) }
             pivoterLesBosses(canvas, pinceau)
         }
@@ -5128,6 +5176,7 @@ class Motif(
             c.drawRect(visible, peinture)
             peinture.shader = null
         }
+        if (avecLieu && lieu.antan) Antan.voile(c, visible)
         if (avecSujet) peindreSujet(c)
         if (avecIris) iris?.dessus(c, p, roulis)
         c.restore()
@@ -5320,6 +5369,7 @@ class Motif(
         c.save()
         c.clipPath(decoupe)
         peindrePlans(c, etages, l, h, regardX, regardY)
+        if (lieu.antan) Antan.voile(c, visible)
         c.restore()
     }
 

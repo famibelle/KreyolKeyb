@@ -50,22 +50,24 @@ DIAGNOSTIC_PREFIXES = (
 CURATED: dict[str, list[dict[str, str]]] = {
     "27.9.0": [
         {
-            "emoji": "\U0001F682",
-            "title": "La Guadeloupe d'antan sur vos cartes",
+            "emoji": "\U0001F4EE",
+            "title": "« An tan lontan », l'édition spéciale",
             "description": (
-                "Huit scènes nouvelles aux fenêtres du carnet : le train de la "
-                "canne, les cabrouets, le pont de la Rivière Salée, les "
-                "chalands, la rue Schœlcher, l'hydravion de la poste, le "
-                "marché de Trois-Rivières et la course de canots. L'album "
-                "compte quarante lieux, et vos cartes déjà gagnées gardent "
-                "le leur."
+                "Une collection à part dans le carnet, sur la Guadeloupe "
+                "d'autrefois : le train de la canne, les cabrouets, le pont "
+                "de la Rivière Salée, les chalands, la rue Schœlcher, "
+                "l'hydravion de la poste, le marché de Trois-Rivières et la "
+                "course de canots. Ses cartes ont l'allure de vieilles cartes "
+                "postales, avec leur photo dentelée et leur cachet. "
+                "Trente-deux cases à remplir, du matin à la nuit."
             ),
             "image": "Screenshots/nouveaute_27.9.0_antan.png",
             "image_alt": (
-                "Quatre cartes du carnet : pon devant le pont de la Rivière "
-                "Salée, avyon devant l'hydravion de la poste, machann devant "
-                "le marché de Trois-Rivières et kannòt devant la course de "
-                "canots."
+                "Quatre cartes sur vieux papier, avec une photo à bord "
+                "dentelé et un cachet de poste An tan lontan : kann devant le "
+                "train de la canne, avyon devant l'hydravion, kannòt devant "
+                "la course de canots et konmdifèt devant la rue Schœlcher la "
+                "nuit."
             ),
         },
     ],

@@ -24,7 +24,10 @@ import org.json.JSONObject
  *   côté de `creole_blasons.json` (24.0.0). Absent, la série est vide et le
  *   carnet ne l'affiche pas ;
  * - [JEUX] : une carte de chacun des six jeux ;
- * - [PAYSAGES] : chaque lieu des cartes à chacune de ses quatre heures.
+ * - [PAYSAGES] : chaque lieu des cartes à chacune de ses quatre heures ;
+ * - [ANTAN] : l'édition spéciale « An tan lontan », les huit scènes d'autrefois
+ *   à leurs quatre heures, hors de l'album des paysages (27.9.0). Ses cartes
+ *   ont leur propre habit : voir [Antan].
  *
  * Deux règles, qui valent pour toutes :
  *
@@ -45,14 +48,19 @@ enum class Serie(val id: String, @StringRes val titre: Int) {
      * déjà `nombres` dans ses séries fêtées. Garder l'identifiant lui volerait
      * la fête des cent un.
      */
+    /** L'édition spéciale : en tête, sinon personne ne la trouverait sous les cent vingt-huit cases des paysages. */
+    ANTAN("antan", R.string.serie_antan),
     /**
-     * En tête : c'est la page la plus visuelle du carnet, et la seule dont
+     * C'est la page la plus visuelle du carnet, et la seule dont
      * chaque case vide montre déjà un morceau de l'image.
      */
     PAYSAGES("paysages", R.string.serie_paysages),
     NOMBRES("nombres_101", R.string.serie_nombres),
     ENLUMINURES("enluminures", R.string.serie_enluminures),
-    JEUX("jeux", R.string.serie_jeux)
+    JEUX("jeux", R.string.serie_jeux);
+
+    /** Vrai pour les deux séries dont la case est un lieu à une heure. */
+    val deLieux: Boolean get() = this == PAYSAGES || this == ANTAN
 }
 
 /**
@@ -79,11 +87,17 @@ object Series {
     val NOMBRES: List<Int> = emptyList()
 
     /**
-     * Les cent soixante cases de l'album des paysages, rangées lieu par lieu,
-     * du matin à la nuit : la grille du carnet en fait quarante rangées de
+     * Les cent vingt-huit cases de l'album des paysages, rangées lieu par lieu,
+     * du matin à la nuit : la grille du carnet en fait trente-deux rangées de
      * quatre.
      */
-    val PAYSAGES: List<String> = Lieu.values().flatMap { l -> Rarete.values().map { r -> cleDePaysage(l, r) } }
+    val PAYSAGES: List<String> = cases { !it.antan }
+
+    /** Les trente-deux cases d'« An tan lontan », rangées de même. */
+    val ANTAN: List<String> = cases { it.antan }
+
+    private fun cases(garde: (Lieu) -> Boolean): List<String> =
+        Lieu.values().filter(garde).flatMap { l -> Rarete.values().map { r -> cleDePaysage(l, r) } }
 
     fun cleDePaysage(lieu: Lieu, rarete: Rarete): String = "${lieu.name}:${rarete.ordinal}"
 
@@ -149,9 +163,9 @@ object Series {
             Serie.JEUX -> JeuCarte.JEUX.map { jeu ->
                 Emplacement(jeu.id, ordonnees.filter { jeu in carte(it).jeux })
             }
-            Serie.PAYSAGES -> {
+            Serie.PAYSAGES, Serie.ANTAN -> {
                 val cles = ordonnees.map { paysage(it) }
-                PAYSAGES.map { k -> Emplacement(k, ordonnees.filterIndexed { i, _ -> cles[i] == k }) }
+                (if (serie == Serie.ANTAN) ANTAN else PAYSAGES).map { k -> Emplacement(k, ordonnees.filterIndexed { i, _ -> cles[i] == k }) }
             }
         }
         return Avancement(serie, emplacements)
@@ -193,6 +207,7 @@ object Series {
                 Serie.NOMBRES -> NOMBRES.isNotEmpty() && neuves.any { it.nombre in NOMBRES }
                 Serie.JEUX -> true
                 Serie.PAYSAGES -> Paysages.LIEUX_DESSINES
+                Serie.ANTAN -> Paysages.LIEUX_DESSINES && neuves.any { Carnet.lieuDe(it).antan }
                 Serie.ENLUMINURES -> dessins.isNotEmpty() && neuves.any { meuble(it) in dessins }
             }
         }
@@ -200,7 +215,7 @@ object Series {
 
         val collection = Carnet.cartes(context)
         val completes = concernees.filter { s ->
-            val paysageDe: (CarteMot) -> String? = if (s == Serie.PAYSAGES) { c -> paysage(c) } else { _ -> null }
+            val paysageDe: (CarteMot) -> String? = if (s.deLieux) { c -> paysage(c) } else { _ -> null }
             avancement(s, collection, { it }, { meuble(it) }, dessins, paysageDe).complete
         }
         if (completes.isNotEmpty()) {
@@ -248,7 +263,7 @@ object Series {
         return Serie.values()
             .filter { it != Serie.ENLUMINURES || dessins.isNotEmpty() }
             .filter { it != Serie.NOMBRES || NOMBRES.isNotEmpty() }
-            .filter { it != Serie.PAYSAGES || Paysages.LIEUX_DESSINES }
+            .filter { !it.deLieux || Paysages.LIEUX_DESSINES }
             .map {
                 avancement(it, contenus, { c -> c.carte }, { c -> c.blason.meuble }, dessins, { c -> paysage(c) })
             }

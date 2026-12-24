@@ -5,13 +5,13 @@
   "features": [
     {
       "version": "27.9.0",
-      "emoji": "🚂",
-      "title": "La Guadeloupe d'antan sur vos cartes",
-      "description": "Huit scènes nouvelles aux fenêtres du carnet : le train de la canne, les cabrouets, le pont de la Rivière Salée, les chalands, la rue Schœlcher, l'hydravion de la poste, le marché de Trois-Rivières et la course de canots. L'album compte quarante lieux, et vos cartes déjà gagnées gardent le leur.",
+      "emoji": "📮",
+      "title": "« An tan lontan », l'édition spéciale",
+      "description": "Une collection à part dans le carnet, sur la Guadeloupe d'autrefois : le train de la canne, les cabrouets, le pont de la Rivière Salée, les chalands, la rue Schœlcher, l'hydravion de la poste, le marché de Trois-Rivières et la course de canots. Ses cartes ont l'allure de vieilles cartes postales, avec leur photo dentelée et leur cachet. Trente-deux cases à remplir, du matin à la nuit.",
       "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.9.0",
       "curated": true,
       "image": "Screenshots/nouveaute_27.9.0_antan.png",
-      "image_alt": "Quatre cartes du carnet : pon devant le pont de la Rivière Salée, avyon devant l'hydravion de la poste, machann devant le marché de Trois-Rivières et kannòt devant la course de canots."
+      "image_alt": "Quatre cartes sur vieux papier, avec une photo à bord dentelé et un cachet de poste An tan lontan : kann devant le train de la canne, avyon devant l'hydravion, kannòt devant la course de canots et konmdifèt devant la rue Schœlcher la nuit."
     },
     {
       "version": "27.8.0",

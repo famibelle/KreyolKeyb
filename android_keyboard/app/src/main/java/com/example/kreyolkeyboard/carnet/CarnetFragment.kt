@@ -1485,7 +1485,7 @@ class CarnetFragment : DialogFragment() {
         // lieux par rangée quand l'écran les tient (tablette couchée, où
         // quatre cases de 600 px étalaient l'album sur neuf écrans).
         val colonnesSerie = when {
-            serie == Serie.PAYSAGES -> if (colonnes >= 8) 8 else 4
+            serie.deLieux -> if (colonnes >= 8) 8 else 4
             serie != Serie.NOMBRES -> colonnes
             colonnes >= 10 -> 10
             else -> 5
@@ -1562,6 +1562,17 @@ class CarnetFragment : DialogFragment() {
                     setTypeface(null, if (a.complete) Typeface.BOLD else Typeface.NORMAL)
                     setTextColor(if (a.complete) accent else Color.parseColor("#616161"))
                 })
+            }) }
+
+            // L'édition spéciale dit d'où viennent ses cartes : on ne la complète
+            // qu'avec des mots gagnés depuis qu'elle existe.
+            if (a.serie == Serie.ANTAN) etapes += (40 * d).toInt() to { conteneurGrille.addView(TextView(ctx).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = (10 * d).toInt() }
+                text = getString(R.string.serie_antan_texte)
+                textSize = 13f
+                setTextColor(Color.parseColor("#616161"))
             }) }
 
             // Les cent un nombres se rangent par dizaines : cinq colonnes, une

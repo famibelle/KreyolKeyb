@@ -1,6 +1,8 @@
 package com.example.kreyolkeyboard
 
 import com.example.kreyolkeyboard.carnet.CarteMot
+import com.example.kreyolkeyboard.carnet.Rarete
+import com.example.kreyolkeyboard.carnet.Lieu
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.Serie
 import com.example.kreyolkeyboard.carnet.Series
@@ -66,5 +68,24 @@ class SeriesTest {
         // Un carnet de 300 cartes à la mise à jour : une seule fête, celle des 250.
         assertEquals(250, com.example.kreyolkeyboard.carnet.Etapes.franchi(300, 0))
         assertEquals(null, com.example.kreyolkeyboard.carnet.Etapes.franchi(300, 250))
+    }
+
+    /** L'édition spéciale a ses trente-deux cases à elle, et l'album des paysages garde les cent vingt-huit siennes. */
+    @Test
+    fun lesScenesDAntanOntLeurSerie() {
+        assertEquals(32, Series.ANTAN.size)
+        assertEquals(128, Series.PAYSAGES.size)
+        assertTrue(Series.ANTAN.none { it in Series.PAYSAGES })
+        assertEquals(Lieu.values().size * Rarete.values().size, (Series.ANTAN + Series.PAYSAGES).toSet().size)
+        assertEquals(Series.cleDePaysage(Lieu.TRAIN_CANNE, Rarete.COMMUN), Series.ANTAN.first())
+
+        val cartes = listOf(carte("kann", 1), carte("lanmè", 2))
+        val lieux = mapOf("kann" to Lieu.TRAIN_CANNE, "lanmè" to Lieu.GRANDE_ANSE)
+        val paysage = { c: CarteMot -> Series.cleDePaysage(lieux.getValue(c.forme), Rarete.COMMUN) }
+        for ((serie, mot) in listOf(Serie.ANTAN to "kann", Serie.PAYSAGES to "lanmè")) {
+            val a = Series.avancement(serie, cartes, { it }, { null }, emptyList(), paysage)
+            assertEquals(1, a.remplis)
+            assertEquals(mot, a.emplacements.first { it.rempli }.cartes.single().forme)
+        }
     }
 }

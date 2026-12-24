@@ -39,11 +39,15 @@ class EmplacementVide(
     private var silhouettePour = -1
 
     private val jeu: JeuCarte? = if (serie == Serie.JEUX) JeuCarte.parId(cle) else null
-    private val paysage: Pair<Lieu, Rarete>? = if (serie == Serie.PAYSAGES) Series.paysageDe(cle) else null
+    private val paysage: Pair<Lieu, Rarete>? = if (serie.deLieux) Series.paysageDe(cle) else null
 
     /** Le lieu en grisé : on reconnaît l'endroit et l'heure, pas la carte. */
     private val gris = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
-        colorFilter = ColorMatrixColorFilter(ColorMatrix().apply { setSaturation(0f) })
+        colorFilter = ColorMatrixColorFilter(ColorMatrix().apply {
+            setSaturation(0f)
+            // Une scène d'antan attend en sépia, comme un vieux tirage, pas en gris.
+            if (serie == Serie.ANTAN) postConcat(ColorMatrix().apply { setScale(1f, 0.86f, 0.62f, 1f) })
+        })
         alpha = 120
     }
     private val decoupe = Path()
@@ -57,7 +61,7 @@ class EmplacementVide(
                 com.example.kreyolkeyboard.R.string.emplacement_jeu, jeu?.libelle(context) ?: cle
             )
             Serie.ENLUMINURES -> context.getString(com.example.kreyolkeyboard.R.string.emplacement_dessin)
-            Serie.PAYSAGES -> context.getString(
+            Serie.PAYSAGES, Serie.ANTAN -> context.getString(
                 com.example.kreyolkeyboard.R.string.emplacement_paysage,
                 paysage?.first?.nom ?: cle,
                 paysage?.let { heure(it.second) } ?: ""
@@ -82,7 +86,7 @@ class EmplacementVide(
         pinceau.pathEffect = null
         pinceau.color = FOND
         canvas.drawRoundRect(cadre, rayon, rayon, pinceau)
-        if (serie == Serie.PAYSAGES) lieu(canvas, rayon)
+        if (serie.deLieux) lieu(canvas, rayon)
 
         pinceau.style = Paint.Style.STROKE
         pinceau.strokeWidth = 1.5f * d
@@ -95,7 +99,7 @@ class EmplacementVide(
         when (serie) {
             Serie.NOMBRES -> texte(canvas, cle, l * 0.34f, l / 2f, gras = true)
             Serie.ENLUMINURES -> dessin(canvas, l)
-            Serie.PAYSAGES -> paysage?.let {
+            Serie.PAYSAGES, Serie.ANTAN -> paysage?.let {
                 // Un bandeau clair sous le nom : sur le lieu grisé, le gris du
                 // texte se perdait dans celui des toits.
                 pinceau.color = FOND

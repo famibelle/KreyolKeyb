@@ -122,6 +122,9 @@ enum class Lieu(val nom: String) {
     MARCHE_TROIS_RIVIERES("Marché de Trois-Rivières"),
     COURSE_CANOTS("La course de canots");
 
+    /** Vrai pour les huit scènes de l'édition spéciale « An tan lontan » : voir [Serie.ANTAN] et [Antan]. */
+    val antan: Boolean get() = ordinal in TRAIN_CANNE.ordinal..COURSE_CANOTS.ordinal
+
     companion object {
         /**
          * Le lieu d'un mot. `String.hashCode` est fixé par la spécification
