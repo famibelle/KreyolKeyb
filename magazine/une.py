@@ -56,7 +56,29 @@ def _palme(c): return f'<path d="M-50 40C-30 0 0-26 46-30" stroke="{eclaircir(c,
 def _poisson(c):
     f = eclaircir(c, -.3)
     return colle('M-2-6Q6-24 26-20V-10Q12-10 0-4Z M-50-8L-34 0V8L-50 18Z M12 13H26L14 22Z M-26 10H-10L-20 22Z', f) + colle('M-20 9Q8 15 34 9L30 12Q8 18-14 14Z', '#FFE3C2') + colle('M27-8Q23 1 27 11L29 11Q26 1 29-8Z', f), ''
-DETAILS = {n[1:]: f for n, f in list(globals().items()) if n in ('_ananas', '_mango', '_koko', '_tanbou', '_bokit', '_krab', '_saintoise', '_kaz', '_palme', '_poisson')}
+def _piman(c):
+    return colle('M-3-24Q-10-8-4 12Q2 26 1 40Q10 18 6-2Q4-16 3-24Z', eclaircir(c, -.28), .55) + colle('M-19-14Q-26 0-18 10Q-20-2-14-14Z', '#FFF3C4', .8) + colle('M-14-24Q0-12 14-24L4-30L30-60H-10L-4-30Z', '#2F7D3B'), ''
+def _sitwon(c):
+    pores = ''.join(f'<circle cx="{x}" cy="{y}" r="1.1" fill="{eclaircir(c, -.3)}" opacity=".6"/>' for x, y in ((-24, 6), (-14, 18), (-4, 24), (8, 14), (18, 20), (24, 4), (2, 2), (-10, -2), (14, -8)))
+    return colle('M-60 60V8Q-6 52 48 2V60Z', eclaircir(c, -.14), .7) + pores + colle('M-24-8Q-12-24 2-25Q-12-16-18-4Z', '#FFFBE0', .85) + colle('M20-20L20-60H70V-14Q40-18 26-20Z', '#2F7D3B') + '<path d="M25-23L46-39" stroke="#1B5528" stroke-width="1.2"/>', ''
+def _fouyapen(c):
+    ecailles = ''.join(f'<path d="M{x-5} {y}L{x} {y-4.4}L{x+5} {y}L{x} {y+4.4}Z" fill="none" stroke="{eclaircir(c, -.3)}" stroke-width="1.1" opacity=".75"/>' for j, y in enumerate(range(-20, 52, 5)) for x in range(-45 + (j % 2)*5, 50, 10))
+    return ecailles + colle('M-60 60V22Q0 66 60 18V60Z', eclaircir(c, -.25), .45) + colle('M-60-60H60V-26Q24-20 3-25V-20H-3V-25Q-24-20-60-26Z', '#2F7D3B') + '<path d="M2-32L38-46M-2-32L-38-46" stroke="#1B5528" stroke-width="1.4"/>', ''
+def _kuiye(c):
+    return colle('M27-41Q38-32 27-18Q18-14 14-22Q14-36 27-41Z', eclaircir(c, -.22), .8) + '<path d="M8-8L-24 42" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>', ''
+def _ze(c):
+    return colle('M-40 50V16Q-6 46 40 0V50Z', eclaircir(c, -.16), .7) + colle('M-20 2Q-18-20-6-30Q-12-14-13 4Z', '#FFFFFF', .9), ''
+def _boutey(c):
+    return colle('M-30 4H30V60H-30Z', '#CFE6F2', .55) + colle('M-30 8H30V34H-30Z', '#FFFDF5') + colle('M-30-60H30V-45H-30Z', '#1F4E9A') + f'<path d="M0 13Q8 22 0 29Q-8 22 0 13Z" fill="#2E8FB3"/><path d="M-13-6V4M-13 38V48" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>', ''
+def _pannye(c):
+    f = eclaircir(c, -.3)
+    return ''.join(f'<rect x="{x}" y="{y}" width="8" height="4.4" fill="{f}" opacity=".7"/>' for j, y in enumerate(range(-7, 40, 6)) for x in range(-56 + (j % 2)*8, 56, 16)) + colle('M-60-22H60V-9H-60Z', eclaircir(c, .15)) + ''.join(f'<path d="M{x}-20L{x+7}-9" stroke="{f}" stroke-width="1.6"/>' for x in range(-54, 54, 8)), ''
+def _soup(c):
+    morceaux = ''.join(f'<path d="{d}" fill="{k}"/>' for d, k in (('M-26-10h9v5h-9Z', '#E0662E'), ('M-6-5h8v5h-8Z', '#2F7D3B'), ('M14-11h10v5h-10Z', '#E0662E'), ('M-12-14h7v4h-7Z', '#FFF3C4'), ('M22-3h7v4h-7Z', '#FFF3C4'), ('M4-14h7v4h-7Z', '#2F7D3B')))
+    return colle('M-46-6A46 9.6 0 0 1 46-6A46 9.6 0 0 1-46-6Z', '#D98A2B') + morceaux + '<path d="M-44 10Q-36 26-20 30" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>' + colle('M-60 13Q0 26 60 13V18Q0 31-60 18Z', '#0E5C73', .9), ''
+def _kannari(c):
+    return colle('M-41-20A41 8.6 0 0 1 41-20A41 8.6 0 0 1-41-20Z', '#3A2114') + colle('M-34-19A34 6 0 0 1 34-19A34 6 0 0 1-34-19Z', '#D98A2B') + colle('M-70 60V26Q0 62 70 20V60Z', eclaircir(c, -.3), .55) + f'<path d="M-49 2Q0 14 49 2" stroke="{eclaircir(c, -.35)}" stroke-width="2" fill="none"/><path d="M-42-4Q-46 14-38 28" stroke="#FFE2C4" stroke-width="3" fill="none" stroke-linecap="round" opacity=".55"/>', ''
+DETAILS = {n[1:]: f for n, f in list(globals().items()) if n in ('_ananas', '_mango', '_koko', '_tanbou', '_bokit', '_krab', '_saintoise', '_kaz', '_palme', '_poisson', '_piman', '_sitwon', '_fouyapen', '_kuiye', '_ze', '_boutey', '_soup', '_kannari', '_pannye')}
 def route(haut, c='#6E6A63'):
     """Une route en papier au premier plan, son bas-côté et ses tirets."""
     b = lambda q: f'M-4 {haut+q}C40 {haut-4+q} 90 {haut+3+q} 130 {haut-1+q}S190 {haut-4+q} 214 {haut-1+q}'

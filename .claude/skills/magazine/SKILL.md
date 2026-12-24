@@ -48,6 +48,7 @@ Pour un changement de style, montrer une seule page avant de la décliner dans l
 
 La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jour avec les titres.
 
+- **« An tan lontan » : une page dans chaque numéro, dans les trois séries, à partir du n° 2.** Elle explique la vie en Guadeloupe à cette époque, à partir du thème du mois : qui faisait quoi, avec quels outils, comment on mangeait, circulait, travaillait. Les mots viennent ensuite. Une scène dessinée, un encadré « La vie en ce temps-là », un objet ou un geste expliqué, un exercice. Le sujet du mois est dans `PROGRAMME-2027.md`, le modèle est la page 11 de `a1-n02`. Chaque fait a sa source dans `LIEUX.md`. La peine du travail se dit, sans la montrer comme un décor. Le livre de cartes postales de Medhi est protégé : il donne des sujets, jamais une photo, un texte ni un visage.
 - **Une seule règle de langue** par numéro, avec un moyen de la retenir.
 - **Tout exercice a sa solution**, page 14 ou au bas de la page. La refaire soi-même.
 - **Le lecteur est vouvoyé.** Les personnages, entre eux, peuvent se tutoyer.
@@ -77,7 +78,7 @@ Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant. `carte_d
    ANDROID_HOME=… bash magazine/dessiner.sh /dossier "PETITE_TERRE:COMMUN" "soup:MOKWARE"
    python3 magazine/decors.py /dossier          # recadre les paysages dans decors/ ; ajouter « haut » pour une couverture
    ```
-   C'est long : le lancer en arrière-plan, plusieurs candidats d'un coup. Les noms de lieux et de raretés sont dans `DecorsEtCartesTest.kt` et le paquet `carnet/`. Le script ajoute puis retire un test sous `android_keyboard/` : vérifier avec `git status` qu'il n'y reste rien. L'image de la carte va dans `<numéro>/cartes/<mot>.webp`.
+   Les jeux s'écrivent `MOKWARE` ou `MO_AN_PLAS`. Lire la phrase imprimée sur la carte : elle peut être tronquée ou mal tomber (celle de `rèstoran` parle de ségrégation). C'est long : le lancer en arrière-plan, plusieurs candidats d'un coup. Les noms de lieux et de raretés sont dans `DecorsEtCartesTest.kt` et le paquet `carnet/`. Le script ajoute puis retire un test sous `android_keyboard/` : vérifier avec `git status` qu'il n'y reste rien. L'image de la carte va dans `<numéro>/cartes/<mot>.webp`.
 2. La page 15 raconte surtout le lieu : paysage en grand, `carte_lue()` et `legende()`, une histoire courte, `reperes_lieu()` pour trois dates ou chiffres.
 3. **Chaque fait a sa source** dans `magazine/LIEUX.md`. Si deux sources se contredisent, ne pas imprimer le chiffre. Ce qui n'est que l'avis d'un auteur se présente comme tel.
 
@@ -167,6 +168,7 @@ Contrôlés : débordements, EPUB, 16 pages, codes à scanner, pages changées p
 | Des queues harmonieuses | Une seule forme, courte et courbée |
 | Feuilleter directement sur le site | « Feuilleter » en premier, sans téléchargement |
 | Pas d'yeux sur les animaux | Silhouettes pleines |
+| Une rubrique sur la vie d'autrefois dans chaque magazine | « An tan lontan », § 2 |
 | « Bon lanné » pour souhaiter la bonne année | Cette forme partout, pas « Bòn ané » |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.

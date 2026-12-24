@@ -120,6 +120,138 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Bonjou ! Ka ou vlé ?
 
+## A1, n° 2 : À table !
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An pa ka bwè wonm
+
+**Page 2**
+
+- [ ] Man Titin
+
+**Page 3**
+
+- [ ] on boutèy dlo
+- [ ] on kuiyè
+- [ ] Ban-mwen pen, souplé.
+- [ ] Annou manjé !
+
+**Page 4**
+
+- [ ] Bonjou ! Ès ni on tab lib pou dé moun ?
+- [ ] Wi, vini ! Ka zòt vlé bwè ?
+- [ ] An swèf ! On boutèy dlo, souplé.
+- [ ] Jòdila, nou ni pwason èvè diri.
+- [ ] Bonjou ! Ès ni on tab lib ?
+- [ ] Pwason èvè diri
+
+**Page 5**
+
+- [ ] An fen ! An té ké vlé pwason.
+- [ ] Mi ji-la !
+- [ ] Mèsi, ovwa !
+- [ ] Wi, vini ! Ka ou vlé bwè ?
+- [ ] On ji fré, souplé.
+- [ ] An fen ! An té ké vlé
+
+**Page 6**
+
+- [ ] An pa fen
+- [ ] Awa, an pa enmé sa.
+- [ ] An enmé kafé.
+- [ ] Nou ka manjé krab.
+- [ ] Yo ka bwè kafé.
+- [ ] Soup-la cho.
+- [ ] Awa, mèsi.
+- [ ] An pa fen ankò.
+- [ ] Soup-la cho !
+- [ ] An enmé…
+- [ ] An pa enmé…
+
+**Page 8**
+
+- [ ] Gato koko
+- [ ] Trant, karant, senkant, swasant
+- [ ] on soup é on ji fré
+- [ ] dé pwason èvè diri é on dlo
+- [ ] kat bokit mori é twa ji fré
+- [ ] twa pwason èvè diri é on salad tomat
+
+**Page 9**
+
+- [ ] piman-la
+- [ ] sitwon-la
+- [ ] tomat-la
+- [ ] zongnon-la
+- [ ] fouyapen-la
+- [ ] bannann-la
+- [ ] koutou-la
+- [ ] kuiyè-la
+- [ ] kannari-la
+
+**Page 10**
+
+- [ ] An pa enmé piman
+- [ ] An pa enmé piman.
+- [ ] Mi on bèl sitwon !
+- [ ] An té ké vlé on salad tomat.
+- [ ] Ban-mwen dé zongnon, souplé.
+- [ ] Nou ka manjé fouyapen.
+- [ ] I enmé bannann.
+- [ ] An ni sis zé.
+- [ ] On vè dlo, souplé.
+- [ ] Ola koutou-la ?
+- [ ] An pa ni kuiyè.
+- [ ] Soup-la adan kannari-la.
+
+**Page 11**
+
+- [ ] Vini vwè ! Mi bèl mango !
+- [ ] I té ka pòté pannyé-la asi tèt a-y.
+- [ ] Mi bèl zannanna !
+- [ ] Pwason fré ! Vini vwè !
+- [ ] Bèl bannann !
+
+**Page 12**
+
+- [ ] Jòdila sé dimanch. Man Titin ka kuit manjé.
+- [ ] A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »
+- [ ] Asi tab-la, ni soup, pwason, diri é fouyapen.
+- [ ] Titin ka mandé : « Ou vlé piman ? » Albè ka réponn : « Awa, mèsi ! An pa enmé piman. »
+- [ ] Yo ka manjé, yo ka palé, yo ka ri.
+- [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
+- [ ] Dimanch a Man Titin
+
+**Page 13**
+
+- [ ] An enmé manjé
+- [ ] Bonmaten, an ka bwè
+- [ ] Dimanch, nou ka manjé
+- [ ] A midi, an ka manjé
+
+**Page 14**
+
+- [ ] An pa enmé kafé.
+- [ ] Ou pa fen ?
+- [ ] Nou pa ka manjé krab.
+- [ ] I pa vlé dlo.
+- [ ] Yo pa ka bwè kafé.
+- [ ] Soup-la pa cho.
+- [ ] Nina fen
+- [ ] Ludo swèf
+- [ ] Albè las
+- [ ] Man Titin cho
+- [ ] Yo kontan
+
+**Page 15**
+
+- [ ] Ban-mwen kilibibi, souplé.
+
+**Page 16**
+
+- [ ] Ka ou vlé manjé ?
+
 ## A2, n° 1 : Cap sur Marie-Galante
 
 **Exercices, page 14 et phrases à compléter**

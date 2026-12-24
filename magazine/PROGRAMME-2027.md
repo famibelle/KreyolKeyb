@@ -2,6 +2,8 @@
 
 Tiré du livre de cartes postales *Scènes des Antilles antan lontan* (HC Éditions, 2009) : il donne les sujets, jamais ses textes, ses photos ni ses visages. Les pages citées sont celles du livre. Proposition à valider, rien n'est écrit ni relu.
 
+**Règle (Medhi, décembre 2026) : chaque numéro, dans les trois séries, a sa page « An tan lontan », qui explique la vie en Guadeloupe à cette époque.** Les sujets ci-dessous sont ceux de cette page.
+
 ## Les douze numéros
 
 | Mois | N° | Thème | A1 | A2 | B1 |
