@@ -28,7 +28,7 @@ RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
 # Les versions qui n'ont pas eu leur propre sortie sur GitHub, et celle qui les
 # a emportées : sans cela le lien de leur annonce mène à une page absente.
-SORTIE_AVEC = {"27.10.0": "27.11.0"}
+SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0"}
 
 # Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
 # Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
