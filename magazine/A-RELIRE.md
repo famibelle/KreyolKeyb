@@ -379,6 +379,137 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Annou gadé kannaval-la.
 - [ ] Ki koulè chimiz a-y ?
 
+## A1, n° 4 : Le cacao
+
+**Page 2**
+
+- [ ] Sa ka santi bon !
+
+**Page 3**
+
+- [ ] Ban-mwen sik-la.
+- [ ] sik-la
+
+**Page 4**
+
+- [ ] Bonjou Titin ! Sa ka santi bon !
+- [ ] Sé kako-la. Vini édé-mwen !
+- [ ] Dakò ! Ka an ka fè ?
+- [ ] Mété lèt-la. Touné dousman !
+- [ ] Ka an ka fè ?
+- [ ] Touné dousman !
+- [ ] Touné dousman.
+- [ ] kako-la
+
+**Page 5**
+
+- [ ] Bonjou ! An pé bwè ?
+- [ ] Awa, pa bwè ! I cho toubonman !
+- [ ] An pé bwè ?
+- [ ] An pé manjé ?
+- [ ] An pé vini ?
+- [ ] Ou pa pé.
+- [ ] Ou vlé sik ?
+- [ ] Ola lèt-la ?
+- [ ] Lèt-la asi tab-la.
+- [ ] Awa, tann ! I cho.
+- [ ] Wi, tibwen, souplé.
+
+**Page 6**
+
+- [ ] Koupé kako-la.
+- [ ] Pa koupé pen-la.
+- [ ] Annou bwè !
+- [ ] Annou manjé !
+- [ ] Vini, souplé !
+
+**Page 7**
+
+- [ ] Chofé lèt-la.
+- [ ] Mété kako-la adan lèt-la.
+- [ ] Mété kannèl é sik.
+- [ ] Bwè-y cho !
+- [ ] Pou fini
+- [ ] Pou fini, bwè chokola-la.
+- [ ] Aprésa, mété kako-la.
+- [ ] Prèmyé biten, chofé lèt-la.
+- [ ] Touné dousman, é tann.
+- [ ] chokola-la
+
+**Page 8**
+
+- [ ] tibwen sik
+- [ ] asé sik
+- [ ] twòp sik
+- [ ] onlo lèt
+- [ ] pa ni ankò
+- [ ] on tas kafé
+- [ ] dé tas chokola
+- [ ] twa kuiyè sik
+- [ ] I ni twòp sik.
+- [ ] Tibwen lèt, souplé.
+- [ ] Ankò, souplé !
+
+**Page 9**
+
+- [ ] grenn-la
+- [ ] fèy-la
+- [ ] kannèl-la
+- [ ] bè-la
+- [ ] chodyè-la
+- [ ] gouti-la
+
+**Page 10**
+
+- [ ] On chokola cho, souplé !
+- [ ] Sé grenn-la blan.
+- [ ] Gadé flè-la !
+- [ ] Fèy-la vè.
+- [ ] Mété-y adan pannyé-la.
+- [ ] Tibwen sik, souplé.
+- [ ] Kannèl-la ka santi bon.
+- [ ] On ti pen é bè.
+- [ ] Chodyè-la cho !
+- [ ] Gouti-la ka kouri.
+
+**Page 13**
+
+- [ ] Pa kouri dèyè-y ! Gadé-y, é pé la.
+
+**Page 14**
+
+- [ ] Jòdila sé sanmdi. Nina é Ludo adan jaden a Albè.
+- [ ] Albè ka di : « Gadé, kako-la jòn ! Koupé-y, é mété-y adan pannyé-la. »
+- [ ] Nina ka ouvè on kako. Sé grenn-la blan. Ludo ka mandé : « An pé manjé ? » « Wi ! I dou. »
+- [ ] On ti bèt ka kouri. I ni on grenn. « Pa fè dézòd ! Sé on gouti ! »
+- [ ] Aprésa, yo ay a kaz a Man Titin. I ka fè chokola. Sa ka santi bon !
+- [ ] Man Titin ka di : « Vini-zòt, annou bwè ! »
+- [ ] ti bèt
+- [ ] Jaden a Albè
+
+**Page 15**
+
+- [ ] Bonjou ! Vini
+- [ ] Kafé, oben chokola ?
+
+**Page 16**
+
+- [ ] Bwè lèt-la.
+- [ ] Pa bwè kafé-la.
+- [ ] Mété sik-la.
+- [ ] Annou gadé !
+- [ ] Pa manjé bè-la.
+- [ ] on pannyé
+
+**Page 17**
+
+- [ ] An enmé chokola !
+- [ ] Annou bwè on chokola.
+
+**Page 18**
+
+- [ ] Ka ou ka bwè ?
+
 ## A2, n° 1 : Cap sur Marie-Galante
 
 **Exercices, page 14 et phrases à compléter**

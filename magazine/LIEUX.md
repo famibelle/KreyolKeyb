@@ -137,3 +137,23 @@ Les articles de presse ont été lus par extraits de recherche, pas en entier : 
 | 19 | Léna Blou, chanceler sans tomber (bigidi) | theses.fr, 2021ANTI0643 |
 
 Non imprimé, faute de source sûre : l'encens fait de résine de gommier, la date de domestication de la poule, les costumes en feuilles de bananier.
+
+## A1, numéro 4 : « Le cacao »
+
+Les pages web ont été lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 11, 17 | Cacao abondant avant la Seconde Guerre mondiale, beurre, boules et bâtons, chocolaterie de la famille Flower à Basse-Terre fermée par l'importation des tablettes, familles de L'Habituée | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 44 et 45 : faits redits, aucun passage repris |
+| 11 | Photos : « 7. Guadeloupe, La cueillette du Cacao, Propriété St-Charles » ; « Les Antilles, Le Cacao, Le Concassement des Fruits » (l'île n'est pas dite, et c'est imprimé) | même livre ; éditeurs à confirmer aux Archives départementales |
+| 7 | Bâton râpé ou coupé dans un liquide chaud, avec cannelle ou muscade. Au magazine, avec du lait. Aucun dosage imprimé | lesilesdeguadeloupe.com ; fiche du bâton de La Grivelière, geotrek.guadeloupe-parcnational.fr |
+| 12 | Fleurs sur le tronc et les branches, moucherons, peu de fleurs fécondées ; Theobroma, « nourriture des dieux » | link.springer.com 10.1007/s10886-019-01118-9 ; nps.gov « Chocolate midge » ; scientificamerican.com |
+| 12 | Plusieurs dizaines de graines (de 20 à 75 selon les sources), fermentation de 5 à 8 jours, séchage, torréfaction | icmpg.hub.inrae.fr fiche 15a ; news.abidjan.net « Les secrets de la qualité » ; wikifarmer.com |
+| 12 | Pâques le 28 mars 2027, plage, matété, camping limité à certaines plages | france.fr « La Fête du Crabe » ; rci.fm « Malgré les restrictions, la tradition du camping familial perdure à Pâques » |
+| 13 | Agouti : introduit d'Amérique du Sud, graines mangées et enterrées, éteint en Martinique, très rare en Guadeloupe | inpn.mnhn.fr, fiche 443766 |
+| 13 | Croupe orange, surtout actif le jour, mange assis, la nourriture entre les pattes avant | zenodo.org 6594901 ; brains.anatomy.msu.edu |
+| 15 | Chocolat de communion et pain au beurre, surtout martiniquais ; chaudeau en Guadeloupe | tatiemaryse.com ; epices-metisses.blogspot.com ; azmartinique.com |
+| 17 | Cacao aux Antilles dès le XVIIe siècle, Maison du Cacao à Pointe-Noire et son jardin | france.fr (page italienne) ; lesdeuxpiedsdehors.com |
+| 17 | La Grivelière, bâtons façonnés à la main | geotrek.guadeloupe-parcnational.fr |
+
+Non imprimé, faute de source sûre : la protection légale de l'agouti (les textes ont changé en 2018), l'année d'ouverture de la Maison du Cacao (1993 ou 2010), un chiffre de production du cacao.
