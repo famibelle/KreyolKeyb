@@ -5,6 +5,26 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.17.0] - 2026-12-24
+
+*Fraz a twou* se joue maintenant sur une table, avec des tuiles de bois.
+
+### ✨ Ajouté
+
+- **Glissez le mot dans la phrase**, ou touchez-le : la tuile de bois va se poser dans le trou, creusé dans la phrase même. Une petite gerbe de papier et un « +1 » saluent le mot trouvé du premier coup.
+- **Un bilan de fin de partie** : des étoiles, votre score, votre précision, les mots trouvés après un essai, les cartes neuves, et la liste des mots avec leur sens.
+- **« Relire les phrases »** reprend les dix phrases complétées, chacune avec son auteur ou son œuvre.
+
+### 🔧 Modifié
+
+- **Une tuile qui n'entre pas s'éteint et vous réessayez**, au lieu de perdre la phrase. Le mot trouvé après un essai complète la phrase, sans point ni carte.
+- **La phrase suivante vient d'elle-même** ; touchez la table pour l'avoir plus tôt. Avec un lecteur d'écran, un bouton « Phrase suivante » vous laisse le temps.
+- Les règles et les sources des phrases sont derrière le « ? ». Commencer une nouvelle partie demande confirmation si une autre est en cours.
+
+### 🐛 Corrigé
+
+- Les textes blancs sur orange clair et sur vert clair de ce jeu se lisaient mal : les couleurs sont plus soutenues.
+
 ## [27.16.0] - 2026-12-24
 
 Huit scènes de plus dans « An tan lontan ».
