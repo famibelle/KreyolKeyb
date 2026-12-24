@@ -220,7 +220,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] machann fwi
 - [ ] machann lèt
 
-**Page 12**
+**Page 14**
 
 - [ ] Jòdila sé dimanch. Man Titin ka kuit manjé.
 - [ ] A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »
@@ -230,14 +230,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
 - [ ] Dimanch a Man Titin
 
-**Page 13**
+**Page 15**
 
 - [ ] An enmé manjé
 - [ ] Bonmaten, an ka bwè
 - [ ] Dimanch, nou ka manjé
 - [ ] A midi, an ka manjé
 
-**Page 14**
+**Page 16**
 
 - [ ] An pa enmé kafé.
 - [ ] Ou pa fen ?
@@ -251,11 +251,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Man Titin cho
 - [ ] Yo kontan
 
-**Page 15**
+**Page 17**
 
 - [ ] Ban-mwen kilibibi, souplé.
 
-**Page 16**
+**Page 18**
 
 - [ ] Ka ou vlé manjé ?
 

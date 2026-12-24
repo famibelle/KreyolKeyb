@@ -20,6 +20,9 @@ adultes.CSS += '''
 .diz{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;text-align:center}.diz div{background:var(--or);padding:2.4mm 0}.diz b{display:block;font:700 22pt/1 Lora;color:var(--acc)}.diz span{color:#A81222;font-weight:700;font-size:14pt}
 .phr{display:flex;align-items:center;gap:7mm;margin:0 0 3mm}.phr p{margin:0;line-height:1.2}
 .nappe{position:absolute;text-align:center;white-space:nowrap;font-size:9.6pt;line-height:1.2;background:#FFFDF5;padding:1.3mm 0 1.6mm;box-shadow:.4mm .7mm 0 rgba(16,32,42,.3)}.nappe b{display:block;font-size:12.8pt}
+.serre .som{padding:.28mm 0}.serre .som>b{font-size:14pt}.serre .som strong{font-size:10.6pt}.serre .som div span{font-size:9.5pt}
+.solp{font-size:9.6pt;line-height:1.16}
+.vserre .voc td{padding:.85mm 0}.vserre .vf td,.vserre .vf th{padding:.6mm}
 .ordre p{display:flex;gap:4mm;align-items:center;margin:0 0 2.4mm;font-size:14.4pt}.ordre i{width:9mm;height:9mm;border:.45mm solid #3E2910;flex:none}
 '''
 SUJETS.update({'Mettre la table': ('soup', '#FFF6E0', 28), 'Un seul mot pour dire non': ('piman', '#C41627', 26), 'La carte et l\'addition': ('billets', '#8FC08A', 25), 'Onze mots du numéro': ('crayon', '#E8A02E', 25)})
@@ -44,12 +47,13 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Mettre la table'), (4, 'Une scène, six répliques', 'Au restaurant'), (6, 'La règle du numéro', 'Un seul mot pour dire non'), (7, "J'ai faim, j'ai soif", 'Dire comment on va, sans verbe'), (8, "La carte et l'addition", 'Compter de vingt à soixante'),
-       (9, 'Douze cartes à découper', 'Tout ce qui va sur la table'), (11, 'An tan lontan', 'La vie des marchandes'), (12, 'La lecture', 'Dimanche chez Man Titin'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Kilibibi, et la Datcha'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'Douze cartes à découper', 'Tout ce qui va sur la table'), (11, 'An tan lontan', 'La vie des marchandes'), (12, 'La plante du mois', 'Mannyòk, le manioc'), (13, 'La bête du mois', 'Krab, le crabe de terre'),
+       (14, 'La lecture', 'Dimanche chez Man Titin'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kilibibi, et la Datcha'), (18, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kilibibi')
-pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', pp(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("An fen !")}</div><p class="gd">« J\'ai faim ! » Deux mots, et toute la famille vous entend. Ce mois-ci, nous passons à table : au restaurant, chez Man Titin, et au marché d\'autrefois. Vous apprendrez aussi à dire non, ce qui sert quand le piment arrive.</p>')
+pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', pp(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("An fen !")}</div><p class="gd">« J\'ai faim ! » Deux mots, et toute la famille vous entend. Ce mois-ci, nous passons à table : au restaurant, chez Man Titin, et au marché d\'autrefois. Vous apprendrez aussi à dire non, ce qui sert quand le piment arrive. Deux rubriques s\'ajoutent aussi, et reviendront chaque mois : la plante, et la bête.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>demander ce qui manque à table</li><li>commander au restaurant</li><li>dire ce que vous n'aimez pas</li><li>dire que vous avez faim</li><li>payer l'addition</li></ul>", 'clair')
- + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 14.</p>', 'clair')
+ + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
  + mentions(231, 50, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 mettre la table
@@ -159,7 +163,38 @@ pages.append(rub('An tan lontan', 'La vie des marchandes', "Vers 1910, il n'y a 
  + boite(108, 240, 90, 39, '<h2><span class="cr">✎</span> Qui appelez-vous ?</h2>' + ''.join(f'<p class="lig" style="margin:0 0 .8mm;font-size:11.8pt;line-height:1.2"><span style="white-space:nowrap">{i}. {a}</span> <i></i></p>' for i, (a, _) in enumerate(QUIV, 1)), 'exo', 'padding-top:4.5mm')
  + '<div class="b" style="left:12mm;top:281mm;width:122mm;font-size:7.6pt;line-height:1.25;color:#4A4234">Photos : cartes postales « La Guadeloupe illustrée », n° 198 (détail) et 156, vers 1910. D\'après « Scènes des Antilles antan lontan », HC Éditions, 2009.</div>')
 
-# 12-13 lecture
+# 12 sa ki ka pousé : la plante du mois. Chaque fait a sa source dans LIEUX.md ; les mots viennent du corpus et des gloses.
+from nature import pied_manioc, terre, feuille_manioc, papier, trou_crabe, sable, FEUILLE_CLAIRE
+MAN_MOTS = [('mannyòk', 'le manioc'), ('rasin', 'la racine'), ('fèy', 'la feuille'), ('jaden', 'le jardin'), ('tè', 'la terre'), ('farin', 'la farine'), ('kasav', 'la galette de manioc')]
+MAN_EX = [('la feuille', 'fèy'), ('la racine', 'rasin'), ('la terre', 'tè'), ('le jardin', 'jaden')]
+for _, b in MAN_EX: kr(b)
+pages.append(rub('La plante du mois', 'Mannyòk, le manioc', "Elle nourrit la Guadeloupe depuis ses premiers habitants. Crue, elle est dangereuse : c'est un savoir qui la rend bonne.", h=44, pos='50% 55%')
+ + fenetre(12, 66, 186, 66, 'mamelles', terre(0, 37, 186, 29)
+           + f'<g transform="translate(170 35) rotate(28)">{papier(feuille_manioc(8.5), FEUILLE_CLAIRE)}</g>'
+           + f'<g transform="translate(16 36) rotate(-26)">{papier(feuille_manioc(7.5), FEUILLE_CLAIRE)}</g>'
+           + pied_manioc(56, 40))
+ + f'<div class="nappe" style="left:120mm;top:114mm;width:52mm">{KR("mannyòk")}le manioc, vu en coupe</div>'
+ + boite(12, 142, 108, 62, """<h2>De la terre à la galette</h2><p>Le manioc arrive aux Antilles avec les premiers habitants, Arawaks et Kalinagos. Il est encore là.</p><p>Le manioc amer est toxique cru : c'est la seule grande plante nourricière qui tue si on la prépare mal. On le râpe, on en presse le jus, puis on le chauffe, et l'acide s'en va avec la chaleur.</p><p style="margin:0">Il en reste la farine, et la galette, qu'on fait encore à la main dans une kassaverie de Capesterre-Belle-Eau.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(126, 142, 72, 62, '<h2>Les mots du manioc</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in MAN_MOTS) + '</table>', 'jaune vserre', 'font-size:11.6pt')
+ + boite(12, 210, 186, 32, """<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">4 décembre 2024.</b> À Asunción, au Paraguay, l'UNESCO inscrit les savoirs et les pratiques de la galette de manioc au patrimoine culturel immatériel de l'humanité. Cinq pays portaient le dossier ensemble : la République dominicaine, Cuba, Haïti, le Honduras et le Venezuela. La Guadeloupe n'y était pas.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(12, 248, 186, 33, '<h2><span class="cr">✎</span> Nommez chaque partie de la plante, en kréyòl</h2><div class="duo2">' + ''.join(f'<p class="lig"><span style="width:30mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(MAN_EX, 1)) + '</div>', 'exo'))
+
+# 13 sa ki ka viv la : la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+KRAB_MOTS = [('krab', 'le crabe'), ('tou', 'le trou'), ('zatrap', 'le piège'), ('fimèl', 'la femelle'), ('mal', 'le mâle'), ('matété', 'le riz aux crabes'), ('tomali', 'la partie crémeuse')]
+KRAB_VF = [('Le crabe de terre vit dans la mer.', False), ('Son trou peut descendre à deux mètres.', True), ('La femelle pond au fond de son trou.', False), ('Le matété se mange le lundi de Pâques.', True)]
+pages.append(rub('La bête du mois', 'Krab, le crabe de terre', "Il vit à terre, dans un trou qu'il creuse lui-même. Seule la femelle descend à la mer, pour y lâcher ses œufs.", h=44, pos='50% 70%')
+ + fenetre(12, 66, 186, 66, 'grand_cul_de_sac', sable(0, 34, 186, 32) + trou_crabe(148, 50, 1.15)
+           + piece('krab', 58, 40, 52, '#3D7FB5') + piece('krab', 20, 55, 14, '#3D7FB5') + piece('krab', 176, 58, 12, '#3D7FB5'), '88% 100%')
+ + f'<div class="nappe" style="left:42mm;top:127mm;width:48mm">{KR("krab")}le crabe de terre</div>'
+ + f'<div class="nappe" style="left:140mm;top:127mm;width:38mm">{KR("tou")}son trou</div>'
+ + boite(12, 142, 108, 62, """<h2>Une bête qui vit à terre</h2><p>Il creuse son trou dans la terre humide, au bord de la mangrove, au-dessus de la marée. Le trou descend parfois à deux mètres, et il y a de l'eau au fond.</p><p>Il sort surtout au lever et à la tombée du jour. La femelle, elle, gagne la mer : elle porte ses œufs sous le ventre une quinzaine de jours, puis les secoue dans l'eau salée. Elle en lâche des centaines de milliers, et presque aucun ne revient.</p><p style="margin:0">Avant de le cuisiner, on le garde quelques jours et on le nourrit.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(126, 142, 72, 62, '<h2>Les mots du crabe</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in KRAB_MOTS) + '</table>', 'jaune vserre', 'font-size:11.6pt')
+ + boite(12, 208, 90, 32, f"""<h2>Le lundi de Pâques</h2><p style="margin:0">Ce jour-là, le plat est le {KR('matété')}, du riz aux crabes de terre. À Morne-à-l'Eau, la fête du crabe, qui suit Pâques, rassemble des milliers de personnes.</p>""", 'jaune', 'font-size:11.8pt;line-height:1.24')
+ + boite(108, 208, 90, 32, f"""<h2>Ce que dit le corpus</h2><p style="margin:0">{KR('É ou sav byen pou fè on bon matété fò ou ni tousa, plis diri la !')}<br>« Et tu sais bien que pour faire un bon matété, il faut tout cela, plus le riz ! »</p>""", 'clair', 'font-size:11.6pt;line-height:1.22')
+ + boite(12, 244, 186, 37, '<h2><span class="cr">✎</span> Vrai ou faux ?</h2><table class="vf" style="font-size:11.6pt"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(KRAB_VF, 1)) + '</table>', 'exo vserre'))
+cite('É ou sav byen pou fè on bon matété fò ou ni tousa, plis diri la !')
+
+# 14-15 lecture
 TXT = ['Jòdila sé dimanch. Man Titin ka kuit manjé.', 'A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »', 'Asi tab-la, ni soup, pwason, diri é fouyapen.', 'Titin ka mandé : « Ou vlé piman ? » Albè ka réponn : « Awa, mèsi ! An pa enmé piman. »', 'Yo ka manjé, yo ka palé, yo ka ri.', 'Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »']
 GLO = [('jòdila', "aujourd'hui"), ('kuit manjé', 'préparer le repas'), ('rivé', 'arriver'), ('èvè', 'avec'), ('asi tab-la', 'sur la table'), ('ni', 'il y a'), ('diri', 'le riz'), ('mandé', 'demander'), ('réponn', 'répondre'), ('palé', 'parler'), ('ri', 'rire'), ('apwé', 'ensuite')]
 VF = [("L'histoire se passe un samedi.", False), ('Albè arrive à midi.', True), ('Il apporte un ananas.', True), ('Albè aime beaucoup le piment.', False), ('Il y a du poisson sur la table.', True), ('À la fin, Albè a encore faim.', False)]
@@ -171,18 +206,18 @@ pages.append(bandeau(94, corps=nappe(-4, 80, 218, 20, 2) + p_('kannari', 48, 80 
  + boite(12, 188, 104, 93, '<h2><span class="cr">✎</span> Et vous, à table ?</h2><p>Terminez ces phrases. Il n\'y a pas de mauvaise réponse.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['An enmé manjé', 'An pa enmé', 'Bonmaten, an ka bwè', 'Dimanch, nou ka manjé', 'A midi, an ka manjé']), 'exo')
  + boite(124, 188, 74, 93, f"<h2>En janvier, la galette</h2><p>Le dimanche de l'Épiphanie, la vedette de la table, c'est la <b>galette des rois</b>. En Guadeloupe, on la trouve à la frangipane, mais aussi à la goyave, {KR('gouyav')}.</p><p style='margin:0'>C'est aussi le moment où la saison du carnaval commence. Nous en reparlons le mois prochain.</p>", 'jaune'))
 
-# 14 mots croisés
+# 16 mots croisés
 DEF = dict(PIMAN='Il brûle la langue', DIRI='Petits grains blancs, avec le poisson', SOUP='On la mange à la cuillère', KOUTOU='Il coupe', TOMAT='Rouge et ronde, en salade', SITWON='Petit, vert et acide', FOUYAPEN='Gros fruit vert que l\'on cuit', KANNARI='La marmite', DIMANCH='Le jour de la lecture', SWÈF='Envie de boire', KUIYÈ='Pour la soupe, il en faut une')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
-sol_ = S('Page 3', num_l('Ban-mwen ' + b for _, b in DEM)) + S('Page 5', ' · '.join(f'<b>{i}</b> {l}' for i, l in enumerate(BON, 1))) + S('Page 6', num_l(s for _, s in NON)) + S('Page 7', num_l(f'{a} {b}' for _, a, b in SIT)) + S('Page 8', num_l(f'{DIZ[t]} éwo' for t in TOT)) + S('Page 11', num_l(b for _, b in QUIV)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
+sol_ = S('Page 3', num_l('Ban-mwen ' + b for _, b in DEM)) + S('Page 5', ' · '.join(f'<b>{i}</b> {l}' for i, l in enumerate(BON, 1))) + S('Page 6', num_l(s for _, s in NON)) + S('Page 7', num_l(f'{a} {b}' for _, a, b in SIT)) + S('Page 8', num_l(f'{DIZ[t]} éwo' for t in TOT)) + S('Page 11', num_l(b for _, b in QUIV)) + S('Page 12', num_l(b for _, b in MAN_EX)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in KRAB_VF)) + S('Page 15', num_l('vrai' if v else 'faux' for _, v in VF))
 EC = min(9.6, 94 / LX, 92 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Deux mots portent un accent grave : {KR("è")}, comme dans « mère ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(54, 66*LX/HX):.1f}mm;height:{min(54, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(54, 66*LX/HX):.1f}mm;height:{min(54, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 15 la carte du numéro
+# 17 la carte du numéro
 carte_du_numero('kilibibi', 'crossword', 3)
 pages.append(rub('La carte du numéro', 'Kilibibi, à la Datcha', h=106, pos='0% 60%')
  + carte_lue('kilibibi', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -193,7 +228,7 @@ pages.append(rub('La carte du numéro', 'Kilibibi, à la Datcha', h=106, pos='0%
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mokwaré</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Retournez une carte de la page 9. Dites vite {KR('An enmé…')} ou {KR('An pa enmé…')}, et le mot. Qui hésite perd la carte.</p>", 'jaune'))
 
-# 16 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An fen ! An té ké vlé pwason.'; assert PHRASE == PAN[4][2]
 pages.append(promo('a1-n02', 'les_saintes_haut', 'À table, le téléphone ?<br>Oui, en kréyòl.', 'Le clavier connaît les mots du repas, et vous souffle la suite.',
     'Man Titin', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), f'<p class="kr">{kr("Ka ou vlé manjé ?")}</p>', kr('An fen ! An té ké vlé') + ' <u>pwas</u>',
@@ -201,5 +236,5 @@ pages.append(promo('a1-n02', 'les_saintes_haut', 'À table, le téléphone ?<br>
     '<p><b>Le mois prochain :</b> le carnaval !</p><p>famibelle.github.io/KreyolKeyb</p>', pos='50% 100%'))
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Commander'), ('traversee', 'Comprendre'), ('petite_terre', 'Parler'), ('marie_galante', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
-         ('marche_trois_rivieres', 'Vendre'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 2', SUITE)
+         ('marche_trois_rivieres', 'Vendre'), ('mamelles', 'Planter'), ('grand_cul_de_sac', 'Observer'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 2', SUITE, numeros=range(1, 19))

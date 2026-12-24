@@ -43,3 +43,19 @@ Le fond vient de *Scènes des Antilles antan lontan*, HC Éditions, 2009, redit 
 - **Spécial 31 décembre, p. 4 et 5** : paquebot, goélette, hydravion postal et attente des lettres, p. 74 et 75. Photos : « La Guadeloupe illustrée », n° 182 à confirmer (le « Normandie ») et n° 85 (le « Lillian »).
 
 Droits : « La Guadeloupe illustrée », 1907 à 1910, sans photographe connu. Pour les quatre cartes sans série identifiée, aucun nom n'est lisible sur la reproduction : **chercher l'éditeur au dos ou aux Archives départementales** (cote 5 FI). Phos (mort en 1931) serait libre ; Boisel a réédité ses clichés.
+
+## « La plante du mois » et « La bête du mois » (A1, n° 2, p. 12 et 13)
+
+Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choisir le sujet, **jamais à imprimer un fait** : elles sont écrites à la main et sans références. Tout ce qui est imprimé ici a été revérifié ailleurs.
+
+- **Le manioc venu avec les premiers habitants, Arawaks et Kalinagos** : *Journal d'ethnoécologie*, journals.openedition.org/ethnoecologie/741 ; Bulletin de la Société d'Histoire de la Guadeloupe, erudit.org, 1044203ar et 1044147ar.
+- **Le manioc amer, toxique cru, détoxifié en râpant, pressant puis chauffant** (l'acide cyanhydrique part à la chaleur) : *Journal d'ethnoécologie*, même article, qui écrit que c'est la seule grande plante alimentaire mortellement toxique mal préparée.
+- **La kassaverie de Capesterre-Belle-Eau** : gwadaplans.com, fiche « guadeloupe_kassaverie ».
+- **4 décembre 2024, l'UNESCO inscrit les savoirs et pratiques de la galette de manioc (casabe)** à la 19e session du Comité, à Asunción, dossier porté par la République dominicaine, Cuba, Haïti, le Honduras et le Venezuela : ich.unesco.org, décisions de la 19.COM et ich.unesco.org/en/news/13541. La Guadeloupe n'est pas au dossier : lu sur la liste des pays déposants, à redire ainsi et pas autrement.
+- **Le matété de crabe, plat du lundi de Pâques** : france.fr, « La Fête du Crabe, la tradition festive de Pâques dans les Îles de Guadeloupe » ; rci.fm, « Célébrons Pâques autour d'un bon matété de crabe ». Le **matoutou** est le nom martiniquais du plat voisin : ne pas l'employer ici.
+- **La fête du crabe de Morne-à-l'Eau, des milliers de visiteurs, dans les jours qui suivent Pâques** : rci.fm, « Des milliers de visiteurs attendus à la Fête du crabe ce dimanche à Morne-à-l'Eau ». **Aucune année de création imprimée** : les sources se contredisent (33e édition en 2025 donnerait 1993, france.fr écrit « il y a une vingtaine d'années »).
+- **Le terrier dans la vase ou le sable au-dessus de la marée, jusqu'à deux mètres de profondeur, avec de l'eau au fond** : animaldiversity.org, fiche *Cardisoma guanhumi* ; en.wikipedia.org, même espèce.
+- **Il sort surtout au lever et à la tombée du jour** : animaldiversity.org, même fiche. **« Il sort la nuit » n'est pas imprimé** : les sources disent l'aube et le crépuscule.
+- **La femelle gagne la mer, porte ses œufs sous le ventre une quinzaine de jours puis les secoue dans l'eau ; des centaines de milliers d'œufs, très peu de survivants** : edis.ifas.ufl.edu, publication UW013 (WEC 30, Université de Floride) ; animaldiversity.org. Une source donne une durée d'un an, contredite par les autres : la quinzaine de jours est seule imprimée.
+- **On le garde quelques jours et on le nourrit avant de le cuisiner** : article d'*Ethnozootechnie* (2020), hal.inrae.fr/hal-02958144. **Le mot « jeûne » n'est pas imprimé** : la source décrit un élevage d'attente, nourri et abreuvé.
+- **Le trou rebouché derrière lui et les boulettes de terre devant l'entrée** : aucune source trouvée, **rien n'est imprimé**. Le monticule de terre reste sur le dessin, où il ne vaut pas affirmation.
