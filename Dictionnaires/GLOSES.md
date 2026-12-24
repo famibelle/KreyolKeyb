@@ -64,6 +64,10 @@ Le générateur les essaie dans cet ordre, et s'arrête au premier qui répond.
    le donne en traduction. Ce chemin fournit à lui seul les deux tiers de la
    table.
 
+**`P` : une glose corrigée à la main** (`CORRECTIONS` dans
+`generate_translations.py`). Elle passe avant les trois sources et n'a pas
+d'article à ouvrir. Réservée aux erreurs avérées : `chivé` était glosé « VIH ».
+
 ## Ce que la table couvre, et ce qu'elle ne couvrira pas
 
 1 145 formes glosées. Elles couvrent **622 des 5 296 mots du dictionnaire du

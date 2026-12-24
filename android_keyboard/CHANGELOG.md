@@ -5,6 +5,12 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Non publié]
+
+### 🐛 Corrigé
+
+- ***chivé* veut dire « cheveu, cheveux ».** Le Dictionnaire et trois grilles de jeu le traduisaient par « VIH » : une page du Wiktionnaire sur ce sujet citait le mot. La correction est faite à la main et tient à chaque nouvelle fabrication.
+
 ## [27.14.0] - 2026-12-24
 
 Le carnet ouvre sur vos cartes, et les nouvelles du jour tiennent sur une seule.

@@ -2,6 +2,8 @@ package com.example.kreyolkeyboard
 
 import org.json.JSONArray
 import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -20,7 +22,7 @@ import java.io.File
  */
 class TranslationAssetTest {
 
-    private val codesSource = setOf("K", "W", "T")
+    private val codesSource = setOf("K", "W", "T", "P")
 
     private fun charger(): JSONObject {
         val fichier = File("src/main/assets/creole_translations.json")
@@ -65,6 +67,16 @@ class TranslationAssetTest {
         // deux passes du Wiktionnaire a échoué sans le dire : la catégorie
         // guadeloupéenne en donne 350, les sections de traduction 775.
         assertTrue("seulement ${table.length()} formes glosées", table.length() >= 800)
+    }
+
+    @Test
+    fun `chive veut dire cheveux`() {
+        // Glosé « VIH » jusqu'au 24 décembre 2026 : voir CORRECTIONS dans
+        // generate_translations.py, que chaque build rejoue.
+        assertEquals("cheveu, cheveux", table().getJSONObject("chivé").getString("g"))
+        for (jeu in listOf("crossword", "chassecroise")) {
+            assertFalse(jeu, File("src/main/assets/creole_$jeu.json").readText().contains("\"VIH\""))
+        }
     }
 
     @Test
