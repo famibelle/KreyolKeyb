@@ -48,7 +48,7 @@ Pour un changement de style, montrer une seule page avant de la décliner dans l
 
 La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jour avec les titres.
 
-- **Une seule règle de langue** par numéro, avec un moyen de la retenir.
+- **Une seule règle de langue** par numéro, avec un moyen de la retenir. Des règles déjà vérifiées attendent dans `magazine/REGLES.md`.
 - **Tout exercice a sa solution**, page 14 ou au bas de la page. La refaire soi-même.
 - **Le lecteur est vouvoyé.** Les personnages, entre eux, peuvent se tutoyer.
 - Les cartes à découper s'impriment recto verso : le dos (page 10) est en miroir, colonne par colonne.
