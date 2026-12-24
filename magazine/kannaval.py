@@ -166,3 +166,53 @@ def coquille(x, y, k=1.0, r=0, inv=False):
             + pose(corps, '#E6C48E') + plat('M-35-13L-23-17L-20-8Z M-26-28L-14-28L-14-19Z M-14-38L-5-40L-5-31Z M22-31L10-34L8-25Z M13-41L5-42L4-35Z', '#F7E3BC')
             + fil('M-14-38Q-2-32 10-34M-24-26Q-6-18 16-24M-24-6Q-10 0 4-4M-19 14Q-8 20 2 17M-12 31Q-5 36 2 33', '#BD9358', 1, .75)
             + plat('M9-20C5 0 11 22 3.6 45C1.6 24-1 2 9-20Z', '#8E3B40') + fil('M36-24Q43-8 35 13M29 24Q22 33 14 38', '#FFE0D6', 1.2, .9) + '</g>')
+
+
+# ---------- B1 n° 3 : plumes, encens et proverbe ----------
+def plume(l, w, c, a=0, x=0, y=0):
+    """Une plume dressée : la hampe claire, deux échancrures. Elle part de (x, y) et s'incline de [a] degrés."""
+    d = f'M0 0C{-w*.5} {-l*.1} {-w} {-l*.42} {-w*.8} {-l*.74}Q{-w*.5} {-l*.95} 0 {-l}Q{w*.6} {-l*.95} {w*.84} {-l*.72}C{w} {-l*.42} {w*.5} {-l*.1} 0 0Z'
+    return f'<g transform="translate({x} {y}) rotate({a})">{pose(d, c)}{plat(f"M0 0C{w*.5} {-l*.1} {w} {-l*.42} {w*.84} {-l*.72}Q{w*.6} {-l*.95} 0 {-l}Z", eclaircir(c, -.2), .5)}{fil(f"M0 0Q{w*.1} {-l*.5} 0 {-l*.93}", eclaircir(c, .5), max(.4, w*.09))}{plat(f"M{-w*.95} {-l*.5}l{w*.5} {-l*.02}l{-w*.46} {-l*.05}Z", eclaircir(c, -.36), .6)}</g>'
+
+
+def coiffe_plumes(x=0, y=0, k=1.0):
+    """La coiffe d'une grande parade : trois rangs de plumes et un bandeau brillant. (0, 0) est le milieu du front."""
+    o = ''
+    for rang, (n, l, w, cs, ouv) in enumerate(((9, 40, 5, (ORANGE, ROUGE), 84), (8, 30, 4.4, (JAUNE, VIOLET), 72), (7, 19, 3.6, (VERT, BLEU), 62))):
+        for i in range(n):
+            a = -ouv + 2 * ouv * i / (n - 1); o += plume(l - abs(a) * .1, w, cs[i % 2], a, a * .1, abs(a) * .035)
+    o += pose('M-11.6 3Q0-5.6 11.6 3L10.6 7Q0-1.4-10.6 7Z', JAUNE) + ''.join(f'<circle cx="{a}" cy="{1.4+abs(a)**2*.032:.1f}" r="1.15" fill="{BLANC}"/>' for a in (-8, -4, 0, 4, 8)) + pose('M0-5.4L3 .2L0 5L-3 .2Z', ROUGE)
+    return f'<g transform="translate({x} {y}) scale({k})">{o}</g>'
+
+
+def poule(x, y, k=1.0, c='#B4582C', inv=False):
+    """Une poule de jardin, de profil. Pas d'œil : règle du propriétaire. Les pattes touchent y = 0."""
+    f, cl = eclaircir(c, -.3), eclaircir(c, .26)
+    o = fil('M-3-12L-4-1M-4-1L-9 0M-4-1L.6 0M-4-1L-6.4 .6M6-12L6-1M6-1L1.4 0M6-1L11 0M6-1L4 .6', '#D9962E', 1.5)
+    for i, (a, l) in enumerate(((-62, 21), (-48, 24), (-34, 23), (-20, 19))): o += plume(l, 5, (f, '#2A2320', f, '#2A2320')[i], a, -15, -25)
+    o += pose('M-22-26C-20-13-9-8 3-9C15-10 22-19 21-31C20.6-38 21-42 22.6-47L13-49C11-41 7-35-2-33C-9-31.6-16-31-22-26Z', c)
+    o += pose('M12.4-46C11-54 16-59 21-58C26.4-57 27.6-51 25.4-46C23-40 14-40 12.4-46Z', c) + plat('M12.6-46C11.6-39 8-34 1-32C6-26 17-27 21-33C20.6-38 21-42 23-45Z', cl, .75)
+    o += pose('M13.6-56C11.6-61 15-63 16.6-60.4C17-65 21-65.4 21-61C23.4-64.4 26.8-62 24.4-56.4Q19-60 13.6-56Z', ROUGE) + pose('M26-53.4L32.6-50.6L25.6-48.6Z', '#F2B21E') + pose('M24-47.6C27.4-47 27.4-41.6 24.6-40.8C22-41.6 22-46 24-47.6Z', ROUGE)
+    o += pose('M-15-26C-10-32 4-31 9-25C5-16-7-14-15-26Z', f) + fil('M-10-25Q-3-18 5-23M-7-27.4Q0-22 7-25', cl, 1)
+    o += ''.join(f'<path d="M{a} {b}q1.6 2 3.2 0" fill="none" stroke="{cl}" stroke-width=".7"/>' for a, b in ((-3, -13), (3, -14), (9, -17), (13, -22), (14, -28)))
+    return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'
+
+
+def gommier_rouge(x, y, k=1.0):
+    """Le tronc rouge du gommier : l'écorce part en rubans minces, la résine perle. La base est à y = 0."""
+    o = pose('M-10 0C-7-10-7.6-24-7-38C-8-50-19-58-30-64L-27.6-68C-17-64-8-59-3.4-52C-1-62 1-72 9-82L13-79C7.6-70 5.6-60 6-50C11-57 20-60 30-63L31.6-59C20-55 10-48 8-38C7.4-24 8-10 12 0Q1 3-10 0Z', '#B4502F')
+    o += plat('M2-49C1-34 3-14 4 1.4Q8 1.4 12 0C8-10 7.4-24 8-38C8.6-44 6-49 2-49Z', '#7E3320', .55)
+    for a, b, l, s in ((-7, -34, 11, -1), (7.6, -27, 12, 1), (-7.4, -17, 9, -1), (8, -12, 8, 1), (-6, -47, 8, -1)):
+        o += pose(f'M{a} {b}q{s*5} 1.4 {s*5.4} {l*.6}q{-s*.4} {l*.3} {-s*2} {l*.4}q0 {-l*.5} {-s*3} {-l*.6}Z', '#E3A07A')
+    o += ''.join(plat(f'M{a} {b}q1.7 2.6 0 4q-1.7-1.4 0-4Z', '#FFE9A8') for a, b in ((-2, -22), (1.4, -17.6), (-1.6, -13)))
+    for a, b, r in ((-33, -68, 13), (-20, -76, 12), (10, -90, 14), (-3, -84, 13), (26, -80, 13), (36, -67, 12)):
+        o += ''.join(pose(f'M{a+r*.62*math.cos(t):.1f} {b+r*.5*math.sin(t):.1f}q{4*math.cos(t)-3*math.sin(t):.1f} {4*math.sin(t)+3*math.cos(t):.1f} {9*math.cos(t):.1f} {9*math.sin(t):.1f}q{-4*math.cos(t)+3*math.sin(t)-2*math.cos(t):.1f} {-4*math.sin(t)-3*math.cos(t)-2*math.sin(t):.1f} {-9*math.cos(t):.1f} {-9*math.sin(t):.1f}Z', '#4E8A3E' if j % 2 else '#7BAA4C') for j, t in enumerate(math.tau * q / 9 + r for q in range(9)))
+    return f'<g transform="translate({x} {y}) scale({k})">{o}</g>'
+
+
+def encensoir(x, y, k=1.0):
+    """Une boîte de fer percée, trois braises, un ruban de fumée. La base est à y = 0."""
+    o = ''.join(f'<path d="M{a}-22C{a-9}-32 {a+9}-40 {a-1}-51C{a-6}-57 {a+4}-62 {a+2}-68" fill="none" stroke="#FFFDF5" stroke-width="{w}" stroke-linecap="round" opacity="{p}"/>' for a, w, p in ((-4, 4, .62), (4, 3, .5)))
+    o += pose('M-13-18L-10.6 0Q0 3 10.6 0L13-18Q0-14-13-18Z', '#8D9398') + pose('M-13.4-18.6A13.4 3.6 0 0 1 13.4-18.6A13.4 3.6 0 0 1-13.4-18.6Z', '#3A3432')
+    o += ''.join(plat(f'M{a}-18.6q2.6-4 5.2 0q-2.6 2.4-5.2 0Z', q) for a, q in ((-8, '#E8792B'), (-2.4, '#F9C83A'), (3, '#E8792B'))) + ''.join(f'<circle cx="{a}" cy="{b}" r="1.1" fill="#3A3432"/>' for a in (-7, 0, 7) for b in (-11, -5))
+    return f'<g transform="translate({x} {y}) scale({k})">{o}</g>'

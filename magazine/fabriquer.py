@@ -25,10 +25,10 @@ def rendu(pdf, vers, dpi):
     vers.mkdir(); subprocess.run(['pdftoppm', '-r', str(dpi), '-png', pdf, vers / 'p'], check=True)
     return [cv2.imread(str(f)) for f in sorted(vers.glob('*.png'))]
 def codes(images):
-    """Tous les codes d'une page, lus à trois échelles comme le ferait un téléphone plus ou moins près."""
+    """Tous les codes d'une page, lus à quatre échelles comme le ferait un téléphone plus ou moins près."""
     lu = {}
     for i, im in enumerate(images, 1):
-        for k in (1, 1.25, 1.6):
+        for k in (1, 1.25, 1.6, 2):
             v = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
             ok, t, _, _ = cv2.QRCodeDetector().detectAndDecodeMulti(v)      # un feuillage chargé peut le tromper : la lecture simple complète
             for x in (*(t if ok else ()), cv2.QRCodeDetector().detectAndDecode(v)[0]):

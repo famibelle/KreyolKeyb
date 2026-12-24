@@ -115,3 +115,74 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Page 19, la rue Schœlcher.** Aucune source trouvée sur l'histoire de la rue : la page ne dit que ce que la photo montre. Le musée, 21 juillet 1887, 24 rue Peynier : monumentum.fr et lesilesdeguadeloupe.com. Décret du 27 avril 1848 : fait établi.
 - Tout cela a été lu dans des extraits de recherche : à relire à la source avant une réédition.
 - **La carte `bèlté`** : rang 2 229, rare, décor `RUE_SCHOELCHER`, gagnée dans Mo an plas, niveaux 2 et 3.
+
+## B1, numéro 3 : « Plumes ou tambours ? »
+
+Les articles de presse ont été lus par extraits de recherche, pas en entier : ces sites ne s'ouvrent pas depuis l'environnement de fabrication.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 4 | Groupes à po : tambours à peau, chachas, conques | outremers360.com « Carnaval 2017, l'autre carnaval » ; aircaraibes.com « Groupes à po » ; rci.fm « 5 choses à savoir sur les groupes à peaux » |
+| 4 | Groupes à caisses claires : cuivres, costumes travaillés | carnavaldeguadeloupe.fr ; guadeloupe-actu.com, lexique du carnaval |
+| 3, 9, 12, 17 | Phrases de Rupaire, et la réponse faite au proverbe | « Somanbil », dans « Gran parad ti kou baton », 1971 (corpus) |
+| 10, 12, 15, 19 | Mort de Vaval, Basse-Terre, mercredi des Cendres 1962 | Yvandoc (Edwa Coradin), La Revue guadeloupéenne, janvier à mars 1962 (corpus) |
+| 12 | Sens des quatre images | Lecture du magazine, à relire ; pour le cafard et la poule : blog.iambeezy.app |
+| 14, 15 | Photos, carnaval des riches et des pauvres | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 140-141 (carte postale « Guadeloupe, Basse-Terre, Mascarade ») |
+| 16 | Encens en tête des groupes à po | rci.fm ; figaronautisme.meteoconsult.fr, 6 février 2026 |
+| 16 | Gommier rouge : écorce qui pèle, boutures, haies vives, bois secs, résine | techno-science.net et en.wikipedia.org « Bursera simaruba » |
+| 16 | 21 février, UNESCO 1999, Dacca 1952 | unric.org ; news.un.org |
+| 17 | Coq bankiva, hiérarchie, cris, poussins dans l'œuf | vikidia ; techno-science.net « Gallus gallus domesticus » ; futura-sciences.com « La poule, oiseau qui raisonne » |
+| 19 | Akiyo, 1979 | outremers360.com, aircaraibes.com. Une source fait naître le mouvement à la fin des années 1960 : ne pas écrire « le premier » |
+| 19 | Gwoka à l'UNESCO, 2014 | ich.unesco.org, dossier 00991 ; culture.gouv.fr |
+| 19 | Léna Blou, chanceler sans tomber (bigidi) | theses.fr, 2021ANTI0643 |
+
+Non imprimé, faute de source sûre : l'encens fait de résine de gommier, la date de domestication de la poule, les costumes en feuilles de bananier.
+
+## A1, numéro 4 : « Le cacao »
+
+Les pages web ont été lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 11, 17 | Cacao abondant avant la Seconde Guerre mondiale, beurre, boules et bâtons, chocolaterie de la famille Flower à Basse-Terre fermée par l'importation des tablettes, familles de L'Habituée | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 44 et 45 : faits redits, aucun passage repris |
+| 11 | Photos : « 7. Guadeloupe, La cueillette du Cacao, Propriété St-Charles » ; « Les Antilles, Le Cacao, Le Concassement des Fruits » (l'île n'est pas dite, et c'est imprimé) | même livre ; éditeurs à confirmer aux Archives départementales |
+| 7 | Bâton râpé ou coupé dans un liquide chaud, avec cannelle ou muscade. Au magazine, avec du lait. Aucun dosage imprimé | lesilesdeguadeloupe.com ; fiche du bâton de La Grivelière, geotrek.guadeloupe-parcnational.fr |
+| 12 | Fleurs sur le tronc et les branches, moucherons, peu de fleurs fécondées ; Theobroma, « nourriture des dieux » | link.springer.com 10.1007/s10886-019-01118-9 ; nps.gov « Chocolate midge » ; scientificamerican.com |
+| 12 | Plusieurs dizaines de graines (de 20 à 75 selon les sources), fermentation de 5 à 8 jours, séchage, torréfaction | icmpg.hub.inrae.fr fiche 15a ; news.abidjan.net « Les secrets de la qualité » ; wikifarmer.com |
+| 12 | Pâques le 28 mars 2027, plage, matété, camping limité à certaines plages | france.fr « La Fête du Crabe » ; rci.fm « Malgré les restrictions, la tradition du camping familial perdure à Pâques » |
+| 13 | Agouti : introduit d'Amérique du Sud, graines mangées et enterrées, éteint en Martinique, très rare en Guadeloupe | inpn.mnhn.fr, fiche 443766 |
+| 13 | Croupe orange, surtout actif le jour, mange assis, la nourriture entre les pattes avant | zenodo.org 6594901 ; brains.anatomy.msu.edu |
+| 15 | Chocolat de communion et pain au beurre, surtout martiniquais ; chaudeau en Guadeloupe | tatiemaryse.com ; epices-metisses.blogspot.com ; azmartinique.com |
+| 17 | Cacao aux Antilles dès le XVIIe siècle, Maison du Cacao à Pointe-Noire et son jardin | france.fr (page italienne) ; lesdeuxpiedsdehors.com |
+| 17 | La Grivelière, bâtons façonnés à la main | geotrek.guadeloupe-parcnational.fr |
+
+Non imprimé, faute de source sûre : la protection légale de l'agouti (les textes ont changé en 2018), l'année d'ouverture de la Maison du Cacao (1993 ou 2010), un chiffre de production du cacao.
+
+## A2, numéro 4 : « Le manioc »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 14, 15 | Abri de paille, platine, petits groupes où les femmes sont nombreuses, chants, le verbe « grajé », le rythme « graj », le nom du groupe Kassav' | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 36 et 37 : faits redits, aucun passage repris. **Le livre est la seule source** du lien entre « grajé » et le « graj » ; en.wikipedia.org, « Gwo ka », dit seulement que ce rythme accompagne le travail agricole |
+| 14, 15 | Photos : « Fabrication de la farine de manioc (Guadeloupe) », « Guadeloupe, Récolte du Manioc », « Guadeloupe, Bananier, Un groupe travaillant à la fabrication de la farine de Manioc » | même livre ; éditeurs à confirmer aux Archives départementales |
+| 8 | « Grajé » est **absent du corpus** : imprimé d'après le livre (« grajer »), graphie à relire | même livre, p. 36 |
+| 5, 8 | Manioc amer toxique cru, détoxifié en râpant, pressant et chauffant ; savoir des premiers habitants | voir « A1, numéro 2 » ; fao.org, i3278f |
+| 8 | Kassaverie de Capesterre-Belle-Eau, feu de bois, visite le matin | madeinguadeloupe.fr, janvier 2016 ; voyageguadeloupe.fr |
+| 16 | Fromager : 40 mètres, épines, contreforts, « arbre à soukougnan » | pedagogie.ac-guadeloupe.fr, document de ressources locales 2012-2013 |
+| 16 | Kapok ; coton qui trouble le sommeil (légende) | techno-science.net, « Ceiba pentandra » |
+| 16 | Soukougnan : quitte sa peau, devient boule de feu | en.wikipedia.org, « Soucouyant » et « Loogaroo ». La peau dans l'arbre : fiche de Medhi, `faune_guadeloupe_ref.md` du dépôt horoscope-ia ; imprimée comme une légende |
+| 17 | Fourmi-manioc : pas originaire de l'île, vue en 1954 à Morne-à-l'Eau, presque toute l'île, cultive un champignon | lasef.org, Célini et al., Bulletin de la Société entomologique de France, 117-2 |
+| 17 | Enjamber la file porte bonheur | fiche de Medhi, `faune_guadeloupe_ref.md` : **imprimé comme une croyance** |
+| 19 | Récolte 8 à 10 mois après la plantation, multiplication par boutures | fao.org, i3278f |
+| 19 | 68 hectares en 2020 | terre-net.fr, « réhabiliter le manioc » |
+| 19 | UNESCO, 2024, cinq pays | voir « A1, numéro 2 » |
+
+### Les fiches de Medhi (dépôt horoscope-ia, `lib/private/*_ref.md`)
+
+Faune, flore, lieux spirituels, histoire, symboles de résistance. **Elles donnent des sujets et des croyances, pas des preuves** : chaque fait se vérifie ailleurs avant l'impression, et une croyance s'imprime comme une croyance.
+
+- Écarté ici : la fourmi-manioc observée par les Arawaks et symbole de la résistance des esclaves. L'espèce n'est signalée qu'en 1954.
+- Écarté faute de source sûre : les supplices au pied du fromager.
+- Pour l'agouti (A1, n° 4), la fiche le dit introduit par les Arawaks ; le magazine dit seulement « d'Amérique du Sud ».
+- La fiche « vaudou » mêle beaucoup de traditions haïtiennes : ne pas les présenter comme guadeloupéennes.

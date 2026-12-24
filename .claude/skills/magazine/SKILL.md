@@ -70,6 +70,8 @@ python3 magazine/chercher.py "mangw[òo]v" 20     # les gloses, puis les phrases
 - L'orthographe varie d'un auteur à l'autre. Ne pas déclarer une forme fautive : la norme se tranche avec des enseignants.
 - **Ne pas lancer `KreyolComplet.py`** pour un numéro : il reconstruit les dictionnaires de l'application.
 
+**Faune, flore, croyances** : partir des fiches de Medhi (`lib/private/*_ref.md` du dépôt `famibelle/horoscope-ia`, à cloner en lecture) pour choisir la plante, la bête et une croyance, à chaque numéro. Elles donnent des idées, pas des preuves : tout fait se vérifie ailleurs (la fourmi-manioc y date des Arawaks, elle est arrivée vers 1954), et une croyance s'imprime comme une croyance (« on dit que »).
+
 ## 4. La carte du numéro et son lieu
 
 Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant. (Une dispense, `commune=True`, si la carte montre la scène même que raconte le numéro, comme `kannaval` : la page dit alors qu'elle est facile à gagner.) `carte_du_numero(mot, jeu, niveau)` le vérifie : rang au-delà de 2 000, glose présente, grille du jeu annoncé. Le lieu est celui que l'application donne au mot (`Lieu.actuel`, affiché par `dessiner.sh`) : ne pas en raconter un autre. Un lieu différent par série, et différent des numéros précédents.
