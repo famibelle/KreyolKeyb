@@ -91,6 +91,27 @@ SOURCE_PROJET = "P"         # corrigé à la main, voir CORRECTIONS
 # « chivé grenné », « ou koupé chivé an-mwen kout »).
 CORRECTIONS = {
     "chivé": "cheveu, cheveux",
+    # Le 24 décembre 2026 : la page française citait le mot pour un sens rare ou
+    # faux (`siwo` « simulation », `kò` « callosité », `tou` « nid de poule »).
+    # Chaque sens ci-dessous a été lu dans des phrases du corpus, et tous sauf
+    # `siwo` et `sikré` recoupés avec chalviraj.com.
+    "siwo": "sirop",
+    "swèf": "soif, avoir soif",
+    "sikré": "sucré",
+    "finèt": "fenêtre",
+    "bouké": "bouquet",
+    "anvi": "envie, avoir envie",
+    "pri": "prix, pris",
+    "si": "si (condition)",
+    "kò": "corps",
+    "tou": "trou, tout",
+    "rèd": "raide, dur, difficile",
+    "zo": "os",
+    "ba": "donner, pour",
+    "tèt": "tête",
+    "fwa": "fois, foie",
+    "gadé": "regarder, garder",
+    "anrajé": "enragé, déchaîné",
 }
 
 # Nombre maximal d'acceptions gardées par mot. Une seule ampute « manjé »

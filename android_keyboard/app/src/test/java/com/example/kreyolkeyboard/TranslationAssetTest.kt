@@ -80,6 +80,44 @@ class TranslationAssetTest {
     }
 
     @Test
+    fun `les gloses corrigees a la main sont livrees`() {
+        // Le reste de CORRECTIONS : la table et les deux grilles disent la même chose.
+        val corrections = mapOf(
+            "siwo" to "sirop",
+            "swèf" to "soif, avoir soif",
+            "sikré" to "sucré",
+            "finèt" to "fenêtre",
+            "bouké" to "bouquet",
+            "anvi" to "envie, avoir envie",
+            "pri" to "prix, pris",
+            "si" to "si (condition)",
+            "kò" to "corps",
+            "tou" to "trou, tout",
+            "rèd" to "raide, dur, difficile",
+            "zo" to "os",
+            "ba" to "donner, pour",
+            "tèt" to "tête",
+            "fwa" to "fois, foie",
+            "gadé" to "regarder, garder",
+            "anrajé" to "enragé, déchaîné",
+        )
+        val table = table()
+        for ((mot, glose) in corrections) {
+            assertEquals(mot, glose, table.getJSONObject(mot).getString("g"))
+        }
+        for (jeu in listOf("crossword", "chassecroise")) {
+            val grilles = JSONObject(File("src/main/assets/creole_$jeu.json").readText()).getJSONArray("grilles")
+            for (i in 0 until grilles.length()) {
+                val mots = grilles.getJSONObject(i).getJSONArray("mots")
+                for (k in 0 until mots.length()) {
+                    val m = mots.getJSONObject(k)
+                    corrections[m.getString("f")]?.let { assertEquals("$jeu ${m.getString("f")}", it, m.getString("g")) }
+                }
+            }
+        }
+    }
+
+    @Test
     fun `chaque entree est affichable`() {
         val table = table()
         val cles = table.keys()
