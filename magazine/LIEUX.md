@@ -18,3 +18,28 @@ La plupart ont été lus dans des résultats de recherche et non sur la page ell
 - Réserve naturelle, 23 novembre 1987 ; Ramsar, 8 décembre 1993 ; réserve de biosphère de l'UNESCO, 1993 : rsis.ramsar.org/ris/642.
 - Barrière de corail d'environ 30 km : étude sur core.ac.uk. Palétuviers, abri des jeunes poissons : fiche Ramsar.
 - « La mangrove protège des cyclones » n'est donné que comme l'avis des auteurs cités, ou d'un personnage.
+
+## La vie des marchandes et la Datcha (A1, n° 2)
+**Page 11.** Le fond vient du livre de Medhi, *Scènes des Antilles antan lontan*, HC Éditions, 2009 ; les faits sont redits avec nos mots et les dessins sont originaux.
+- Les marchandes à pied, le panier ou le tray sur la tête, les bananes posées à même le sol, le marchandage et le troc : p. 93 à 95, 110 et 111.
+- Le lait en bouteilles : p. 106 et 107.
+- La sorbetière à manivelle : p. 104 et 105. La fontaine, l'eau courante rare, les enfants porteurs d'eau : p. 78 et 79.
+- « Vers 1910 » : les cartes reproduites portent des cachets de 1904 et 1916.
+
+- **Les deux photos** sont des cartes postales de la série « La Guadeloupe illustrée », éditeur Albert Caillé, Pointe-à-Pitre, 1907 à 1910 ([Archives départementales](https://www.archivesguadeloupe.fr/collection/cartes-postales/comprendre/1/), [IRPHOM](https://photocartoutremer.com/la-guadeloupe/)) : n° 198, *Trois-Rivières, le marché au bord de mer* (p. 94, partie gauche), et n° 156, *Marchande de lait* (p. 106). Aucun photographe nommé trouvé : œuvres anonymes publiées depuis plus de 70 ans, donc dans le domaine public. Si un nom apparaît, revoir avec sa date de mort.
+
+**Le reste**, lu dans des extraits de recherche, est à relire à la source avant l'impression.
+- Le kilibibi, friandise de Marie-Galante, sa recette au sable, son déclin : wikiwand.com/fr/articles/Kilibibi ; ordesiles.com.
+- La Datcha, au bourg du Gosier ; l'îlet inhabité en face : routard.com ; lonelyplanet.fr. Le phare automatisé en 1973, sans gardien après Hugo (1989), panneaux solaires en 1991 : figaronautisme.meteoconsult.fr, 80907. La date du phare actuel varie selon les sources : non imprimée.
+- La galette de l'Épiphanie, à la frangipane ou à la goyave : rci.fm, « La galette, star de l'Épiphanie ». Le début du carnaval : routard.com et aircaraibes.com ne donnent pas le même dimanche, aucune date imprimée.
+
+## Les doubles pages « An tan lontan » ajoutées aux numéros 1 et au spécial
+
+Le fond vient de *Scènes des Antilles antan lontan*, HC Éditions, 2009, redit avec nos mots ; le reste se voit sur les photos.
+
+- **A1, n° 1, p. 14 et 15** : le marché couvert, la charpente de métal, les ignames, les balais en latanier, la fontaine restaurée et la misère, p. 96 et 97 ; les marchandes, p. 110 et 111. Photos : « La Guadeloupe illustrée », n° 131 (partie droite) et 162.
+- **A2, n° 1, p. 14 et 15** : l'arrivée du bateau, les habits blancs, l'attente, p. 68. Photos : Les Saintes et Basse-Terre, p. 68, série non identifiée ; « La Guadeloupe illustrée », n° 46, p. 71.
+- **B1, n° 1, p. 14 et 15** : le bac, le pont posé sur des flotteurs, p. 70 et 71. Photos : le pont (partie gauche) et la gabare de la Rivière Salée, série non identifiée. Le livre ne date pas le pont : aucune date imprimée.
+- **Spécial 31 décembre, p. 4 et 5** : paquebot, goélette, hydravion postal et attente des lettres, p. 74 et 75. Photos : « La Guadeloupe illustrée », n° 182 à confirmer (le « Normandie ») et n° 85 (le « Lillian »).
+
+Droits : « La Guadeloupe illustrée », 1907 à 1910, sans photographe connu. Pour les quatre cartes sans série identifiée, aucun nom n'est lisible sur la reproduction : **chercher l'éditeur au dos ou aux Archives départementales** (cote 5 FI). Phos (mort en 1931) serait libre ; Boisel a réédité ses clichés.

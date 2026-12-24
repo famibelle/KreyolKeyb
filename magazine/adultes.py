@@ -240,10 +240,10 @@ def folio(i, serie, geste):
 def ecrire(ici, pages, titre, suite, serie='a1', numeros=None):
     """[suite] : pour chaque page, le paysage de son bandeau et ce qu'on y fait. [numeros] : pour une maquette, les seules pages montrées."""
     numeros = numeros or range(1, 17)
-    corps = ''
+    corps, dos = '', max(16, *numeros)      # la quatrième de couverture : la dernière page d'un numéro complet
     for i, p, (lieu, geste) in zip(numeros, pages, suite):
-        extra = {1: ' couv', 16: ' dos16'}.get(i, '')
-        corps += f'<section class="page{extra}">' + p.replace('@D@', lieu) + (folio(i, titre.replace(', ', ' · '), geste) if 1 < i < 16 else '') + '</section>'
+        extra = {1: ' couv', dos: ' dos16'}.get(i, '')
+        corps += f'<section class="page{extra}">' + p.replace('@D@', lieu) + (folio(i, titre.replace(', ', ' · '), geste) if 1 < i < dos else '') + '</section>'
     corps = re.sub(r' ([?!:;»€])', '\u00a0\\1', corps).replace('« ', '«\u00a0')
     assert len(pages) == len(suite) == len(numeros) and '@D@' not in corps and '—' not in corps and '–' not in corps
     (ici / 'index.html').write_text(f'<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>{titre}</title><style>{CSS}:root{{{PALETTES[serie]}}}</style></head><body>{corps}</body></html>')

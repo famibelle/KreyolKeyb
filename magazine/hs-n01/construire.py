@@ -1,4 +1,4 @@
-"""Hors-série du 31 décembre : quatre pages pour souhaiter la bonne année en kréyòl.
+"""Hors-série du 31 décembre : six pages pour souhaiter la bonne année en kréyòl.
 
     python3 magazine/fabriquer.py hs-n01
 
@@ -51,7 +51,24 @@ pages.append(rub('La règle du numéro', 'Demain commence par ké', f"Une résol
     + boite(12, 220, 186, 46, '<h2><span class="cr">✎</span> Mes trois résolutions</h2>' + ''.join(f'<p class="lig"><b>{i}</b> {KR("An ké")} <i></i></p>' for i in (1, 2, 3)), 'clair mes')
     + boite(12, 269, 150, 12, '<b>Solutions :</b> ' + ' '.join(f'{i}. {r}' for i, (_, _, r) in enumerate(EXO, 1)), '', 'font-size:11pt;line-height:1.3;color:#4A4234'))
 
-# 4 la carte
+# 4-5 an tan lontan (sources : magazine/LIEUX.md)
+from antan import photo, fenetre
+F_ = 'font-size:13.4pt;line-height:1.32'
+pages.append(rub('An tan lontan', 'Des vœux par la mer', "Vers 1910, pas de message à minuit. On écrit à la main, et la carte prend le bateau.")
+    + photo('paquebot-normandie', 12, 62, 90, 59.6, 'Pointe-à-Pitre, le paquebot « Normandie » arrive de Saint-Nazaire avec le courrier.') + photo('goelette-lillian-85', 108, 62, 90, 63.4, 'La goélette postale « Lillian », de Saint-Martin.')
+    + boite(12, 150, 110, 78, "<h2>La vie en ce temps-là</h2><p>Les lettres de France traversent l'océan en paquebot. Entre les îles, elles continuent à la voile, sur une goélette.</p><p>Il faut du temps. On écrit donc bien avant la fête, et la réponse arrive longtemps après.</p><p style='margin:0'>Recevoir une lettre est une joie, sauf quand elle porte une mauvaise nouvelle. Plus tard viendra l'hydravion, qui se pose sur l'eau avec ses sacs de courrier.</p>", 'clair', F_)
+    + fenetre(128, 150, 70, 78, 'hydravion', '', '62% 100%')
+    + boite(12, 240, 186, 37, f"<h2>Regardez bien</h2><p style='margin:0'>À droite, un timbre et un cachet recouvrent un coin du ciel : cette carte a vraiment voyagé. À l'époque, on collait souvent le timbre du côté de l'image. Et tout en bas de la photo de gauche, une petite voile : {KR('on ti bato')} à côté du grand.</p>", 'jaune', F_))
+MO = [('on lèt', 'une lettre'), ('lapòs', 'la poste'), ('on bato', 'un bateau'), ('voyé', 'envoyer'), ('ékri', 'écrire'), ('on nouvèl', 'une nouvelle')]
+pages.append('<div class="rub seul">An tan lontan : écrivez comme en 1910</div><p class="modemploi">Une carte d\'autrefois avait peu de place. On allait donc à l\'essentiel : bonjour, un vœu, une nouvelle, au revoir.</p>'
+    + '<div class="b" style="left:12mm;top:44mm;width:186mm;height:112mm;background:#F6E9CC;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.25)">' + svg('0 0 186 112', '<path d="M108 24V104" stroke="#8A5E34" stroke-width=".5"/><text x="93" y="15" text-anchor="middle" font-family="Lora" font-weight="700" font-size="8" fill="#5A3A1C">CARTE POSTALE</text><path d="M154 8H178V38H154Z" fill="#FFFDF5" stroke="#8A5E34" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="166" y="24.4" text-anchor="middle" font-family="Source Sans 3,SS" font-size="4.4" fill="#5A3A1C">timbre</text>' + ''.join(f'<path d="M10 {y}H100" stroke="#8A5E34" stroke-width=".35"/>' for y in (44, 60, 76, 92)) + ''.join(f'<path d="M116 {y}H176" stroke="#8A5E34" stroke-width=".35"/>' for y in (60, 74, 88)), 'position:absolute;inset:0;width:186mm;height:112mm')
+    + f'<div style="position:absolute;left:10mm;top:24mm;font-size:14pt">{KR("Bonjou")}</div><div style="position:absolute;left:10mm;top:46mm;font-size:14pt">{KR("An ka swété-w")}</div><div style="position:absolute;left:10mm;top:62mm;font-size:14pt">{KR("Isidan,")}</div><div style="position:absolute;left:10mm;top:95mm;font-size:14pt">{KR("An ké ékri-w ankò.")}</div></div>'
+    + boite(12, 170, 90, 62, '<h2>Les mots du courrier</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in MO) + '</table>', 'clair', 'font-size:12.6pt')
+    + boite(108, 170, 90, 62, f"<h2>Pour vous aider</h2><p>{KR('Isidan, nou byen.')}<br>Ici, nous allons bien.</p><p>{KR('Fanmi-la ka voyé bonjou.')}<br>La famille envoie le bonjour.</p><p style='margin:0'>{KR('An ké ékri-w ankò.')}<br>Je t'écrirai encore.</p>", 'jaune', F_)
+    + boite(12, 244, 186, 28, "<h2>Et si vous l'envoyiez vraiment ?</h2><p style='margin:0'>Recopiez votre carte, collez un timbre et postez-la à quelqu'un qui ne s'y attend pas. Vos mots mettront quelques jours : c'est tout le plaisir.</p>", 'clair', F_)
+    + '<div class="b" style="left:12mm;top:277mm;width:112mm;font-size:7.6pt;line-height:1.25;color:#4A4234">Photos de la page 4 : cartes postales « La Guadeloupe illustrée », vers 1910. D\'après « Scènes des Antilles antan lontan », HC Éditions, 2009.</div>')
+
+# 6 la carte
 ligne = lambda t, fr: f'<p class="lig"><span class="ou">{t}</span> <i></i><small>{fr}</small></p>'
 pages.append('<div class="rub seul">Votre carte de vœux</div>'
     + '<p class="modemploi">Écrivez à la main, prenez la carte en photo, envoyez-la. Imprimée, elle se découpe en suivant le bord.</p>'
@@ -71,5 +88,5 @@ import adultes; adultes.CSS += '''
 .cvoeux{overflow:hidden;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.b.cvoeux>h2:first-of-type{all:unset;position:absolute;left:0;right:0;top:8mm;text-align:center;font-family:Lora;font-weight:700;font-size:38pt;line-height:1;color:#FFF3D6}
 .papier4{position:absolute;left:14mm;right:14mm;bottom:9mm;background:#FFFDF5;padding:4mm 8mm 5mm;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.3)}.papier4 .lig{font-size:15pt;min-height:14mm;margin:0;position:relative;padding-bottom:4.4mm;flex-wrap:nowrap}.papier4 .lig small{position:absolute;right:0;bottom:0;font-size:9.4pt;color:#5A4B33}.papier4 .ou{width:auto;white-space:nowrap}
 '''
-SUITE = [('', ''), ('les_saintes_nuit', 'Souhaiter'), ('place_victoire_nuit', 'Promettre'), ('', 'Envoyer')]
-ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 5))
+SUITE = [('', ''), ('les_saintes_nuit', 'Souhaiter'), ('place_victoire_nuit', 'Promettre'), ('hydravion', 'Regarder'), ('', 'Écrire'), ('', 'Envoyer')]
+ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 7))

@@ -104,6 +104,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 14**
 
+- [ ] on pannyé
+
+**Page 15**
+
+- [ ] mawché, mawché-la
+- [ ] chapo-la
+- [ ] lanp-la
+
+**Page 16**
+
 - [ ] sé krab-la
 - [ ] sé fwi-la
 - [ ] sé zanmi-la
@@ -111,14 +121,143 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] I dizè
 - [ ] I katrè-é-dimi
 
-**Page 15**
+**Page 17**
 
 - [ ] An té ké vlé on bon soup.
 - [ ] Nou ka kontré Lapwent.
 
-**Page 16**
+**Page 18**
 
 - [ ] Bonjou ! Ka ou vlé ?
+
+## A1, n° 2 : À table !
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An pa ka bwè wonm
+
+**Page 2**
+
+- [ ] Man Titin
+
+**Page 3**
+
+- [ ] on boutèy dlo
+- [ ] on kuiyè
+- [ ] Ban-mwen pen, souplé.
+- [ ] Annou manjé !
+
+**Page 4**
+
+- [ ] Bonjou ! Ès ni on tab lib pou dé moun ?
+- [ ] Wi, vini ! Ka zòt vlé bwè ?
+- [ ] An swèf ! On boutèy dlo, souplé.
+- [ ] Jòdila, nou ni pwason èvè diri.
+- [ ] Bonjou ! Ès ni on tab lib ?
+- [ ] Pwason èvè diri
+
+**Page 5**
+
+- [ ] An fen ! An té ké vlé pwason.
+- [ ] Mi ji-la !
+- [ ] Mèsi, ovwa !
+- [ ] Wi, vini ! Ka ou vlé bwè ?
+- [ ] On ji fré, souplé.
+- [ ] An fen ! An té ké vlé
+
+**Page 6**
+
+- [ ] An pa fen
+- [ ] Awa, an pa enmé sa.
+- [ ] An enmé kafé.
+- [ ] Nou ka manjé krab.
+- [ ] Yo ka bwè kafé.
+- [ ] Soup-la cho.
+- [ ] Awa, mèsi.
+- [ ] An pa fen ankò.
+- [ ] Soup-la cho !
+- [ ] An enmé…
+- [ ] An pa enmé…
+
+**Page 8**
+
+- [ ] Gato koko
+- [ ] Trant, karant, senkant, swasant
+- [ ] on soup é on ji fré
+- [ ] dé pwason èvè diri é on dlo
+- [ ] kat bokit mori é twa ji fré
+- [ ] twa pwason èvè diri é on salad tomat
+
+**Page 9**
+
+- [ ] piman-la
+- [ ] sitwon-la
+- [ ] tomat-la
+- [ ] zongnon-la
+- [ ] fouyapen-la
+- [ ] bannann-la
+- [ ] koutou-la
+- [ ] kuiyè-la
+- [ ] kannari-la
+
+**Page 10**
+
+- [ ] An pa enmé piman
+- [ ] An pa enmé piman.
+- [ ] Mi on bèl sitwon !
+- [ ] An té ké vlé on salad tomat.
+- [ ] Ban-mwen dé zongnon, souplé.
+- [ ] Nou ka manjé fouyapen.
+- [ ] I enmé bannann.
+- [ ] An ni sis zé.
+- [ ] On vè dlo, souplé.
+- [ ] Ola koutou-la ?
+- [ ] An pa ni kuiyè.
+- [ ] Soup-la adan kannari-la.
+
+**Page 11**
+
+- [ ] machann fwi
+- [ ] machann lèt
+
+**Page 12**
+
+- [ ] Jòdila sé dimanch. Man Titin ka kuit manjé.
+- [ ] A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »
+- [ ] Asi tab-la, ni soup, pwason, diri é fouyapen.
+- [ ] Titin ka mandé : « Ou vlé piman ? » Albè ka réponn : « Awa, mèsi ! An pa enmé piman. »
+- [ ] Yo ka manjé, yo ka palé, yo ka ri.
+- [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
+- [ ] Dimanch a Man Titin
+
+**Page 13**
+
+- [ ] An enmé manjé
+- [ ] Bonmaten, an ka bwè
+- [ ] Dimanch, nou ka manjé
+- [ ] A midi, an ka manjé
+
+**Page 14**
+
+- [ ] An pa enmé kafé.
+- [ ] Ou pa fen ?
+- [ ] Nou pa ka manjé krab.
+- [ ] I pa vlé dlo.
+- [ ] Yo pa ka bwè kafé.
+- [ ] Soup-la pa cho.
+- [ ] Nina fen
+- [ ] Ludo swèf
+- [ ] Albè las
+- [ ] Man Titin cho
+- [ ] Yo kontan
+
+**Page 15**
+
+- [ ] Ban-mwen kilibibi, souplé.
+
+**Page 16**
+
+- [ ] Ka ou vlé manjé ?
 
 ## A2, n° 1 : Cap sur Marie-Galante
 
@@ -278,6 +417,24 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 14**
 
+- [ ] Ès ou ka vwè sa ?
+- [ ] dé bato
+- [ ] on pakèt moun
+
+**Page 15**
+
+- [ ] Moun té ka atann bato-la.
+- [ ] Nou té ka gadé lanmè-la.
+- [ ] Yo té ka vann pwason.
+- [ ] Kapitenn-la té ka palé.
+- [ ] An ka pwan bato-la, an té ka pwan bato-la
+- [ ] Moun ka atann bato-la.
+- [ ] Nou ka gadé lanmè-la.
+- [ ] Yo ka vann pwason.
+- [ ] Kapitenn-la ka palé.
+
+**Page 16**
+
 - [ ] i ké vin èvè nou
 - [ ] nou vwè moulen-la
 - [ ] an ké dòmi Marigalant
@@ -285,7 +442,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] zòt ké rété akaz
 - [ ] Ay tou dwèt. Pwan twazyèm lari asi men gòch.
 
-**Page 15**
+**Page 17**
 
 - [ ] An vwè on bèl papiyon.
 - [ ] An kontan davwa
@@ -441,9 +598,20 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 15**
 
+- [ ] nou té ké pwan bato
+- [ ] an té ké rété akaz
+- [ ] yo té ké pati bonnè
+- [ ] Si pa té ni pon
+- [ ] Nou ké pwan bato.
+- [ ] An ké rété akaz.
+- [ ] Yo ké pati bonnè.
+- [ ] Si pa té ni pon, an té ké
+
+**Page 17**
+
 - [ ] Si an té on zwazo…
 
-**Page 16**
+**Page 18**
 
 - [ ] Ou ni rézon, mé fò nou
 - [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.
@@ -477,3 +645,13 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ka aprann kréyòl.
 - [ ] An ka vwè zanmi an mwen.
 - [ ] An ka dòmi bonnè.
+
+**Page 4**
+
+- [ ] on ti bato
+
+**Page 5**
+
+- [ ] An ké ékri-w ankò.
+- [ ] Isidan, nou byen.
+- [ ] Fanmi-la ka voyé bonjou.

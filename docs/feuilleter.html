@@ -13,7 +13,7 @@
 <meta property="og:description" content="Des pages pour lire, écrire et jouer en kréyòl guadeloupéen, à feuilleter sur le site.">
 <meta property="og:url" content="https://famibelle.github.io/KreyolKeyb/feuilleter.html">
 <meta property="og:image" content="https://famibelle.github.io/KreyolKeyb/magazine/klavye-kreyol-a1-n01.jpg">
-<!-- Adresse : feuilleter.html#a1, ou feuilleter.html#a1-5 pour ouvrir à la page 5 ; feuilleter.html#voeux pour le spécial du 31 décembre.
+<!-- Adresse : feuilleter.html#a1, ou feuilleter.html#a1-5 pour ouvrir à la page 5 ; feuilleter.html#a1-n02 pour un numéro 2 ; feuilleter.html#voeux pour le spécial du 31 décembre.
      Les images de magazine/pages/ viennent de python3 magazine/fabriquer.py --site a1-n01. -->
 <style>
 *{box-sizing:border-box}
@@ -59,13 +59,14 @@ a,button{font:inherit;font-weight:700;color:inherit}
 <script>
 (function () {
   var NUMEROS = {        // titre, dossier de magazine/pages/, nombre de pages
-    a1: ['Un samedi au marché', 'a1-n01', 16], a2: ['Cap sur Marie-Galante', 'a2-n01', 16], b1: ['Sauver la mangrove', 'b1-n01', 16],
-    voeux: ['Les vœux en kréyòl', 'hs-n01', 4]
+    'a1-n02': ['À table !', 'a1-n02', 16],
+    a1: ['Un samedi au marché', 'a1-n01', 18], a2: ['Cap sur Marie-Galante', 'a2-n01', 18], b1: ['Sauver la mangrove', 'b1-n01', 18],
+    voeux: ['Les vœux en kréyòl', 'hs-n01', 6]
   }, N = 16;
   var $ = function (i) { return document.getElementById(i); }, pages = $('pages'), loupe = $('loupe'), grande = $('grande');
   var num, page, vues = [], v = 0, attente;
   function lire() {
-    var m = /^#(a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
+    var m = /^#(a1-n02|a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
     N = NUMEROS[m[1]][2];
     return [m[1], Math.min(N, Math.max(1, +m[2] || 1))];
   }

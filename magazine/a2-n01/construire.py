@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numéro 1 du magazine pour adultes qui avancent (A2) : écrit index.html (16 pages A4).
+"""Numéro 1 du magazine pour adultes qui avancent (A2) : écrit index.html (18 pages A4).
 
     python3 magazine/fabriquer.py a2-n01
 
@@ -11,6 +11,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
+import adultes as A_; A_.CSS += '.som{padding:.45mm 0}.som>b{height:9.4mm}.som>div{line-height:1.15}'      # douze articles au sommaire
 SUJETS.update({'Ou vlé vin ?': ('telephone', '#C41627', 23), 'Demander son chemin': ('repere', '#C41627', 24), 'Trois petits mots pour le temps': ('calendrier', '#C41627', 23), 'Hier, demain, tous les jours': ('crayon', '#E8A02E', 25), 'Plus grand, moins cher': ('bokit', '#D9A45A', 29),
                'Kijan tan-la ké yé ?': ('soleil', '#F2A81D', 26), 'Onze mots du numéro': ('crayon', '#E8A02E', 25)})
 def ex(p, gras, fr, cls):
@@ -24,11 +25,11 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Trois petits mots pour le temps'), (7, 'À vous de raconter', "Hier, demain, tous les jours"), (8, 'Comparer', 'Plus grand, moins cher'),
-       (9, 'Douze cartes à découper', 'Le vocabulaire du voyage'), (11, 'La météo', 'Soleil, pluie et vent'), (12, 'Lecture', 'Un week-end sur l\'île'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Papiyon, et le moulin'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'Douze cartes à découper', 'Le vocabulaire du voyage'), (11, 'La météo', 'Soleil, pluie et vent'), (12, 'Lecture', 'Un week-end sur l\'île'), (14, 'An tan lontan', 'Quand le bateau arrivait'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Papiyon, et le moulin'), (18, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('marie_galante', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', pp(LUDO, 23, 293, 1.05, inv=True, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous savez faire le marché et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Nina et Ludo prennent le bateau pour Marie-Galante. Partez avec eux.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>dire ce que vous ferez</li><li>comparer deux choses</li><li>parler du temps qu'il fait</li></ul>", 'clair')
- + boite(10, 132, 52, 88, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 14.</p>', 'clair')
+ + boite(10, 132, 52, 88, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Essayez de comprendre avant de regarder la traduction.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 16.</p>', 'clair')
  + mentions(227, 52, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 l'invitation
@@ -142,7 +143,22 @@ pages.append(bandeau(92, corps=pluie + pp(LUDO, 66, 84, .92) + pp(NINA, 140, 84,
  + boite(12, 194, 110, 87, '<h2><span class="cr">✎</span> Et votre week-end ?</h2><p>Racontez-le. Quatre phrases suffisent.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Sanmdi, an', 'A midi, an', 'Laprémidi, an', 'Oswè, an té']), 'exo')
  + boite(130, 194, 68, 87, f"<h2>Le saviez-vous ?</h2><p>On compte trois communes à Marie-Galante : <b>Grand-Bourg</b>, <b>Capesterre</b> et <b>Saint-Louis</b>.</p><p style='margin:0'>Avec ses 158 km², c'est la troisième île des Antilles françaises par la taille. Depuis Pointe-à-Pitre, le bateau met environ une heure.</p>", 'jaune'))
 
-# 14 mots croisés
+# 14-15 an tan lontan (sources : magazine/LIEUX.md)
+from antan import double, reponses, en_place, marchande, pois, raies, FRUITS
+from personnages import madras
+TEKA = [('Moun ka atann bato-la.', 'Les gens attendent le bateau.', 'Moun té ka atann bato-la.'), ('Nou ka gadé lanmè-la.', 'Nous regardons la mer.', 'Nou té ka gadé lanmè-la.'), ('Yo ka vann pwason.', 'Ils vendent du poisson.', 'Yo té ka vann pwason.'), ('Kapitenn-la ka palé.', 'Le capitaine parle.', 'Kapitenn-la té ka palé.')]
+for *_, r in TEKA: kr(r)
+pages += double('Quand le bateau arrivait', "Nina et Ludo ont pris le bateau pour Marie-Galante. Au début du XXe siècle, son arrivée était un évènement.",
+    [('saintes-debarcadere', 60, "Les Saintes, le débarcadère de Terre-de-Haut et l'îlet à Cabrit."), ('basse-terre-appontement', 57.8, "Basse-Terre, l'appontement.")],
+    f"<p>{KR('Ès ou ka vwè sa ?')} Est-ce que vous voyez cela ?</p><p>{KR('on lanp')}, une lampe<br>{KR('on pyébwa')}, un arbre<br>{KR('dé bato')}, deux bateaux<br>{KR('on pakèt moun')}, beaucoup de monde</p><p>À Basse-Terre, on s'abrite sous des ombrelles. Du soleil, sans doute.</p><p style='margin:0'>Aux Saintes, le bateau touche presque le banc. Le grand vapeur de Basse-Terre, lui, reste au large : des canots font le va-et-vient.</p>",
+    ('La vie en ce temps-là', "<p>Une île vit par la mer. Le bateau apporte la famille, les marchandises et les nouvelles.</p><p>Alors on vient l'attendre, en nombre. On s'habille en blanc, la couleur des grands jours. Les hommes ont leur chapeau, les femmes leur coiffe.</p><p>Personne ne court. On croise les bras, on regarde au loin, on patiente.</p><p style='margin:0'>Puis viennent les retrouvailles. Et d'autres jours, les adieux.</p>"),
+    ('les_saintes', en_place(marchande('#754123', '#FFFDF5', pois('#FFFDF5', '#1F6B5A'), madras(), FRUITS(), chale='#1F6B5A'), 52, 37.5, .4) + en_place(marchande('#8E5532', '#B4502F', pois('#B4502F', '#FFE9C9'), madras(1, '#DDE9EC'), FRUITS(), forme='fine'), 136, 37.5, .4, True)),
+    ('À la voile ou à la vapeur', "<p>À Pointe-à-Pitre, les bateaux à vapeur ont leur station, au bord de l'eau. Les voiliers continuent aussi de naviguer.</p><p style='margin:0'>Sur le quai, des marchandes attendent les voyageurs : un trajet, cela donne faim.</p>"),
+    ('bateaux-a-vapeur-46', 90, 59.9, 'Pointe-à-Pitre, la station des bateaux à vapeur.'),
+    ('An tan lontan', '<p>Racontez comme autrefois. Glissez ' + KR('té') + ' devant ' + KR('ka') + ' : ' + KR('An ka pwan bato-la, an té ka pwan bato-la') + ', « je prenais le bateau ».</p>' + reponses([(a, b) for a, b, _ in TEKA])),
+    'Photos : cartes postales anciennes ; celle de la station est de « La Guadeloupe illustrée », n° 46, vers 1910.', ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(TEKA, 1)))
+
+# 16 mots croisés
 DEF = dict(BATO='Il part à huit heures', LAPLI='Elle tombe du ciel', KLÉ='Elle ouvre la porte', FOTO='Un souvenir en image', LÉGLIZ='Nina la cherche', LANMÈ='On s\'y baigne', CHAPO='Un pour deux, sous la pluie', LOTO='Elle roule', SOULYÉ='On en met deux', KABANN='On y dort', MOULEN='Il tournait avec le vent')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
@@ -153,10 +169,10 @@ EC = min(9.6, 94 / LX, 88 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et avec les accents.')
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 15', num_l(b for _, b, _ in WL))
-  + '<h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(60, 50*LX/HX):.1f}mm;height:{min(60, 50*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+ + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 17', num_l(b for _, b, _ in WL))
+  + '<h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(60, 50*LX/HX):.1f}mm;height:{min(60, 50*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 15 la carte
+# 17 la carte
 carte_du_numero('papiyon', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Papiyon, et le moulin', h=96, pos='0% 60%')
  + carte_lue('papiyon', 138, 36, 46, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -167,7 +183,7 @@ pages.append(rub('La carte du numéro', 'Papiyon, et le moulin', h=96, pos='0% 6
  + boite(116, 205, 82, 26, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 239, 186, 43, f'<h2><span class="cr">✎</span> {kr("davwa")} (parce que) ou {kr("mé")} (mais) ?</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0">{i}. <b class="kr">{a}</b> <i></i> <b class="kr">{c}</b></p>' for i, (a, _, c) in enumerate(WL, 1)) + f'</div><p class="lig" style="margin:0">{KR("An kontan davwa")} <i></i></p>', 'exo'))
 
-# 16 l'application : touches comptées par clavier.js
+# 18 l'application : touches comptées par clavier.js
 PHRASE = SMS[1][1]
 pages.append(promo('a2-n01', 'marie_galante_haut', 'Vous savez le dire ?<br>Écrivez-le.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr(SMS[0][1])}</p>', '@SAISIE@',
@@ -175,5 +191,5 @@ pages.append(promo('a2-n01', 'marie_galante_haut', 'Vous savez le dire ?<br>Écr
     '<p><b>Le mois prochain :</b> chez le médecin</p><p>famibelle.github.io/KreyolKeyb</p>', pos='100% 100%').replace('@SAISIE@', kr('Wi, an dakò ! Ki lè bato-la ka') + ' <u>pat</u>'))
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Inviter'), ('les_saintes', 'Lire'), ('', "S'orienter"), ('pointe_chateaux', 'Comprendre'), ('desirade', 'Écrire'), ('place_victoire', 'Comparer'), ('', 'Découper'), ('', 'Réviser'),
-         ('grande_anse', 'Parler'), ('marie_galante', 'Lire'), ('les_saintes', 'Écrire'), ('grande_vigie', 'Jouer'), ('marie_galante', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 1', SUITE, 'a2')
+         ('grande_anse', 'Parler'), ('marie_galante', 'Lire'), ('les_saintes', 'Écrire'), ('les_saintes', 'Regarder'), ('', 'Raconter'), ('grande_vigie', 'Jouer'), ('marie_galante', 'Découvrir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 1', SUITE, 'a2', range(1, 19))

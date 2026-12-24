@@ -2,6 +2,8 @@ package com.example.kreyolkeyboard
 
 import org.json.JSONArray
 import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -20,7 +22,7 @@ import java.io.File
  */
 class TranslationAssetTest {
 
-    private val codesSource = setOf("K", "W", "T")
+    private val codesSource = setOf("K", "W", "T", "P")
 
     private fun charger(): JSONObject {
         val fichier = File("src/main/assets/creole_translations.json")
@@ -65,6 +67,54 @@ class TranslationAssetTest {
         // deux passes du Wiktionnaire a échoué sans le dire : la catégorie
         // guadeloupéenne en donne 350, les sections de traduction 775.
         assertTrue("seulement ${table.length()} formes glosées", table.length() >= 800)
+    }
+
+    @Test
+    fun `chive veut dire cheveux`() {
+        // Glosé « VIH » jusqu'au 24 décembre 2026 : voir CORRECTIONS dans
+        // generate_translations.py, que chaque build rejoue.
+        assertEquals("cheveu, cheveux", table().getJSONObject("chivé").getString("g"))
+        for (jeu in listOf("crossword", "chassecroise")) {
+            assertFalse(jeu, File("src/main/assets/creole_$jeu.json").readText().contains("\"VIH\""))
+        }
+    }
+
+    @Test
+    fun `les gloses corrigees a la main sont livrees`() {
+        // Le reste de CORRECTIONS : la table et les deux grilles disent la même chose.
+        val corrections = mapOf(
+            "siwo" to "sirop",
+            "swèf" to "soif, avoir soif",
+            "sikré" to "sucré",
+            "finèt" to "fenêtre",
+            "bouké" to "bouquet",
+            "anvi" to "envie, avoir envie",
+            "pri" to "prix, pris",
+            "si" to "si (condition)",
+            "kò" to "corps",
+            "tou" to "trou, tout",
+            "rèd" to "raide, dur, difficile",
+            "zo" to "os",
+            "ba" to "donner, pour",
+            "tèt" to "tête",
+            "fwa" to "fois, foie",
+            "gadé" to "regarder, garder",
+            "anrajé" to "enragé, déchaîné",
+        )
+        val table = table()
+        for ((mot, glose) in corrections) {
+            assertEquals(mot, glose, table.getJSONObject(mot).getString("g"))
+        }
+        for (jeu in listOf("crossword", "chassecroise")) {
+            val grilles = JSONObject(File("src/main/assets/creole_$jeu.json").readText()).getJSONArray("grilles")
+            for (i in 0 until grilles.length()) {
+                val mots = grilles.getJSONObject(i).getJSONArray("mots")
+                for (k in 0 until mots.length()) {
+                    val m = mots.getJSONObject(k)
+                    corrections[m.getString("f")]?.let { assertEquals("$jeu ${m.getString("f")}", it, m.getString("g")) }
+                }
+            }
+        }
     }
 
     @Test

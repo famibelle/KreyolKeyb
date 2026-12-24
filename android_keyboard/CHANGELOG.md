@@ -16,6 +16,11 @@ Donner une carte tient en un code et un scan.
 - **Les échanges avec un téléphone pas encore à jour continuent** : « L'autre téléphone n'a pas la mise à jour » sur l'écran du code, et de l'autre côté l'ancien code paraît tout seul si le scan n'a rien donné.
 - La visite guidée du carnet et son animation à deux téléphones suivent le nouveau geste.
 
+### 🐛 Corrigé
+
+- ***chivé* veut dire « cheveu, cheveux ».** Le Dictionnaire et trois grilles de jeu le traduisaient par « VIH » : une page du Wiktionnaire sur ce sujet citait le mot. La correction est faite à la main et tient à chaque nouvelle fabrication.
+- **Dix-sept autres mots courants retrouvent leur sens**, dans le Dictionnaire et dans les grilles : *siwo* « sirop », *swèf* « soif, avoir soif », *sikré* « sucré », *finèt* « fenêtre », *bouké* « bouquet », *anvi* « envie, avoir envie », *pri* « prix, pris », *si* « si (condition) », *kò* « corps », *tou* « trou, tout », *rèd* « raide, dur, difficile », *zo* « os », *ba* « donner, pour », *tèt* « tête », *fwa* « fois, foie », *gadé* « regarder, garder », *anrajé* « enragé, déchaîné ». *Siwo* était traduit par « simulation », *swèf* par « désir », *tèt* par « crâne ».
+
 ## [27.14.0] - 2026-12-24
 
 Le carnet ouvre sur vos cartes, et les nouvelles du jour tiennent sur une seule.

@@ -26,6 +26,10 @@ CHANGELOG = REPO_ROOT / "android_keyboard" / "CHANGELOG.md"
 OUTPUT = REPO_ROOT / "docs" / "stats" / "exclusive_features.json"
 RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
+# Les versions qui n'ont pas eu leur propre sortie sur GitHub, et celle qui les
+# a emportées : sans cela le lien de leur annonce mène à une page absente.
+SORTIE_AVEC = {"27.10.0": "27.11.0"}
+
 # Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
 # Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
 # l'actif, jamais recopiée ici : une licence écrite à deux endroits finit par
@@ -2081,7 +2085,7 @@ def build_features(
                     "emoji": item["emoji"],
                     "title": item["title"],
                     "description": item["description"],
-                    "release_url": RELEASE_URL.format(version=version),
+                    "release_url": RELEASE_URL.format(version=SORTIE_AVEC.get(version, version)),
                     "curated": True,
                 }
                 # Illustration facultative : la page ne l'affiche que si la
@@ -2106,7 +2110,7 @@ def build_features(
                     "emoji": section["emoji"],
                     "title": section["title"],
                     "description": pick_description(section["bullets"]),
-                    "release_url": RELEASE_URL.format(version=version),
+                    "release_url": RELEASE_URL.format(version=SORTIE_AVEC.get(version, version)),
                     "curated": False,
                 }
             )

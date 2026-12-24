@@ -82,6 +82,38 @@ SOURCE_KREYOLOPEDIA = "K"
 SOURCE_WIKTIONNAIRE = "W"   # page guadeloupéenne du mot
 SOURCE_TRADUCTION = "T"     # cité en traduction par une page française
 
+SOURCE_PROJET = "P"         # corrigé à la main, voir CORRECTIONS
+
+# Gloses corrigées à la main, qui passent avant les trois sources. La table est
+# régénérée à chaque build : corriger l'actif seul ne tiendrait pas jusqu'au
+# suivant. `chivé` était glosé « VIH », seule page française qui le cite. Ne
+# mettre ici qu'une erreur avérée, dont le corpus prouve le sens (« chivé lis »,
+# « chivé grenné », « ou koupé chivé an-mwen kout »).
+CORRECTIONS = {
+    "chivé": "cheveu, cheveux",
+    # Le 24 décembre 2026 : la page française citait le mot pour un sens rare ou
+    # faux (`siwo` « simulation », `kò` « callosité », `tou` « nid de poule »).
+    # Chaque sens ci-dessous a été lu dans des phrases du corpus, et tous sauf
+    # `siwo` et `sikré` recoupés avec chalviraj.com.
+    "siwo": "sirop",
+    "swèf": "soif, avoir soif",
+    "sikré": "sucré",
+    "finèt": "fenêtre",
+    "bouké": "bouquet",
+    "anvi": "envie, avoir envie",
+    "pri": "prix, pris",
+    "si": "si (condition)",
+    "kò": "corps",
+    "tou": "trou, tout",
+    "rèd": "raide, dur, difficile",
+    "zo": "os",
+    "ba": "donner, pour",
+    "tèt": "tête",
+    "fwa": "fois, foie",
+    "gadé": "regarder, garder",
+    "anrajé": "enragé, déchaîné",
+}
+
 # Nombre maximal d'acceptions gardées par mot. Une seule ampute « manjé »
 # (manger / nourriture) d'un sens que le joueur croira faux ; au-delà de trois,
 # la ligne déborde de l'écran d'un téléphone.
@@ -247,7 +279,8 @@ def construire(kreyolopedia, wiktionnaire, dico):
 
     table, origines = {}, {SOURCE_KREYOLOPEDIA: 0,
                            SOURCE_WIKTIONNAIRE: 0,
-                           SOURCE_TRADUCTION: 0}
+                           SOURCE_TRADUCTION: 0,
+                           SOURCE_PROJET: 0}
     muettes = []
 
     def retenir(mot, entree):
@@ -257,6 +290,9 @@ def construire(kreyolopedia, wiktionnaire, dico):
             muettes.append(mot)
             return
         table[mot] = entree
+
+    for mot, glose in CORRECTIONS.items():
+        retenir(mot, {"g": glose, "s": SOURCE_PROJET})
 
     for fiche in kreyolopedia:
         mot = (fiche.get("mot") or "").strip()
@@ -286,6 +322,7 @@ def construire(kreyolopedia, wiktionnaire, dico):
     print(f"   🇰 Kreyolopedia          : {origines[SOURCE_KREYOLOPEDIA]:>5}")
     print(f"   🇼 pages guadeloupéennes : {origines[SOURCE_WIKTIONNAIRE]:>5}")
     print(f"   🇹 par les traductions   : {origines[SOURCE_TRADUCTION]:>5}")
+    print(f"   ✍ corrigées à la main    : {origines[SOURCE_PROJET]:>5}")
     print(f"   📖 total                 : {len(table):>5} formes glosées")
 
     # Ordre du fichier : les mots du dictionnaire d'abord, du plus fréquent au
@@ -327,7 +364,8 @@ def valider(table):
     print("\n🔎 VALIDATION")
     print("-" * 45)
 
-    codes = {SOURCE_KREYOLOPEDIA, SOURCE_WIKTIONNAIRE, SOURCE_TRADUCTION}
+    codes = {SOURCE_KREYOLOPEDIA, SOURCE_WIKTIONNAIRE, SOURCE_TRADUCTION,
+             SOURCE_PROJET}
     erreurs = []
     for mot, entree in table.items():
         glose = entree.get("g", "")

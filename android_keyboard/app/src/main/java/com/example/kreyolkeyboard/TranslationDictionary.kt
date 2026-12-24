@@ -66,6 +66,9 @@ object TranslationDictionary {
     private const val SOURCE_TRADUCTION = "T"
     private const val SOURCE_CHALVIRAJ = "C"
 
+    /** Glose corrigée à la main par le projet : aucun article à ouvrir. */
+    private const val SOURCE_PROJET = "P"
+
     /**
      * Corrections faites à la main, qui ne dépendent pas de la table générée.
      *
@@ -164,6 +167,7 @@ object TranslationDictionary {
             get() = when (source) {
                 SOURCE_KREYOLOPEDIA -> "Kreyolopedia"
                 SOURCE_CHALVIRAJ -> "Chalviraj"
+                SOURCE_PROJET -> "Klavyé Kréyòl"
                 else -> "Wiktionnaire"
             }
 
