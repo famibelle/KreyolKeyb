@@ -124,6 +124,8 @@ La commande donne le nombre de touches et photographie le clavier, à convertir 
 
 `mentions()` est commun aux séries. Aucune adresse personnelle ; seul contact imprimé : celui qui y figure déjà. Ne pas citer LuxKeyb dans le magazine.
 
+**Un hors-série** (`hs-n01`, les vœux du 31 décembre) peut être plus court : `"pages": 4` dans `numero.json`, et `range(1, 5)` en dernier argument de `ecrire()`. Ses paysages de nuit viennent de `dessiner.sh` avec la rareté `TRES_RARE`. **Pas de feu d'artifice** : lucioles et ciel calme.
+
 **L'ISSN** (décision de Medhi : un ISSN, pas un ISBN) : un par série, attribué par la BnF, le même à chaque numéro. Il s'écrit dans `ISSN` de `commun.py`, qui vérifie sa clé, et paraît sur la couverture et page 2. Vide, rien ne s'imprime ; **ne jamais inventer un numéro**. La demande est dans `magazine/ISSN.md`.
 
 ## 8. Fabriquer, contrôler, publier

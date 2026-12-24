@@ -101,7 +101,8 @@ def couverture(couleur, niveau, sous, infos, titre, accroches, lieu, haut, corps
 CSS_UNE = ('.une{position:absolute;inset:0}.une p{margin:0}.uhaut{position:absolute;left:12mm;right:12mm;top:11mm;display:flex;justify-content:space-between;font-size:12pt;font-weight:600;line-height:1.2}.uhaut span+span{text-align:right}'
            '.une h1{position:absolute;left:12mm;top:60mm;font-family:Lora;font-size:36pt;line-height:1;color:inherit;margin:0;white-space:nowrap}.uacc2{position:absolute;left:12mm;top:78mm;font-size:15pt;font-weight:600;line-height:1.32}'
            '.univ{position:absolute;right:12mm;top:61.5mm;font-size:15pt;line-height:1;font-weight:700;padding:2.2mm 4.6mm}')
-PALETTES = dict(n01='--pap:#FFC72E;--ptx:#3A1A08;--acc:#C41627;--exo:#1F6B3A;--ton:#FFF0C4;--or:#FFE08A;--fil:#E9C46A', a1='--pap:#0E5C73;--ptx:#FFF6E0;--acc:#0E5C73;--exo:#C41627;--ton:#E1EEF1;--or:#FBE6B5;--fil:#A9C9D2', a2='--pap:#F4E3BE;--ptx:#33260F;--acc:#B31224;--exo:#2F6B3C;--ton:#F8EDD3;--or:#E6EFD6;--fil:#DCC592', b1='--pap:#4A2444;--ptx:#FFF3E0;--acc:#6B2A5E;--exo:#1F6B5A;--ton:#F4E8F0;--or:#FBE6B5;--fil:#D9BFD2')
+PALETTES = dict(n01='--pap:#FFC72E;--ptx:#3A1A08;--acc:#C41627;--exo:#1F6B3A;--ton:#FFF0C4;--or:#FFE08A;--fil:#E9C46A', a1='--pap:#0E5C73;--ptx:#FFF6E0;--acc:#0E5C73;--exo:#C41627;--ton:#E1EEF1;--or:#FBE6B5;--fil:#A9C9D2', a2='--pap:#F4E3BE;--ptx:#33260F;--acc:#B31224;--exo:#2F6B3C;--ton:#F8EDD3;--or:#E6EFD6;--fil:#DCC592', b1='--pap:#4A2444;--ptx:#FFF3E0;--acc:#6B2A5E;--exo:#1F6B5A;--ton:#F4E8F0;--or:#FBE6B5;--fil:#D9BFD2',
+                hs='--pap:#16264F;--ptx:#FFF3D6;--acc:#16264F;--exo:#A32A1C;--ton:#E6EAF5;--or:#FBE6B5;--fil:#BCC5DE')
 # Ce que la une a changé partout : des aplats, des étiquettes droites, aucun métal, aucun rivet.
 CSS_PAPIER = '''
 .ht{position:absolute;left:12mm;top:15mm;margin:0;font-family:Lora;font-weight:700;line-height:1;color:var(--ptx)!important;white-space:nowrap}

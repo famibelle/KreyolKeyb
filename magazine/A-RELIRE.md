@@ -447,3 +447,33 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Ou ni rézon, mé fò nou
 - [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.
+
+## Klavyé Kréyòl, spécial 31 décembre : Les vœux en kréyòl
+
+**Page 2**
+
+- [ ] Bon lanné, Man Titin !
+- [ ] Mèsi, Nina. Ou menm osi !
+- [ ] Bon lanné !
+- [ ] An ka swété-w on bon lanné.
+- [ ] An ka swété-zòt santé é lapé.
+- [ ] Mèsi, ou menm osi !
+- [ ] An ka swété-w
+- [ ] swété-w
+- [ ] swété-zòt
+- [ ] Bon lanné
+
+**Page 3**
+
+- [ ] An ké aprann kréyòl.
+- [ ] An ké vwè zanmi an mwen.
+- [ ] An ké dòmi bonnè.
+- [ ] An ké aprann dansé.
+- [ ] An ké manjé plis légim.
+- [ ] An ké vwè fanmi an mwen pli souvan.
+- [ ] An pé ké fimé ankò.
+- [ ] An ké manjé
+- [ ] An pé ké manjé
+- [ ] An ka aprann kréyòl.
+- [ ] An ka vwè zanmi an mwen.
+- [ ] An ka dòmi bonnè.

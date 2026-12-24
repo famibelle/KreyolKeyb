@@ -56,11 +56,12 @@ def numero(nom):
         if a.result()[0] or '0 fatals / 0 errors / 0 warnings' not in a.result()[1]: ko.append('epubcheck : ' + a.result()[1][-900:])
         if b.result()[1] != 'pages complètes': ko.append('pages : ' + b.result()[1][-600:])
     im = rendu(pdf, tmp / 'pages', 110)
-    if len(im) != 16: ko.append(f'{len(im)} pages au lieu de 16')
+    voulu = info.get('pages', 16)      # un hors-série peut être plus court
+    if len(im) != voulu: ko.append(f'{len(im)} pages au lieu de {voulu}')
     lu = codes(im); dit += [f'code page {p} : {c}' for c, p in lu.items()]
     voulus = (d / 'index.html').read_text().count('aria-label="Code à scanner')
     if len(lu) != voulus: ko.append(f'{len(lu)} codes lus sur {voulus}')
-    serie, n = re.fullmatch(r'((?:[a-z]\d-)?n)(\d\d)', nom).groups(); paru = SITE / pdf.name; avant = SITE / f'klavye-kreyol-{serie}{int(n)-1:02}.pdf'
+    serie, n = re.fullmatch(r'((?:[a-z][a-z0-9]-)?n)(\d\d)', nom).groups(); paru = SITE / pdf.name; avant = SITE / f'klavye-kreyol-{serie}{int(n)-1:02}.pdf'
     if paru.exists():
         old = rendu(paru, tmp / 'avant', 110)
         dit.append('pages différentes du site : ' + (', '.join(str(i) for i, (x, y) in enumerate(zip(im, old), 1) if ecart(x, y) > .0002) or 'aucune'))
@@ -71,7 +72,7 @@ def numero(nom):
     for k in range(0, len(im), 4): cv2.imwrite(str(tmp / f'planche{k//4+1}.jpg'), np.hstack(im[k:k+4]), [cv2.IMWRITE_JPEG_QUALITY, 88])
     return nom, dit, ko, tmp
 def feuilles(nom, tmp):
-    """Les seize pages en images, pour les feuilleter sur le site (docs/feuilleter.html)."""
+    """Les pages en images, pour les feuilleter sur le site (docs/feuilleter.html)."""
     vers = SITE / 'pages' / nom; vers.mkdir(parents=True, exist_ok=True)
     for i, im in enumerate(rendu(M / nom / f'sortie/klavye-kreyol-{nom}.pdf', tmp / 'feuilles', 170), 1): cv2.imwrite(str(vers / f'{i:02}.webp'), im, [cv2.IMWRITE_WEBP_QUALITY, 78])
 def une_du_site(nom):
