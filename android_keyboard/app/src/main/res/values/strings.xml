@@ -352,6 +352,10 @@
     <string name="aide_groupe_lire">À lire</string>
     <string name="aide_guide_complet">Guide d\'utilisation</string>
     <string name="aide_a_propos">À propos</string>
+
+    <!-- La carte « aujourd'hui » du carnet, 27.14.0 -->
+    <string name="carnet_aujourdhui">Aujourd\'hui</string>
+    <string name="carnet_vos_cartes">Vos cartes</string>
     <string name="visite_carnet_bouton">Visite guidée des cartes</string>
     <string name="visite_carnet_vide">La visite des cartes commence avec votre première carte : gagnez un mot dans un jeu.</string>
     <string name="visite_accueil_titre">Dékolaj, votre accueil</string>

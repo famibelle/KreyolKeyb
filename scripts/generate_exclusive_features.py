@@ -48,6 +48,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.14.0": [
+        {
+            "emoji": "\U0001F5C2\uFE0F",
+            "title": "Le carnet ouvre sur vos cartes",
+            "description": (
+                "Trois bandeaux de trois couleurs et un bouton dans "
+                "l'en-t\u00eate appelaient avant qu'on ait vu une seule carte. "
+                "Ils tiennent maintenant sur une carte « Aujourd'hui », une "
+                "ligne chacun, et seules celles qui ont quelque chose \u00e0 "
+                "dire paraissent. La collection commence un tiers d'\u00e9cran "
+                "plus haut."
+            ),
+            "image": "Screenshots/nouveaute_27.14.0_carnet.png",
+            "image_alt": (
+                "Le carnet Sanbl\u00e9 : une carte « Aujourd'hui » avec le "
+                "th\u00e8me du jour et « Recevoir », puis « Vos cartes » et la "
+                "collection."
+            ),
+        },
+    ],
     "27.13.0": [
         {
             "emoji": "\U0001F9ED",

@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.14.0] - 2026-12-24
+
+Le carnet ouvre sur vos cartes, et les nouvelles du jour tiennent sur une seule.
+
+### 🔧 Modifié
+
+- **Une carte « Aujourd'hui »** réunit le thème du jour, les cartes presque acquises, une carte reçue qui attend, et « Recevoir ». Chaque ligne fait ce qu'elle faisait ; celles qui n'ont rien à dire ne paraissent pas, et la carte s'efface quand aucune ne parle.
+- « Recevoir » quitte l'en-tête violet, où il serrait le titre sur un petit écran.
+- **« Vos cartes »** annonce la collection, qui commence un tiers d'écran plus haut.
+
 ## [27.13.0] - 2026-12-24
 
 L'aide est un écran, et le guide s'ouvre depuis elle.

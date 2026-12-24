@@ -68,6 +68,9 @@ import com.journeyapps.barcodescanner.ScanOptions
 class CarnetFragment : DialogFragment() {
 
     companion object {
+        /** Marque les filets de la carte du jour : voir [majCarteAujourdhui]. */
+        private const val FILET_DU_JOUR = "filet_du_jour"
+
         /** Le chapitre de la visite où entrer, quand « Revoir la visite » ouvre le carnet. */
         private const val ARG_VISITE = "visite"
         const val VISITE_COLLECTION = "collection"
@@ -241,6 +244,23 @@ class CarnetFragment : DialogFragment() {
     /** Le thème du jour : voir [Series.duJour] et [majTheme]. */
     private var bandeauTheme: TextView? = null
 
+    /** La carte « aujourd'hui » et son surtitre : voir [majCarteAujourdhui]. */
+    private var carteAujourdhui: LinearLayout? = null
+    private var surtitreAujourdhui: TextView? = null
+
+    /** Le filet qui sépare deux lignes de la carte du jour, montré au besoin. */
+    private fun filetDuJour(ctx: Context): View {
+        val d = resources.displayMetrics.density
+        return View(ctx).apply {
+            tag = FILET_DU_JOUR
+            visibility = View.GONE
+            setBackgroundColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.FILET))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, (1f * d).toInt()
+            ).apply { setMargins((16f * d).toInt(), 0, (16f * d).toInt(), 0) }
+        }
+    }
+
     private var vueCession: VueCession? = null
 
     /** La visite du carnet (23.3.0) : voir [proposerVisite]. */
@@ -334,21 +354,6 @@ class CarnetFragment : DialogFragment() {
                 isFocusable = true
                 setOnClickListener { lancerVisite() }
             })
-            // Recevoir une carte qu'un autre téléphone cède : voir [Cession].
-            addView(TextView(ctx).apply {
-                text = getString(R.string.carnet_recevoir)
-                textSize = 14f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.WHITE)
-                setPadding(dp(12f), dp(6f), dp(12f), dp(6f))
-                background = GradientDrawable().apply {
-                    cornerRadius = 18f * d
-                    setStroke(dp(1.5f), 0xAAFFFFFF.toInt())
-                }
-                isClickable = true
-                setOnClickListener { montrerDemande() }
-                boutonRecevoir = this
-            })
             addView(TextView(ctx).apply {
                 text = "✕"
                 textSize = 22f
@@ -364,23 +369,44 @@ class CarnetFragment : DialogFragment() {
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
-            setPadding(dp(16f), dp(12f), dp(16f), dp(6f))
+            setPadding(dp(16f), dp(2f), dp(16f), dp(8f))
             textSize = 14f
-            setTextColor(Color.parseColor("#424242"))
+            setTextColor(com.example.kreyolkeyboard.Matiere.couleur(com.example.kreyolkeyboard.Matiere.ENCRE_ATTENUEE))
             text = getString(R.string.carnet_ouverture)
             // La légende des paliers se touche : voir [legende].
             movementMethod = android.text.method.LinkMovementMethod.getInstance()
             highlightColor = Color.TRANSPARENT
         }
-        // Une carte cédée qui attend d'être scannée : un bandeau sous le titre,
-        // et non un bouton de plus dans l'en-tête, où il écrasait « Mäi Carnet »
-        // sur un écran de 360 dp. Voir [Cession].
-        colonne.addView(TextView(ctx).apply {
-            textSize = 14f
-            setTextColor(Color.WHITE)
+        // Les nouvelles du jour tenaient en trois bandeaux de trois couleurs
+        // empilés sous le titre, plus « Recevoir » dans l'en-tête violet :
+        // quatre appels de la même voix, avant d'avoir vu une seule carte, et
+        // la collection repoussée d'un tiers d'écran. Ils sont maintenant les
+        // lignes d'une seule carte de papier, dans l'ordre où ils pressent
+        // (27.14.0, porté de LuxKeyb 74.8.0). Chaque ligne garde ce qu'elle
+        // faisait ; la carte s'efface d'elle-même quand aucune ne parle :
+        // voir [majCarteAujourdhui].
+        surtitreAujourdhui = com.example.kreyolkeyboard.Matiere
+            .surtitre(ctx, getString(R.string.carnet_aujourdhui)).apply {
+                visibility = View.GONE
+                setPadding(dp(16f), dp(6f), dp(16f), 0)
+            }
+        colonne.addView(surtitreAujourdhui)
+        carteAujourdhui = LinearLayout(ctx).apply {
+            orientation = LinearLayout.VERTICAL
+            background = com.example.kreyolkeyboard.Matiere.papier(ctx, 16f)
+            visibility = View.GONE
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(dp(12f), 0, dp(12f), dp(10f)) }
+        }
+        colonne.addView(carteAujourdhui)
+        // Une carte cédée qui attend d'être scannée : voir [Cession].
+        carteAujourdhui?.addView(TextView(ctx).apply {
+            textSize = 15f
+            setTextColor(assombrir(Carnet.COULEUR, 0.25f))
             setTypeface(null, Typeface.BOLD)
-            setBackgroundColor(assombrir(Carnet.COULEUR, 0.25f))
-            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
             isClickable = true
             visibility = View.GONE
             setOnClickListener { montrerRemiseEnAttente() }
@@ -390,12 +416,12 @@ class CarnetFragment : DialogFragment() {
         // `IDEES-A-EXPLORER.md`. Une série commencée, la même toute la
         // journée, remise devant : le toucher ouvre la vue Séries, où elle
         // passe en tête. Voir [Series.duJour] et [majTheme].
-        colonne.addView(TextView(ctx).apply {
-            textSize = 14f
+        carteAujourdhui?.addView(filetDuJour(ctx))
+        carteAujourdhui?.addView(TextView(ctx).apply {
+            textSize = 15f
             setTextColor(assombrir(Carnet.COULEUR, 0.35f))
             setTypeface(null, Typeface.BOLD)
-            setBackgroundColor(0xFFFFF3D6.toInt())
-            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
             isClickable = true
             visibility = View.GONE
             setOnClickListener {
@@ -414,12 +440,12 @@ class CarnetFragment : DialogFragment() {
         // haut du carnet. Une invitation à réviser, sans compte à rebours ni
         // date limite ; le toucher ouvre l'étagère, où le dernier casier
         // montre ces cartes. Voir [majPresqueAcquises].
-        colonne.addView(TextView(ctx).apply {
-            textSize = 14f
+        carteAujourdhui?.addView(filetDuJour(ctx))
+        carteAujourdhui?.addView(TextView(ctx).apply {
+            textSize = 15f
             setTextColor(0xFF5D4037.toInt())
             setTypeface(null, Typeface.BOLD)
-            setBackgroundColor(0xFFF1F8E9.toInt())
-            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
             isClickable = true
             visibility = View.GONE
             setOnClickListener {
@@ -430,24 +456,24 @@ class CarnetFragment : DialogFragment() {
             }
             bandeauPresqueAcquises = this
         })
-        colonne.addView(TextView(ctx).apply {
-            textSize = 14f
-            setTextColor(assombrir(Carnet.COULEUR, 0.35f))
+        // Recevoir une carte qu'un autre téléphone cède : voir [Cession].
+        // Toujours proposé, lui : c'est la seule porte d'entrée de l'échange,
+        // et il était dans l'en-tête, où il écrasait le titre à 360 dp.
+        carteAujourdhui?.addView(filetDuJour(ctx))
+        carteAujourdhui?.addView(TextView(ctx).apply {
+            text = getString(R.string.carnet_recevoir)
+            textSize = 15f
             setTypeface(null, Typeface.BOLD)
-            setBackgroundColor(0xFFFFF3D6.toInt())
-            setPadding(dp(16f), dp(10f), dp(16f), dp(10f))
+            setTextColor(assombrir(Carnet.COULEUR, 0.15f))
+            setPadding(dp(16f), dp(12f), dp(16f), dp(12f))
             isClickable = true
-            visibility = View.GONE
-            setOnClickListener {
-                // La vue Séries montre le thème du jour en tête, quel que soit le filtre.
-                if (filtreSeries == FiltreSeries.COMPLETES) filtreSeries = FiltreSeries.TOUTES
-                tri = Tri.SERIES
-                surlignerTri()
-                remplirGrille()
-                remonterEnHaut()
-            }
-            bandeauTheme = this
+            setOnClickListener { montrerDemande() }
+            boutonRecevoir = this
         })
+        colonne.addView(com.example.kreyolkeyboard.Matiere
+            .surtitre(ctx, getString(R.string.carnet_vos_cartes)).apply {
+                setPadding(dp(16f), dp(4f), dp(16f), 0)
+            })
         colonne.addView(tvResume)
 
         // Chercher un mot dans le carnet : par sa forme, ses autres formes ou
@@ -2014,6 +2040,7 @@ class CarnetFragment : DialogFragment() {
             visibility = if (a != null) View.VISIBLE else View.GONE
             a?.let { text = getString(R.string.theme_du_jour_bandeau, getString(it.serie.titre), it.remplis, it.total) }
         }
+        majCarteAujourdhui()
     }
 
     private fun majARemettre() {
@@ -2023,6 +2050,29 @@ class CarnetFragment : DialogFragment() {
             visibility = if (premiere != null) View.VISIBLE else View.GONE
             premiere?.let { text = getString(R.string.a_remettre_bandeau, it.forme) }
         }
+        majCarteAujourdhui()
+    }
+
+    /**
+     * La carte du jour ne se montre que si une de ses lignes parle, et elle
+     * sépare d'un filet celles qui se suivent : un trait fixe laisserait une
+     * barre sous la dernière ligne visible.
+     */
+    private fun majCarteAujourdhui() {
+        val carte = carteAujourdhui ?: return
+        var vue = false
+        for (i in 0 until carte.childCount) {
+            val v = carte.getChildAt(i)
+            if (v.tag == FILET_DU_JOUR) continue
+            val filet = if (i > 0) carte.getChildAt(i - 1) else null
+            if (filet?.tag == FILET_DU_JOUR) {
+                filet.visibility =
+                    if (vue && v.visibility == View.VISIBLE) View.VISIBLE else View.GONE
+            }
+            if (v.visibility == View.VISIBLE) vue = true
+        }
+        carte.visibility = if (vue) View.VISIBLE else View.GONE
+        surtitreAujourdhui?.visibility = carte.visibility
     }
 
     private fun majPresqueAcquises() {
@@ -2031,6 +2081,7 @@ class CarnetFragment : DialogFragment() {
             visibility = if (n > 0) View.VISIBLE else View.GONE
             if (n > 0) text = resources.getQuantityString(R.plurals.carnet_presque_acquises, n, n)
         }
+        majCarteAujourdhui()
     }
 
     /** Celui qui reçoit montre sa demande, puis scanne la remise que le donneur affichera. */

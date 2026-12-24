@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.13.0",
+  "latest_version": "27.14.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.14.0",
+      "emoji": "🗂️",
+      "title": "Le carnet ouvre sur vos cartes",
+      "description": "Trois bandeaux de trois couleurs et un bouton dans l'en-tête appelaient avant qu'on ait vu une seule carte. Ils tiennent maintenant sur une carte « Aujourd'hui », une ligne chacun, et seules celles qui ont quelque chose à dire paraissent. La collection commence un tiers d'écran plus haut.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.14.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.14.0_carnet.png",
+      "image_alt": "Le carnet Sanblé : une carte « Aujourd'hui » avec le thème du jour et « Recevoir », puis « Vos cartes » et la collection."
+    },
     {
       "version": "27.13.0",
       "emoji": "🧭",
