@@ -70,23 +70,23 @@ object Cession {
          * refuserait un lieu qu'elle ne connaît pas, et la carte avec : on ne
          * le lui envoie pas.
          */
-        fun lieuPour(lieu: Lieu): Int? = lieu.ordinal.takeIf { avecLieu && (it < LIEUX_V3 || jeton.startsWith(MARQUE_33)) }
+        fun lieuPour(lieu: Lieu): Int? = lieu.ordinal.takeIf { avecLieu && (it < LIEUX_V3 || jeton.startsWith(MARQUE_ANTAN)) }
     }
 
     /** Les lieux que lit un téléphone qui a la version 3 du code, mais pas encore le train de la canne. */
     private const val LIEUX_V3 = 32
 
     /**
-     * Le début du jeton d'un receveur qui connaît les trente-trois lieux. Le
+     * Le début du jeton d'un receveur qui connaît les quarante lieux. Le
      * dire par une version 4 aurait rendu sa demande illisible pour les
      * téléphones pas encore à jour ; un jeton, eux, ils le recopient.
      */
-    private const val MARQUE_33 = "3333"
+    private const val MARQUE_ANTAN = "3333"
 
     private val alea = SecureRandom()
 
     fun nouveauJeton(): String = buildString {
-        append(MARQUE_33)
+        append(MARQUE_ANTAN)
         repeat(6) { append("%02x".format(alea.nextInt(256))) }
     }
 

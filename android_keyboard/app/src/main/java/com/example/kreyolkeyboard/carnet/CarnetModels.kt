@@ -137,7 +137,7 @@ object Carnet {
     private const val PREFS = "kreyol_carnet_prefs"
     private const val CLE_CARTES = "cartes"
     private const val CLE_BASCULE = "bascule_lieux"
-    private const val CLE_BASCULE_33 = "bascule_lieux_33"
+    private const val CLE_BASCULE_ANTAN = "bascule_lieux_antan"
     private const val ASSET_DICO = "creole_dict.json"
     private const val TAG = "Carnet"
 
@@ -157,11 +157,11 @@ object Carnet {
     private var bascule = Long.MAX_VALUE
 
     /**
-     * De même, le jour où ce carnet est passé à trente-trois lieux, avec le
+     * De même, le jour où ce carnet est passé à quarante lieux, avec le
      * train de la canne. Un carnet neuf note les deux le même jour.
      */
     @Volatile
-    private var bascule33 = Long.MAX_VALUE
+    private var basculeAntan = Long.MAX_VALUE
 
     /** Rangs de fréquence des seules formes du carnet, lus à la demande. */
     private var rangs: Map<String, Int> = emptyMap()
@@ -177,7 +177,7 @@ object Carnet {
         if (charge) return
         charge = true
         bascule = jourDeBascule(context, CLE_BASCULE)
-        bascule33 = jourDeBascule(context, CLE_BASCULE_33)
+        basculeAntan = jourDeBascule(context, CLE_BASCULE_ANTAN)
         try {
             val brut = prefs(context).getString(CLE_CARTES, null) ?: return
             val tableau = JSONArray(brut)
@@ -501,10 +501,10 @@ object Carnet {
     /**
      * Le lieu que montre [carte] : celui qu'elle avait chez le donneur si elle
      * a été reçue, sinon celui de son mot, sur trente lieux si elle a été
-     * gagnée avant la bascule, sur trente-deux puis trente-trois après.
+     * gagnée avant la bascule, sur trente-deux puis quarante après.
      */
     fun lieuDe(carte: CarteMot): Lieu =
-        carte.lieuRecu?.let { Lieu.values().getOrNull(it) } ?: Lieu.pour(carte.forme, carte.premiereFois, bascule, bascule33)
+        carte.lieuRecu?.let { Lieu.values().getOrNull(it) } ?: Lieu.pour(carte.forme, carte.premiereFois, bascule, basculeAntan)
 
     private fun enregistrer(context: Context) {
         val tableau = JSONArray()

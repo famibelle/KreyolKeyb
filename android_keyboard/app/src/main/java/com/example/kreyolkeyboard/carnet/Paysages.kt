@@ -32,7 +32,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Le lieu que la fenêtre d'une carte montre : trente-trois lieux de
+ * Le lieu que la fenêtre d'une carte montre : quarante lieux de
  * Guadeloupe, choisis par le propriétaire (quinze le 2026-10-19, quinze de
  * plus le même jour sur maquettes, la Datcha et les Mamelles le 2026-11-10).
  *
@@ -40,7 +40,7 @@ import kotlin.math.sqrt
  *
  * Un paysage fait deux choses à la fois : il distingue les cartes d'un coup
  * d'œil, en vignette comme en deutéranopie, et il donne une raison de
- * collectionner (l'album des paysages, trente-trois lieux à quatre heures).
+ * collectionner (l'album des paysages, quarante lieux à quatre heures).
  *
  * ## Quel lieu pour quel mot
  *
@@ -71,9 +71,10 @@ import kotlin.math.sqrt
  * trente-deux ([nouveau]) ; une carte reçue garde le lieu qu'elle avait chez
  * le donneur, écrit dans la carte. Voir [Carnet.lieuDe].
  *
- * Le train de la canne (demandé par le propriétaire le 2026-12-24) suit la
- * même règle, avec sa propre bascule : [courant] répartit les cartes gagnées
- * depuis sur les trente-trois. Pour ajouter un lieu après publication :
+ * Les huit scènes d'antan (demandées par le propriétaire le 2026-12-24, sur
+ * une photo du train de la canne et des cartes postales anciennes) suivent la
+ * même règle, avec leur propre bascule : [courant] répartit les cartes gagnées
+ * depuis sur les quarante. Pour ajouter un lieu après publication :
  * l'ajouter à la fin, garder [nouveau] et [courant] tels quels, écrire une
  * fonction de plus et une bascule de plus dans [Carnet].
  *
@@ -112,7 +113,14 @@ enum class Lieu(val nom: String) {
     MEMORIAL_ACTE("Mémorial ACTe"),
     DATCHA("Plage de la Datcha"),
     MAMELLES("Les Mamelles"),
-    TRAIN_CANNE("Le train de la canne");
+    TRAIN_CANNE("Le train de la canne"),
+    CABROUETS("Les cabrouets"),
+    PONT_RIVIERE_SALEE("Pont de la Rivière Salée"),
+    CHALANDS("Les chalands de canne"),
+    RUE_SCHOELCHER("Rue Schœlcher"),
+    HYDRAVION("L'hydravion de la poste"),
+    MARCHE_TROIS_RIVIERES("Marché de Trois-Rivières"),
+    COURSE_CANOTS("La course de canots");
 
     companion object {
         /**
@@ -137,24 +145,25 @@ enum class Lieu(val nom: String) {
         /**
          * Le lieu d'un mot pour une carte gagnée après la seconde bascule,
          * sur tous les lieux d'aujourd'hui. Même mélange que [nouveau], mais
-         * la part entière d'une multiplication : trente-trois n'est pas une
-         * puissance de deux. Avec [GRAINE_33], `kann` (la canne), `lizin`
-         * (l'usine) et `sik` (le sucre) montrent le train de la canne, et
-         * chaque case de l'album a au moins treize mots du vivier entier
+         * la part entière d'une multiplication : quarante n'est pas une
+         * puissance de deux. Avec [GRAINE_ANTAN], `kann` (la canne) montre le
+         * train, `pon` le pont de la Rivière Salée, `avyon` l'hydravion,
+         * `machann` le marché de Trois-Rivières, `kannòt` la course, et
+         * chaque case de l'album a au moins dix mots du vivier entier
          * (Kreyolopedia, Wiktionnaire et Chalviraj).
          */
         fun courant(forme: String): Lieu {
-            val h = ((GRAINE_33 + cle(forme)).hashCode() * FIBONACCI).toLong() and 0xFFFFFFFFL
+            val h = ((GRAINE_ANTAN + cle(forme)).hashCode() * FIBONACCI).toLong() and 0xFFFFFFFFL
             return values()[((h * COURANTS) ushr 32).toInt()]
         }
 
         /**
          * Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui est passé
-         * à trente-deux lieux le [bascule], et à trente-trois le [bascule33].
+         * à trente-deux lieux le [bascule], et à quarante le [basculeAntan].
          */
-        fun pour(forme: String, gagneeLe: Long, bascule: Long, bascule33: Long): Lieu = when {
+        fun pour(forme: String, gagneeLe: Long, bascule: Long, basculeAntan: Long): Lieu = when {
             gagneeLe < bascule -> du(forme)
-            gagneeLe < bascule33 -> nouveau(forme)
+            gagneeLe < basculeAntan -> nouveau(forme)
             else -> courant(forme)
         }
 
@@ -171,10 +180,10 @@ enum class Lieu(val nom: String) {
         const val ANCIENS = 30
 
         /** Le sel des cartes gagnées après la seconde bascule. */
-        const val GRAINE_33 = "171070:"
+        const val GRAINE_ANTAN = "298063619:"
 
         /** Les lieux que [courant] distribue : tous. Figé dès qu'une version les publie. */
-        const val COURANTS = 33
+        const val COURANTS = 40
 
         private const val FIBONACCI = -0x61c88647
     }
@@ -1218,6 +1227,18 @@ object Paysages {
     /** Le chargement des wagons du train de la canne, d'où une secousse fait voler des feuilles sèches : x0, x1, y0, y1. */
     internal val CHARGE_TRAIN = floatArrayOf(24f, 52f, 36f, 40f)
 
+    /** La fumée du remorqueur des chalands de canne, au même format. */
+    internal val FUMEE_CHALANDS = arrayOf(floatArrayOf(79.4f, 23.4f, 11f, 2f, -7f))
+
+    /** Le chargement du cabrouet, au format de [CHARGE_TRAIN]. */
+    internal val CHARGE_CABROUET = floatArrayOf(68f, 98f, 29f, 33f)
+
+    /** L'eau libre des scènes d'antan, là où rien ne flotte devant elle : x0, x1, y0, y1. */
+    internal val EAU_CHALANDS = floatArrayOf(-2f, 100f, 59.4f, 64f)
+    internal val EAU_PONT = floatArrayOf(-2f, 71f, 59.6f, 65f)
+    internal val EAU_HYDRAVION = floatArrayOf(31f, 100f, 54.6f, 64f)
+    internal val EAU_CANOTS = floatArrayOf(31f, 64f, 37f, 64f)
+
     /** Le centre de la peau du ka de Vélo, une fois la statue retournée et placée : d'où il résonne. */
     internal val PEAU_KA = floatArrayOf(16.8f, 46.4f)
 
@@ -1908,6 +1929,13 @@ object Paysages {
             Lieu.DATCHA -> p.datcha()
             Lieu.MAMELLES -> p.mamelles()
             Lieu.TRAIN_CANNE -> p.trainDeLaCanne()
+            Lieu.CABROUETS -> p.cabrouets()
+            Lieu.PONT_RIVIERE_SALEE -> p.pontRiviereSalee()
+            Lieu.CHALANDS -> p.chalands()
+            Lieu.RUE_SCHOELCHER -> p.rueSchoelcher()
+            Lieu.HYDRAVION -> p.hydravion()
+            Lieu.MARCHE_TROIS_RIVIERES -> p.marcheTroisRivieres()
+            Lieu.COURSE_CANOTS -> p.courseDeCanots()
         }
         // Les bêtes au repos, par-dessus le lieu. La carte ouverte les tait
         // ici et les fait vivre dans son ambiance (voir [Atelier]).
@@ -10439,6 +10467,592 @@ object Paysages {
             rect(14f, 42f, 40f, 10f, P.toit)
             rect(56f, 38f, 38f, 18f, P.sol)
             forme("M78 38L77 16L88 16L86 38Z", P.sol)
+        }
+
+        // ------------------------------------------- les scènes d'antan en papier
+
+        /** Peint [bloc], écrit autour de l'origine, réduit de [s] et posé en ([x], [y]) ; [miroir] le retourne. */
+        private fun poserEn(x: Float, y: Float, s: Float, miroir: Boolean = false, bloc: () -> Unit) =
+            tasser(0f, y / (1f - s), if (miroir) -s else s, s, x, bloc)
+
+        private fun ovalePapier(cx: Float, cy: Float, rx: Float, ry: Float, col: Int, ombre: Float = 0f) =
+            piece(Path().apply { addOval(RectF(cx - rx, cy - ry, cx + rx, cy + ry), Path.Direction.CW) }, col, ombre)
+
+        /** Une roue de charrette de rayon [r] : le bandage, la jante, douze rais et le moyeu. */
+        private fun roueABois(x: Float, y: Float, r: Float, aplatie: Float = 1f) {
+            val bois = papier(0xFF8A5A30.toInt()); val clair = papier(0xFFB98650.toInt())
+            val anneau = Path().apply {
+                addOval(RectF(x - r * aplatie, y - r, x + r * aplatie, y + r), Path.Direction.CW)
+                op(Path().apply { addOval(RectF(x - r * 0.84f * aplatie, y - r * 0.84f, x + r * 0.84f * aplatie, y + r * 0.84f), Path.Direction.CW) }, Path.Op.DIFFERENCE)
+            }
+            for (k in 0 until 12) {
+                val a = k * PI.toFloat() / 6f + 0.13f
+                barre(x, y, x + cos(a) * r * 0.88f * aplatie, y + sin(a) * r * 0.88f, r * 0.075f, clair, 0f)
+            }
+            piece(anneau, bois, 0.4f)
+            ovalePapier(x, y, r * 0.17f * aplatie, r * 0.17f, bois, 0.3f)
+            ovalePapier(x, y, r * 0.07f * aplatie, r * 0.07f, papier(0xFF3A2A1E.toInt()))
+        }
+
+        /** Un homme debout, de dos ou de loin, haut de [h], les pieds en ([x], [y]) : sans visage, comme tout le monde dans ces fenêtres. */
+        private fun homme(x: Float, y: Float, h: Float, haut: Int, bas: Int, chapeau: Int = 0xFFE3C27A.toInt()) = poserEn(x, y, h / 104f) {
+            val peau = papier(0xFF6B4226.toInt()); val veste = papier(haut); val pantalon = papier(bas); val paille = papier(chapeau)
+            pieceD("M-10 -4L-1 -4L-1 0L-12 0Z", papier(0xFF3A2A22.toInt()), 0f); pieceD("M1 -4L9 -4L12 0L1 0Z", papier(0xFF3A2A22.toInt()), 0f)
+            pieceD("M-10 -50L0.6 -50L-0.6 -3L-9 -3Z", pantalon, 0.3f); pieceD("M-0.6 -50L10 -50L8.6 -3L0.8 -3Z", pantalon, 0.3f)
+            ovalePapier(-14.6f, -43f, 2.6f, 3.4f, peau); ovalePapier(14.6f, -43f, 2.6f, 3.4f, peau)
+            pieceD("M-9 -83Q-14 -81 -15 -74L-18.4 -60L-17 -45L-12 -45L-12.6 -59L-8 -72Z", veste, 0.3f)
+            pieceD("M9 -83Q14 -81 15 -74L18.4 -60L17 -45L12 -45L12.6 -59L8 -72Z", veste, 0.3f)
+            pieceD("M-3 -90L3 -90L4 -82L-4 -82Z", peau, 0f)
+            pieceD("M-10 -83Q0 -87 10 -83L11 -47L-11 -47Z", veste, 0.4f)
+            ovalePapier(0f, -93f, 5.4f, 6.8f, peau, 0.2f)
+            pieceD("M-6 -96Q-6 -104 0 -104.6Q6 -104 6 -96Z", paille, 0.2f); ovalePapier(0f, -96f, 11.6f, 2.6f, paille, 0.3f)
+        }
+
+        /** Une femme debout en longue robe, un madras noué sur la tête ; avec un [panier], elle le porte et le tient d'une main. */
+        private fun femme(x: Float, y: Float, h: Float, robe: Int, corsage: Int, madras: Int, panier: Int = 0) = poserEn(x, y, h / 104f) {
+            val peau = papier(0xFF6B4226.toInt()); val jupe = papier(robe); val haut = papier(corsage); val tete = papier(madras)
+            ovalePapier(-5f, -1f, 4f, 1.8f, peau); ovalePapier(5f, -1f, 4f, 1.8f, peau)
+            pieceD("M-8 -58L8 -58Q15 -34 18 -4Q0 1 -18 -4Q-15 -34 -8 -58Z", jupe, 0.5f)
+            for (k in -1..1) barre(k * 3f, -54f, k * 9f, -5f, 0.9f, mix(jupe, 0xFF000000.toInt(), 0.16f), 0f)
+            ovalePapier(-14.4f, -45f, 2.5f, 3.2f, peau)
+            pieceD("M-8 -83Q-13 -81 -14 -74L-17.4 -61L-16.4 -47L-12 -47L-12 -60L-7 -72Z", haut, 0.3f)
+            if (panier != 0) {
+                barre(12f, -78f, 19f, -90f, 5f, haut, 0.3f); barre(19f, -90f, 11f, -105f, 3.6f, peau, 0.1f)
+            } else {
+                ovalePapier(14.4f, -45f, 2.5f, 3.2f, peau)
+                pieceD("M8 -83Q13 -81 14 -74L17.4 -61L16.4 -47L12 -47L12 -60L7 -72Z", haut, 0.3f)
+            }
+            pieceD("M-3 -90L3 -90L4 -82L-4 -82Z", peau, 0f)
+            pieceD("M-9 -83Q0 -87 9 -83L10 -72L8.4 -56L-8.4 -56L-10 -72Z", haut, 0.4f)
+            ovalePapier(0f, -92f, 5.2f, 6.6f, peau, 0.2f)
+            pieceD("M-6.4 -93Q-7.6 -102 0 -103Q7.6 -102 6.4 -93Q0 -97.6 -6.4 -93Z", tete, 0.3f)
+            if (panier != 0) {
+                val fruits = papier(panier)
+                for (k in 0 until 5) ovalePapier(-9f + k * 4.5f, -114f - (if (k % 2 == 0) 0f else 2.4f), 4f, 4f, fruits, 0.2f)
+                pieceD("M-15 -113L15 -113L10.6 -102.6L-10.6 -102.6Z", papier(0xFFC99A5A.toInt()), 0.4f)
+                barre(-13.6f, -109.4f, 13.6f, -109.4f, 1f, papier(0xFF8E6434.toInt()), 0f); barre(-12f, -106f, 12f, -106f, 1f, papier(0xFF8E6434.toInt()), 0f)
+            } else pieceD("M3 -101L10 -109L9 -100L12 -96L5 -98Z", tete, 0.2f)
+        }
+
+        /** Un bœuf créole attelé, tourné vers la gauche, dans une boîte de 100 × 78 dont les sabots touchent le bas. */
+        private fun boeuf(robe: Int, sombre: Int, enRetrait: Boolean = false) {
+            val poil = papier(robe); val ombre = papier(sombre); val corne = papier(0xFFEDE3C8.toInt()); val sabot = papier(0xFF3A2E28.toInt())
+            // Les pattes du fond, puis celles de devant : le genou devant, le jarret plus haut et en arrière.
+            pieceD("M41 44L50 44L48 60L49 75L44.4 75L43.6 60Z", ombre, 0.2f); pieceD("M78 40L90 38L85 52L88.6 61L85.4 75L80.8 75L83 61L78 52Z", ombre, 0.2f)
+            pieceD("M43.6 74L49.4 74L50 78L43 78Z", sabot, 0f); pieceD("M80.4 74L86 74L86.4 78L79.6 78Z", sabot, 0f)
+            if (!enRetrait) barre(95.4f, 22f, 97f, 46f, 1.6f, ombre, 0.2f)
+            pieceD("M95 44L99 44L98.4 55L95 55Z", ombre, 0f)
+            pieceD("M24 13Q31 11 35 7Q40 4 45 11Q60 15 78 12Q91 11 95 19Q98 28 95 40Q91 49 80 46Q64 53 46 49Q36 51 31 46Q25 42 25 34Q19 32 17 34Q13 40 8 40Q2 39 3 34Q8 22 13 15Q18 11 24 13Z", poil, 0.6f)
+            pieceD("M46 49Q64 53 80 46Q72 42 60 43Q50 43 46 49Z", ombre, 0f)
+            pieceD("M29 42L41 44L38 59L38.6 75L33.6 75L33 59Z", poil, 0.4f); pieceD("M84 26L96 26Q97 40 91 50L95.6 60L93 75L88.2 75L90 61L84 51Q80 40 84 26Z", poil, 0.4f)
+            pieceD("M33 74L39 74L39.6 78L32.4 78Z", sabot, 0f); pieceD("M87.8 74L93.6 74L94 78L87 78Z", sabot, 0f)
+            pieceD("M3 34Q8 31 12 35Q12 40 8 40Q2 39 3 34Z", ombre, 0f)
+            // Les cornes, l'oreille, le joug sur la nuque.
+            pieceD("M13 15Q4 12 5 2Q8 9 17 12Z", corne, 0.3f); pieceD("M20 12Q23 6 20 -2Q28 4 25 13Z", corne, 0.3f)
+            pieceD("M22 15Q29 14 32 20Q26 21 21 18Z", ombre, 0.2f)
+            pieceD("M27 4L33 3L34 11L28 13Z", papier(0xFF7A4E28.toInt()), 0.4f)
+        }
+
+        /**
+         * Les cabrouets en papier découpé, d'après des cartes postales
+         * anciennes : à gauche du mot, l'attelage de bœufs ; à droite, le
+         * cabrouet à grandes roues, sa charge de cannes et le bouvier debout
+         * à l'avant ; derrière, le champ encore sur pied.
+         */
+        fun cabrouetsPapier() {
+            cumulus(8f, 17f, 20f, 3401); cumulus(48f, 11f, 16f, 3402)
+            piece(sousLaCrete(-2f, 102f, brisee(-2f, 31f, 16f, 28f, 34f, 31f, 56f, 27f, 78f, 30f, 102f, 26f)), mix(papier(0xFF6E9A62.toInt()), P.cielBas, 0.4f), 0.3f)
+            plan(1)
+            houppier(4f, 26f, 9f, 8.4f, papier(0xFF3F7038.toInt()), 3403); houppier(14f, 30f, 6f, 5.6f, papier(0xFF4E7F3F.toInt()), 3404)
+            houppier(97f, 27f, 8f, 9f, papier(0xFF4E7F3F.toInt()), 3405)
+            pieceD("M-2 37Q50 35 102 37L102 68L-2 68Z", papier(0xFF7FA04A.toInt()), 0.4f)
+            val verts = intArrayOf(papier(0xFF6E9A3E.toInt()), papier(0xFF86AE4C.toInt()), papier(0xFF5A8A38.toInt()), papier(0xFFA4BC5C.toInt()))
+            rangDeCannes(-2f, 102f, 43f, 12f, 3406, verts); rangDeCannes(-2f, 102f, 46f, 9f, 3407, verts)
+            plan(2)
+            pieceD("M-2 45.6Q40 44 102 46L102 68L-2 68Z", papier(0xFFD8BE84.toInt()), 0.5f)
+            pieceD("M-2 59Q50 57.6 102 60.4L102 68L-2 68Z", papier(0xFFC4A768.toInt()), 0.3f)
+            mineral {
+                barre(18f, 41f, 70f, 46f, 1.2f, papier(0xFF7A4E28.toInt()), 0.3f)
+                poserEn(9f, 34f, 0.28f) { boeuf(0xFF8E5A34.toInt(), 0xFF6A4026.toInt(), true) }
+                poserEn(3f, 35.6f, 0.31f) { boeuf(0xFFE9DEC8.toInt(), 0xFFC4B498.toInt()) }
+                // La roue du fond, la caisse, la charge et le bouvier.
+                roueABois(87f, 48.4f, 9f, 0.9f)
+                tasser(0f, 0f, 0.115f, 0.115f) { chargement(560f, 372f, 868f, 366f, 128f, 210, 3408) }
+                for (x in floatArrayOf(66f, 74.6f, 83f, 91.4f, 99f)) barre(x, 44f, x + (x - 82f) * 0.05f, 29.4f, 0.8f, papier(0xFF9A6536.toInt()), 0.3f)
+                pieceD("M62 43L101 42.4L101 45.4L62 45.8Z", papier(0xFF8A5A30.toInt()), 0.5f)
+                barre(62f, 43.3f, 101f, 42.7f, 0.5f, papier(0xFFBE8650.toInt()), 0f)
+                roueABois(81f, 49.4f, 10.4f)
+                homme(67f, 43.4f, 17f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt())
+                barre(64.4f, 36.4f, 52f, 24f, 0.4f, papier(0xFFB98650.toInt()), 0.2f)
+                if (P.allume) { barre(63.6f, 45f, 63.6f, 47.6f, 0.3f, papier(0xFF3A2A1E.toInt()), 0f); ovalePapier(63.6f, 48.4f, 2.2f, 2.2f, mix(P.fenetre, P.pres, 0.45f)); ovalePapier(63.6f, 48.4f, 1.1f, 1.1f, P.fenetre, 0.3f) }
+            }
+            // Les pailles de canne tombées sur le chemin.
+            val r = Alea(3409)
+            repeat(26) {
+                val x = r() * 100f; val y = 60.4f + r() * 4.6f; val l = 1.4f + r() * 2.4f; val a = (r() - 0.5f) * 1.2f
+                barre(x, y, x + l * cos(a), y + l * sin(a) * 0.4f, 0.34f, papier(if (r() < 0.5f) 0xFFE6D48E.toInt() else 0xFFA9A83F.toInt()), 0f)
+            }
+        }
+
+        fun cabrouets() {
+            if (PAPIER) { cabrouetsPapier(); return }
+            forme("M0 38L100 38L100 66L0 66Z", P.milieu); forme("M0 46L100 46L100 66L0 66Z", P.pres)
+            rect(62f, 30f, 38f, 15f, P.toit); rect(4f, 38f, 26f, 12f, P.sol)
+        }
+
+        /** Le reflet d'une couleur dans l'eau [mer]. */
+        private fun reflet(col: Int, mer: Int) = mix(col, mer, 0.62f)
+
+        /**
+         * Le pont flottant de la Rivière Salée en papier découpé, d'après une
+         * carte postale ancienne : le tablier et sa rambarde posés sur de
+         * gros flotteurs ronds, le petit kiosque du passeur à droite, les
+         * pieux de bois, et tout cela renversé dans l'eau calme. La
+         * mangrove ferme l'horizon.
+         */
+        fun pontRiviereSaleePapier() {
+            cumulus(4f, 18f, 22f, 3421); cumulus(52f, 13f, 18f, 3422)
+            piece(sousLaCrete(-2f, 102f, brisee(-2f, 28f, 12f, 25f, 26f, 27f, 44f, 23f, 60f, 27f, 80f, 29f, 102f, 28f)), mix(papier(0xFF6A8EA0.toInt()), P.cielBas, 0.6f), 0.2f)
+            plan(1)
+            val mer = papier(0xFF5FA8A8.toInt())
+            piece(bosses(-3f, 103f, { 32.6f + sin(it * 0.2f) * 0.5f }, 1.6f, 2.4f, Alea(3423)).apply { addRect(RectF(-2f, 32f, 102f, 38f), Path.Direction.CW) }, papier(0xFF4F7F4A.toInt()), 0.4f)
+            piece(bosses(103f, 58f, { 33.4f }, 1.2f, 3f, Alea(3424)), papier(0xFF3E6E3C.toInt()), 0.3f)
+            pieceD("M-2 36.6L102 36.6L102 68L-2 68Z", mer, 0.3f)
+            pieceD("M-2 36.6L102 36.6L102 39Q50 40.4 -2 39Z", mix(mer, papier(0xFF3E6E3C.toInt()), 0.5f), 0f)
+            lanieresMer(41f, 66f, 3425, intArrayOf(papier(0xFF6DB6B2.toInt()), papier(0xFF82C4BC.toInt()), papier(0xFF529A9C.toInt())))
+            plan(2)
+            val fer = papier(0xFF6B4A3A.toInt()); val blanc = papier(0xFFF1ECDD.toInt()); val gris = papier(0xFFBDB7A6.toInt()); val bois = papier(0xFF5A4030.toInt())
+            fun tablier(x: Float) = 32.6f + (x + 2f) * 0.018f
+            mineral {
+                // Les reflets d'abord : les flotteurs, le tablier, le kiosque.
+                for (x in floatArrayOf(8f, 27f, 45f, 62f)) ovalePapier(x - 2f, 52f, 6.4f, 3.8f, reflet(blanc, mer))
+                pieceD("M-2 57.6L73 56.2L73 57.8L-2 59.6Z", reflet(fer, mer), 0f)
+                pieceD("M74 63.6L92 63.6L84 60.6L82 60.6Z", reflet(papier(0xFFB3463A.toInt()), mer), 0f)
+                for (x in floatArrayOf(78f, 88f)) barre(x, 52f, x, 61f, 0.8f, reflet(bois, mer), 0f)
+                // Les flotteurs : le corps couché, puis le fond rond, à droite.
+                for (x in floatArrayOf(8f, 27f, 45f, 62f)) {
+                    pieceD("M${x - 9f} 38.6L$x 38.6L$x 50.2L${x - 9f} 49.4Q${x - 12f} 44 ${x - 9f} 38.6Z", gris, 0.4f)
+                    barre(x - 6f, 38.8f, x - 6f, 49.8f, 0.4f, papier(0xFF8E897A.toInt()), 0f)
+                    ovalePapier(x, 44.4f, 4.6f, 5.8f, blanc, 0.5f)
+                    ovalePapier(x, 44.4f, 1f, 1.3f, gris)
+                }
+                // Le tablier, ses poutres, sa rambarde.
+                pieceD("M-2 ${tablier(-2f) + 3f}L74 ${tablier(74f) + 3f}L74 ${tablier(74f) + 5.6f}L-2 ${tablier(-2f) + 6.4f}Z", fer, 0.5f)
+                pieceD("M-2 ${tablier(-2f) + 1.8f}L75 ${tablier(75f) + 1.8f}L75 ${tablier(75f) + 3.2f}L-2 ${tablier(-2f) + 3.4f}Z", papier(0xFFC9A06A.toInt()), 0.3f)
+                homme(13f, tablier(13f) + 2.2f, 11f, 0xFFF4EEDD.toInt(), 0xFFE9DDBE.toInt())
+                homme(20.4f, tablier(20f) + 2.2f, 10.4f, 0xFF5E7E9A.toInt(), 0xFFE9DDBE.toInt())
+                femme(70f, tablier(70f) + 2.2f, 10.6f, 0xFFC8503A.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt())
+                val lisse = papier(0xFFE4DDCB.toInt())
+                for (d in floatArrayOf(-4f, -1.4f)) barre(-2f, tablier(-2f) + d, 75f, tablier(75f) + d, 0.4f, lisse, 0.2f)
+                var x = 1f
+                while (x < 76f) { barre(x, tablier(x) + 2f, x, tablier(x) - 4.2f, 0.45f, lisse, 0.1f); x += 5.2f }
+                // Le kiosque et son toit relevé aux coins, sur ses pieux.
+                for (px in floatArrayOf(76.6f, 80f, 86f, 90f)) barre(px, 38f, px + 0.2f, 53f, 1.1f, bois, 0.3f)
+                pieceD("M74 38L93 38.2L93 40.2L74 40Z", papier(0xFF8A5E3C.toInt()), 0.4f)
+                for (px in floatArrayOf(77f, 83.4f, 90f)) barre(px, 38.4f, px, 23f, 0.8f, blanc, 0.3f)
+                homme(80.6f, 38.2f, 11.4f, 0xFF3E5E86.toInt(), 0xFFF4EEDD.toInt(), 0xFF3E5E86.toInt())
+                barre(77f, 33.4f, 90f, 33.4f, 0.5f, blanc, 0f)
+                pieceD("M71.6 23.6Q78 22 81 17.4L86 17.4Q89 22 95.4 23.6L95 25L72 25Z", papier(0xFFB3463A.toInt()), 0.6f)
+                pieceD("M80.4 17.6L83.5 14.6L86.6 17.6Z", papier(0xFF8E3228.toInt()), 0.3f)
+                if (P.allume) { ovalePapier(87f, 27.6f, 2f, 2f, mix(P.fenetre, P.cielBas, 0.45f)); ovalePapier(87f, 27.6f, 1f, 1f, P.fenetre, 0.3f) }
+                // Les pieux battus devant, de toutes les hauteurs.
+                for ((px, h) in arrayOf(72.6f to 43f, 83.4f to 46.6f, 95.6f to 41f)) {
+                    barre(px, 57f, px, 63f, 1.2f, reflet(bois, mer), 0f)
+                    barre(px, h, px + 0.3f, 57.4f, 1.6f, bois, 0.4f); ovalePapier(px, h, 0.8f, 0.36f, papier(0xFF8E6E52.toInt()))
+                }
+            }
+        }
+
+        fun pontRiviereSalee() {
+            if (PAPIER) { pontRiviereSaleePapier(); return }
+            forme("M0 37L100 37L100 66L0 66Z", P.eau); rect(0f, 34f, 76f, 4f, P.sol); forme("M72 25L83 16L95 25Z", P.toit)
+        }
+
+        /** Un chaland plat chargé de cannes, de [x0] à [x1], posé sur l'eau en [y]. */
+        private fun chaland(x0: Float, x1: Float, y: Float, haut: Float, graine: Int) {
+            val k = 0.115f
+            tasser(0f, 0f, k, k) { chargement((x0 + 1.4f) / k, (y - haut * 0.42f) / k, (x1 - 1.4f) / k, (y - haut * 0.42f) / k, haut * 0.62f / k, ((x1 - x0) * 5f).toInt(), graine) }
+            pieceD("M$x0 ${y - haut * 0.5f}L$x1 ${y - haut * 0.5f}L${x1 - 1.8f} ${y}Q${(x0 + x1) / 2f} ${y + 0.5f} ${x0 + 1.8f} ${y}Z", papier(0xFF6A4A34.toInt()), 0.6f)
+            barre(x0, y - haut * 0.46f, x1, y - haut * 0.46f, haut * 0.09f, papier(0xFFB98650.toInt()), 0f)
+        }
+
+        /**
+         * Les chalands de canne en papier découpé, d'après une carte postale
+         * ancienne (« Remorquage des chalands de cannes ») : la rivière entre
+         * deux rives de canne, le petit remorqueur à vapeur sous son auvent, à
+         * droite du mot, et à gauche les chalands qu'il tire. Sa cheminée
+         * fume sur la carte ouverte ([FUMEE_CHALANDS]).
+         */
+        fun chalandsPapier() {
+            cumulus(26f, 14f, 20f, 3441); cumulus(64f, 18f, 15f, 3442)
+            piece(sousLaCrete(-2f, 102f, brisee(-2f, 24f, 14f, 20f, 26f, 22f, 40f, 17.6f, 52f, 21f, 70f, 26f, 102f, 29f)), mix(papier(0xFF6A8EA0.toInt()), P.cielBas, 0.5f), 0.2f)
+            piece(sousLaCrete(-2f, 102f, brisee(-2f, 31f, 24f, 29f, 60f, 32f, 102f, 30f)), mix(papier(0xFF6E9A62.toInt()), P.cielBas, 0.3f), 0.3f)
+            plan(1)
+            val verts = intArrayOf(papier(0xFF6E9A3E.toInt()), papier(0xFF86AE4C.toInt()), papier(0xFF5A8A38.toInt()), papier(0xFFA4BC5C.toInt()))
+            barre(15f, 40f, 15.6f, 28f, 1.3f, papier(0xFF6A4A34.toInt()), 0.4f)
+            houppier(15f, 24.6f, 11f, 6.4f, papier(0xFF3F7038.toInt()), 3443)
+            houppier(24f, 28f, 5.4f, 4f, papier(0xFF4E7F3F.toInt()), 3444)
+            pieceD("M-2 36Q30 35 60 36Q84 35 102 33L102 68L-2 68Z", papier(0xFF6F9444.toInt()), 0.4f)
+            rangDeCannes(-2f, 102f, 40f, 9f, 3445, verts); rangDeCannes(56f, 102f, 41f, 14f, 3446, verts)
+            val mer = papier(0xFF4F9AA0.toInt())
+            pieceD("M-2 41Q24 39.8 50 41Q78 42 102 40.4L102 68L-2 68Z", mer, 0.5f)
+            pieceD("M-2 41Q24 39.8 50 41Q78 42 102 40.4L102 44Q76 45.6 50 44.4Q24 43.4 -2 44.6Z", mix(mer, papier(0xFF3E6E3C.toInt()), 0.45f), 0f)
+            lanieresMer(45f, 66f, 3447, intArrayOf(papier(0xFF62ACAE.toInt()), papier(0xFF7ABDB8.toInt()), papier(0xFF458C94.toInt())))
+            plan(2)
+            mineral {
+                val coque = papier(0xFF2F6B62.toInt()); val creme = papier(0xFFF1E8D2.toInt()); val bois = papier(0xFF8A5A30.toInt())
+                chaland(-6f, 9f, 47.4f, 7f, 3448); chaland(8f, 34f, 52f, 11f, 3449)
+                barre(33f, 47f, 58f, 48.6f, 0.4f, papier(0xFFD8C088.toInt()), 0.2f)
+                // Le remorqueur : la cheminée, les gens sous l'auvent, la coque relevée vers l'étrave.
+                pieceD("M56 56.4Q78 58.6 97 56.6L95 58.4Q78 60.4 58 58.4Z", reflet(coque, mer), 0f)
+                homme(63.4f, 52f, 11f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt()); homme(69.4f, 52f, 11.4f, 0xFF9A5A3A.toInt(), 0xFFE9DDBE.toInt()); homme(88f, 52f, 11.6f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt())
+                pieceD("M75 52L75 42L83 42L83 52Z", papier(0xFF4A4E55.toInt()), 0.4f)
+                pieceD("M77.4 42L77.8 24L81 24L81.4 42Z", papier(0xFF3B3F45.toInt()), 0.5f); barre(77.2f, 24.4f, 81.6f, 24.4f, 1.4f, papier(0xFFC43A2E.toInt()), 0.3f)
+                for (x in floatArrayOf(58.6f, 66.4f, 74f, 84.6f, 92f)) barre(x, 50f, x, 38f, 0.6f, bois, 0.2f)
+                pieceD("M55.6 38.8Q75 34.6 95.4 37.4L95.4 38.8Q75 36.6 55.6 40.4Z", creme, 0.6f)
+                var x = 56.4f
+                while (x < 95f) { val y = 39.9f - sin((x - 55.6f) / 39.8f * PI.toFloat()) * 2.6f - (x - 55.6f) * 0.03f; pieceD("M$x ${y}L${x + 1.6f} ${y}L${x + 0.8f} ${y + 1.2f}Z", papier(0xFFC43A2E.toInt()), 0f); x += 1.9f }
+                pieceD("M55 49.4Q78 51.8 99.4 46.6L96 56.6Q78 58.8 57 56.8Z", coque, 0.7f)
+                pieceD("M55 49.4Q78 51.8 99.4 46.6L98.8 48.4Q78 53.4 55.4 51.2Z", creme, 0.2f)
+                pieceD("M56.6 55.2Q78 57.2 96.6 54.8L96 56.6Q78 58.8 57 56.8Z", papier(0xFFB3463A.toInt()), 0f)
+                for (px in floatArrayOf(64f, 72f, 80f, 88f)) { ovalePapier(px, 53.6f, 1f, 1f, creme); ovalePapier(px, 53.6f, 0.6f, 0.6f, if (P.allume) P.fenetre else papier(0xFF26292E.toInt())) }
+                if (P.allume) { ovalePapier(93.6f, 41.4f, 2f, 2f, mix(P.fenetre, P.pres, 0.45f)); ovalePapier(93.6f, 41.4f, 1f, 1f, P.fenetre, 0.3f) }
+            }
+            // Les roseaux de la rive toute proche.
+            herbes(-2f, 20f, 66f, 3450, intArrayOf(0xFF6C8638.toInt(), 0xFF7F9340.toInt(), 0xFFC4BE62.toInt()))
+            herbes(86f, 102f, 67f, 3451, intArrayOf(0xFF6C8638.toInt(), 0xFF7F9340.toInt(), 0xFFC4BE62.toInt()))
+        }
+
+        fun chalands() {
+            if (PAPIER) { chalandsPapier(); return }
+            forme("M0 36L100 34L100 44L0 44Z", P.milieu); forme("M0 41L100 41L100 66L0 66Z", P.eau)
+            forme("M55 49L99 47L96 57L57 57Z", P.toit); rect(8f, 46f, 26f, 6f, P.sol)
+        }
+
+        /** Une façade créole en fuite de [xa] (loin) à [xb] (près) : [f] donne la hauteur à l'écran d'un niveau en x. */
+        private fun facadeCreole(xa: Float, xb: Float, niveaux: FloatArray, travees: Int, mur: Int, volet: Int, f: (Float, Float) -> Float) {
+            fun pan(x0: Float, x1: Float, n0: Float, n1: Float, col: Int, o: Float) =
+                pieceD("M$x0 ${f(n0, x0)}L$x1 ${f(n0, x1)}L$x1 ${f(n1, x1)}L$x0 ${f(n1, x0)}Z", col, o)
+            val m = papier(mur); val v = papier(volet); val blanc = papier(0xFFF7F0DE.toInt())
+            pan(xa, xb, niveaux.first(), niveaux.last(), m, 0.6f)
+            for (k in 1 until (niveaux.size - 1) * 5) {
+                val t = k / ((niveaux.size - 1) * 5f); val n = niveaux.first() + (niveaux.last() - niveaux.first()) * t
+                barre(xa, f(n, xa), xb, f(n, xb), 0.16f, mix(m, 0xFF000000.toInt(), 0.12f), 0f)
+            }
+            for (e in 0 until niveaux.size - 1) {
+                val h = niveaux[e]; val b = niveaux[e + 1]
+                for (k in 0 until travees) {
+                    val u0 = xa + (xb - xa) * (k + 0.24f) / travees; val u1 = xa + (xb - xa) * (k + 0.76f) / travees; val w = (u1 - u0) * 0.36f
+                    val rez = e == niveaux.size - 2
+                    val y0 = h + (b - h) * 0.2f; val y1 = if (rez) b else h + (b - h) * 0.84f
+                    pan(u0 - w * 0.9f, u1 + w * 0.9f, y0 - (b - h) * 0.05f, y1, blanc, 0f)
+                    pan(u0, u1, y0, y1, if (P.allume) P.fenetre else papier(0xFF4E4A48.toInt()), 0f)
+                    pan(u0 - w * 0.7f, u0 + w * 0.3f, y0, y1, v, 0.2f); pan(u1 - w * 0.3f, u1 + w * 0.7f, y0, y1, v, 0.2f)
+                }
+                if (e > 0) pan(xa, xb, h - 0.8f, h + 0.8f, blanc, 0.3f)
+            }
+            pan(xa, xb, niveaux.first() - 1.6f, niveaux.first() + 0.8f, papier(0xFFB3463A.toInt()), 0.5f)
+        }
+
+        /** L'automobile publique, vue de face et un peu de côté, dans une boîte de 100 × 100 qui touche le sol. */
+        private fun automobile() {
+            val vert = papier(0xFF2F5E4E.toInt()); val sombre = papier(0xFF1F3F36.toInt()); val laiton = papier(0xFFD9A93A.toInt()); val creme = papier(0xFFF1E8D2.toInt())
+            val noir = papier(0xFF2B2622.toInt()); val rouge = papier(0xFFB3202B.toInt()); val peau = papier(0xFF6B4226.toInt())
+            fun roue(x: Float, y: Float, rx: Float, ry: Float) {
+                ovalePapier(x - 2.4f, y, rx, ry, noir, 0.4f); ovalePapier(x, y, rx, ry, noir, 0.3f); ovalePapier(x, y, rx * 0.72f, ry * 0.8f, papier(0xFFC9A67A.toInt()))
+                for (k in 0 until 5) { val a = k * PI.toFloat() / 5f; barre(x - cos(a) * rx * 0.72f, y - sin(a) * ry * 0.8f, x + cos(a) * rx * 0.72f, y + sin(a) * ry * 0.8f, 1.6f, rouge, 0f) }
+                ovalePapier(x, y, rx * 0.2f, ry * 0.16f, laiton)
+            }
+            roue(6f, 76f, 6f, 15f)
+            // Le flanc qui fuit vers la gauche, ses banquettes ouvertes, puis l'auvent.
+            pieceD("M4 48L38 52L38 82L4 74Z", vert, 0.4f); pieceD("M4 48L38 52L38 54.6L4 50.4Z", laiton, 0f)
+            for (x in floatArrayOf(5f, 21f, 37f)) barre(x, 50f, x, 15f, 1.6f, laiton, 0.2f)
+            pieceD("M8 48L8 35Q12 30 17 35L17 49Z", creme, 0.2f); ovalePapier(12.4f, 28f, 4f, 5f, peau); pieceD("M6 26Q12 19 19 26L17 27.4Q12 24.6 8 27.4Z", papier(0xFFE3C27A.toInt()), 0.2f)
+            // La face : l'intérieur, le conducteur, le volant, le capot et ses phares de laiton.
+            pieceD("M38 18L92 18L92 60L38 60Z", papier(0xFF3A3230.toInt()), 0.2f)
+            pieceD("M68 60L68 45Q70 38 77 37Q84 38 86 45L86 60Z", creme, 0.3f); ovalePapier(77f, 30.6f, 5f, 6.4f, peau, 0.2f)
+            pieceD("M70 27.6Q70 21 77 21Q84 21 84 27.6Z", papier(0xFF3E5E86.toInt()), 0.2f); ovalePapier(77f, 28f, 7.6f, 1.6f, papier(0xFF26364E.toInt()))
+            for (x in floatArrayOf(39f, 92f)) barre(x, 62f, x, 14f, 2f, laiton, 0.3f)
+            pieceD("M36 52L94 52L94 78L36 78Z", vert, 0.5f); barre(36f, 53f, 94f, 53f, 1.6f, laiton, 0f)
+            pieceD("M50 80L50 56Q51 47 65 46Q79 47 80 56L80 80Z", sombre, 0.5f)
+            pieceD("M53 78L53 58Q54 51 65 50.4Q76 51 77 58L77 78Z", laiton, 0.3f); pieceD("M55.4 76L55.4 59Q56 53.4 65 53Q74 53.4 74.6 59L74.6 76Z", papier(0xFF54504A.toInt()), 0f)
+            for (k in 1..5) barre(55.4f + k * 3.2f, 54.6f, 55.4f + k * 3.2f, 76f, 0.7f, papier(0xFF8E887C.toInt()), 0f)
+            roue(38f, 84f, 7.6f, 16f); roue(92f, 84f, 7.6f, 16f)
+            pieceD("M32 68Q38 62 46 68L46 71Q38 66 32 71Z", sombre, 0.3f); pieceD("M84 68Q92 62 99 68L99 71Q92 66 84 71Z", sombre, 0.3f)
+            barre(40f, 81f, 90f, 81f, 3f, noir, 0.3f)
+            for (x in floatArrayOf(47f, 83f)) { ovalePapier(x, 63f, 6f, 6.4f, laiton, 0.5f); ovalePapier(x, 63f, 4.4f, 4.8f, if (P.allume) P.fenetre else papier(0xFFF4F0E0.toInt())) }
+            pieceD("M-2 13L36 7L98 7L98 16L36 17L-2 19Z", creme, 0.6f); pieceD("M36 14L98 13.4L98 17L36 17.6Z", rouge, 0.2f); pieceD("M-2 17L36 14L36 17.6L-2 20Z", rouge, 0f)
+        }
+
+        /**
+         * La rue Schœlcher de Pointe-à-Pitre en papier découpé, d'après une
+         * carte postale de 1904 : les hautes maisons à étages et leur balcon
+         * de fer, à droite, qui fuient vers le bout de la rue ; l'automobile
+         * publique sous son auvent ; en face, les maisons basses et les
+         * passants. Les couleurs sont inventées : la carte est en noir et blanc.
+         */
+        fun rueSchoelcherPapier() {
+            cumulus(4f, 15f, 20f, 3461); cumulus(34f, 22f, 14f, 3462)
+            plan(1)
+            // Tout fuit vers (29, 45).
+            fun droite(n: Float, x: Float) = 45f + (n - 45f) * (x - 29f) / 73f
+            fun gauche(n: Float, x: Float) = 45f + (n - 45f) * (29f - x) / 31f
+            houppier(29f, 41f, 5f, 4.6f, papier(0xFF4E7F3F.toInt()), 3463)
+            mineral {
+                facadeCreole(16f, 22f, floatArrayOf(12f, 34f, 57f), 2, 0xFFD9C08A.toInt(), 0xFF8A4A36.toInt(), ::gauche)
+                facadeCreole(7f, 16f, floatArrayOf(22f, 38f, 57f), 2, 0xFF9CC0C4.toInt(), 0xFFF1E8D2.toInt(), ::gauche)
+                facadeCreole(-2f, 7f, floatArrayOf(17f, 36f, 57f), 2, 0xFFE8B49A.toInt(), 0xFF2F6B62.toInt(), ::gauche)
+                facadeCreole(36f, 43f, floatArrayOf(-16f, 12f, 38f, 64f), 2, 0xFFE8D6B0.toInt(), 0xFF3E7E8E.toInt(), ::droite)
+                facadeCreole(43f, 54f, floatArrayOf(-28f, -8f, 14f, 38f, 64f), 2, 0xFFC98A6A.toInt(), 0xFFF1E8D2.toInt(), ::droite)
+                facadeCreole(54f, 72f, floatArrayOf(-18f, 8f, 36f, 64f), 3, 0xFFF0D890.toInt(), 0xFF3E7E5A.toInt(), ::droite)
+                facadeCreole(72f, 104f, floatArrayOf(-36f, -14f, 11f, 37f, 64f), 3, 0xFFA8C8CE.toInt(), 0xFFB8563E.toInt(), ::droite)
+            }
+            plan(2)
+            pieceD("M-2 57.4L29 45L34 45L102 63.4L102 68L-2 68Z", papier(0xFFDCC9A0.toInt()), 0.4f)
+            pieceD("M36 46.6L102 64L102 66.6L34 46.8Z", papier(0xFFB8AC94.toInt()), 0.3f)
+            pieceD("M-2 56.4L26 45.4L27 45.8L-2 59Z", papier(0xFFB8AC94.toInt()), 0.2f)
+            mineral {
+                // Le balcon du premier étage, porté par ses consoles, et la dame à l'ombrelle.
+                fun b(n: Float, x: Float) = droite(n, x)
+                val fer = papier(0xFF3A3E46.toInt())
+                femme(88f, b(35f, 88f) + 1f, 12.6f, 0xFFF4EEDD.toInt(), 0xFFF4EEDD.toInt(), 0xFFC8503A.toInt())
+                barre(89.8f, 20f, 89.8f, 32f, 0.4f, papier(0xFF6A4A34.toInt()), 0f)
+                pieceD("M83.4 24.4Q84 19.4 89.8 18.8Q95.6 19.4 96.2 24.4Q89.8 21.8 83.4 24.4Z", papier(0xFFC8503A.toInt()), 0.4f)
+                pieceD("M70 ${b(36f, 70f)}L104 ${b(36f, 104f)}L104 ${b(38.6f, 104f)}L68.6 ${b(38.4f, 68.6f)}Z", papier(0xFFF1E8D2.toInt()), 0.6f)
+                for (n in floatArrayOf(25.6f, 34f)) barre(69f, b(n, 69f), 104f, b(n, 104f), 0.5f, fer, 0.2f)
+                var x = 69f
+                while (x < 104f) { barre(x, b(25.6f, x), x, b(36f, x), 0.3f, fer, 0f); x += 1.5f }
+                for (cx in floatArrayOf(72f, 82f, 93f)) pieceD("M$cx ${b(38f, cx)}L${cx + 2.6f} ${b(38f, cx)}Q${cx + 2.4f} ${b(43f, cx)} ${cx + 3.4f} ${b(46f, cx)}Q${cx + 0.6f} ${b(43f, cx)} $cx ${b(38f, cx)}Z", fer, 0.1f)
+                // Les passants, puis l'automobile.
+                homme(24.4f, 50.6f, 7.6f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt())
+                femme(16.4f, 55.6f, 12.6f, 0xFFE8D8B0.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt(), 0xFFE8742E.toInt())
+                homme(7.6f, 60f, 16.4f, 0xFFF4EEDD.toInt(), 0xFF6E5A48.toInt())
+                pieceD("M66 62.6Q82 60.4 99 63.4Q98 65.4 80 65.2Q66 64.8 66 62.6Z", papier(0xFFB39E78.toInt()), 0f)
+                poserEn(66f, 31.4f, 0.325f) { automobile() }
+            }
+        }
+
+        fun rueSchoelcher() {
+            if (PAPIER) { rueSchoelcherPapier(); return }
+            forme("M0 58L29 45L34 45L100 64L100 66L0 66Z", P.sol); forme("M36 40L100 -4L100 64L36 47Z", P.toit); forme("M0 24L22 40L22 48L0 57Z", P.milieu)
+        }
+
+        /**
+         * L'hydravion de la poste en papier découpé, d'après une carte postale
+         * ancienne de Pointe-à-Pitre : le grand hydravion à coque, son aile
+         * haute et ses quatre moteurs, le nez à droite du mot ; à gauche la
+         * vedette qui vient chercher les sacs de courrier ; au loin les
+         * mornes de la Basse-Terre. Aucune marque n'est écrite dessus.
+         */
+        fun hydravionPapier() {
+            cumulus(2f, 20f, 24f, 3481); cumulus(40f, 11f, 17f, 3482)
+            piece(sousLaCrete(-2f, 102f, brisee(-2f, 32f, 10f, 27f, 20f, 29f, 32f, 23.6f, 42f, 26f, 56f, 31f, 74f, 34f, 102f, 35.4f)), mix(papier(0xFF6A8EA0.toInt()), P.cielBas, 0.45f), 0.3f)
+            plan(1)
+            piece(bosses(-3f, 24f, { 36.2f }, 0.8f, 2.4f, Alea(3483)), papier(0xFF4E7F3F.toInt()), 0.3f)
+            piece(bosses(103f, 84f, { 36.4f }, 0.8f, 2f, Alea(3484)), papier(0xFF4E7F3F.toInt()), 0.3f)
+            pieceD("M-2 36.6L102 36.6L102 68L-2 68Z", papier(0xFF2F86B8.toInt()), 0.3f)
+            lanieresMer(37.6f, 66f, 3485, intArrayOf(papier(0xFF3F9CC8.toInt()), papier(0xFF5DB4D4.toInt()), papier(0xFF2878AC.toInt())))
+            plan(2)
+            mineral {
+                val argent = papier(0xFFE6EAEC.toInt()); val gris = papier(0xFFB4BCC2.toInt()); val bleu = papier(0xFF2E5C94.toInt()); val sombre = papier(0xFF4A5058.toInt()); val rouge = papier(0xFFC43A2E.toInt())
+                // L'empennage : deux dérives.
+                pieceD("M36 33.6L52 32.6L52 34.2L37 35.6Z", gris, 0.4f)
+                for (x in floatArrayOf(37f, 43f)) { pieceD("M$x 36L${x + 0.6f} 25Q${x + 2.6f} 23.4 ${x + 5f} 25L${x + 6f} 36Z", argent, 0.5f); pieceD("M${x + 0.4f} 29L${x + 5.4f} 29L${x + 5.7f} 32L${x + 0.2f} 32Z", bleu, 0f) }
+                // La coque, comme un bateau, et sa bande bleue.
+                pieceD("M34 35.4L50 35.2L58 34.2L86 34Q95 34.6 98.4 40.4Q99 44 95 47.6Q88 51.6 70 51.4L64 49L48 44Z", argent, 0.7f)
+                pieceD("M44 42.4L62 48.4Q74 49.4 96 46.6Q92 50 86 50.8Q78 51.8 70 51.4L64 49L48 44Z", gris, 0f)
+                pieceD("M44 39.8L60 39.4L98 41L98.4 42.6L60 41.6L46 42Z", bleu, 0.1f)
+                for (k in 0 until 7) { ovalePapier(63f + k * 3.6f, 38f, 1f, 1.1f, sombre); ovalePapier(63f + k * 3.6f, 38f, 0.7f, 0.8f, if (P.allume) P.fenetre else papier(0xFF9CC0D0.toInt())) }
+                pieceD("M88 34.4L95 37.2L93.4 38.6L88 38Z", if (P.allume) P.fenetre else papier(0xFF9CC0D0.toInt()), 0.2f); barre(91.4f, 35.6f, 91.2f, 38.4f, 0.4f, sombre, 0f)
+                // Les mâts, le flotteur, l'aile et ses quatre moteurs.
+                for ((a, b) in arrayOf(67f to 70f, 76f to 74f, 82f to 80f)) barre(a, 35f, b, 25f, 0.8f, gris, 0.3f)
+                barre(68f, 36f, 80f, 25f, 0.5f, gris, 0f)
+                barre(58f, 29f, 60f, 48f, 0.6f, gris, 0.2f); barre(64f, 28f, 62.6f, 48f, 0.6f, gris, 0.2f)
+                pieceD("M53 48.4Q60 46.4 69 48.6Q68 51.6 60 51.8Q54 51.4 53 48.4Z", argent, 0.6f)
+                pieceD("M44 26.8Q43 23.8 50 23.4L88 20.6Q91 21 90.4 23.6L64 29.6Q50 31 44 26.8Z", argent, 0.8f)
+                pieceD("M46 27.6Q52 29 64 27.8L90 22.4L90.4 23.6L64 29.6Q52 30.8 46 27.6Z", gris, 0f)
+                pieceD("M44 26.8Q43 23.8 50 23.4L53 23.2L52 29.6Q47 28.8 44 26.8Z", rouge, 0f)
+                for ((x, y) in arrayOf(59f to 26f, 68f to 24.8f, 77f to 23.4f, 85f to 22.2f)) {
+                    pieceD("M${x - 3f} ${y - 1.4f}L${x + 3f} ${y - 1.6f}Q${x + 4.6f} $y ${x + 3f} ${y + 1.8f}L${x - 3f} ${y + 1f}Z", sombre, 0.4f)
+                    pieceD("M${x + 4f} ${y - 5f}Q${x + 5.2f} ${y - 2f} ${x + 4.6f} ${y}Q${x + 5.2f} ${y + 2.4f} ${x + 4f} ${y + 5f}Q${x + 3f} ${y + 2.4f} ${x + 3.8f} ${y}Q${x + 3f} ${y - 2f} ${x + 4f} ${y - 5f}Z", papier(0xFFD9A93A.toInt()), 0.3f)
+                    ovalePapier(x + 4.2f, y, 0.7f, 0.8f, rouge)
+                }
+                pieceD("M62 51.4Q80 53.4 100 47.6Q96 52.4 82 53.4Q68 53.8 62 51.4Z", blanc(), 0.2f)
+                // La vedette et les sacs de la poste.
+                homme(8f, 53.6f, 14f, 0xFFF4EEDD.toInt(), 0xFFF4EEDD.toInt()); homme(23.6f, 53.4f, 13.6f, 0xFF3E5E86.toInt(), 0xFFF4EEDD.toInt(), 0xFF3E5E86.toInt())
+                for ((x, y, c) in arrayOf(Triple(14f, 50.4f, 0xFFD8C39A), Triple(18.4f, 50.6f, 0xFFC4AC7E), Triple(16.4f, 47.2f, 0xFFE4D4AE))) {
+                    pieceD("M${x - 2.4f} ${y + 2.4f}Q${x - 2.6f} ${y - 1f} ${x - 0.8f} ${y - 1.6f}L${x - 1.2f} ${y - 2.8f}L${x + 1.2f} ${y - 2.8f}L${x + 0.8f} ${y - 1.6f}Q${x + 2.6f} ${y - 1f} ${x + 2.4f} ${y + 2.4f}Z", papier(c.toInt()), 0.4f)
+                    barre(x - 0.9f, y - 1.6f, x + 0.9f, y - 1.6f, 0.4f, rouge, 0f)
+                }
+                pieceD("M1 51.6L30 50.6L27 57.6Q14 58.8 4 57.8Z", papier(0xFF8A5A34.toInt()), 0.7f)
+                pieceD("M1 51.6L30 50.6L29.4 52.2L1.6 53.2Z", papier(0xFFF1E8D2.toInt()), 0.2f)
+                pieceD("M2 57.8Q14 59.6 28 57.6Q30 58.6 26 59.4Q14 60.8 4 59.6Z", blanc(), 0.1f)
+            }
+        }
+
+        fun hydravion() {
+            if (PAPIER) { hydravionPapier(); return }
+            forme("M0 37L100 37L100 66L0 66Z", P.eau); forme("M40 40L86 34L98 41L90 50L66 50Z", blanc()); forme("M44 25L90 21L64 29Z", P.pierre)
+        }
+
+        /** Un régime de bananes posé debout, haut de [h], le pied en ([x], [y]). */
+        private fun regime(x: Float, y: Float, h: Float, vert: Int, graine: Int) {
+            val r = Alea(graine); val clair = papier(vert); val fonce = mix(clair, 0xFF000000.toInt(), 0.18f)
+            barre(x, y - h * 0.8f, x + h * 0.1f, y - h * 1.15f, h * 0.09f, papier(0xFF6C7A3A.toInt()), 0.2f)
+            for (rang in 0 until 5) {
+                val yy = y - h * (0.84f - rang * 0.17f); val large = h * (0.24f + 0.12f * sin(PI.toFloat() * (rang + 1) / 6f))
+                for (k in 0 until 6) {
+                    val u = k / 5f * 2f - 1f; val bx = x + u * large; val l = h * 0.27f
+                    pieceD("M${bx - h * 0.07f} ${yy}Q${bx - h * 0.02f + u * h * 0.1f} ${yy + l * 0.7f} ${bx + u * h * 0.08f} ${yy - l * 0.1f + l}Q${bx + h * 0.07f + u * h * 0.12f} ${yy + l * 0.5f} ${bx + h * 0.07f} ${yy}Z",
+                        if (r() < 0.4f) fonce else clair, 0.15f)
+                }
+            }
+        }
+
+        /** Un toit de bardeaux : le pan de [a]-[b] (faîte) à [c]-[d] (égout), en rangs de petites lattes. */
+        private fun bardeaux(ax: Float, bx: Float, haut: Float, cx: Float, dx: Float, bas: Float, col: Int, rangs: Int, graine: Int) {
+            val r = Alea(graine)
+            pieceD("M$ax ${haut}L$bx ${haut}L$dx ${bas}L$cx ${bas}Z", col, 0.7f)
+            for (i in 0 until rangs) {
+                val t0 = i / rangs.toFloat(); val t1 = (i + 1f) / rangs
+                val y0 = haut + (bas - haut) * t0; val y1 = haut + (bas - haut) * t1
+                val x0 = ax + (cx - ax) * t1; val x1 = bx + (dx - bx) * t1
+                barre(x0, y1, x1, y1, 0.22f, mix(col, 0xFF000000.toInt(), 0.24f), 0f)
+                var x = x0 + r() * 1.4f
+                while (x < x1 - 1f) {
+                    if (r() < 0.36f) pieceD("M$x ${y0}L${x + 1.2f} ${y0}L${x + 1.2f} ${y1}L$x ${y1}Z", mix(col, if (r() < 0.5f) 0xFFFFFFFF.toInt() else 0xFF000000.toInt(), 0.1f), 0f)
+                    x += 1.4f + r() * 0.5f
+                }
+            }
+        }
+
+        /** Un panier rond posé par terre, plein de fruits de couleur [fruits]. */
+        private fun panierPlein(x: Float, y: Float, l: Float, fruits: Int) {
+            val f = papier(fruits)
+            for (k in 0 until 5) piece(disque(x - l * 0.32f + k * l * 0.16f, y - l * 0.42f - (if (k % 2 == 0) 0f else l * 0.08f), l * 0.13f), if (k % 2 == 0) f else mix(f, 0xFFFFFFFF.toInt(), 0.14f), 0.3f)
+            pieceD("M${x - l * 0.5f} ${y - l * 0.42f}L${x + l * 0.5f} ${y - l * 0.42f}L${x + l * 0.36f} ${y}Q$x ${y + l * 0.06f} ${x - l * 0.36f} ${y}Z", papier(0xFFC99A5A.toInt()), 0.5f)
+            for (k in 1..2) barre(x - l * (0.5f - k * 0.05f), y - l * (0.42f - k * 0.14f), x + l * (0.5f - k * 0.05f), y - l * (0.42f - k * 0.14f), l * 0.04f, papier(0xFF8E6434.toInt()), 0f)
+        }
+
+        /**
+         * Le marché au bord de mer de Trois-Rivières en papier découpé,
+         * d'après une carte postale ancienne : les halles au toit de
+         * bardeaux à gauche, le rivage et une barque tirée au sec, les
+         * mornes qui plongent dans la mer ; devant, les marchandes, les
+         * régimes de bananes posés à terre et les paniers.
+         */
+        fun marcheTroisRivieresPapier() {
+            cumulus(40f, 12f, 18f, 3501); cumulus(4f, 9f, 16f, 3502)
+            piece(sousLaCrete(30f, 104f, brisee(30f, 35f, 44f, 31f, 56f, 26f, 68f, 23f, 78f, 18f, 88f, 14f, 104f, 10f)), mix(papier(0xFF6A8EA0.toInt()), P.cielBas, 0.4f), 0.3f)
+            piece(sousLaCrete(56f, 104f, brisee(56f, 37f, 68f, 32f, 80f, 26f, 90f, 23f, 104f, 18f)), mix(papier(0xFF4F7F4A.toInt()), P.cielBas, 0.16f), 0.4f)
+            plan(1)
+            pieceD("M-2 36L102 36L102 68L-2 68Z", papier(0xFF3F9CB8.toInt()), 0.3f)
+            lanieresMer(36.8f, 46f, 3503, intArrayOf(papier(0xFF58B4C4.toInt()), papier(0xFF7ACBD0.toInt()), papier(0xFF3690B0.toInt())))
+            pieceD("M-2 43Q40 45.6 70 45Q88 44.4 102 42.4L102 43.6Q88 45.8 70 46.4Q40 47 -2 44.4Z", blanc(), 0.2f)
+            pieceD("M-2 44Q40 46.6 70 46Q88 45.4 102 43.4L102 68L-2 68Z", papier(0xFFE2C894.toInt()), 0.5f)
+            mineral {
+                // La halle du fond, puis celle de devant et ses poteaux.
+                pieceD("M24 33L50 33L50 44.6L24 44.6Z", papier(0xFF8A6A4E.toInt()), 0.4f)
+                bardeaux(30f, 42f, 21.6f, 20.4f, 53.6f, 34f, papier(0xFF9A8674.toInt()), 7, 3504)
+                pieceD("M-2 32L27 32L27 47L-2 47Z", papier(0xFF5E4636.toInt()), 0.4f)
+                if (P.allume) for (x in floatArrayOf(5f, 16f)) { ovalePapier(x, 36.4f, 2.4f, 2.4f, mix(P.fenetre, papier(0xFF5E4636.toInt()), 0.5f)); ovalePapier(x, 36.4f, 1.1f, 1.1f, P.fenetre, 0.2f) }
+                for (x in floatArrayOf(1.6f, 10f, 18.4f, 26.4f)) barre(x, 31f, x, 47.6f, 1.1f, papier(0xFFB98650.toInt()), 0.4f)
+                bardeaux(-8f, 14f, 14f, -8f, 31f, 32.6f, papier(0xFFB09A82.toInt()), 10, 3505)
+            }
+            plan(2)
+            mineral { saintoise(68f, 51f, 26f, true) }
+            pieceD("M-2 51Q50 49.6 102 52L102 68L-2 68Z", papier(0xFFCFAF76.toInt()), 0.3f)
+            mineral {
+                femme(4.6f, 57f, 19f, 0xFFC8503A.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8B030.toInt())
+                homme(26.6f, 55.4f, 17f, 0xFFF4EEDD.toInt(), 0xFF5E6E86.toInt())
+                femme(16f, 57f, 18.6f, 0xFFF1E8D2.toInt(), 0xFF6E9AA8.toInt(), 0xFFC8503A.toInt(), 0xFFE8842E.toInt())
+                femme(75.4f, 57.4f, 19f, 0xFF3E7E6E.toInt(), 0xFFF4EEDD.toInt(), 0xFFE8742E.toInt(), 0xFFD8C030.toInt())
+                femme(94f, 57.6f, 19.4f, 0xFFE8C46A.toInt(), 0xFFF4EEDD.toInt(), 0xFF9A3A5A.toInt())
+                regime(31f, 63f, 9f, 0xFF9AAE3E.toInt(), 3506); regime(25f, 63.6f, 9.6f, 0xFFD8C03A.toInt(), 3507); regime(69.4f, 63.4f, 9f, 0xFF9AAE3E.toInt(), 3508); regime(82.4f, 63.8f, 10f, 0xFFD8C03A.toInt(), 3509); regime(88.6f, 63.4f, 8.4f, 0xFF86A03A.toInt(), 3510)
+                panierPlein(11f, 63.6f, 9f, 0xFFE8842E.toInt()); panierPlein(97.6f, 64f, 8f, 0xFFC43A2E.toInt()); panierPlein(3f, 64f, 7f, 0xFF7A4E6A.toInt())
+            }
+        }
+
+        fun marcheTroisRivieres() {
+            if (PAPIER) { marcheTroisRivieresPapier(); return }
+            forme("M0 36L100 36L100 66L0 66Z", P.eau); forme("M0 45L100 45L100 66L0 66Z", sable()); forme("M0 14L14 14L31 33L0 33Z", P.toit)
+        }
+
+        /**
+         * Un canot à voile vu de côté et d'un peu haut, l'étrave à droite :
+         * dans une boîte où le mât mesure cent unités et où la flottaison est
+         * en y = 0. La grande voile triangulaire est bordée par une bôme, le
+         * foc par l'étrave ; l'équipage se penche au vent.
+         */
+        private fun canotAVoile(voileCol: Int, foc: Int, coque: Int, hommes: Int, lattes: Boolean) {
+            val toile = papier(voileCol); val bois = papier(0xFF6A4A34.toInt()); val c1 = papier(coque)
+            pieceD("M-34 2Q0 7 40 2Q30 9 0 9Q-26 8 -34 2Z", blanc(), 0f)
+            barre(10f, -6f, 14f, -104f, 2f, bois, 0.3f)
+            pieceD("M12 -102Q-16 -66 -46 -18Q-18 -12 8 -14Z", toile, 0.7f)
+            pieceD("M12 -102Q-16 -66 -46 -18L-40 -17Q-12 -62 12.4 -92Z", mix(toile, 0xFF000000.toInt(), 0.1f), 0f)
+            if (lattes) pieceD("M-14 -58Q0 -52 10 -50L9.4 -32Q-12 -32 -30 -38Z", papier(0xFFC43A2E.toInt()), 0.1f)
+            pieceD("M14 -90Q30 -46 44 -10Q30 -14 15 -14Z", papier(foc), 0.6f)
+            barre(-48f, -17f, 10f, -11f, 2f, bois, 0.3f)
+            val peau = papier(0xFF6B4226.toInt()); val hauts = intArrayOf(0xFFF4EEDD.toInt(), 0xFFC8503A.toInt(), 0xFF5E7E9A.toInt(), 0xFFE8C46A.toInt())
+            for (k in 0 until hommes) {
+                val x = -24f + k * 12f
+                pieceD("M${x - 4.4f} -4L${x - 5f} -13Q$x -17 ${x + 5f} -13L${x + 4.4f} -4Z", papier(hauts[k % 4]), 0.3f)
+                ovalePapier(x - 0.6f, -18.4f, 3f, 3.6f, peau); pieceD("M${x - 6.4f} -19.6Q${x - 0.6f} -27 ${x + 5.2f} -19.6Q${x - 0.6f} -21.6 ${x - 6.4f} -19.6Z", papier(0xFFE3C27A.toInt()), 0.2f)
+            }
+            pieceD("M-36 -8Q0 -3 44 -10Q38 0 30 4Q0 7 -28 4Z", c1, 0.6f)
+            pieceD("M-36 -8Q0 -3 44 -10L42 -6.6Q0 0 -34.6 -4.6Z", papier(0xFFF1E8D2.toInt()), 0.1f)
+        }
+
+        /**
+         * La course de canots à voile en papier découpé, d'après une carte
+         * postale ancienne de Pointe-à-Pitre : le plan d'eau vu d'en haut, les
+         * canots au départ, du plus lointain au plus proche, et une branche
+         * d'arbre au premier plan. Le 14 juillet n'est pas écrit : la fenêtre
+         * montre la course, pas la date.
+         */
+        fun courseDeCanotsPapier() {
+            cumulus(30f, 11f, 18f, 3521); cumulus(56f, 8f, 13f, 3522)
+            piece(sousLaCrete(-2f, 102f, brisee(-2f, 20f, 14f, 17f, 30f, 19.4f, 50f, 21f, 72f, 19f, 90f, 17.6f, 102f, 19f)), mix(papier(0xFF6A8EA0.toInt()), P.cielBas, 0.5f), 0.2f)
+            plan(1)
+            piece(bosses(-3f, 32f, { 22.6f }, 0.7f, 1.8f, Alea(3523)), papier(0xFF4E7F3F.toInt()), 0.3f)
+            piece(bosses(103f, 74f, { 22.6f }, 0.7f, 1.8f, Alea(3524)), papier(0xFF4E7F3F.toInt()), 0.3f)
+            pieceD("M-2 22.8L102 22.8L102 68L-2 68Z", papier(0xFF2F86B8.toInt()), 0.3f)
+            val r = Alea(3525)
+            var y = 23.6f
+            while (y < 66f) {
+                val p = (y - 23f) / 43f; val e = 0.24f + 0.7f * p; var x = -2f + r() * 4f
+                val cols = if (p < 0.4f) intArrayOf(0xFF3A92C2.toInt(), 0xFF4AA2CC.toInt()) else intArrayOf(0xFF4AAACC.toInt(), 0xFF6CC4D2.toInt())
+                while (x < 102f) {
+                    val l = (2.6f + r() * 8f) * (0.5f + p)
+                    piece(Path().apply { addRoundRect(RectF(x, y, x + l, y + e), e / 2f, e / 2f, Path.Direction.CW) }, papier(cols[if (r() < 0.5f) 0 else 1]), 0.2f)
+                    x += l + 0.8f + r() * 3f
+                }
+                y += e + 0.5f + 0.6f * p
+            }
+            mineral {
+                poserEn(35f, 30.4f, 0.115f) { canotAVoile(0xFFF6F0DE.toInt(), 0xFFF6F0DE.toInt(), 0xFF8A5A34.toInt(), 0, false) }
+                poserEn(64f, 31f, 0.125f) { canotAVoile(0xFFE8B060.toInt(), 0xFFF6F0DE.toInt(), 0xFF2E8E6A.toInt(), 0, false) }
+                poserEn(50f, 34f, 0.15f) { canotAVoile(0xFFF6F0DE.toInt(), 0xFFE8B060.toInt(), 0xFFB3463A.toInt(), 2, false) }
+            }
+            plan(2)
+            mineral {
+                poserEn(18f, 46f, 0.29f) { canotAVoile(0xFFF6F0DE.toInt(), 0xFFF6F0DE.toInt(), 0xFFB3463A.toInt(), 4, true) }
+                poserEn(82f, 55f, 0.4f) { canotAVoile(0xFFE8A84E.toInt(), 0xFFF6F0DE.toInt(), 0xFF2F6B62.toInt(), 5, false) }
+            }
+            // La branche au premier plan, en bas à gauche.
+            val rameau = papier(0xFF5E4A3A.toInt()); val verts = intArrayOf(papier(0xFF3E7E34.toInt()), papier(0xFF4E9040.toInt()), papier(0xFF2E6A2C.toInt()))
+            barre(-2f, 66f, 14f, 57f, 1f, rameau, 0.4f); barre(6f, 61.6f, 24f, 61f, 0.6f, rameau, 0.3f)
+            val rf = Alea(3526)
+            repeat(34) {
+                val u = rf(); val bas = rf() < 0.5f
+                val bx = if (bas) 6f + u * 20f else -2f + u * 18f; val by = if (bas) 61.6f - u * 0.6f else 66f - u * 10f
+                feuillePliee(bx, by, 3f + rf() * 1.8f, -100f + rf() * 200f, verts[min((rf() * 3f).toInt(), 2)], 0.34f)
+            }
+        }
+
+        fun courseDeCanots() {
+            if (PAPIER) { courseDeCanotsPapier(); return }
+            forme("M0 23L100 23L100 66L0 66Z", P.eau); forme("M22 16L4 41L20 43Z", blanc()); forme("M86 14L64 48L84 50Z", blanc())
         }
 
         // ------------------------------------------- le Mémorial ACTe en papier

@@ -50,8 +50,8 @@ class SouvenirTest {
     fun `l'empreinte est figee`() {
         // Changer l'ordre ou le nombre des lieux déplacerait les cartes déjà
         // gagnées : ce test casse avant.
-        assertEquals(33, Lieu.values().size)
-        assertEquals(33, Lieu.COURANTS)
+        assertEquals(40, Lieu.values().size)
+        assertEquals(40, Lieu.COURANTS)
         assertEquals(30, Lieu.ANCIENS)
         assertEquals("8576:", Lieu.GRAINE)
         assertEquals(Lieu.values()[Math.floorMod("8576:lanmè".hashCode(), 30)], Lieu.du("lanmè"))
@@ -60,7 +60,8 @@ class SouvenirTest {
         assertEquals(Lieu.MEMORIAL_ACTE, Lieu.values()[29])
         assertEquals(Lieu.DATCHA, Lieu.values()[30])
         assertEquals(Lieu.MAMELLES, Lieu.values()[31])
-        assertEquals(Lieu.TRAIN_CANNE, Lieu.values()[32])
+        assertEquals(listOf(Lieu.TRAIN_CANNE, Lieu.CABROUETS, Lieu.PONT_RIVIERE_SALEE, Lieu.CHALANDS, Lieu.RUE_SCHOELCHER,
+            Lieu.HYDRAVION, Lieu.MARCHE_TROIS_RIVIERES, Lieu.COURSE_CANOTS), Lieu.values().drop(32))
     }
 
     @Test
@@ -72,22 +73,23 @@ class SouvenirTest {
 
     @Test
     fun `les cartes gagnees depuis le train de la canne ont leur empreinte, figee`() {
-        assertEquals("171070:", Lieu.GRAINE_33)
-        val h = ("171070:lanmè".hashCode() * -0x61c88647).toLong() and 0xFFFFFFFFL
-        assertEquals(Lieu.values()[((h * 33) shr 32).toInt()], Lieu.courant("lanmè"))
+        assertEquals("298063619:", Lieu.GRAINE_ANTAN)
+        val h = ("298063619:lanmè".hashCode() * -0x61c88647).toLong() and 0xFFFFFFFFL
+        assertEquals(Lieu.values()[((h * 40) shr 32).toInt()], Lieu.courant("lanmè"))
         assertEquals(Lieu.courant("kréyòl"), Lieu.courant("KRÉYÒL"))
-        for (mot in listOf("kann", "lizin", "sik")) assertEquals(mot, Lieu.TRAIN_CANNE, Lieu.courant(mot))
+        for ((mot, lieu) in listOf("kann" to Lieu.TRAIN_CANNE, "pon" to Lieu.PONT_RIVIERE_SALEE, "avyon" to Lieu.HYDRAVION,
+            "machann" to Lieu.MARCHE_TROIS_RIVIERES, "kannòt" to Lieu.COURSE_CANOTS)) assertEquals(mot, lieu, Lieu.courant(mot))
     }
 
     @Test
     fun `une carte gagnee avant une bascule garde son lieu`() {
         val bascule = 1_800_000_000_000L
-        val bascule33 = bascule + 1_000_000L
+        val basculeAntan = bascule + 1_000_000L
         for (mot in listOf("lanmè", "kréyòl", "manjé", "zèl")) {
-            assertEquals(Lieu.du(mot), Lieu.pour(mot, bascule - 1, bascule, bascule33))
-            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule, bascule, bascule33))
-            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule33 - 1, bascule, bascule33))
-            assertEquals(Lieu.courant(mot), Lieu.pour(mot, bascule33, bascule, bascule33))
+            assertEquals(Lieu.du(mot), Lieu.pour(mot, bascule - 1, bascule, basculeAntan))
+            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule, bascule, basculeAntan))
+            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, basculeAntan - 1, bascule, basculeAntan))
+            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeAntan, bascule, basculeAntan))
             assertTrue(Lieu.du(mot).ordinal < Lieu.ANCIENS)
         }
     }

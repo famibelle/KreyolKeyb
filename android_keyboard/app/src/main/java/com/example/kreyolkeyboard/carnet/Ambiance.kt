@@ -256,6 +256,17 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
                         intArrayOf(Paysages.aLHeure(0xFFD0A868.toInt(), heure), Paysages.aLHeure(0xFFB08848.toInt(), heure)),
                         sol0 = 56f, sens = 1f, plan = Paysages.DEVANT, chute = 8f, elan = 0.5f, feuille = true, envol = 2f,
                         grandeur = 1.6f))
+                // Une secousse fait voler des feuilles sèches de la charge du cabrouet.
+                enPlans && lieu == Lieu.CABROUETS && heure != null -> Petales(zone, graine, Paysages.CHARGE_CABROUET,
+                    intArrayOf(Paysages.aLHeure(0xFFD8C565.toInt(), heure), Paysages.aLHeure(0xFFA9A83F.toInt(), heure)),
+                    sol0 = 58f, sens = -1f, plan = Paysages.DEVANT, chute = 8f, elan = 0.6f, feuille = true, envol = 2f, grandeur = 1.4f)
+                // Le remorqueur fume, la rivière brille ; l'eau brille aussi sous le pont, l'hydravion et les canots.
+                enPlans && lieu == Lieu.CHALANDS -> Ensemble(
+                    Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_CHALANDS, eclatsDuJour = 12, plan = Paysages.DEVANT),
+                    Vapeurs(zone, graine + 1, Paysages.FUMEE_CHALANDS, plan = Paysages.DEVANT, nappe = null, force = 0.8f))
+                enPlans && lieu == Lieu.PONT_RIVIERE_SALEE -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_PONT, eclatsDuJour = 12, plan = Paysages.DEVANT)
+                enPlans && lieu == Lieu.HYDRAVION -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_HYDRAVION, eclatsDuJour = 16, plan = Paysages.DEVANT)
+                enPlans && lieu == Lieu.COURSE_CANOTS -> Reflets(zone, graine, nuit = heure?.nuit == true, eau = Paysages.EAU_CANOTS, eclatsDuJour = 18, plan = Paysages.DEVANT)
                 // La locomotive fume ; une secousse fait voler des feuilles sèches du chargement de cannes.
                 enPlans && lieu == Lieu.TRAIN_CANNE && heure != null -> Ensemble(
                     Vapeurs(zone, graine, Paysages.FUMEE_TRAIN, plan = Paysages.DEVANT, nappe = null, force = 0.8f),
@@ -1343,13 +1354,14 @@ private class Ensemble(private vararg val parts: Ambiance) : Ambiance(RectF(), 0
  *   (2026-10-20) : ne pas les remettre.
  *
  * Les lieux de terre ouverte (Marie-Galante, Morne-à-l'Eau, la place de la
- * Victoire, le train de la canne) n'en ont pas : leur saison suffit.
+ * Victoire, les autres scènes d'antan) n'en ont pas : leur saison suffit.
  */
 internal object Faune {
     private val MER = setOf(Lieu.GRANDE_ANSE, Lieu.LES_SAINTES, Lieu.POINTE_CHATEAUX,
         Lieu.DESIRADE, Lieu.BOUILLANTE, Lieu.ILET_MACOU, Lieu.GRANDE_VIGIE, Lieu.PORTE_ENFER,
         Lieu.PETITE_TERRE, Lieu.ILET_GOSIER, Lieu.GRAND_CUL_DE_SAC, Lieu.GUEULE_GRAND_GOUFFRE,
-        Lieu.FORT_DELGRES, Lieu.MEMORIAL_ACTE, Lieu.DATCHA)
+        Lieu.FORT_DELGRES, Lieu.MEMORIAL_ACTE, Lieu.DATCHA, Lieu.HYDRAVION,
+        Lieu.MARCHE_TROIS_RIVIERES, Lieu.COURSE_CANOTS)
     private val FORET = setOf(Lieu.MAMELLES, Lieu.SOUFRIERE, Lieu.CHUTES_CARBET, Lieu.SOFAIA,
         Lieu.RAVINE_CHAUDE, Lieu.ROCHES_GRAVEES, Lieu.FIGUIER_MAUDIT, Lieu.GRAND_ETANG,
         Lieu.BAINS_JAUNES, Lieu.CASCADE_ECREVISSES, Lieu.SAUT_LEZARDE, Lieu.TRAVERSEE,
