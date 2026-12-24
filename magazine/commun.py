@@ -65,9 +65,10 @@ def vign(nom, c=None, vb='-56 -56 112 112', st='width:22mm;height:22mm'):
 # La carte doit être au moins rare (rang au-delà de 2 000, Rarete.SEUIL_PEU_COMMUN) et se gagner dans une
 # grille précise de Mo an plas ou de Mokwaré. C'est vérifié ici.
 ACTIFS = RACINE / 'android_keyboard/app/src/main/assets'
-def carte_du_numero(mot, jeu, niveau):
+def carte_du_numero(mot, jeu, niveau, commune=False):
+    """[commune] : la seule dispense, pour une carte choisie parce qu'elle montre la scène que le numéro raconte ; la page doit alors dire qu'elle est facile à gagner."""
     rangs = {w: i for i, (w, _) in enumerate(json.loads((ACTIFS / 'creole_dict.json').read_text()), 1)}
-    assert rangs[mot] > 2000, mot
+    assert commune or rangs[mot] > 2000, mot
     assert mot in json.loads((ACTIFS / 'creole_translations.json').read_text())['translations'], mot
     g = json.loads((ACTIFS / f'creole_{jeu}.json').read_text())['grilles']
     assert any(x['l'] == niveau and any(w['f'] == mot for w in x['mots']) for x in g), mot
