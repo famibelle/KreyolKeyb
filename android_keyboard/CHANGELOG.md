@@ -5,6 +5,20 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.9.0] - 2026-12-24
+
+La Guadeloupe d'antan entre dans le carnet : huit scènes nouvelles aux fenêtres des cartes.
+
+### ✨ Ajouté
+
+- **Huit scènes d'antan**, dessinées en papier découpé : le train de la canne, les cabrouets et leurs bœufs, le pont de la Rivière Salée, les chalands de canne, la rue Schœlcher et son automobile, l'hydravion de la poste, le marché de Trois-Rivières et la course de canots. L'album des paysages compte maintenant quarante lieux.
+- **Cinq mots y retrouvent leur scène** : `kann` montre le train, `pon` le pont, `avyon` l'hydravion, `machann` le marché et `kannòt` la course.
+- **Elles s'animent** quand la carte est ouverte : la locomotive et le remorqueur fument, l'eau brille, et une secousse fait voler les feuilles de canne.
+
+### 🔧 Modifié
+
+- Les cartes gagnées à partir de cette version se partagent entre quarante lieux. **Celles que vous avez déjà gardent le leur.**
+
 ## [27.8.0] - 2026-12-24
 
 Le Dictionnaire ne s'ouvre plus sur un champ vide : il montre le mot du jour et deux portes d'entrée.
