@@ -124,6 +124,8 @@ La commande donne le nombre de touches et photographie le clavier, à convertir 
 
 `mentions()` est commun aux séries. Aucune adresse personnelle ; seul contact imprimé : celui qui y figure déjà. Ne pas citer LuxKeyb dans le magazine.
 
+**L'ISSN** (décision de Medhi : un ISSN, pas un ISBN) : un par série, attribué par la BnF, le même à chaque numéro. Il s'écrit dans `ISSN` de `commun.py`, qui vérifie sa clé, et paraît sur la couverture et page 2. Vide, rien ne s'imprime ; **ne jamais inventer un numéro**. La demande est dans `magazine/ISSN.md`.
+
 ## 8. Fabriquer, contrôler, publier
 
 ```bash

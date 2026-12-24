@@ -21,3 +21,5 @@ Règles : une seule règle de langue par numéro, une solution pour chaque exerc
 `index.html` et `sortie/` ne sont pas suivis : les fichiers publiés sont dans `docs/magazine/`.
 
 La marche à suivre complète, du thème à la mise en ligne, est dans `.claude/skills/magazine/SKILL.md`.
+
+L'ISSN, un par série, s'écrit une seule fois, dans `ISSN` de `commun.py` : il paraît alors sur la couverture et page 2. La demande est préparée dans `ISSN.md`.

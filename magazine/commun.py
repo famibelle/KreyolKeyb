@@ -1,5 +1,5 @@
 """Briques de dessin et de mise en page communes aux numéros du magazine."""
-import json, math, random, re
+import json, math, random, re, sys
 from pathlib import Path
 RACINE = Path(__file__).resolve().parents[1]
 M = json.loads((Path(__file__).resolve().parent / 'meubles.json').read_text())
@@ -91,10 +91,22 @@ def legende(y, textes, corps='10.8pt'):
 def reperes_lieu(l, coul):
     """Trois dates ou trois chiffres sur le lieu, chacun vérifié dans une source officielle (magazine/LIEUX.md)."""
     return ''.join(f'<div style="margin:0 0 2.2mm;font-size:11.4pt;line-height:1.2"><b style="display:block;font:700 18pt/1.05 Lora;color:{coul}">{a}</b>{b}</div>' for a, b in l)
+# ---------- l'ISSN : un par série, attribué par la BnF, le même à chaque numéro ----------
+# Vide tant que la BnF ne l'a pas donné : rien ne s'imprime alors. Ne jamais y mettre un numéro inventé.
+ISSN = dict(a1='', a2='', b1='')
+def issn():
+    """L'ISSN de la série en cours de fabrication, ou rien. Le dernier caractère est une clé : une faute de frappe arrête la fabrication."""
+    n = ISSN.get(Path(sys.argv[0]).resolve().parent.name.split('-')[0], '')
+    if not n: return ''
+    c = n.replace('-', ''); assert re.fullmatch(r'\d{4}-\d{3}[\dX]', n), f'ISSN mal écrit : {n}'
+    cle = -sum(int(x) * k for x, k in zip(c, range(8, 1, -1))) % 11
+    assert c[7] == ('X' if cle == 10 else str(cle)), f'ISSN faux, clé attendue {cle} : {n}'
+    return 'ISSN ' + n
 # ---------- les mentions légales, les mêmes dans les trois magazines ----------
 def mentions(y, h, sources, polices, x=12, w=186, classe='ours'):
     L = [('Éditeur', 'Potomitan™, Médhi Famibelle, Guadeloupe.'),
          ('Contact', 'contact@potomitan.io'),
+         *([('ISSN', f'<span style="white-space:nowrap">{issn()[5:]}</span> (en ligne).')] if issn() else []),
          ('Droits', 'Magazine gratuit. Cartes et visuels : tous droits réservés. Usage scolaire et personnel libre, vente interdite sans accord écrit.'),
          ('Sources', sources),
          ('Polices', f'{polices}, licence SIL OFL.'),
