@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numéro 1 du magazine pour adultes débutants (A1) : écrit index.html (16 pages A4).
+"""Numéro 1 du magazine pour adultes débutants (A1) : écrit index.html (18 pages A4).
 
     python3 magazine/fabriquer.py a1-n01
 
@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
+import adultes as A_; A_.CSS += '.som{padding:.45mm 0}.som>b{height:9.4mm}.som>div{line-height:1.15}'      # douze articles au sommaire
 SUJETS.update({'Six mots de politesse': ('cafe', '#C41627', 25), 'Au marché': ('mango', '#E8A02E', 27), 'Le petit mot passe derrière': ('kaz', '#F2D27A', 27), 'Quatre verbes, une seule forme': '', 'Compter et payer': ('ananas', '#E08A1E', 28), 'Ki lè i yé ?': ('horloge', '#C41627', 21), 'Onze mots du numéro': ('crayon', '#E8A02E', 25)})
 
 # 1 couverture
@@ -27,11 +28,11 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'Au marché'), (6, 'La règle du numéro', 'Le petit mot passe derrière'), (7, 'Quatre verbes, une seule forme', 'Avoir, vouloir, habiter, acheter'), (8, 'Les nombres', 'Compter et payer'),
-       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Nina'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Soup, et la place de la Victoire'), (16, 'Notre application', 'Le défi du mois')]
+       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Nina'), (14, 'An tan lontan', 'Le marché de Pointe-à-Pitre'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Soup, et la place de la Victoire'), (18, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('grande_anse', 'width:100%;height:100%;display:block', '52% 100%') + svg('0 0 70 297', pp(NINA, 47, 277, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous vivez en Guadeloupe, votre famille en vient, ou vous y avez laissé un morceau de cœur. Vous comprenez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 70, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>faire vos courses et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une petite histoire entière</li></ul>", 'clair')
- + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 14.</p>', 'clair')
+ + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
  + mentions(231, 50, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots
@@ -145,7 +146,21 @@ pages.append(bandeau(94, corps=sol(52, 86, 13, 2.4) + piece('tanbou', 52, 62, 46
  + boite(12, 188, 110, 93, '<h2><span class="cr">✎</span> Et votre samedi ?</h2><p>Reprenez les phrases de Nina et changez ce qu\'il faut.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Non an mwen sé', "An k'ay", 'An ka bwè', 'An ka achté', 'Oswè, an']), 'exo')
  + boite(130, 188, 68, 93, f"<h2>Le saviez-vous ?</h2><p>Ce tambour s'appelle {KR('ka')}. Il est au cœur du <b>gwoka</b> : des voix, des tambours et des danses.</p><p style='margin:0'>En 2014, l'UNESCO l'a inscrit au patrimoine culturel immatériel de l'humanité. Et ses chants sont en kréyòl : une leçon à écouter.</p>", 'jaune'))
 
-# 14 mots croisés
+# 14-15 an tan lontan (sources : magazine/LIEUX.md)
+from antan import double, reponses, en_place, marchande, pois, raies, tray, FRUITS
+from personnages import madras
+AVEC_LA = ['pannyé', 'chapo', 'lanp', 'pyébwa']
+pages += double('Le marché de Pointe-à-Pitre', "Nina fait ses courses le samedi. Vers 1910, au même endroit, on faisait déjà comme elle.",
+    [('marche-pointe-a-pitre-131', 107.5, 'Le marché de Pointe-à-Pitre, sous les arbres.')],
+    f"<p>Cherchez dans la photo :</p><p>{KR('on chapo')}<br>un chapeau</p><p>{KR('on pannyé')}<br>un panier</p><p>{KR('on lanp')}<br>une lampe</p><p>{KR('on pyébwa')}<br>un arbre</p><p style='margin:0'>Et tout au fond, la fontaine.</p>",
+    ('La vie en ce temps-là', "<p>Le toit du marché repose sur une charpente de métal, très moderne pour l'époque. Dessous et tout autour, on vend des bananes, des ignames, des balais en latanier.</p><p>Les marchandes appellent. On compare, on discute le prix, on se donne des nouvelles.</p><p style='margin:0'>Les étals sont pleins, mais les poches sont souvent vides. Beaucoup de familles sont pauvres : chaque sou compte.</p>"),
+    ('rue_schoelcher', en_place(marchande('#754123', '#FFFDF5', pois('#FFFDF5'), madras(), FRUITS(), chale='#C41627'), 58, 37.5, .4) + en_place(marchande('#8A5230', '#7FA7B8', raies('#7FA7B8'), madras(1, '#F6E7C4'), FRUITS(), tablier='#FFFDF5', forme='ovale'), 130, 37.5, .4, True)),
+    ('Venir de loin, à pied', "<p>Les marchandes arrivent de la campagne, le panier sur la tête et une main levée pour le tenir. Beaucoup marchent pieds nus.</p><p>Il faut vendre avant de rentrer : l'argent du jour fait vivre la maison.</p><p style='margin:0'><b>Aujourd'hui,</b> le marché et sa fontaine sont toujours là. Allez les voir, et saluez les marchandes en kréyòl.</p>"),
+    ('marchande-de-legumes-162', 41, 72.3, 'Une marchande de légumes.'),
+    ('Le petit mot passe derrière', '<p>Dites « le » ou « la », comme à la page 6 : ' + KR('mawché, mawché-la') + '.</p>' + reponses([('on ' + m, '') for m in AVEC_LA])),
+    'Photos : cartes postales « La Guadeloupe illustrée », n° 131 (détail) et 162, vers 1910.', ' · '.join(f'{i}. {kr(m + "-la")}' for i, m in enumerate(AVEC_LA, 1)))
+
+# 16 mots croisés
 DEF = dict(MANGO='Nina en achète deux', KAFÉ='On le boit le matin', DLO="Elle coule du robinet", BOKIT='Du pain frit, bien garni', KRAB='Il marche de côté', KAZ='On y habite', PWASON='Il nage', TANBOU='On le frappe avec les mains', SANMDI='Le jour de ce numéro', MÈSI='Le mot qui fait toujours plaisir', SOLÈY='Il se couche le soir')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
@@ -155,9 +170,9 @@ EC = min(9.6, 94 / LX, 92 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Les accents comptent : {KR("è")} et <b class="kc">é</b> sont deux lettres différentes.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(54, 66*LX/HX):.1f}mm;height:{min(54, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(54, 66*LX/HX):.1f}mm;height:{min(54, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 15 la carte du numéro
+# 17 la carte du numéro
 carte_du_numero('soup', 'chassecroise', 3)
 pages.append(rub('La carte du numéro', 'Soup, et la Victoire', h=106, pos='0% 60%')
  + carte_lue('soup', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -168,7 +183,7 @@ pages.append(rub('La carte du numéro', 'Soup, et la Victoire', h=106, pos='0% 6
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
 
-# 16 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An té ké vlé dé mango, souplé'; assert PHRASE in PAN[2][1]
 pages.append(promo('a1-n01', 'place_victoire_haut', 'Vous le parlez un peu ?<br>Écrivez-le.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Man Titin', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), f'<p class="kr">{kr("Bonjou ! Ka ou vlé ?")}</p>', kr('An té ké vlé dé mango,') + ' <u>soup</u>',
@@ -176,5 +191,5 @@ pages.append(promo('a1-n01', 'place_victoire_haut', 'Vous le parlez un peu ?<br>
     '<p><b>Le mois prochain :</b> à table !</p><p>famibelle.github.io/KreyolKeyb</p>', pos='70% 100%'))
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Parler'), ('place_victoire', 'Lire'), ('', 'Commander'), ('les_saintes', 'Comprendre'), ('bouillante', 'Compléter'), ('soufriere', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
-         ('grande_anse', 'Parler'), ('place_victoire', 'Lire'), ('fort_delgres', 'Écrire'), ('memorial_acte', 'Jouer'), ('place_victoire', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 1', SUITE)
+         ('grande_anse', 'Parler'), ('place_victoire', 'Lire'), ('fort_delgres', 'Écrire'), ('rue_schoelcher', 'Regarder'), ('', 'Compléter'), ('memorial_acte', 'Jouer'), ('place_victoire', 'Découvrir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 1', SUITE, numeros=range(1, 19))

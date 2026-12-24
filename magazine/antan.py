@@ -4,6 +4,7 @@ Le vêtement, la charge et le geste viennent des cartes postales anciennes. Les 
 on ne redessine jamais une personne photographiée. Même repère que personnages.py ; les pieds sont à y = 92.
 """
 from personnages import *
+from adultes import boite, fenetre, rub, KR
 BOIS, OSIER = '#A9743A', '#C9853A'
 def raies(c, pas=4.4, w=.9):
     """Une étoffe à rayures. Rend (la définition, la couleur à employer)."""
@@ -56,3 +57,33 @@ def dame_jeanne():
     """Une grosse bouteille habillée d'osier, pour l'eau."""
     r = ''.join(fil(f'M{-w:.1f} {y}Q0 {y+1.6} {w:.1f} {y}', '#7A4C1E', .5, .7) for y, w in ((-22, 9.4), (-18, 12), (-14, 13), (-10, 13), (-6, 12), (-2.4, 9.8)))
     return pose('M-2.6-32H2.6V-25H-2.6Z', '#9DBFB4') + pose('M-1.8-34.6H1.8V-31H-1.8Z', '#C9A66B') + pose('M-8.4 0C-15-5-15.6-14-11.6-20.4Q-7.6-26 0-26T11.6-20.4C15.6-14 15-5 8.4 0Z', OSIER) + r + ''.join(fil(f'M{x}-25Q{x*2.5:.1f}-12 {x*1.9:.1f}-.6', '#7A4C1E', .35, .5) for x in (-4, -1.6, 1.6, 4))
+
+# ---------- la rubrique ----------
+def photo(nom, x, y, l, h, legende_):
+    """Une vraie carte postale, posée comme un tirage : bord blanc, ombre, légende dessous."""
+    return f'<div class="b" style="left:{x}mm;top:{y}mm;width:{l}mm"><img src="photos/{nom}.webp" alt="{legende_} Carte postale ancienne." style="display:block;width:{l}mm;height:{h}mm;box-sizing:border-box;border:1.4mm solid #FFFEF8;box-shadow:.5mm .8mm 1.4mm rgba(16,32,42,.45)"><div style="margin-top:2mm;font-size:11.4pt;line-height:1.2">{legende_}</div></div>'
+def double(titre, chapo, photos, regarder, gauche, scene, texte, vignette, exo, credit, solution):
+    """La double page « An tan lontan » : à gauche on regarde les vraies photos, à droite on comprend et on s'exerce.
+
+    [photos] : une grande carte (nom, hauteur, légende), ou deux moyennes. [gauche], [texte] : (titre, html). [scene] : (décor, personnages)."""
+    F, G = 'font-size:14pt;line-height:1.3', 'font-size:15.6pt;line-height:1.34'      # la page de gauche se lit de loin
+    if len(photos) == 1:
+        n, h, l = photos[0]; bas = 62 + h + 17
+        g = photo(n, 12, 62, 122, h, l) + boite(140, 66, 58, h - 4, f'<h2>Regardez bien</h2>{regarder}', 'jaune', F) + boite(12, bas, 186, 277 - bas, f'<h2>{gauche[0]}</h2><div style="columns:2;column-gap:8mm">{gauche[1]}</div>', 'clair', G)
+    else:
+        h = max(p[1] for p in photos); bas = 62 + h + 23
+        g = ''.join(photo(n, 12 + 96 * i, 62, 90, x, l) for i, (n, x, l) in enumerate(photos)) + boite(12, bas, 90, 277 - bas, f'<h2>{gauche[0]}</h2>{gauche[1]}', 'clair', G) + boite(108, bas, 90, 277 - bas, f'<h2>Regardez bien</h2>{regarder}', 'jaune', G)
+    n, l_, h, leg = vignette
+    d = (fenetre(12, 14, 186, 78, scene[0], scene[1], '50% 100%') + boite(12, 106, 180 - l_, h + 10, f'<h2>{texte[0]}</h2>{texte[1]}', 'clair', F) + photo(n, 198 - l_, 102, l_, h, leg)
+         + boite(12, 106 + h + 24, 186, 266 - (106 + h + 24), f'<h2><span class="cr">✎</span> {exo[0]}</h2>{exo[1]}', 'exo', 'font-size:13.4pt;line-height:1.3')
+         + f'<div class="b" style="left:12mm;top:268.6mm;width:186mm;font-size:10.4pt;line-height:1.25;color:#4A4234"><b>Solutions :</b> {solution}</div>'
+         + f'<div class="b" style="left:12mm;top:278mm;width:112mm;font-size:7.6pt;line-height:1.25;color:#4A4234">{credit} D\'après « Scènes des Antilles antan lontan », HC Éditions, 2009.</div>')
+    return [rub('An tan lontan', titre, chapo) + g, d]
+def reponses(L, large=False):
+    """Des lignes à compléter : (la consigne, son sens)."""
+    return ''.join(f'<p class="lig" style="margin:0 0 2.6mm;flex-wrap:nowrap"><span style="white-space:nowrap;width:auto">{i}. {KR(a)}' + (f' <small style="color:#4A4234;font-size:11.4pt">{b}</small>' if b else '') + '</span> <i style="flex:1 1 0"></i></p>' for i, (a, b) in enumerate(L, 1))
+def en_place(d, x, y, k, inv=False): return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{d}</g>'
+FRUITS = lambda: piece_('ananas', -11, -16, 23, '#E08A1E') + piece_('banane', 4, -13, 19, '#F2B632') + piece_('mango', 15, -12, 12, '#E8872B') + tray(27)
+def piece_(n, x, y, t, c):
+    from adultes import piece
+    return piece(n, x, y, t, c)

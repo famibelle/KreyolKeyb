@@ -32,3 +32,14 @@ La plupart ont été lus dans des résultats de recherche et non sur la page ell
 - Le kilibibi, friandise de Marie-Galante, sa recette au sable, son déclin : wikiwand.com/fr/articles/Kilibibi ; ordesiles.com.
 - La Datcha, au bourg du Gosier ; l'îlet inhabité en face : routard.com ; lonelyplanet.fr. Le phare automatisé en 1973, sans gardien après Hugo (1989), panneaux solaires en 1991 : figaronautisme.meteoconsult.fr, 80907. La date du phare actuel varie selon les sources : non imprimée.
 - La galette de l'Épiphanie, à la frangipane ou à la goyave : rci.fm, « La galette, star de l'Épiphanie ». Le début du carnaval : routard.com et aircaraibes.com ne donnent pas le même dimanche, aucune date imprimée.
+
+## Les doubles pages « An tan lontan » ajoutées aux numéros 1 et au spécial
+
+Le fond vient de *Scènes des Antilles antan lontan*, HC Éditions, 2009, redit avec nos mots ; le reste se voit sur les photos.
+
+- **A1, n° 1, p. 14 et 15** : le marché couvert, la charpente de métal, les ignames, les balais en latanier, la fontaine restaurée et la misère, p. 96 et 97 ; les marchandes, p. 110 et 111. Photos : « La Guadeloupe illustrée », n° 131 (partie droite) et 162.
+- **A2, n° 1, p. 14 et 15** : l'arrivée du bateau, les habits blancs, l'attente, p. 68. Photos : Les Saintes et Basse-Terre, p. 68, série non identifiée ; « La Guadeloupe illustrée », n° 46, p. 71.
+- **B1, n° 1, p. 14 et 15** : le bac, le pont posé sur des flotteurs, p. 70 et 71. Photos : le pont (partie gauche) et la gabare de la Rivière Salée, série non identifiée. Le livre ne date pas le pont : aucune date imprimée.
+- **Spécial 31 décembre, p. 4 et 5** : paquebot, goélette, hydravion postal et attente des lettres, p. 74 et 75. Photos : « La Guadeloupe illustrée », n° 182 à confirmer (le « Normandie ») et n° 85 (le « Lillian »).
+
+Droits : « La Guadeloupe illustrée », 1907 à 1910, sans photographe connu. Pour les quatre cartes sans série identifiée, aucun nom n'est lisible sur la reproduction : **chercher l'éditeur au dos ou aux Archives départementales** (cote 5 FI). Phos (mort en 1931) serait libre ; Boisel a réédité ses clichés.

@@ -104,6 +104,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 14**
 
+- [ ] on pannyé
+
+**Page 15**
+
+- [ ] mawché, mawché-la
+- [ ] chapo-la
+- [ ] lanp-la
+
+**Page 16**
+
 - [ ] sé krab-la
 - [ ] sé fwi-la
 - [ ] sé zanmi-la
@@ -111,12 +121,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] I dizè
 - [ ] I katrè-é-dimi
 
-**Page 15**
+**Page 17**
 
 - [ ] An té ké vlé on bon soup.
 - [ ] Nou ka kontré Lapwent.
 
-**Page 16**
+**Page 18**
 
 - [ ] Bonjou ! Ka ou vlé ?
 
@@ -407,6 +417,24 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 14**
 
+- [ ] Ès ou ka vwè sa ?
+- [ ] dé bato
+- [ ] on pakèt moun
+
+**Page 15**
+
+- [ ] Moun té ka atann bato-la.
+- [ ] Nou té ka gadé lanmè-la.
+- [ ] Yo té ka vann pwason.
+- [ ] Kapitenn-la té ka palé.
+- [ ] An ka pwan bato-la, an té ka pwan bato-la
+- [ ] Moun ka atann bato-la.
+- [ ] Nou ka gadé lanmè-la.
+- [ ] Yo ka vann pwason.
+- [ ] Kapitenn-la ka palé.
+
+**Page 16**
+
 - [ ] i ké vin èvè nou
 - [ ] nou vwè moulen-la
 - [ ] an ké dòmi Marigalant
@@ -414,7 +442,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] zòt ké rété akaz
 - [ ] Ay tou dwèt. Pwan twazyèm lari asi men gòch.
 
-**Page 15**
+**Page 17**
 
 - [ ] An vwè on bèl papiyon.
 - [ ] An kontan davwa
@@ -570,9 +598,20 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 15**
 
+- [ ] nou té ké pwan bato
+- [ ] an té ké rété akaz
+- [ ] yo té ké pati bonnè
+- [ ] Si pa té ni pon
+- [ ] Nou ké pwan bato.
+- [ ] An ké rété akaz.
+- [ ] Yo ké pati bonnè.
+- [ ] Si pa té ni pon, an té ké
+
+**Page 17**
+
 - [ ] Si an té on zwazo…
 
-**Page 16**
+**Page 18**
 
 - [ ] Ou ni rézon, mé fò nou
 - [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.
@@ -606,3 +645,13 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ka aprann kréyòl.
 - [ ] An ka vwè zanmi an mwen.
 - [ ] An ka dòmi bonnè.
+
+**Page 4**
+
+- [ ] on ti bato
+
+**Page 5**
+
+- [ ] An ké ékri-w ankò.
+- [ ] Isidan, nou byen.
+- [ ] Fanmi-la ka voyé bonjou.

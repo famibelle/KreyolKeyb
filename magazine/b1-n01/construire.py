@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numéro 1 du magazine pour adultes qui discutent (B1) : écrit index.html (16 pages A4).
+"""Numéro 1 du magazine pour adultes qui discutent (B1) : écrit index.html (18 pages A4).
 
     python3 magazine/fabriquer.py b1-n01
 
@@ -27,11 +27,11 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Ils la défendent', 'Six phrases pour la mangrove'), (4, 'Pour ou contre', 'Un magasin dans la mangrove ?'), (5, 'Oui, oui mais, non', 'Neuf façons de répondre'), (6, 'La règle du numéro', 'Si, et tout devient possible'), (7, 'À vous de relier', 'Six phrases coupées en deux'), (8, 'Dire poliment', 'Je voudrais, on pourrait'), (9, 'Le bon ton', 'Cinq situations'),
-       (10, 'Lecture', 'Les quatre palétuviers'), (12, "L'orthographe", "Deux façons de s'écrire"), (13, "À vous d'écrire", 'Un message à la mairie'), (14, 'Mots croisés et solutions', 'Onze mots du numéro'), (15, 'La carte du numéro', 'Klendenden, et la mangrove'), (16, 'Notre application', 'Le défi du mois')]
+       (10, 'Lecture', 'Les quatre palétuviers'), (12, "L'orthographe", "Deux façons de s'écrire"), (13, "À vous d'écrire", 'Un message à la mairie'), (14, 'An tan lontan', 'Traverser la Rivière Salée'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Klendenden, et la mangrove'), (18, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('grand_cul_de_sac', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(ALBE, 26, 293, 1.05, inv=True, geste='montrer'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous racontez votre week-end sans hésiter. Mais quand la discussion s\'anime, vous repassez au français. Ce numéro vous donne de quoi rester en kréyòl : un sujet qui compte, et des avis qui s\'affrontent.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre treize')
  + boite(10, 18, 52, 88, "<h2>Vous saurez</h2><ul><li>donner votre avis</li><li>approuver, nuancer, refuser</li><li>imaginer avec « si »</li><li>demander poliment</li><li>lire des phrases d'auteurs</li></ul>", 'clair')
- + boite(10, 114, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle vient d'un vrai texte, au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 14, ou au bas de la page.</p>", 'clair')
+ + boite(10, 114, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle vient d'un vrai texte, au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 16, ou au bas de la page.</p>", 'clair')
  + mentions(226, 56, SOURCES + ' Citations : Marga Anzala, « Zyé a Mangrov\'la » ; André Alidor, « Mèsi bèl mangwòv », 2024.', 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six phrases
@@ -157,7 +157,21 @@ pages.append(rub("À vous d'écrire", 'Un message à la mairie', "Un coin de nat
  + boite(96, 62, 102, 219, '<h2><span class="cr">✎</span> Votre brouillon</h2>' + ''.join(f'<p style="margin:0"><b>{i}. {q}</b></p>' + '<p class="lig large"><i></i></p>' * n for i, (q, n) in enumerate(zip(PLAN, (3, 4, 5, 3)), 1)), 'exo')
  + boite(12, 230, 78, 51, f"<h2>N'oubliez pas</h2><p style='margin:0'>Une idée par phrase. Un {KR('té ké')} pour demander, un {KR('davwa')} pour expliquer. Puis relisez à voix haute : l'oreille corrige beaucoup.</p>", 'clair'))
 
-# 14 mots croisés et solutions
+# 14-15 an tan lontan (sources : magazine/LIEUX.md)
+from antan import double, reponses
+SANPON = [('Nou ké pwan bato.', 'Nous prendrons le bateau.', 'nou té ké pwan bato'), ('An ké rété akaz.', 'Je resterai à la maison.', 'an té ké rété akaz'), ('Yo ké pati bonnè.', 'Ils partiront tôt.', 'yo té ké pati bonnè')]
+for *_, r in SANPON: kr(r)
+pages += double('Traverser la Rivière Salée', "Entre Basse-Terre et Grande-Terre passe un bras de mer bordé de mangrove. Comment aller de l'autre côté ?",
+    [('pont-riviere-salee', 98.3, 'Pointe-à-Pitre, le pont de la Rivière Salée.')],
+    f"<p>Regardez sous le tablier : de gros cylindres posés sur l'eau. Ce sont des flotteurs. {KR('Pon-la')} ne touche pas le fond.</p><p>Comptez les promeneurs. Pourquoi s'arrêtent-ils ?</p><p style='margin:0'>À l'arrière-plan, une ligne d'arbres : c'est la rive.</p>",
+    ('La vie en ce temps-là', "<p>Avant le pont, on passe l'eau sur un bac, une grande barque plate. Les gens, les bêtes et les marchandises montent ensemble, et tout le monde attend son tour.</p><p>Avec le pont, on traverse à pied, quand on veut : pour vendre, pour travailler, pour voir la famille de l'autre rive.</p><p style='margin:0'>Mais il faut aussi laisser passer les bateaux : la Rivière Salée est leur raccourci entre deux baies. Déjà, chacun défend son chemin. Traverser, naviguer, protéger la mangrove : la discussion n'est pas finie.</p>"),
+    ('pont_riviere_salee', ''),
+    ('Le bac, ou la patience', "<p>Sur cette photo, des cordes guident le bac. Des hommes en chapeau sont déjà à bord.</p><p>On ne passe pas quand on veut. On attend, on se serre, on se parle.</p><p style='margin:0'>Perdait-on du temps, ou en gagnait-on ? Donnez votre avis à voix haute, avec " + KR('dapré mwen') + ".</p>"),
+    ('gabare-riviere-salee', 90, 60.6, 'Pointe-à-Pitre, la gabare de la Rivière Salée.'),
+    ('Si le pont n\'existait pas', '<p>' + KR('Si pa té ni pon') + '… Mettez la suite à la forme du rêve, celle de la page 6 : ' + KR('ké') + ' devient ' + KR('té ké') + '.</p>' + reponses([(a, b) for a, b, _ in SANPON]) + '<p class="lig" style="margin:0;flex-wrap:nowrap"><span style="white-space:nowrap;width:auto">4. À vous : ' + KR('Si pa té ni pon, an té ké') + '</span> <i style="flex:1 1 0;min-width:0"></i></p>'),
+    'Photos : cartes postales du début du XXe siècle (la première est un détail).', KR('Si pa té ni pon') + ' ' + ' '.join(f'{i}. {kr(r)}.' for i, (*_, r) in enumerate(SANPON, 1)))
+
+# 16 mots croisés et solutions
 DEF = dict(MANGWÒV='La forêt de ce numéro', PALÉTIVYÉ='Il y en a quatre sortes', KRAB='Il est en couverture', RASIN="Elle tient l'arbre debout", SIKLON='Son vent fait peur', PWASON="Il grandit entre les racines", ZUIT='On la trouve sur les racines', LANMÈ='Son eau est salée', FÈY='Elle porte des grains de sel', TRAVAY='« Fò nou… ! »', KLENDENDEN='La luciole')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
@@ -166,9 +180,9 @@ EC = min(9.6, 94 / LX, 92 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes, ou presque.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 14, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 15 la carte
+# 17 la carte
 carte_du_numero('klendenden', 'chassecroise', 1)
 cite('Klendenden limé dé ti klou an tèt a-y')
 pages.append(rub('La carte du numéro', 'Klendenden, la luciole', h=106, pos='0% 100%')
@@ -180,14 +194,14 @@ pages.append(rub('La carte du numéro', 'Klendenden, la luciole', h=106, pos='0%
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>L'un commence : {KR('Si an té on zwazo…')} L'autre finit la phrase avec {KR('an té ké…')}, puis on échange.</p>", 'jaune'))
 
-# 16 l'application : touches comptées par clavier.js
+# 18 l'application : touches comptées par clavier.js
 PHRASE = 'Ou ni rézon, mé fò nou pwotéjé mangwòv-la'
 pages.append(promo('b1-n01', 'grand_cul_de_sac_haut', 'Vous avez un avis ?<br>Écrivez-le.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Ludo', svg('-16.5 -60 34 34', pp(LUDO, 0, 0, 1)), f'<p class="kr">{kr("Nou bizwen on magazen isit !")}</p>', kr('Ou ni rézon, mé fò nou') + ' <u>pwot</u>',
     f'<p>Ludo n\'est pas de votre avis. Répondez-lui :</p><p>{KR(PHRASE + ".")}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Ajoutez votre argument.</li></ol>', 22, PHRASE,
     '<p><b>Le mois prochain :</b> le travail</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
-CSS_B1 = '''.treize .som{padding:.35mm 0}.treize .som>div{line-height:1.12}.treize .som strong{font-size:12.4pt;line-height:1.1}.treize .som div span{font-size:11pt;line-height:1.1;display:block}.treize .som>b{font-size:17pt;line-height:1.35}.ep{display:flex;gap:5mm;margin-bottom:4.6mm}.ep>b{font-family:Lora;font-size:30pt;line-height:.9;color:var(--acc);width:9mm;flex:none}.ep .kr{font-size:15.4pt;line-height:1.22;display:block}.ep small{display:block;font-size:12pt;line-height:1.2;color:#4A4234;margin-top:.8mm}.voc.un td{padding:.9mm 0}.voc.un b{display:block;line-height:1.15}.voc.un small{font-size:11pt;color:#4A4234;font-weight:400;display:block;line-height:1.15}.reg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+CSS_B1 = '''.treize .som{padding:.55mm 0 .7mm}.treize .som>div{line-height:1.12}.treize .som strong{font-size:12.4pt;line-height:1.1}.treize .som div span{font-size:11pt;line-height:1.1;display:block}.treize .som>b{font-size:15.6pt;line-height:1.1;height:9mm}.ep{display:flex;gap:5mm;margin-bottom:4.6mm}.ep>b{font-family:Lora;font-size:30pt;line-height:.9;color:var(--acc);width:9mm;flex:none}.ep .kr{font-size:15.4pt;line-height:1.22;display:block}.ep small{display:block;font-size:12pt;line-height:1.2;color:#4A4234;margin-top:.8mm}.voc.un td{padding:.9mm 0}.voc.un b{display:block;line-height:1.15}.voc.un small{font-size:11pt;color:#4A4234;font-weight:400;display:block;line-height:1.15}.reg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.tri p{margin:0!important}.mais{padding:7mm 5mm 3mm;background:var(--or)}.mais>h2:first-child{background:#8A5A00!important}
 .nn{display:inline-block;flex:none;width:6.4mm;height:6.4mm;line-height:6.2mm;text-align:center;background:var(--acc);color:#fff;font-size:11.4pt;font-weight:700}.moit{display:grid;grid-template-columns:1fr 1fr;gap:14mm}.moit p{display:flex;align-items:center;gap:3mm;min-height:14.4mm;margin:0 0 2.4mm;line-height:1.2;font-size:13.4pt}.moit .kr{flex:1}.moit u{flex:none;width:3mm;height:3mm;border-radius:50%;background:#1A1A1A;order:9}.moit div+div u{order:0}.moit div+div .nn{order:9}
 .quatre.petit{gap:4mm 5mm}.quatre.petit>div{padding:3mm 5mm}.quatre.petit p{margin:0 0 1mm;font-size:14.4pt}.conj.b1{font-size:14pt}.conj.b1 th{font-size:15pt;padding:1.6mm 3mm;background:var(--acc)!important;color:#FFF8E6!important}.conj.b1 td{padding:1.7mm 3mm;color:#A3174A}.conj.b1 td:first-child{color:#4A4234}
@@ -197,6 +211,6 @@ CSS_B1 = '''.treize .som{padding:.35mm 0}.treize .som>div{line-height:1.12}.trei
 .src{font-size:10pt;color:#5A4B33;margin:0}.vb{background:#FFD96B;border-radius:0;color:#5A1030;padding:0 .7mm}.quatre{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.quatre>div{background:var(--ton);padding:4mm 5mm}.quatre>div>b.kr{font-family:Lora;font-size:25pt;line-height:1;color:var(--acc)}.quatre>div>span{font-size:13pt;margin-left:3mm;color:#4A4234}.quatre p{font-size:15pt;line-height:1.3;margin:2.4mm 0 1.4mm}.quatre small{font-size:11.6pt;display:block;line-height:1.2;color:#4A4234}
 .rem .q1{margin:0;line-height:1.2;font-size:12.6pt}.rem .lig{margin:0 0 1.6mm;min-height:7mm}.mel{color:#1A1A1A;white-space:nowrap}.inv{font-size:10.6pt;line-height:1.25;color:#4A4234;display:flex;align-items:center}.inv>div{transform:rotate(180deg)}
 .ecou{display:flex;justify-content:center}.ecou svg{width:39mm;height:39mm}.ecou+.pt{font-size:11.4pt;line-height:1.2;margin:1.6mm 0 0}.num p{display:flex;align-items:center;gap:3mm;margin:0 0 1.5mm;font-size:13.4pt}.num i{width:7mm;height:7mm;border:.4mm solid #4A4234;flex:none;background:#fff}.tr{flex-wrap:wrap;margin-bottom:2.2mm;gap:1.4mm}.tr i{flex:0 0 32mm!important}.tr>b:first-child{color:var(--acc);font-family:Lora;font-size:15pt;margin-right:1mm}.sig{font-style:italic;font-size:10.4pt!important}.quatre.petit p{font-size:16pt!important}.quatre.petit small{font-size:12.4pt}.tri .kr{font-size:14.6pt!important}.tri small{font-size:12pt!important}.pour>p .kr,.contre>p .kr{font-size:14.6pt}.pour>p,.contre>p{margin-bottom:4.4mm}.moit.ois p{min-height:8mm;margin:0 0 .8mm}.moit.ois{gap:14mm}'''
-SUITE = [('', ''), ('', ''), ('grand_cul_de_sac', 'Lire'), ('grand_cul_de_sac', 'Discuter'), ('morne_a_l_eau', 'Répondre'), ('petite_terre', 'Comprendre'), ('traversee', 'Relier'), ('sofaia', 'Demander'), ('datcha', 'Demander'), ('grand_cul_de_sac', 'Lire'), ('grand_cul_de_sac', 'Répondre'), ('memorial_acte', 'Écrire'), ('mamelles', 'Écrire'), ('grand_etang', 'Jouer'), ('grand_cul_de_sac', 'Découvrir'), ('', '')]
+SUITE = [('', ''), ('', ''), ('grand_cul_de_sac', 'Lire'), ('grand_cul_de_sac', 'Discuter'), ('morne_a_l_eau', 'Répondre'), ('petite_terre', 'Comprendre'), ('traversee', 'Relier'), ('sofaia', 'Demander'), ('datcha', 'Demander'), ('grand_cul_de_sac', 'Lire'), ('grand_cul_de_sac', 'Répondre'), ('memorial_acte', 'Écrire'), ('mamelles', 'Écrire'), ('pont_riviere_salee', 'Regarder'), ('', 'Imaginer'), ('grand_etang', 'Jouer'), ('grand_cul_de_sac', 'Découvrir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 1', SUITE, 'b1')
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 1', SUITE, 'b1', range(1, 19))

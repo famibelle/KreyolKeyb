@@ -142,15 +142,12 @@ pages.append('<div class="rub seul">À découper : douze cartes pour la table</d
 pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
 
 # 11 an tan lontan : la rubrique de chaque numéro qui explique la vie d'autrefois. Le fond vient du livre de Medhi, p. 78 et 94 à 113 (magazine/LIEUX.md) : les faits, redits et redessinés.
-from antan import marchande, raies, pois, tray, caisse_de_lait, sorbetiere, dame_jeanne
+from antan import photo, marchande, raies, pois, tray, caisse_de_lait, sorbetiere, dame_jeanne
 fruits = piece('ananas', -11, -16, 23, CO['ananas']) + piece('banane', 4, -13, 19, CO['banane']) + piece('mango', 15, -12, 12, '#E8872B') + piece('fouyapen', -20, -11, 11, CO['fouyapen']) + tray(27)
 GENS = [(35, 'machann fwi', 'marchande de fruits', marchande('#754123', '#FFFDF5', pois('#FFFDF5'), madras(), fruits, chale='#C41627')),
         (81, 'machann lèt', 'marchande de lait', marchande('#8A5230', '#7FA7B8', raies('#7FA7B8'), madras(1, '#F6E7C4'), caisse_de_lait(), tablier='#FFFDF5', forme='ovale')),
         (127, 'machann sòwbé', 'marchande de sorbet', marchande('#6B3D22', '#E9B24A', raies('#E9B24A', 5.6, 1.2), madras(1.15), sorbetiere(), chale='#FFFDF5', age=True, large=False)),
         (173, 'dlo', "l'eau de la fontaine", marchande('#8E5532', '#B4502F', pois('#B4502F', '#FFE9C9'), madras(1, '#DDE9EC'), dame_jeanne(), forme='fine', large=False))]
-def photo(nom, x, y, l, h, legende_):
-    """Une vraie carte postale, posée comme un tirage : bord blanc, ombre, légende dessous."""
-    return f'<div class="b" style="left:{x}mm;top:{y}mm;width:{l}mm"><img src="photos/{nom}.webp" alt="{legende_} Carte postale ancienne." style="display:block;width:{l}mm;height:{h}mm;box-sizing:border-box;border:1.4mm solid #FFFEF8;box-shadow:.5mm .8mm 1.4mm rgba(16,32,42,.45)"><div style="margin-top:2mm;font-size:11.4pt;line-height:1.2">{legende_}</div></div>'
 QUIV = [("Vous avez très chaud.", 'machann sòwbé'), ("Il vous faut deux mangues.", 'machann fwi'), ("Votre café est trop noir.", 'machann lèt')]
 pages.append(rub('An tan lontan', 'La vie des marchandes', "Vers 1910, il n'y a pas de supermarché. Les courses viennent à vous, à pied, sur la tête des femmes.")
  + fenetre(12, 60, 186, 74, 'marche_trois_rivieres', ''.join(f'<g transform="translate({x-12} 35.6) scale({.385 - i % 2 * .77} .385)">{d}</g>' for i, (x, _, _, d) in enumerate(GENS)), '50% 100%')

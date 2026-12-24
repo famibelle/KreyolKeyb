@@ -1,6 +1,6 @@
 # Programme 2027 du magazine
 
-Tiré du livre de cartes postales *Scènes des Antilles antan lontan* (HC Éditions, 2009) : il donne les sujets, jamais ses textes, ses photos ni ses visages. Les pages citées sont celles du livre. Proposition à valider, rien n'est écrit ni relu.
+Tiré du livre de cartes postales *Scènes des Antilles antan lontan* (HC Éditions, 2009) : il donne les sujets et les faits, jamais ses textes ; ses cartes postales du domaine public s'impriment, l'auteur vérifié. Les pages citées sont celles du livre. Proposition à valider, rien n'est écrit ni relu.
 
 **Règle (Medhi, décembre 2026) : chaque numéro, dans les trois séries, a sa page « An tan lontan », qui explique la vie en Guadeloupe à cette époque.** Les sujets ci-dessous sont ceux de cette page.
 
