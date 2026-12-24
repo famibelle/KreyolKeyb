@@ -26,7 +26,7 @@ import org.json.JSONObject
  * - [JEUX] : une carte de chacun des six jeux ;
  * - [PAYSAGES] : chaque lieu des cartes à chacune de ses quatre heures ;
  * - [ANTAN] : l'édition spéciale « An tan lontan », les huit scènes d'autrefois
- *   à leurs quatre heures, hors de l'album des paysages (27.9.0). Ses cartes
+ *   à leurs quatre heures, hors de l'album des paysages (27.10.0). Ses cartes
  *   ont leur propre habit : voir [Antan].
  *
  * Deux règles, qui valent pour toutes :

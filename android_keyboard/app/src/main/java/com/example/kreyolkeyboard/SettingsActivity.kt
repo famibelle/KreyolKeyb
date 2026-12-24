@@ -9316,19 +9316,21 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             colonne.addView(TextView(activity).apply {
-                text = "🎮 Jé"
-                textSize = 22f
+                text = "Jé"
+                textSize = 24f
                 setTypeface(null, Typeface.BOLD)
-                setTextColor(Color.parseColor("#1C1C1C"))
-                setPadding(4, 0, 4, 6)
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+                setPadding(enDp(2), 0, enDp(2), enDp(2))
             })
+            // Deux lignes de présentation sont devenues une : les vignettes
+            // disent de quoi chaque jeu a l'air, et ce qu'elles ne disent pas
+            // est sur la fiche, à une touche du ⓘ.
             colonne.addView(TextView(activity).apply {
-                text = "Six façons de jouer avec les mots du dictionnaire " +
-                        "kréyòl du clavier, et de quoi les revoir."
+                text = "Chaque partie gagnée donne une carte."
                 textSize = 14f
-                setTextColor(Color.parseColor("#666666"))
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                 setLineSpacing(0f, 1.25f)
-                setPadding(4, 0, 4, 20)
+                setPadding(enDp(2), 0, enDp(2), enDp(14))
             })
 
             colonne.addView(banniereCarnet(activity))
@@ -9348,6 +9350,10 @@ class SettingsActivity : AppCompatActivity() {
             // s'étirerait sur toute la largeur. Quatre par ligne sur une
             // tablette couchée : les sept jeux y tiennent alors sur un écran,
             // au lieu de cartes de 50 cm de large qu'il fallait faire défiler.
+            colonne.addView(Matiere.surtitre(activity, "Les sept jeux").apply {
+                (layoutParams as? LinearLayout.LayoutParams)?.topMargin = enDp(16)
+            })
+
             val parLigne = if (DeuxColonnes.actives(activity)) 4 else 2
             jeux.chunked(parLigne).forEach { paire ->
                 colonne.addView(LinearLayout(activity).apply {
@@ -9355,7 +9361,7 @@ class SettingsActivity : AppCompatActivity() {
                     layoutParams = LinearLayout.LayoutParams(
                         LinearLayout.LayoutParams.MATCH_PARENT,
                         LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { bottomMargin = 16 }
+                    ).apply { bottomMargin = enDp(12) }
                     paire.forEachIndexed { rang, jeu ->
                         addView(carteJeu(activity, jeu, marginDroite = rang < parLigne - 1))
                     }
@@ -9577,7 +9583,67 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        private fun carteJeu(activity: SettingsActivity, jeu: Jeu, marginDroite: Boolean) =
+        /**
+         * Une tuile du hub : la vignette peinte du jeu, son nom sur la plaque
+         * de kraft, et le ⓘ de sa fiche dans le coin (27.9.0, porté de
+         * LuxKeyb 74.3.0).
+         *
+         * La tuile perd son résumé : l'image dit ce que le jeu demande, et le
+         * texte complet reste à une touche, sur la fiche. Un jeu sans scène
+         * garde l'ancienne carte blanche.
+         */
+        private fun carteJeu(activity: SettingsActivity, jeu: Jeu, marginDroite: Boolean): View {
+            val d = resources.displayMetrics.density
+            val scene = VignetteJeu.scenePour(jeu.nom)
+                ?: return carteJeuSansVignette(activity, jeu, marginDroite)
+            val fiche = com.example.kreyolkeyboard.carnet.JeuCarte.JEUX
+                .firstOrNull {
+                    it.nom == jeu.nom && it in com.example.kreyolkeyboard.carnet.FicheJeu.JEUX
+                }
+
+            return FrameLayout(activity).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                ).apply { if (marginDroite) rightMargin = (12 * d).toInt() }
+                addView(
+                    VignetteJeu(activity, jeu.nom, scene, Color.parseColor(jeu.couleur)),
+                    FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.MATCH_PARENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT
+                    )
+                )
+                // Le ⓘ de la fiche, dans le coin de la plaque : il doit rester
+                // touchable sans que le doigt ouvre le jeu.
+                fiche?.let { carte ->
+                    addView(TextView(activity).apply {
+                        text = "ⓘ"
+                        textSize = 17f
+                        setTextColor(Color.WHITE)
+                        gravity = Gravity.CENTER
+                        contentDescription = activity.getString(R.string.jeu_fiche_titre)
+                        setPadding((12 * d).toInt(), (8 * d).toInt(), (12 * d).toInt(), (8 * d).toInt())
+                        setOnClickListener {
+                            com.example.kreyolkeyboard.carnet.FicheJeu.montrer(
+                                activity, carte, jeu.resume
+                            )
+                        }
+                    }, FrameLayout.LayoutParams(
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        FrameLayout.LayoutParams.WRAP_CONTENT,
+                        Gravity.BOTTOM or Gravity.END
+                    ))
+                }
+                isClickable = true
+                setOnClickListener { ouvrirLeJeu(jeu) }
+            }
+        }
+
+        /** L'ancienne carte blanche, pour un jeu qui n'aurait pas de vignette. */
+        private fun carteJeuSansVignette(
+            activity: SettingsActivity,
+            jeu: Jeu,
+            marginDroite: Boolean
+        ): View =
             LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
                 gravity = Gravity.CENTER_HORIZONTAL
@@ -9639,6 +9705,9 @@ class SettingsActivity : AppCompatActivity() {
                 isClickable = true
                 setOnClickListener { ouvrirLeJeu(jeu) }
             }
+
+        private fun enDp(valeur: Int): Int =
+            (valeur * resources.displayMetrics.density).toInt()
 
         private fun ouvrirLeJeu(jeu: Jeu, fragment: Fragment = jeu.fabrique()) {
             val conteneur = conteneurJeu ?: return
