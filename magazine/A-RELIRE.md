@@ -207,11 +207,9 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 11**
 
-- [ ] Vini vwè ! Mi bèl mango !
-- [ ] I té ka pòté pannyé-la asi tèt a-y.
-- [ ] Mi bèl zannanna !
-- [ ] Pwason fré ! Vini vwè !
-- [ ] Bèl bannann !
+- [ ] machann fwi
+- [ ] machann lèt
+- [ ] Dlo mousach pa lèt.
 
 **Page 12**
 

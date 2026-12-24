@@ -141,18 +141,22 @@ def grille(dos):
 pages.append('<div class="rub seul">À découper : douze cartes pour la table</div>' + grille(False))
 pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
 
-# 11 an tan lontan : la rubrique de chaque numéro qui explique la vie d'autrefois (sources : magazine/LIEUX.md)
-CRIS = [('ananas', 'Mi bèl zannanna !', 'Voici de beaux ananas !'), ('poisson', 'Pwason fré ! Vini vwè !', 'Poisson frais ! Venez voir !'), ('banane', 'Bèl bannann !', 'Belles bananes !')]
-def panier(x, y, k):
-    """Le panier plein, posé au sol."""
-    return f'<g transform="translate({x} {y}) scale({k})"><ellipse cx="0" cy="10" rx="13" ry="2" fill="#10202A" opacity=".3"/>' + piece('banane', -5, -13, 17, CO['banane']) + piece('mango', 7, -12, 12, '#E8872B') + piece('sitwon', 1, -10, 9, CO['sitwon']) + piece('pannye', 0, 0, 27, '#C9853A') + '</g>'
-pages.append(rub('An tan lontan', 'La vie des marchandes', "Au temps des grands-parents, il n'y avait pas de supermarché. On achetait au marché, ou à la marchande qui passait dans la rue.")
- + fenetre(12, 62, 186, 82, 'marche_trois_rivieres', pp(TITIN, 46, 74, .98) + pp(NINA, 154, 76, .96, inv=True) + panier(85, 71, 1.05), '50% 100%')
- + bulle(kr('Vini vwè ! Mi bèl mango !'), 'left:74mm;top:87mm', ('g', 4.4, 'bas', .75)) + bulle(kr('Ki pri ?'), 'right:62mm;top:104mm', ('d', 4.4, 'bas', .75))
- + boite(12, 154, 112, 76, f"""<h2>La vie en ce temps-là</h2><p>Autour de la case, beaucoup de familles cultivent un jardin : des racines, des bananes, des herbes. On mange d'abord. Ce qui reste se vend au marché. La marchande gagne peu, rarement de quoi s'enrichir.</p><p style="margin:0">À Pointe-à-Pitre, la grande halle de fer ouvre en 1874, après un incendie. À côté, une fontaine apporte l'eau potable aux habitants.</p>""", 'clair', 'font-size:13pt')
- + boite(130, 154, 68, 76, f"<h2>Sur la tête</h2><p>Le panier est tressé en bambou et en liane. L'artisan creuse le fond avec son genou : ainsi, il tient bien sur la tête.</p><p style='margin:0'>{KR('I té ka pòté pannyé-la asi tèt a-y.')}<br>Elle portait le panier sur sa tête.</p>", 'jaune', 'font-size:13pt')
- + ''.join(boite(12 + 38.6*i, 240, 35, 41, svg('-70 -58 140 122', decoupe(n, 0, 2, 92, CO[n], True), 'width:100%;height:17mm;margin:0 auto 1mm') + f'<p style="margin:0;font-size:12.6pt;line-height:1.15">{KR(k)}</p><small style="font-size:10.6pt;line-height:1.15">{f}</small>', 'clair cri', 'padding:2mm 1.5mm') for i, (n, k, f) in enumerate(CRIS))
- + boite(130, 240, 68, 41, f'<h2><span class="cr">✎</span> À vous de crier</h2><p style="margin:0 0 1mm;font-size:12pt;line-height:1.2">Ces trois cris sont écrits pour vous. À votre tour : {KR("Mi")} veut dire « voici ».</p><p class="lig" style="margin:0">{KR("Mi bèl")} <i></i></p>', 'exo'))
+# 11 an tan lontan : la rubrique de chaque numéro qui explique la vie d'autrefois. Le fond vient du livre de Medhi, p. 78 et 94 à 113 (magazine/LIEUX.md) : les faits, redits et redessinés.
+from antan import marchande, raies, pois, tray, caisse_de_lait, sorbetiere, dame_jeanne
+fruits = piece('ananas', -11, -16, 23, CO['ananas']) + piece('banane', 4, -13, 19, CO['banane']) + piece('mango', 15, -12, 12, '#E8872B') + piece('fouyapen', -20, -11, 11, CO['fouyapen']) + tray(27)
+GENS = [(35, 'machann fwi', 'marchande de fruits', marchande('#754123', '#FFFDF5', pois('#FFFDF5'), madras(), fruits, chale='#C41627')),
+        (81, 'machann lèt', 'marchande de lait', marchande('#8A5230', '#7FA7B8', raies('#7FA7B8'), madras(1, '#F6E7C4'), caisse_de_lait(), tablier='#FFFDF5', forme='ovale')),
+        (127, 'machann sòwbé', 'marchande de sorbet', marchande('#6B3D22', '#E9B24A', raies('#E9B24A', 5.6, 1.2), madras(1.15), sorbetiere(), chale='#FFFDF5', age=True, large=False)),
+        (173, 'dlo', "l'eau de la fontaine", marchande('#8E5532', '#B4502F', pois('#B4502F', '#FFE9C9'), madras(1, '#DDE9EC'), dame_jeanne(), forme='fine', large=False))]
+QUIV = [("Vous avez très chaud.", 'machann sòwbé'), ("Il vous faut deux mangues.", 'machann fwi'), ("Votre café est trop noir.", 'machann lèt')]
+pages.append(rub('An tan lontan', 'La vie des marchandes', "Vers 1910, il n'y a pas de supermarché. Les courses viennent à vous, à pied, sur la tête des femmes.")
+ + fenetre(12, 60, 186, 96, 'marche_trois_rivieres', ''.join(f'<g transform="translate({x-12} 46.4) scale({.5 - i % 2} .5)">{d}</g>' for i, (x, _, _, d) in enumerate(GENS)), '50% 100%')
+ + ''.join(f'<div class="nappe" style="left:{x-21}mm;top:153mm;width:42mm"><b>{KR(a)}</b>{b}</div>' for x, a, b, _ in GENS)
+ + boite(12, 174, 90, 63, """<h2>Au marché, dans les rues</h2><p>Les marchandes descendent de la campagne. Au marché, les bananes sont posées par terre, le reste dans des paniers ou sur un <b>tray</b>, un plateau de bois. On discute le prix. Parfois, on échange, sans argent.</p><p style="margin:0">D'autres passent dans les rues et appellent. Le lait voyage en bouteilles, et se verse dans votre pot.</p>""", 'clair', 'font-size:12.4pt;line-height:1.27')
+ + boite(108, 174, 90, 63, f"""<h2>L'eau, sur la tête aussi</h2><p>L'eau courante est rare. On va à la fontaine, où l'on se retrouve et où l'on se bouscule. Des femmes, mais aussi des enfants, pieds nus, rapportent l'eau à la maison.</p><p style="margin:0">Les cartes postales montraient de belles robes. La vie était dure : il fallait vendre pour faire vivre la maison.</p>""", 'jaune', 'font-size:12.4pt;line-height:1.27')
+ + boite(12, 245, 72, 33, f"""<h2>Un proverbe</h2><p style="margin:0">{KR('Dlo mousach pa lèt.')}<br>L'eau blanchie à l'amidon n'est pas du lait : ne vous fiez pas à l'apparence.</p>""", 'clair', 'font-size:12pt;line-height:1.22')
+ + boite(90, 245, 108, 33, '<h2><span class="cr">✎</span> Qui appelez-vous ?</h2>' + ''.join(f'<p class="lig" style="margin:0 0 .6mm;font-size:11.6pt;line-height:1.2"><span style="white-space:nowrap">{i}. {a}</span> <i></i></p>' for i, (a, _) in enumerate(QUIV, 1)), 'exo', 'padding-top:4.5mm')
+ + '<div class="b" style="left:12mm;top:281.4mm;width:120mm;font-size:8pt;color:#4A4234">D\'après « Scènes des Antilles antan lontan », HC Éditions, 2009. Dessins originaux.</div>')
 
 # 12-13 lecture
 TXT = ['Jòdila sé dimanch. Man Titin ka kuit manjé.', 'A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »', 'Asi tab-la, ni soup, pwason, diri é fouyapen.', 'Titin ka mandé : « Ou vlé piman ? » Albè ka réponn : « Awa, mèsi ! An pa enmé piman. »', 'Yo ka manjé, yo ka palé, yo ka ri.', 'Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »']
@@ -170,7 +174,7 @@ pages.append(bandeau(94, corps=nappe(-4, 80, 218, 20, 2) + p_('kannari', 48, 80 
 DEF = dict(PIMAN='Il brûle la langue', DIRI='Petits grains blancs, avec le poisson', SOUP='On la mange à la cuillère', KOUTOU='Il coupe', TOMAT='Rouge et ronde, en salade', SITWON='Petit, vert et acide', FOUYAPEN='Gros fruit vert que l\'on cuit', KANNARI='La marmite', DIMANCH='Le jour de la lecture', SWÈF='Envie de boire', KUIYÈ='Pour la soupe, il en faut une')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
-sol_ = S('Page 3', num_l('Ban-mwen ' + b for _, b in DEM)) + S('Page 5', ' · '.join(f'<b>{i}</b> {l}' for i, l in enumerate(BON, 1))) + S('Page 6', num_l(s for _, s in NON)) + S('Page 7', num_l(f'{a} {b}' for _, a, b in SIT)) + S('Page 8', num_l(f'{DIZ[t]} éwo' for t in TOT)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
+sol_ = S('Page 3', num_l('Ban-mwen ' + b for _, b in DEM)) + S('Page 5', ' · '.join(f'<b>{i}</b> {l}' for i, l in enumerate(BON, 1))) + S('Page 6', num_l(s for _, s in NON)) + S('Page 7', num_l(f'{a} {b}' for _, a, b in SIT)) + S('Page 8', num_l(f'{DIZ[t]} éwo' for t in TOT)) + S('Page 11', num_l(b for _, b in QUIV)) + S('Page 13', num_l('vrai' if v else 'faux' for _, v in VF))
 EC = min(9.6, 94 / LX, 92 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Deux mots portent un accent grave : {KR("è")}, comme dans « mère ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
@@ -196,5 +200,5 @@ pages.append(promo('a1-n02', 'les_saintes_haut', 'À table, le téléphone ?<br>
     '<p><b>Le mois prochain :</b> le carnaval !</p><p>famibelle.github.io/KreyolKeyb</p>', pos='50% 100%'))
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Commander'), ('traversee', 'Comprendre'), ('petite_terre', 'Parler'), ('marie_galante', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
-         ('marche_trois_rivieres', 'Crier'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', '')]
+         ('marche_trois_rivieres', 'Vendre'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 2', SUITE)

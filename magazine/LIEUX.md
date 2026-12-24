@@ -20,11 +20,14 @@ La plupart ont été lus dans des résultats de recherche et non sur la page ell
 - « La mangrove protège des cyclones » n'est donné que comme l'avis des auteurs cités, ou d'un personnage.
 
 ## La vie des marchandes et la Datcha (A1, n° 2)
-Tout ce qui suit a été lu dans des extraits de recherche : les pages n'étaient pas accessibles. À relire à la source avant l'impression. Les trois cris de la page 11 sont écrits pour le magazine, et la page le dit : aucune source trouvée pour les vrais.
-- Le panier de bambou et de liane, au fond creusé avec le genou pour tenir sur la tête ; les petits métiers du début du XXe siècle : archivesguadeloupe.fr, semaine de l'artisanat 2026, « Le chemin tressé par la vannerie ».
-- Les jardins autour de la case, nés après 1848 : persee.fr, hism_0982-1783_1990_num_5_3_1378.
-- Les marchandes qui vendent leurs surplus, un gain qui reste faible : thèse, theses.hal.science/tel-01772298 (années 1930 à 1960).
-- La halle de Pointe-à-Pitre : incendie de 1871, ouverture le 17 janvier 1874 avec sa fontaine d'eau potable : fr.wikipedia.org, Marché central de Pointe-à-Pitre ; voyage-aux-antilles.fr.
+**Page 11.** Le fond vient du livre de Medhi, *Scènes des Antilles antan lontan*, HC Éditions, 2009 ; les faits sont redits avec nos mots et les dessins sont originaux.
+- Les marchandes à pied, le panier ou le tray sur la tête, les bananes posées à même le sol, le marchandage et le troc : p. 93 à 95, 110 et 111.
+- Les marchandes ambulantes et leurs cris : p. 93 et 113.
+- Le lait en bouteilles, versé dans un pot, et le proverbe « Dlo mousach pa lèt » : p. 106 et 107. Le proverbe est aussi dans le corpus, sous une autre forme (*Bel poveb kréyol*).
+- La sorbetière à manivelle : p. 104 et 105. La fontaine, l'eau courante rare, les enfants porteurs d'eau : p. 78 et 79.
+- « Vers 1910 » : les cartes reproduites portent des cachets de 1904 et 1916.
+
+**Le reste**, lu dans des extraits de recherche, est à relire à la source avant l'impression.
 - Le kilibibi, friandise de Marie-Galante, sa recette au sable, son déclin : wikiwand.com/fr/articles/Kilibibi ; ordesiles.com.
 - La Datcha, au bourg du Gosier ; l'îlet inhabité en face : routard.com ; lonelyplanet.fr. Le phare automatisé en 1973, sans gardien après Hugo (1989), panneaux solaires en 1991 : figaronautisme.meteoconsult.fr, 80907. La date du phare actuel varie selon les sources : non imprimée.
 - La galette de l'Épiphanie, à la frangipane ou à la goyave : rci.fm, « La galette, star de l'Épiphanie ». Le début du carnaval : routard.com et aircaraibes.com ne donnent pas le même dimanche, aucune date imprimée.
