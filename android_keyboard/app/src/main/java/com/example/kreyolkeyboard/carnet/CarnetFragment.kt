@@ -1952,7 +1952,7 @@ class CarnetFragment : DialogFragment() {
         val demande = Cession.lireDemande(texte) ?: return dire(getString(R.string.demande_invalide))
         // Le lieu voyage si l'autre téléphone sait le recevoir : la carte garde son paysage.
         val remise = Cession.Remise(demande.jeton, c.carte.forme, c.carte.nombre, System.currentTimeMillis() / 1000,
-            lieu = if (demande.avecLieu) Carnet.lieuDe(c.carte).ordinal else null)
+            lieu = demande.lieuPour(Carnet.lieuDe(c.carte)))
         lecteur?.fermer()
         Thread {
             // La remise d'abord : si l'appli s'arrêtait entre les deux, mieux

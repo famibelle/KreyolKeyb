@@ -256,6 +256,12 @@ abstract class Ambiance(protected val zone: RectF, graine: Int) {
                         intArrayOf(Paysages.aLHeure(0xFFD0A868.toInt(), heure), Paysages.aLHeure(0xFFB08848.toInt(), heure)),
                         sol0 = 56f, sens = 1f, plan = Paysages.DEVANT, chute = 8f, elan = 0.5f, feuille = true, envol = 2f,
                         grandeur = 1.6f))
+                // La locomotive fume ; une secousse fait voler des feuilles sèches du chargement de cannes.
+                enPlans && lieu == Lieu.TRAIN_CANNE && heure != null -> Ensemble(
+                    Vapeurs(zone, graine, Paysages.FUMEE_TRAIN, plan = Paysages.DEVANT, nappe = null, force = 0.8f),
+                    Petales(zone, graine + 1, Paysages.CHARGE_TRAIN,
+                        intArrayOf(Paysages.aLHeure(0xFFD8C565.toInt(), heure), Paysages.aLHeure(0xFFA9A83F.toInt(), heure)),
+                        sol0 = 58f, sens = -1f, plan = Paysages.DEVANT, chute = 16f, elan = 0.6f, feuille = true, grandeur = 1.4f))
                 // Des feuilles que la secousse détache de la voûte tombent sur la route.
                 enPlans && lieu == Lieu.TRAVERSEE && heure != null -> Petales(zone, graine, Paysages.VOUTE_TRAVERSEE,
                     intArrayOf(Paysages.aLHeure(0xFFB09A3A.toInt(), heure), Paysages.aLHeure(0xFF7A9A3A.toInt(), heure)),
@@ -1337,7 +1343,7 @@ private class Ensemble(private vararg val parts: Ambiance) : Ambiance(RectF(), 0
  *   (2026-10-20) : ne pas les remettre.
  *
  * Les lieux de terre ouverte (Marie-Galante, Morne-à-l'Eau, la place de la
- * Victoire) n'en ont pas : leur saison suffit.
+ * Victoire, le train de la canne) n'en ont pas : leur saison suffit.
  */
 internal object Faune {
     private val MER = setOf(Lieu.GRANDE_ANSE, Lieu.LES_SAINTES, Lieu.POINTE_CHATEAUX,

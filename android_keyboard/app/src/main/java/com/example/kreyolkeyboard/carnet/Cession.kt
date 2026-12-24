@@ -63,12 +63,31 @@ object Cession {
     data class Remise(val jeton: String, val forme: String, val nombre: Int?, val depuis: Long = 0L, val lieu: Int? = null)
 
     /** Une demande lue : son jeton, et si le receveur sait recevoir le lieu de la carte. */
-    data class Demande(val jeton: String, val avecLieu: Boolean)
+    data class Demande(val jeton: String, val avecLieu: Boolean) {
+        /**
+         * Le lieu à écrire dans la remise, ou `null` pour une remise sans
+         * lieu, que tous savent lire. Une version d'avant le train de la canne
+         * refuserait un lieu qu'elle ne connaît pas, et la carte avec : on ne
+         * le lui envoie pas.
+         */
+        fun lieuPour(lieu: Lieu): Int? = lieu.ordinal.takeIf { avecLieu && (it < LIEUX_V3 || jeton.startsWith(MARQUE_33)) }
+    }
+
+    /** Les lieux que lit un téléphone qui a la version 3 du code, mais pas encore le train de la canne. */
+    private const val LIEUX_V3 = 32
+
+    /**
+     * Le début du jeton d'un receveur qui connaît les trente-trois lieux. Le
+     * dire par une version 4 aurait rendu sa demande illisible pour les
+     * téléphones pas encore à jour ; un jeton, eux, ils le recopient.
+     */
+    private const val MARQUE_33 = "3333"
 
     private val alea = SecureRandom()
 
     fun nouveauJeton(): String = buildString {
-        repeat(8) { append("%02x".format(alea.nextInt(256))) }
+        append(MARQUE_33)
+        repeat(6) { append("%02x".format(alea.nextInt(256))) }
     }
 
     // ---------------------------------------------------------- les textes

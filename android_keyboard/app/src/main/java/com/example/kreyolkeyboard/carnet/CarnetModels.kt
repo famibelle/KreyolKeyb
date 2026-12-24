@@ -137,6 +137,7 @@ object Carnet {
     private const val PREFS = "kreyol_carnet_prefs"
     private const val CLE_CARTES = "cartes"
     private const val CLE_BASCULE = "bascule_lieux"
+    private const val CLE_BASCULE_33 = "bascule_lieux_33"
     private const val ASSET_DICO = "creole_dict.json"
     private const val TAG = "Carnet"
 
@@ -155,16 +156,28 @@ object Carnet {
     @Volatile
     private var bascule = Long.MAX_VALUE
 
+    /**
+     * De même, le jour où ce carnet est passé à trente-trois lieux, avec le
+     * train de la canne. Un carnet neuf note les deux le même jour.
+     */
+    @Volatile
+    private var bascule33 = Long.MAX_VALUE
+
     /** Rangs de fréquence des seules formes du carnet, lus à la demande. */
     private var rangs: Map<String, Int> = emptyMap()
     private var rangsPour: Int = -1
+
+    /** Le jour (ms) noté sous [cle], ou maintenant, noté du même coup, si le carnet ne l'avait pas encore. */
+    private fun jourDeBascule(context: Context, cle: String): Long =
+        prefs(context).getLong(cle, 0L).takeIf { it > 0L }
+            ?: System.currentTimeMillis().also { prefs(context).edit().putLong(cle, it).apply() }
 
     @Synchronized
     fun charger(context: Context) {
         if (charge) return
         charge = true
-        bascule = prefs(context).getLong(CLE_BASCULE, 0L).takeIf { it > 0L }
-            ?: System.currentTimeMillis().also { prefs(context).edit().putLong(CLE_BASCULE, it).apply() }
+        bascule = jourDeBascule(context, CLE_BASCULE)
+        bascule33 = jourDeBascule(context, CLE_BASCULE_33)
         try {
             val brut = prefs(context).getString(CLE_CARTES, null) ?: return
             val tableau = JSONArray(brut)
@@ -488,10 +501,10 @@ object Carnet {
     /**
      * Le lieu que montre [carte] : celui qu'elle avait chez le donneur si elle
      * a été reçue, sinon celui de son mot, sur trente lieux si elle a été
-     * gagnée avant la bascule, sur trente-deux après.
+     * gagnée avant la bascule, sur trente-deux puis trente-trois après.
      */
     fun lieuDe(carte: CarteMot): Lieu =
-        carte.lieuRecu?.let { Lieu.values().getOrNull(it) } ?: Lieu.pour(carte.forme, carte.premiereFois, bascule)
+        carte.lieuRecu?.let { Lieu.values().getOrNull(it) } ?: Lieu.pour(carte.forme, carte.premiereFois, bascule, bascule33)
 
     private fun enregistrer(context: Context) {
         val tableau = JSONArray()

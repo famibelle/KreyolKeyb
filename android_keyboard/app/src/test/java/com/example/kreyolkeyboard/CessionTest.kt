@@ -33,6 +33,17 @@ class CessionTest {
         assertEquals(Cession.Demande(jeton, avecLieu = false), Cession.lireDemande("KREYOLKEYB:D:2:$jeton"))
     }
 
+    /** Un lieu que l'autre téléphone ne connaît pas encore ne part pas : la carte passe sans lui, au lieu d'être refusée. */
+    @Test
+    fun leTrainNePartQueVersUnTelephoneQuiLeConnait() {
+        val aJour = Cession.lireDemande(Cession.demande(Cession.nouveauJeton()))!!
+        assertEquals(Lieu.TRAIN_CANNE.ordinal, aJour.lieuPour(Lieu.TRAIN_CANNE))
+        val enVersion3 = Cession.Demande("0123456789abcdef", avecLieu = true)
+        assertNull(enVersion3.lieuPour(Lieu.TRAIN_CANNE))
+        assertEquals(Lieu.MAMELLES.ordinal, enVersion3.lieuPour(Lieu.MAMELLES))
+        assertNull(Cession.Demande("0123456789abcdef", avecLieu = false).lieuPour(Lieu.GRANDE_ANSE))
+    }
+
     /** Le lieu voyage en version 3, et une remise sans lieu reste en version 2, que les anciens lisent. */
     @Test
     fun leLieuVoyageAvecLaCarte() {
@@ -40,7 +51,7 @@ class CessionTest {
         assertTrue(Cession.remise(r).startsWith("KREYOLKEYB:C:3:"))
         assertEquals(r, Cession.lireRemise(Cession.remise(r)))
         assertTrue(Cession.remise(Cession.Remise(jeton, "kaz", null)).startsWith("KREYOLKEYB:C:2:"))
-        assertNull(Cession.lireRemise("KREYOLKEYB:C:3:$jeton::32:kaz"))
+        assertNull(Cession.lireRemise("KREYOLKEYB:C:3:$jeton::${Lieu.values().size}:kaz"))
         assertNull(Cession.lireRemise("KREYOLKEYB:C:3:$jeton::x:kaz"))
     }
 

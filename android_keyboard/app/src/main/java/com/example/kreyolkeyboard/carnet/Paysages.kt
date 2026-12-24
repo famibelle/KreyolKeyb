@@ -32,7 +32,7 @@ import kotlin.math.sin
 import kotlin.math.sqrt
 
 /**
- * Le lieu que la fenêtre d'une carte montre : trente-deux lieux de
+ * Le lieu que la fenêtre d'une carte montre : trente-trois lieux de
  * Guadeloupe, choisis par le propriétaire (quinze le 2026-10-19, quinze de
  * plus le même jour sur maquettes, la Datcha et les Mamelles le 2026-11-10).
  *
@@ -40,7 +40,7 @@ import kotlin.math.sqrt
  *
  * Un paysage fait deux choses à la fois : il distingue les cartes d'un coup
  * d'œil, en vignette comme en deutéranopie, et il donne une raison de
- * collectionner (l'album des paysages, trente-deux lieux à quatre heures).
+ * collectionner (l'album des paysages, trente-trois lieux à quatre heures).
  *
  * ## Quel lieu pour quel mot
  *
@@ -70,6 +70,12 @@ import kotlin.math.sqrt
  * trente premiers ([du]) ; une carte gagnée après se répartit sur les
  * trente-deux ([nouveau]) ; une carte reçue garde le lieu qu'elle avait chez
  * le donneur, écrit dans la carte. Voir [Carnet.lieuDe].
+ *
+ * Le train de la canne (demandé par le propriétaire le 2026-12-24) suit la
+ * même règle, avec sa propre bascule : [courant] répartit les cartes gagnées
+ * depuis sur les trente-trois. Pour ajouter un lieu après publication :
+ * l'ajouter à la fin, garder [nouveau] et [courant] tels quels, écrire une
+ * fonction de plus et une bascule de plus dans [Carnet].
  *
  * Les noms sont les noms d'usage, en français, comme sur les cartes routières.
  */
@@ -105,7 +111,8 @@ enum class Lieu(val nom: String) {
     FORT_DELGRES("Fort Delgrès"),
     MEMORIAL_ACTE("Mémorial ACTe"),
     DATCHA("Plage de la Datcha"),
-    MAMELLES("Les Mamelles");
+    MAMELLES("Les Mamelles"),
+    TRAIN_CANNE("Le train de la canne");
 
     companion object {
         /**
@@ -127,9 +134,29 @@ enum class Lieu(val nom: String) {
         fun nouveau(forme: String): Lieu =
             values()[((GRAINE_32 + cle(forme)).hashCode() * FIBONACCI) ushr 27]
 
-        /** Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui a basculé le [bascule]. */
-        fun pour(forme: String, gagneeLe: Long, bascule: Long): Lieu =
-            if (gagneeLe < bascule) du(forme) else nouveau(forme)
+        /**
+         * Le lieu d'un mot pour une carte gagnée après la seconde bascule,
+         * sur tous les lieux d'aujourd'hui. Même mélange que [nouveau], mais
+         * la part entière d'une multiplication : trente-trois n'est pas une
+         * puissance de deux. Avec [GRAINE_33], `kann` (la canne), `lizin`
+         * (l'usine) et `sik` (le sucre) montrent le train de la canne, et
+         * chaque case de l'album a au moins treize mots du vivier entier
+         * (Kreyolopedia, Wiktionnaire et Chalviraj).
+         */
+        fun courant(forme: String): Lieu {
+            val h = ((GRAINE_33 + cle(forme)).hashCode() * FIBONACCI).toLong() and 0xFFFFFFFFL
+            return values()[((h * COURANTS) ushr 32).toInt()]
+        }
+
+        /**
+         * Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui est passé
+         * à trente-deux lieux le [bascule], et à trente-trois le [bascule33].
+         */
+        fun pour(forme: String, gagneeLe: Long, bascule: Long, bascule33: Long): Lieu = when {
+            gagneeLe < bascule -> du(forme)
+            gagneeLe < bascule33 -> nouveau(forme)
+            else -> courant(forme)
+        }
 
         private fun cle(forme: String) =
             java.text.Normalizer.normalize(forme.lowercase(), java.text.Normalizer.Form.NFC)
@@ -142,6 +169,12 @@ enum class Lieu(val nom: String) {
 
         /** Les lieux publiés avant la bascule, ceux que [du] distribue. */
         const val ANCIENS = 30
+
+        /** Le sel des cartes gagnées après la seconde bascule. */
+        const val GRAINE_33 = "171070:"
+
+        /** Les lieux que [courant] distribue : tous. Figé dès qu'une version les publie. */
+        const val COURANTS = 33
 
         private const val FIBONACCI = -0x61c88647
     }
@@ -1179,6 +1212,12 @@ object Paysages {
     internal val VAPEURS_BOUILLANTE = arrayOf(floatArrayOf(51f, 40.8f, 34f, 0.9f, -1.2f),
         floatArrayOf(58.4f, 41.4f, 35.4f, 0.8f, 1f), floatArrayOf(79.4f, 44.2f, 38.6f, 0.9f, -1.4f))
 
+    /** La fumée de la locomotive du train de la canne, au format de [VAPEURS_RAVINE] : elle sort de la cheminée évasée. */
+    internal val FUMEE_TRAIN = arrayOf(floatArrayOf(80f, 14.8f, 4f, 2.4f, -7f))
+
+    /** Le chargement des wagons du train de la canne, d'où une secousse fait voler des feuilles sèches : x0, x1, y0, y1. */
+    internal val CHARGE_TRAIN = floatArrayOf(24f, 52f, 36f, 40f)
+
     /** Le centre de la peau du ka de Vélo, une fois la statue retournée et placée : d'où il résonne. */
     internal val PEAU_KA = floatArrayOf(16.8f, 46.4f)
 
@@ -1868,6 +1907,7 @@ object Paysages {
             Lieu.MEMORIAL_ACTE -> p.memorialActe()
             Lieu.DATCHA -> p.datcha()
             Lieu.MAMELLES -> p.mamelles()
+            Lieu.TRAIN_CANNE -> p.trainDeLaCanne()
         }
         // Les bêtes au repos, par-dessus le lieu. La carte ouverte les tait
         // ici et les fait vivre dans son ambiance (voir [Atelier]).
@@ -10176,6 +10216,229 @@ object Paysages {
             forme("M0 46Q18 18 38 46Z", P.milieu)
             forme("M48 47Q75 12 102 47Z", P.milieu)
             forme("M0 50L100 50L100 66L0 66Z", P.pres)
+        }
+
+        // ------------------------------------------- le train de la canne en papier
+
+        /** Une houppe d'arbre : des ronds dans un ovale, et ses touffes éclairées. */
+        private fun houppier(x: Float, y: Float, rx: Float, ry: Float, col: Int, graine: Int) {
+            val r = Alea(graine)
+            val t = Path().apply { addOval(RectF(x - rx * 0.8f, y - ry * 0.8f, x + rx * 0.8f, y + ry * 0.8f), Path.Direction.CW) }
+            for (k in 0 until 13) {
+                val a = k * 2f * PI.toFloat() / 13f
+                t.op(disque(x + cos(a) * rx * 0.74f, y + sin(a) * ry * 0.74f, rx * (0.24f + r() * 0.1f)), Path.Op.UNION)
+            }
+            piece(t, col, 0.5f)
+            repeat(3) { k ->
+                piece(disque(x + (k - 1) * rx * 0.42f + (r() - 0.5f) * rx * 0.2f, y - ry * (0.1f + r() * 0.35f), rx * (0.26f + r() * 0.1f)),
+                    mix(col, 0xFFFFFFFF.toInt(), 0.12f), 0f)
+            }
+        }
+
+        /** Un rang de cannes sur pied, de [x0] à [x1] : les tiges, et leurs longues feuilles qui retombent. */
+        private fun rangDeCannes(x0: Float, x1: Float, pied: Float, haut: Float, graine: Int, verts: IntArray) {
+            val r = Alea(graine)
+            var x = x0
+            while (x < x1) {
+                val h = haut * (0.8f + r() * 0.4f)
+                val col = verts[min((r() * verts.size).toInt(), verts.size - 1)]
+                barre(x, pied, x + (r() - 0.5f) * 0.8f, pied - h * 0.7f, 0.34f, papier(0xFF9A9A48.toInt()), 0f)
+                repeat(3) {
+                    val s = if (r() < 0.5f) -1f else 1f
+                    val l = h * (0.28f + r() * 0.3f)
+                    val y = pied - h * (0.45f + r() * 0.4f)
+                    val p = l * (0.5f + r() * 0.5f)
+                    pieceD("M$x ${y}Q${x + s * l * 0.4f} ${y - p} ${x + s * l} ${y - p * 0.35f}Q${x + s * l * 0.4f} ${y - p * 0.72f} $x ${y + 0.5f}Z", col, 0f)
+                }
+                x += 0.8f + r() * 0.7f
+            }
+        }
+
+        /** L'usine d'Arboussier au loin, à gauche du mot : ses halles à pignon et sa haute cheminée. */
+        private fun usineAuLoin() {
+            val brume = P.cielBas
+            fun loin(col: Long, t: Float = 0.24f) = mix(papier(col.toInt()), brume, t)
+            pieceD("M13 41L13.5 19.5L15.5 19.5L16 41Z", loin(0xFFB0664A), 0.4f)
+            barre(13.2f, 20f, 15.8f, 20f, 0.8f, loin(0xFF8A4A36), 0f)
+            for ((x, w, h) in arrayOf(Triple(1f, 12f, 12f), Triple(17f, 9f, 9f), Triple(23f, 13f, 11f))) {
+                pieceD("M$x 42L$x ${42f - h}L${x + w} ${42f - h}L${x + w} 42Z", loin(0xFFE2D2AE), 0.3f)
+                pieceD("M${x - 0.6f} ${42.2f - h}L${x + w * 0.5f} ${39.2f - h}L${x + w + 0.6f} ${42.2f - h}Z", loin(0xFFA85A44), 0.3f)
+                var f = x + 1.2f
+                while (f < x + w - 1.4f) {
+                    pieceD("M$f ${43.8f - h}L${f + 1f} ${43.8f - h}L${f + 1f} ${46.4f - h}L$f ${46.4f - h}Z", if (P.allume) P.fenetre else loin(0xFF6E7A78), 0f)
+                    f += 2.4f
+                }
+            }
+        }
+
+        /** Un wagon à claire-voie, son flanc de l'arrière ([a] : x, haut, bas) vers l'avant ([b]). */
+        private fun wagon(a: FloatArray, b: FloatArray, pans: Int) {
+            val bois = papier(0xFF9A6536.toInt()); val sombre = papier(0xFF6A4020.toInt()); val clair = papier(0xFFBE8650.toInt())
+            fun x(u: Float) = a[0] + (b[0] - a[0]) * u
+            fun y(u: Float, v: Float) = (a[1] + (b[1] - a[1]) * u) * (1f - v) + (a[2] + (b[2] - a[2]) * u) * v
+            pieceD("M${x(0f)} ${y(0f, 0f)}L${x(1f)} ${y(1f, 0f)}L${x(1f)} ${y(1f, 1f)}L${x(0f)} ${y(0f, 1f)}Z", bois, 0.5f)
+            for (k in 1..3) barre(x(0f), y(0f, k / 4f), x(1f), y(1f, k / 4f), 2f, sombre, 0f)
+            for (k in 0 until pans) barre(x(k / pans.toFloat()), y(k / pans.toFloat(), 1f), x((k + 1f) / pans), y((k + 1f) / pans, 0f), 3f, clair, 0f)
+            for (k in 0..pans) { val u = k / pans.toFloat(); barre(x(u), y(u, 0f) - 3f, x(u), y(u, 1f) + 2f, 4f, clair, 0f) }
+        }
+
+        /** Un chargement de cannes coupées : le tas, et les tiges couchées en tous sens dessus. */
+        private fun chargement(x0: Float, y0: Float, x1: Float, y1: Float, epais: Float, n: Int, graine: Int) {
+            val r = Alea(graine)
+            pieceD("M$x0 ${y0 + 4f}L${x0 + 4f} ${y0 - epais * 0.8f}Q${(x0 + x1) / 2f} ${(y0 + y1) / 2f - epais * 1.25f} ${x1 - 3f} ${y1 - epais}L$x1 ${y1 + 4f}Z",
+                papier(0xFF77803A.toInt()), 0.4f)
+            val tiges = intArrayOf(papier(0xFFC9B24A.toInt()), papier(0xFFA9A83F.toInt()), papier(0xFFD8C565.toInt()), papier(0xFFB98A4E.toInt()), papier(0xFF93A244.toInt()))
+            repeat(n) {
+                val u = r()
+                val x = x0 + (x1 - x0) * u
+                val y = y0 + (y1 - y0) * u - r() * epais
+                val l = 9f + r() * 9f
+                val a = Math.toRadians((r() * 48f - 34f).toDouble()).toFloat()
+                barre(x - cos(a) * l, y - sin(a) * l, x + cos(a) * l, y + sin(a) * l, 3.4f, tiges[min((r() * 5f).toInt(), 4)], 0.12f)
+            }
+        }
+
+        /** Une roue de la locomotive vue de trois quarts : le bandage d'acier, la jante et les rais rouges. */
+        private fun roueDeTrain(x: Float, y: Float) {
+            fun rondelle(cx: Float, rx: Float, ry: Float, col: Int, ombre: Float = 0f) =
+                piece(Path().apply { addOval(RectF(cx - rx, y - ry, cx + rx, y + ry), Path.Direction.CW) }, col, ombre)
+            val rouge = papier(0xFFC41627.toInt())
+            rondelle(x + 20f, 30f, 50f, papier(0xFF8A8F96.toInt()), 0.5f)
+            rondelle(x, 30f, 50f, rouge)
+            rondelle(x, 23f, 41f, papier(0xFF2B2622.toInt()))
+            for (k in 0 until 4) {
+                val a = k * PI.toFloat() / 4f + 0.2f
+                barre(x - 24f * cos(a), y - 42f * sin(a), x + 24f * cos(a), y + 42f * sin(a), 4.6f, rouge, 0f)
+            }
+            rondelle(x, 8f, 13f, rouge)
+            rondelle(x, 3.4f, 5.6f, papier(0xFFD9A93A.toInt()))
+        }
+
+        /**
+         * La locomotive, ses quatre wagons et le mécanicien, dans les cotes
+         * de la photo (960 × 661 pixels) : [trainDeLaCannePapier] la réduit.
+         */
+        private fun locomotiveEtWagons() {
+            val vert = papier(0xFF2F6B52.toInt()); val vertSombre = papier(0xFF1F4B3A.toInt()); val vertClair = papier(0xFF4B8A6C.toInt())
+            val fonte = papier(0xFF3B3F45.toInt()); val fonteSombre = papier(0xFF26292E.toInt()); val fonteClaire = papier(0xFF6A7079.toInt())
+            val laiton = papier(0xFFD9A93A.toInt()); val acier = papier(0xFFC3C8CE.toInt()); val paille = papier(0xFFE3C27A.toInt())
+            val toile = papier(0xFFFBF6E8.toInt()); val peau = papier(0xFF6B4226.toInt())
+            fun oval(cx: Float, cy: Float, rx: Float, ry: Float, col: Int, ombre: Float = 0f) =
+                piece(Path().apply { addOval(RectF(cx - rx, cy - ry, cx + rx, cy + ry), Path.Direction.CW) }, col, ombre)
+            // Les wagons, du plus loin au plus proche.
+            chargement(70f, 378f, 146f, 374f, 13f, 18, 3301); wagon(floatArrayOf(66f, 379f, 398f), floatArrayOf(140f, 375f, 407f), 3)
+            chargement(146f, 372f, 232f, 372f, 17f, 26, 3302); wagon(floatArrayOf(142f, 374f, 408f), floatArrayOf(208f, 374f, 424f), 3)
+            chargement(212f, 370f, 300f, 372f, 24f, 34, 3303); wagon(floatArrayOf(212f, 372f, 428f), floatArrayOf(276f, 376f, 444f), 3)
+            chargement(284f, 368f, 446f, 356f, 34f, 84, 3304); wagon(floatArrayOf(280f, 372f, 446f), floatArrayOf(342f, 366f, 466f), 3)
+            pieceD("M342 366L446 358L446 456L342 466Z", papier(0xFF7E4F29.toInt()), 0.4f)
+            for (k in 1..4) barre(342f, 366f + 20f * k, 446f, 358f + 19.6f * k, 2.2f, papier(0xFF4A2A12.toInt()), 0f)
+            barre(343f, 361f, 343f, 470f, 7f, papier(0xFFBE8650.toInt()), 0.2f); barre(415f, 356f, 415f, 460f, 7f, papier(0xFFBE8650.toInt()), 0.2f)
+            pieceD("M276 466L446 456L446 470L276 478Z", papier(0xFF4A3324.toInt()), 0.3f)
+            for ((x, y, r) in arrayOf(Triple(110f, 408f, 6f), Triple(186f, 424f, 7f), Triple(250f, 446f, 8f), Triple(306f, 472f, 10f), Triple(372f, 474f, 11f), Triple(420f, 470f, 11f))) {
+                oval(x, y, r * 0.8f, r, papier(0xFF4B4A48.toInt()), 0.2f); oval(x, y, r * 0.3f, r * 0.4f, papier(0xFFC9B99A.toInt()))
+            }
+            // Le mécanicien, de dos, tourné vers la voie ; son compagnon derrière la caisse.
+            pieceD("M446 366L444 312Q446 288 464 284L478 286Q490 296 491 318L488 362Z", toile, 0.5f)
+            pieceD("M478 300Q494 306 498 330L502 352L492 356L482 330Z", toile, 0.3f); oval(499f, 356f, 5f, 5f, peau)
+            pieceD("M466 288Q462 272 473 268Q486 270 485 282Q482 292 474 291Z", peau, 0.2f)
+            pieceD("M456 273Q472 264 492 272Q494 277 488 277Q472 271 458 278Q454 277 456 273Z", paille, 0.3f)
+            pieceD("M462 271Q462 257 474 257Q486 258 486 271Q474 266 462 271Z", paille, 0.2f)
+            barre(462.5f, 268.6f, 485.6f, 268.6f, 2.4f, papier(0xFF8E2A1E.toInt()), 0f)
+            pieceD("M574 290Q574 272 588 270Q603 272 603 290Z", toile, 0.3f)
+            pieceD("M578 277Q590 270 604 277Q605 281 600 281Q590 276 582 281Q577 280 578 277Z", paille, 0.2f)
+            pieceD("M583 276Q583 265 591 265Q600 266 600 276Q591 272 583 276Z", paille, 0.2f)
+            // La plateforme et la caisse à eau.
+            pieceD("M440 362L480 362L480 442L440 442Z", vertSombre, 0.4f); pieceD("M432 438L590 438L590 462L432 462Z", fonteSombre, 0.4f)
+            pieceD("M500 300Q512 281 556 280Q592 282 602 300L590 306L502 306Z", papier(0xFFE9DDBE.toInt()), 0.4f)
+            pieceD("M480 384L590 384L590 440L480 440Z", fonteSombre, 0.3f)
+            pieceD("M482 316Q530 306 590 302L590 406L516 406L516 384L482 384Z", vert, 0.5f); pieceD("M590 302L620 302L620 462L590 462Z", vertSombre, 0.4f)
+            pieceD("M484 316Q530 307 588 303L588 306Q530 310 484 319Z", vertClair, 0f); pieceD("M484 335Q530 326 590 321L590 324Q530 329 484 338Z", vertSombre, 0f)
+            barre(592f, 306f, 592f, 490f, 3.4f, laiton, 0.2f); barre(470f, 367f, 526f, 367f, 3.6f, laiton, 0.2f); barre(526f, 367f, 526f, 400f, 3.6f, laiton, 0.2f)
+            // La chaudière, le châssis, la seconde caisse.
+            pieceD("M600 420L730 420L730 470L600 470Z", fonteSombre, 0f)
+            pieceD("M620 322Q650 312 676 310L706 310L706 430L620 430Z", fonte, 0.4f); barre(640f, 316f, 640f, 400f, 3.4f, laiton, 0f)
+            pieceD("M590 452L640 402L668 416L616 462Z", vertSombre, 0.3f)
+            pieceD("M708 308L767 308L767 456L708 456Z", vertSombre, 0.4f); barre(712f, 312f, 763f, 312f, 3f, vertClair, 0f)
+            pieceD("M610 458L610 430Q640 412 670 430L670 458Z", fonteSombre, 0.2f)
+            // La cheminée évasée.
+            pieceD("M653 146Q660 136 700 136Q734 138 736 150L731 182Q722 250 708 338L672 338Q668 250 656 180Z", fonte, 0.6f)
+            pieceD("M653 148Q690 138 736 150L732 176Q696 168 657 180Z", papier(0xFF51565E.toInt()), 0f)
+            oval(695f, 144f, 38f, 6.5f, fonteSombre); pieceD("M657 178Q696 167 731 178L731 182Q696 171 657 182Z", laiton, 0f)
+            pieceD("M666 196Q674 260 680 328L684 328Q679 260 671 196Z", fonteClaire, 0f)
+            pieceD("M664 342Q674 330 676 322L706 322Q708 334 722 342Z", fonteSombre, 0.2f)
+            // La boîte à fumée, sa porte, ses rivets.
+            pieceD("M620 356Q640 340 664 342L676 440L620 440Z", fonteSombre, 0.2f)
+            oval(704f, 396f, 52f, 56f, papier(0xFF1B1D21.toInt()), 0.5f); oval(706f, 396f, 46f, 50f, fonte); oval(708f, 398f, 31f, 34f, laiton); oval(708f, 398f, 29.4f, 32.4f, papier(0xFF454A52.toInt()))
+            for (k in 0 until 14) { val a = k * PI.toFloat() / 7f; oval(705f + 49f * cos(a), 396f + 53f * sin(a), 1.8f, 1.8f, papier(0xFF8A919B.toInt())) }
+            barre(694f, 370f, 742f, 370f, 3.6f, laiton, 0f); barre(710f, 396f, 710f, 424f, 4f, laiton, 0f); oval(710f, 396f, 5f, 5f, laiton)
+            // Les roues et leur bielle.
+            roueDeTrain(496f, 484f); roueDeTrain(547f, 492f)
+            pieceD("M492 494L550 506L549 516L491 504Z", acier, 0.3f); oval(494f, 500f, 4f, 5f, laiton); oval(547f, 511f, 4f, 5f, laiton)
+            // La traverse avant, rouge, et ses tampons.
+            pieceD("M640 508L820 508L820 534Q730 546 640 534Z", fonteSombre, 0.3f)
+            pieceD("M588 460L612 460L612 502L588 502Z", papier(0xFFD8B07A.toInt()), 0.2f); pieceD("M612 460L842 460L842 510L612 510Z", papier(0xFFB3202B.toInt()), 0.5f)
+            pieceD("M586 455L844 455L844 462L586 462Z", papier(0xFFE9DDBE.toInt()), 0.2f)
+            for (tx in floatArrayOf(696f, 822f)) {
+                pieceD("M${tx - 34f} 471Q${tx - 20f} 466 $tx 466L$tx 508Q${tx - 20f} 508 ${tx - 34f} 502Z", papier(0xFF8A8F96.toInt()), 0.3f)
+                oval(tx, 487f, 20f, 22f, acier, 0.3f); oval(tx - 2f, 485f, 13f, 15f, papier(0xFFDDE1E5.toInt()))
+            }
+            barre(748f, 480f, 752f, 498f, 5f, laiton, 0.1f); barre(752f, 496f, 749f, 518f, 3.6f, acier, 0.1f)
+        }
+
+        /**
+         * Le train de la canne en papier découpé, d'après la photo du
+         * propriétaire (« Pointe-à-Pitre, train de canne à sucre, vers 1900 »)
+         * et les cartes postales anciennes qui le montrent arrivant à l'usine
+         * d'Arboussier : au loin à gauche du mot, les halles de l'usine et sa
+         * haute cheminée ; les wagons à claire-voie chargés de cannes, qui
+         * passent derrière lui ; à droite, la petite locomotive à cheminée
+         * évasée, le mécanicien en blanc debout sur sa plateforme ; un champ
+         * de canne et de grands arbres. Les palmiers de la photo ne sont pas
+         * repris (pas de cocotier ni de silhouette qui y ressemble), et les
+         * couleurs de la machine sont inventées : la photo est en noir et
+         * blanc. La cheminée fume sur la carte ouverte ([FUMEE_TRAIN]).
+         */
+        fun trainDeLaCannePapier() {
+            cumulus(22f, 19f, 18f, 3310)
+            cumulus(54f, 12f, 15f, 3311)
+            val loin = brisee(-2f, 36f, 18f, 33f, 40f, 35.4f, 62f, 31f, 84f, 33.6f, 102f, 30f)
+            piece(sousLaCrete(-2f, 102f, loin), mix(papier(0xFF6E9A62.toInt()), P.cielBas, 0.35f), 0.3f)
+            mineral { tasser(0f, 42f, 1.1f, 1.12f, -2f) { usineAuLoin() } }
+            plan(1)
+            // Les arbres derrière la voie, puis le champ de canne.
+            houppier(66f, 27f, 9f, 9.6f, papier(0xFF3F7038.toInt()), 3312)
+            houppier(74f, 32f, 6.4f, 7f, papier(0xFF4E7F3F.toInt()), 3313)
+            houppier(55f, 35f, 6f, 5.4f, papier(0xFF5B8C46.toInt()), 3314)
+            houppier(98f, 33f, 6f, 6.4f, papier(0xFF3F7038.toInt()), 3315)
+            pieceD("M-2 42Q30 39.6 60 41Q84 42 102 39L102 68L-2 68Z", papier(0xFF7FA04A.toInt()), 0.4f)
+            val verts = intArrayOf(papier(0xFF6E9A3E.toInt()), papier(0xFF86AE4C.toInt()), papier(0xFF5A8A38.toInt()), papier(0xFFA4BC5C.toInt()))
+            rangDeCannes(-2f, 102f, 45f, 7f, 3316, verts)
+            rangDeCannes(88f, 104f, 54f, 13f, 3317, verts)
+            plan(2)
+            pieceD("M-2 45.4Q20 45 42 50Q70 56 102 54L102 68L-2 68Z", papier(0xFFB7B45E.toInt()), 0.5f)
+            pieceD("M-2 51Q24 51 46 57Q72 63 102 60L102 68L-2 68Z", papier(0xFF9DA84E.toInt()), 0.3f)
+            // Le rail, puis le train réduit : la photo mesure 960 pixels de large, la fenêtre cent unités.
+            pieceD("M74 60.6L103 68L104.6 68L76 60.4Z", papier(0xFF7A7E84.toInt()), 0.2f)
+            mineral {
+                tasser(842f, -1.503f, 0.115f, 0.115f, dx = -745f) { locomotiveEtWagons() }
+                // Le soir, une lanterne accrochée à la traverse.
+                if (P.allume) {
+                    piece(disque(89.4f, 51.4f, 2.6f), mix(P.fenetre, P.pres, 0.45f), 0f)
+                    piece(disque(89.4f, 51.4f, 1.3f), P.fenetre, 0.3f)
+                }
+            }
+            herbes(-2f, 34f, 65f, 3318, intArrayOf(0xFF7F9340.toInt(), 0xFFC4BE62.toInt(), 0xFF6C8638.toInt()))
+            herbes(86f, 102f, 67f, 3319, intArrayOf(0xFF7F9340.toInt(), 0xFFC4BE62.toInt(), 0xFF6C8638.toInt()))
+        }
+
+        /** Le train de la canne : une locomotive à cheminée évasée et ses wagons devant le champ. */
+        fun trainDeLaCanne() {
+            if (PAPIER) { trainDeLaCannePapier(); return }
+            forme("M0 42L100 40L100 66L0 66Z", P.milieu)
+            forme("M0 50L100 54L100 66L0 66Z", P.pres)
+            rect(14f, 42f, 40f, 10f, P.toit)
+            rect(56f, 38f, 38f, 18f, P.sol)
+            forme("M78 38L77 16L88 16L86 38Z", P.sol)
         }
 
         // ------------------------------------------- le Mémorial ACTe en papier
