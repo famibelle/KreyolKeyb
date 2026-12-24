@@ -186,3 +186,23 @@ Faune, flore, lieux spirituels, histoire, symboles de résistance. **Elles donne
 - Écarté faute de source sûre : les supplices au pied du fromager.
 - Pour l'agouti (A1, n° 4), la fiche le dit introduit par les Arawaks ; le magazine dit seulement « d'Amérique du Sud ».
 - La fiche « vaudou » mêle beaucoup de traditions haïtiennes : ne pas les présenter comme guadeloupéennes.
+
+## B1, numéro 4 : « L'ananas en boîte »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 3, 6, 9, 10, 12 | Toutes les phrases signées, et l'histoire de Pè Pyè | Sonny Rupaire, « Somanbil », dans « Gran parad ti kou baton », Parabole, 1971 (corpus, au mot près). **L'accord de ses ayants droit reste à demander.** Le récit s'arrête avant la mort de Pè Pyè, et le dit : « la suite, dramatique » |
+| 14, 15 | Récolte pliée en deux, étiquetage assis, épluchage debout, presque pas de machines, places données selon le sexe et la couleur de peau | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 38 et 39 : faits redits, aucun passage repris. La remarque sur la couleur est attribuée au livre dans la page |
+| 14, 15 | Photos : « Pointe-à-Pitre, Fabrication des Conserves d'Ananas, Épluchage des Fruits », la même série, « Étiquetage des Boîtes », et « Récolte des ananas (Guadeloupe) », Union des propriétaires planteurs de café de la Guadeloupe | même livre ; éditeurs à confirmer aux Archives départementales. La quatrième photo du livre vient de Fort-de-France : **non reprise** |
+| 14 | « Il y a un siècle environ » | estimation d'après les cartes postales ; aucune source trouvée sur l'histoire de cette usine, la page ne donne ni nom ni date |
+| 16 | Deux cents fleurs environ, baies soudées, rejets, couronne replantable | futura-sciences.com, « Ananas » ; universalis.fr, « Broméliales » ; laculturegenerale.com |
+| 16 | 11 à 18 mois jusqu'à la récolte ; pores ouverts surtout la nuit | Cirad, revue Fruits (1974 et 1987) |
+| 17 | Colibri huppé : nectar et insectes, deux œufs blancs, femelle seule, fils d'araignée | birdscaribbean.org, fiche « Antillean Crested Hummingbird » ; animalia.bio ; guide des oiseaux terrestres de Guadeloupe (DEAL) |
+| 17 | Le colibri féconde l'ananas sauvage ; Hawaï a interdit d'en importer | en.wikipedia.org, « Pineapple » ; staradvertiser.com, 20 octobre 2014 |
+| 17 | Le voir de bon matin porte chance | fiche de Medhi (dépôt horoscope-ia) : **imprimé comme une croyance**. La fiche fait aussi venir son nom des Arawaks : écarté, sans source |
+| 19 | Novembre 1493, l'ananas et le nom de « Los Santos » | en.wikipedia.org, « Pineapple » et « Îles des Saintes » ; herodote.net. Le jour exact varie (3 ou 4 novembre) : seul le mois est imprimé |
+| 19 | 268 producteurs en 2010, 196 en 2020 sur 193 hectares | Agreste, DAAF Guadeloupe, recensement agricole 2020 |
+
+« Étiquette » n'est pas attesté dans le corpus : la page 8 dit « papyé-la », le papier.
