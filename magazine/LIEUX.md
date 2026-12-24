@@ -22,10 +22,11 @@ La plupart ont été lus dans des résultats de recherche et non sur la page ell
 ## La vie des marchandes et la Datcha (A1, n° 2)
 **Page 11.** Le fond vient du livre de Medhi, *Scènes des Antilles antan lontan*, HC Éditions, 2009 ; les faits sont redits avec nos mots et les dessins sont originaux.
 - Les marchandes à pied, le panier ou le tray sur la tête, les bananes posées à même le sol, le marchandage et le troc : p. 93 à 95, 110 et 111.
-- Les marchandes ambulantes et leurs cris : p. 93 et 113.
-- Le lait en bouteilles, versé dans un pot, et le proverbe « Dlo mousach pa lèt » : p. 106 et 107. Le proverbe est aussi dans le corpus, sous une autre forme (*Bel poveb kréyol*).
+- Le lait en bouteilles : p. 106 et 107.
 - La sorbetière à manivelle : p. 104 et 105. La fontaine, l'eau courante rare, les enfants porteurs d'eau : p. 78 et 79.
 - « Vers 1910 » : les cartes reproduites portent des cachets de 1904 et 1916.
+
+- **Les deux photos** sont des cartes postales de la série « La Guadeloupe illustrée », éditeur Albert Caillé, Pointe-à-Pitre, 1907 à 1910 ([Archives départementales](https://www.archivesguadeloupe.fr/collection/cartes-postales/comprendre/1/), [IRPHOM](https://photocartoutremer.com/la-guadeloupe/)) : n° 198, *Trois-Rivières, le marché au bord de mer* (p. 94, partie gauche), et n° 156, *Marchande de lait* (p. 106). Aucun photographe nommé trouvé : œuvres anonymes publiées depuis plus de 70 ans, donc dans le domaine public. Si un nom apparaît, revoir avec sa date de mort.
 
 **Le reste**, lu dans des extraits de recherche, est à relire à la source avant l'impression.
 - Le kilibibi, friandise de Marie-Galante, sa recette au sable, son déclin : wikiwand.com/fr/articles/Kilibibi ; ordesiles.com.

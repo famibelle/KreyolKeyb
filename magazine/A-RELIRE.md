@@ -209,7 +209,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] machann fwi
 - [ ] machann lèt
-- [ ] Dlo mousach pa lèt.
 
 **Page 12**
 
