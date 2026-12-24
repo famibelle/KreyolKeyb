@@ -74,7 +74,7 @@ V, R_, O_ = '#1F6B3A', '#C41627', '#B0640A'
 for t in ('sé', 'kaz', '-la', 'on'): kr(t)
 LIGNES = [(convoi([('on', O_, False, 18), ('kaz', V, True, 26)]), 'une maison', f'{KR("On")} se met devant, comme en français.'), (convoi([('kaz', V, True, 26), ('-la', R_, False, 20)]), 'la maison', f'{KR("-la")} passe derrière, avec un trait d\'union.'), (convoi([('sé', O_, False, 18), ('kaz', V, True, 26), ('-la', R_, False, 20)]), 'les maisons', f'Il y en a plusieurs ? Accrochez {KR("sé")} devant.')]
 EXR = [('Rété adan <b>kaz-la</b>.', 'Restez dans la maison.', 'oui'), ('An kontré <b>on zanmi</b>.', "J'ai rencontré un ami.", 'non'), ('<b>Solèy-la</b> ka kouché.', 'Le soleil se couche.', 'oui'), ('Pwan <b>sé mayo-la</b>.', 'Prenez les maillots.', 'non')]
-REG = [('la mangue', 'mango', 'mango-la'), ('les crabes', 'krab', 'sé krab-la'), ('un tambour', 'tanbou', 'on tanbou'), ("l'eau", 'dlo', 'dlo-la'), ('les fruits', 'fwi', 'sé fwi-la'), ('une rue', 'lari', 'on lari'), ('le poisson', 'pwason', 'pwason-la'), ('les amis', 'zanmi', 'sé zanmi-la')]
+REG = [('la mangue', 'mango', 'mango-la'), ('les crabes', 'krab', 'sé krab-la'), ('un ka', 'tanbou', 'on tanbou'), ("l'eau", 'dlo', 'dlo-la'), ('les fruits', 'fwi', 'sé fwi-la'), ('une rue', 'lari', 'on lari'), ('le poisson', 'pwason', 'pwason-la'), ('les amis', 'zanmi', 'sé zanmi-la')]
 for _, _, s in REG: kr(s)
 pages.append(rub('La règle du numéro', 'Le petit mot passe derrière', "En français, « la » ouvre la marche. En kréyòl, il la ferme.")
  + boite(12, 60, 186, 82, ''.join(f'<div style="display:flex;align-items:center;gap:6mm;margin:0 0 2.6mm"><div style="width:72mm">{a}</div><p style="margin:0;line-height:1.2"><b style="font-size:15pt">{b}</b><br>{c}</p></div>' for a, b, c in LIGNES), 'jaune')
@@ -107,7 +107,7 @@ pages.append(rub('Les nombres', 'Compter et payer', f'À la fin de la deuxième 
 CARTES = [('mango', 'mango', 'la mangue', 'An té ké vlé dé mango.', '#E8A02E'), ('ananas', 'zannanna', "l'ananas", 'Mi on bèl zannanna !', '#E08A1E'), ('koko', 'koko', 'le coco', 'An enmé sòwbé koko.', '#6A4225'),
           ('poisson', 'pwason', 'le poisson', 'Nou ka achté pwason.', '#E0662E'), ('krab', 'krab', 'le crabe', 'Nou ka manjé krab.', '#3D7FB5'), ('bokit', 'bokit', 'le bokit', 'An té ké vlé on bokit mori.', '#D9A45A'),
           ('cafe', 'kafé', 'le café', 'An ka bwè on kafé.', '#7A4A2C'), ('eau', 'dlo', "l'eau", 'Ban mwen dlo, souplé.', '#2E8FB3'), ('pain', 'pen', 'le pain', 'Ou vlé pen ?', '#C9853A'),
-          ('kaz', 'kaz', 'la maison', 'Rété adan kaz-la.', '#F2D27A'), ('tanbou', 'tanbou', 'le tambour', 'I ka jwé tanbou.', '#C41627'), ('soleil', 'solèy', 'le soleil', 'Solèy-la ka kouché.', '#F2A81D')]
+          ('kaz', 'kaz', 'la maison', 'Rété adan kaz-la.', '#F2D27A'), ('tanbou', 'tanbou', 'le ka', 'I ka jwé tanbou.', '#C41627'), ('soleil', 'solèy', 'le soleil', 'Solèy-la ka kouché.', '#F2A81D')]
 LIEUX = 'les_saintes ilet_gosier place_victoire grande_anse'.split()
 def grille(dos):
     o = ''
@@ -144,7 +144,7 @@ kr('Sanmdi a Nina')
 pages.append(bandeau(94, corps=sol(52, 86, 13, 2.4) + piece('tanbou', 52, 62, 46, '#C41627') + pp(ALBE, 150, 84, .95, inv=True, geste='salut'), pos='50% 60%')
  + boite(12, 104, 186, 74, '<h2><span class="cr">✎</span> Avez-vous tout compris ?</h2><table class="vf"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(VF, 1)) + '</table>', 'exo')
  + boite(12, 188, 110, 93, '<h2><span class="cr">✎</span> Et votre samedi ?</h2><p>Reprenez les phrases de Nina et changez ce qu\'il faut.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Non an mwen sé', "An k'ay", 'An ka bwè', 'An ka achté', 'Oswè, an']), 'exo')
- + boite(130, 188, 68, 93, f"<h2>Le saviez-vous ?</h2><p>Ce tambour s'appelle {KR('ka')}. Il est au cœur du <b>gwoka</b> : des voix, des tambours et des danses.</p><p style='margin:0'>En 2014, l'UNESCO l'a inscrit au patrimoine culturel immatériel de l'humanité. Et ses chants sont en kréyòl : une leçon à écouter.</p>", 'jaune'))
+ + boite(130, 188, 68, 93, f"<h2>Le saviez-vous ?</h2><p>Cet instrument s'appelle {KR('ka')}. Il est au cœur du <b>gwoka</b> : des voix, des ka et des danses.</p><p style='margin:0'>En 2014, l'UNESCO l'a inscrit au patrimoine culturel immatériel de l'humanité. Et ses chants sont en kréyòl : une leçon à écouter.</p>", 'jaune'))
 
 # 14-15 an tan lontan (sources : magazine/LIEUX.md)
 from antan import double, reponses, en_place, marchande, pois, raies, tray, FRUITS
@@ -177,7 +177,7 @@ carte_du_numero('soup', 'chassecroise', 3)
 pages.append(rub('La carte du numéro', 'Soup, et la Victoire', h=106, pos='0% 60%')
  + carte_lue('soup', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
  + legende(120, [('Le nombre : 4', 'Ses quatre lettres.'), ('La scène', 'La place, le soir.'), ('Le mot', KR('soup') + ', la soupe'), ('Le jeu', 'Mo an plas.'), ('Trois étoiles', 'Rare.')], '10.6pt')
- + boite(12, 141, 122, 68, f"""<h2>Derrière la carte, un vrai lieu</h2><p>La place de la Victoire est au cœur de Pointe-à-Pitre, {KR('Lapwent')}, tout près du port. Son nom rappelle juillet 1794 : Victor Hugues y a battu les troupes anglaises.</p><p>Le tambourinaire assis, c'est <b>Vélo</b>, de son vrai nom Marcel Lollia, grand maître du ka. Il est né et mort dans cette ville, où une statue lui rend hommage.</p><p style="margin:0"><b>À voir sur place :</b> les maisons à balcon, comme sur la carte.</p>""", 'clair', 'font-size:12.4pt')
+ + boite(12, 141, 122, 68, f"""<h2>Derrière la carte, un vrai lieu</h2><p>La place de la Victoire est au cœur de Pointe-à-Pitre, {KR('Lapwent')}, tout près du port. Son nom rappelle juillet 1794 : Victor Hugues y a battu les troupes anglaises.</p><p>Le joueur de ka assis, c'est <b>Vélo</b>, de son vrai nom Marcel Lollia, grand maître du ka. Il est né et mort dans cette ville, où une statue lui rend hommage.</p><p style="margin:0"><b>À voir sur place :</b> les maisons à balcon, comme sur la carte.</p>""", 'clair', 'font-size:12.4pt')
  + boite(140, 141, 58, 68, '<h2>Trois dates</h2>' + reperes_lieu([('1794', 'La victoire qui donne son nom à la place.'), ('1931', 'Naissance de Marcel Lollia, dit Vélo.'), ('2004', 'Sa statue est inaugurée.')], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, f"""<h2>À retenir</h2><p style='margin:0'>{KR('An té ké vlé on bon soup.')}<br>Je voudrais une bonne soupe.</p><p style='margin:1.6mm 0 0'>{KR('Nou ka kontré Lapwent.')}<br>On se retrouve à Pointe-à-Pitre.</p>""", 'jaune', 'font-size:11.8pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')

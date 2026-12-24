@@ -11,7 +11,7 @@ from pathlib import Path
 ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
-from kannaval import coiffe_plumes, poule, gommier_rouge, encensoir, tambour, chapeau, loup, pantin, JAUNE as J_, ROUGE as R_
+from kannaval import coiffe_plumes, poule, gommier_rouge, encensoir, ka, chapeau, loup, pantin, JAUNE as J_, ROUGE as R_
 from nature import herbe
 from antan import double, reponses, en_place, marchande, pois, raies, FRUITS
 from personnages import madras
@@ -24,15 +24,15 @@ Q = lambda p: f'<b class="kr">{cite(p)}</b>'
 def costume(qui, x, y, k, dessus='', inv=False, geste='bas'): return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{perso(qui, 0, 0, 1, geste=geste)}{dessus}</g>'
 PLUMES = coiffe_plumes(1, -46, .72)
 
-# 1 couverture : Nina en grande parade, Ludo et son tambour
-pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le magazine pour discuter en kréyòl guadeloupéen', 'N° 3 · Mensuel · Gratuit', 'Plumes ou tambours ?', ['Donner son avis, et le tenir', 'Dire « oui, mais… »', 'Lecture : le roi est mort'], 'place_victoire_haut_rare', 74,
-    '<ellipse cx="66" cy="232" rx="42" ry="62" fill="#10202A" opacity=".26" filter="url(#uflou)"/>' + costume(NINA, 62, 298, 1.72, PLUMES) + costume(LUDO, 158, 298, 1.66, '', True) + tambour(112, 316, 1.5)))
+# 1 couverture : Nina en grande parade, Ludo et son ka
+pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le magazine pour discuter en kréyòl guadeloupéen', 'N° 3 · Mensuel · Gratuit', 'Plumes ou ka ?', ['Donner son avis, et le tenir', 'Dire « oui, mais… »', 'Lecture : le roi est mort'], 'place_victoire_haut_rare', 74,
+    '<ellipse cx="66" cy="232" rx="42" ry="62" fill="#10202A" opacity=".26" filter="url(#uflou)"/>' + costume(NINA, 62, 298, 1.72, PLUMES) + costume(LUDO, 158, 298, 1.66, '', True) + ka(112, 316, 1.5)))
 
 # 2 édito et sommaire
-SOM = [(3, 'Ils discutent', 'Six phrases pour débattre'), (4, 'Pour ou contre', 'Plumes ou tambours ?'), (5, 'À deux voix', "Je ne suis pas d'accord !"), (6, 'La règle du numéro', "L'important passe devant"), (7, 'À vous de trier', 'Avec ki, ou sans ?'), (8, 'Nuancer', 'Oui, mais…'), (9, 'Le bon ton', "Critiquer l'idée, pas la personne"),
+SOM = [(3, 'Ils discutent', 'Six phrases pour débattre'), (4, 'Pour ou contre', 'Plumes ou ka ?'), (5, 'À deux voix', "Je ne suis pas d'accord !"), (6, 'La règle du numéro', "L'important passe devant"), (7, 'À vous de trier', 'Avec ki, ou sans ?'), (8, 'Nuancer', 'Oui, mais…'), (9, 'Le bon ton', "Critiquer l'idée, pas la personne"),
        (10, 'Lecture', 'Vaval est mort'), (12, 'Les proverbes', 'Le dernier mot'), (13, "À vous d'écrire", 'Donnez votre avis'), (14, 'An tan lontan', 'Le pantin de Basse-Terre'), (16, 'La plante du mois', 'Le gommier rouge, et son encens'), (17, 'La bête du mois', 'Poul, la poule'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bwété, et le cercle des tambours'), (20, 'Notre application', 'Le défi du mois')]
-pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '62% 100%') + svg('0 0 70 297', costume(NINA, 34, 293, 1.05, PLUMES), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka ou ka di ?")}</div><p class="gd">« Qu\'en dis-tu ? » Chaque année, la question revient : préfère-t-on les plumes des grandes parades, ou les tambours des groupes à po ? Ce mois-ci, vous prenez parti, vous nuancez, et vous restez amis.</p>')
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bwété, et le cercle des ka'), (20, 'Notre application', 'Le défi du mois')]
+pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '62% 100%') + svg('0 0 70 297', costume(NINA, 34, 293, 1.05, PLUMES), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka ou ka di ?")}</div><p class="gd">« Qu\'en dis-tu ? » Chaque année, la question revient : préfère-t-on les plumes des grandes parades, ou les ka des groupes à po ? Ce mois-ci, vous prenez parti, vous nuancez, et vous restez amis.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>donner votre avis</li><li>mettre un mot en avant</li><li>dire « oui, mais »</li><li>calmer une discussion</li><li>citer un proverbe</li></ul>", 'clair')
  + boite(10, 118, 52, 100, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair')
@@ -50,30 +50,31 @@ pages.append(rub('Ils discutent', 'Six phrases pour débattre', "Des ouvriers se
 
 # 4 pour ou contre : deux amours, pas deux camps
 POUR = [('Sé koulè-la bèl !', 'Les couleurs sont belles !'), ('Tout moun ka travay ansanm asi sé had-la.', 'Tout le monde travaille ensemble aux costumes.'), ('Timoun enmé sa onpil.', 'Les enfants adorent cela.'), ('Moun ka vini lwen pou vwè yo.', 'On vient de loin pour les voir.')]
-CONTRE = [('Tanbou-la ka palé ba mwen.', 'Le tambour me parle.'), ('Ou pa bizwen onlo lajan.', "On n'a pas besoin de beaucoup d'argent."), ('Sé istwa an nou yo ka rakonté.', "C'est notre histoire qu'ils racontent."), ('Tout moun pé maché dèyè-yo.', 'Tout le monde peut marcher derrière eux.')]
-AVIS = [('Dapré mwen, yo toulédé bèl.', 'À mon avis, les deux sont beaux.'), ('An pito tanbou-la.', 'Je préfère le tambour.'), ('Sa ka dépann.', 'Cela dépend.')]
+CONTRE = [('Tanbou-la ka palé ba mwen.', 'Le ka me parle.'), ('Ou pa bizwen onlo lajan.', "On n'a pas besoin de beaucoup d'argent."), ('Sé istwa an nou yo ka rakonté.', "C'est notre histoire qu'ils racontent."), ('Tout moun pé maché dèyè-yo.', 'Tout le monde peut marcher derrière eux.')]
+AVIS = [('Dapré mwen, yo toulédé bèl.', 'À mon avis, les deux sont beaux.'), ('An pito tanbou-la.', 'Je préfère le ka.'), ('Sa ka dépann.', 'Cela dépend.')]
 col = lambda x, t, l, cls: boite(x, 118, 90, 90, f'<h2>{t}</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in l), 'avis ' + cls)
-pages.append(rub('Pour ou contre', 'Plumes ou tambours ?', "Nina défile en costume de parade. Ludo joue dans un groupe à po.", h=97, pos='50% 100%',
+pages.append(rub('Pour ou contre', 'Plumes ou ka ?', "Nina défile en costume de parade. Ludo joue dans un groupe à po.", h=97, pos='50% 100%',
       corps=costume(NINA, 26, 106, .92, PLUMES) + pp(TITIN, 156, 106, .86, inv=True) + pp(LUDO, 186, 106, .92, inv=True, geste='parler'))
  + bulle(ph('Gadé sé plim-la ! Yo ka briyé !', 'Regarde les plumes ! Elles brillent !'), 'left:56mm;top:40mm;max-width:62mm', ('g', 10, 'bas', .75))
- + bulle(ph('Wi, mé kouté tanbou-la !', 'Oui, mais écoute le tambour !'), 'left:78mm;top:69mm;width:56mm', ('d', 8, 'bas', .75))
- + col(12, "J'aime les plumes", POUR, 'pour') + col(108, "J'aime les tambours", CONTRE, 'contre')
+ + bulle(ph('Wi, mé kouté tanbou-la !', 'Oui, mais écoute le ka !'), 'left:78mm;top:69mm;width:56mm', ('d', 8, 'bas', .75))
+ + col(12, "J'aime les plumes", POUR, 'pour') + col(108, "J'aime les ka", CONTRE, 'contre')
  + boite(12, 218, 90, 63, '<h2>Pour donner votre avis</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in AVIS), 'jaune avis')
- + boite(108, 218, 90, 63, "<h2>De quoi parle-t-on ?</h2><p><b>Les groupes à caisses claires</b> jouent avec des cuivres, en costumes travaillés, souvent couverts de plumes.</p><p style='margin:0'><b>Les groupes à po</b> jouent sur des tambours à peau, avec chachas et conques. Beaucoup de gens aiment les deux !</p>", 'clair', 'font-size:12.6pt;line-height:1.27'))
+ + boite(108, 218, 90, 63, "<h2>De quoi parle-t-on ?</h2><p><b>Les groupes à caisses claires</b> jouent avec des cuivres, en costumes travaillés, souvent couverts de plumes.</p><p style='margin:0'><b>Les groupes à po</b> jouent sur des ka, tendus de peau, avec chachas et conques. Beaucoup de gens aiment les deux !</p>", 'clair', 'font-size:12.6pt;line-height:1.27'))
 
 # 5 répondre sans se fâcher
 ENT = [('g', 'Dapré mwen, gwoup a po pli bèl.', "À mon avis, les groupes à po sont plus beaux."), ('d', 'Poukwa ou ka di sa ?', 'Pourquoi dis-tu cela ?'),
-       ('g', 'Davwa tanbou-la ka fè kò an mwen dansé !', 'Parce que le tambour fait danser mon corps !'), ('d', 'Ou ni rézon. Mé gadé sé koulè-la !', 'Tu as raison. Mais regarde ces couleurs !'),
+       ('g', 'Davwa tanbou-la ka fè kò an mwen dansé !', 'Parce que le ka fait danser mon corps !'), ('d', 'Ou ni rézon. Mé gadé sé koulè-la !', 'Tu as raison. Mais regarde ces couleurs !'),
        ('g', 'Sé vré, yo bèl. Mé yo chè !', "C'est vrai, elles sont belles. Mais elles coûtent cher !"), ('d', 'Wi, mé nou ka travay pou sa, tout lanné.', "Oui, mais nous travaillons pour cela, toute l'année."), ('g', 'An ka konprann. Annou gadé yo toulédé !', 'Je comprends. Allons voir les deux !')]
 QENT = [('Poukwa ou enmé kannaval ?', 'Davwa'), ('Ka ou pa enmé ?', 'An pa enmé')]
+VRAI = ph('Sé vré.', "C'est vrai.")
 pages.append(rub('À deux voix', "Je ne suis pas d'accord !", 'Ludo et Nina en parlent par messages. Lisez, puis échangez les rôles.')
  + boite(12, 60, 186, 142, ''.join(f'<p class="{q}">{kr(a)}<small>{b}</small></p>' for q, a, b in ENT), 'sms')
  + boite(12, 212, 124, 69, '<h2><span class="cr">✎</span> À votre tour, répondez</h2>' + ''.join(f'<p style="margin:0">{KR(a)}</p><p class="lig">{KR(b)} <i></i></p>' for a, b in QENT), 'exo')
- + boite(142, 212, 56, 69, f"<h2>Leur secret</h2><p>Avant chaque « mais », ils accordent un point à l'autre.</p><p>{ph('Ou ni rézon.', 'Tu as raison.')}</p><p style='margin:0'>{ph('Sé vré.', "C'est vrai.")}</p>", 'jaune avis'))
+ + boite(142, 212, 56, 69, f"<h2>Leur secret</h2><p>Avant chaque « mais », ils accordent un point à l'autre.</p><p>{ph('Ou ni rézon.', 'Tu as raison.')}</p><p style='margin:0'>{VRAI}</p>", 'jaune avis'))
 
 # 6 la règle : sé, et le mot important passe devant
 vb = lambda t: re.sub(r'^(Sé)\b', r'<span class="vb">\1</span>', re.sub(r'\b(ki)\b', r'<span class="vb">\1</span>', t))
-REGLE = [('An enmé tanbou-la.', "J'aime le tambour. Une phrase simple."), ('Sé tanbou-la an enmé.', "C'est le tambour que j'aime."), ('Sé Ludo ki ka jwé.', "C'est Ludo qui joue.")]
+REGLE = [('An enmé tanbou-la.', "J'aime le ka. Une phrase simple."), ('Sé tanbou-la an enmé.', "C'est le ka que j'aime."), ('Sé Ludo ki ka jwé.', "C'est Ludo qui joue.")]
 CIT = ('Sé menm fè-la nou ka pran', "C'est la même peine que nous avons")
 EXO = [('An ka chèché on mas.', 'Sé on mas an ka chèché.', "C'est un masque que je cherche."), ('Nou ka dansé pou Vaval.', 'Sé pou Vaval nou ka dansé.', "C'est pour Vaval que nous dansons."), ('Nina ka chanté.', 'Sé Nina ki ka chanté.', "C'est Nina qui chante."), ('Yo rivé yè oswa.', 'Sé yè oswa yo rivé.', "C'est hier soir qu'ils sont arrivés.")]
 for a, b, _ in EXO: kr(a); kr(b)
@@ -145,10 +146,10 @@ pages.append(rub('Les proverbes', 'Le dernier mot', "Une image vaut parfois dix 
  + boite(136, 238, 62, 43, f"<h2>Et chez vous ?</h2><p style='margin:0 0 1mm'>Quel proverbe disait-on dans votre famille ?</p><p class='lig'><i></i></p>", 'exo'))
 
 # 13 écrire
-KIT = [('Votre idée', [('Dapré mwen, tanbou-la pli fò.', 'À mon avis, le tambour est plus fort.')]), ('Vos raisons', [('Prèmyé rézon-la, sé mizik-la.', 'La première raison, c\'est la musique.'), ('Sé pou sa moun ka vini.', "C'est pour cela que les gens viennent.")]),
+KIT = [('Votre idée', [('Dapré mwen, tanbou-la pli fò.', 'À mon avis, le ka est plus fort.')]), ('Vos raisons', [('Prèmyé rézon-la, sé mizik-la.', 'La première raison, c\'est la musique.'), ('Sé pou sa moun ka vini.', "C'est pour cela que les gens viennent.")]),
        ("L'autre avis", [('Sé vré, sé had-la bèl.', "C'est vrai, les habits sont beaux.")]), ('Pour finir', [('Poutan, an pa ka chanjé lidé.', "Pourtant, je ne change pas d'idée.")])]
 PLAN = ['Que pensez-vous ? Une seule phrase', 'Pourquoi ? Deux raisons, et un exemple', "Que répondrait quelqu'un d'autre ?", 'Et vous concluez']
-pages.append(rub("À vous d'écrire", "Donnez votre avis", "Plumes, tambours, ou les deux ? Écrivez au journal de votre commune, réel ou imaginaire.")
+pages.append(rub("À vous d'écrire", "Donnez votre avis", "Plumes, ka, ou les deux ? Écrivez au journal de votre commune, réel ou imaginaire.")
  + boite(12, 62, 78, 150, '<h2>Des phrases toutes prêtes</h2>' + ''.join(f'<h3>{t}</h3>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in l) for t, l in KIT), 'jaune avis kit')
  + boite(96, 62, 102, 219, '<h2><span class="cr">✎</span> Votre brouillon</h2>' + ''.join(f'<p style="margin:0"><b>{i}. {q}</b></p>' + '<p class="lig large"><i></i></p>' * n for i, (q, n) in enumerate(zip(PLAN, (3, 5, 4, 3)), 1)), 'exo')
  + boite(12, 222, 78, 59, f"<h2>Avant d'envoyer</h2><p style='margin:0'>Relisez à voix haute. Avez-vous mis en avant, avec {KR('sé')}, ce qui compte le plus ? Avez-vous laissé une place à l'autre avis ?</p>", 'clair'))
@@ -170,7 +171,7 @@ pages += double("Le pantin de Basse-Terre", "Un géant de chiffon domine la foul
 GOM = [('pyébwa', "l'arbre"), ('lapo', "la peau, l'écorce"), ('fèy', 'la feuille'), ('lansan', "l'encens"), ('lafimé', 'la fumée'), ('difé', 'le feu'), ('wouj', 'rouge')]
 GEX = [('Ce qui pèle', 'lapo'), ('Ce qui monte au ciel', 'lafimé'), ('Ce qui sent bon', 'lansan'), ('La couleur du tronc', 'wouj')]
 for _, b in GEX: kr(b)
-pages.append(rub('La plante du mois', 'Le gommier rouge', "Avant même le premier tambour, une odeur d'encens annonce le groupe à po.", h=44, pos='50% 62%')
+pages.append(rub('La plante du mois', 'Le gommier rouge', "Avant même le premier ka, une odeur d'encens annonce le groupe à po.", h=44, pos='50% 62%')
  + fenetre(12, 62, 186, 74, 'grande_vigie', '<path d="M0 0H186V74H0Z" fill="#FFF6E0" opacity=".3"/>' + herbe(0, 60, 186, 14) + gommier_rouge(62, 70, .74) + encensoir(142, 69, .9), '50% 60%')
  + f'<div class="nappe" style="left:98mm;top:118mm;width:38mm"><b>le gommier rouge</b>Bursera simaruba</div><div class="nappe" style="left:172mm;top:112mm;width:22mm">{KR("lansan")}l\'encens</div>'
  + boite(12, 146, 112, 66, """<h2>L'arbre qui pèle</h2><p>Son tronc est lisse, rouge et brillant. L'écorce s'en détache toute seule, en rubans si minces qu'on voit au travers. Il aime les bois secs, près de la côte.</p><p>Plantez une branche : elle prend racine. On en fait donc des clôtures vivantes, d'où son autre nom, le gommier-barrière.</p><p style="margin:0">Il pleure une résine parfumée, dont on a fait de la colle, du vernis et de l'encens. Quel encens brûlent les groupes à po ? Nos sources ne le disent pas. Demandez-le-leur !</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
@@ -205,8 +206,8 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tou
 carte_du_numero('bwété', 'chassecroise', 3)
 pages.append(rub('La carte du numéro', 'Bwété, boiter', h=106, pos='30% 100%').replace('@D@', 'tambours_tres_rare')
  + carte_lue('bwete', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
- + legende(120, [('Le nombre : 5', 'Ses cinq lettres.'), ('La scène', 'Les tambours, la nuit.'), ('Le mot', KR('bwété')), ('Le jeu', 'Mo an plas.'), ('Quatre étoiles', 'Très rare.')], '10.6pt')
- + boite(12, 141, 122, 68, """<h2>Le cercle des tambours</h2><p>On s'assoit sur le tambour, on se met en rond, et quelqu'un entre pour danser. La scène vient des vieilles cartes postales, et elle vit encore : c'est le <b>gwoka</b>.</p><p>Le chant, le tambour et la danse s'y répondent. Et la danse aime le déséquilibre : on chancelle, on semble tomber, on ne tombe pas. La danseuse Léna Blou en a fait toute une étude.</p><p style="margin:0">Boiter en musique, comme derrière Vaval, page 10 : le mot de la carte était tout trouvé.</p>""", 'clair', 'font-size:12.2pt;line-height:1.27')
+ + legende(120, [('Le nombre : 5', 'Ses cinq lettres.'), ('La scène', 'Les ka, la nuit.'), ('Le mot', KR('bwété')), ('Le jeu', 'Mo an plas.'), ('Quatre étoiles', 'Très rare.')], '10.6pt')
+ + boite(12, 141, 122, 68, """<h2>Le cercle des ka</h2><p>On s'assoit sur le ka, on se met en rond, et quelqu'un entre pour danser. La scène vient des vieilles cartes postales, et elle vit encore : c'est le <b>gwoka</b>.</p><p>Le chant, le ka et la danse s'y répondent. Et la danse aime le déséquilibre : on chancelle, on semble tomber, on ne tombe pas. La danseuse Léna Blou en a fait toute une étude.</p><p style="margin:0">Boiter en musique, comme derrière Vaval, page 10 : le mot de la carte était tout trouvé.</p>""", 'clair', 'font-size:12.2pt;line-height:1.27')
  + boite(140, 141, 58, 68, '<h2>Trois repères</h2>' + reperes_lieu([('1962', '« Bwété » pour Vaval, dans un discours à Basse-Terre.'), ('1979', "Naissance d'Akiyo, l'un des tout premiers groupes à po."), ('2014', "L'UNESCO inscrit le gwoka au patrimoine de l'humanité.")], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, f"<h2>À retenir</h2><p style='margin:0'>{Q(chr(116)+'out té ka bwété ba'+chr(39)+'y').replace('>t', '>T', 1)}.<br>Tous boitaient pour lui.</p><p class='src' style='margin-top:1mm'>Yvandoc, 1962.</p>", 'jaune', 'font-size:12.4pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
@@ -214,7 +215,7 @@ pages.append(rub('La carte du numéro', 'Bwété, boiter', h=106, pos='30% 100%'
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Mwen, sé tanbou-la an enmé !'
-pages.append(promo('b1-n03', 'place_victoire_haut_rare', 'Plumes ou tambours ?<br>Répondez-lui.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
+pages.append(promo('b1-n03', 'place_victoire_haut_rare', 'Plumes ou ka ?<br>Répondez-lui.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Ou pito plim oben tanbou ?")}</p>', kr('Mwen, sé') + ' <u>tan</u>',
     f'<p>Nina attend votre avis. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre avis.</li></ol>', 17, PHRASE,
     "<p><b>Le mois prochain :</b> l'ananas, du champ à la boîte</p><p>famibelle.github.io/KreyolKeyb</p>", pos='50% 100%'))

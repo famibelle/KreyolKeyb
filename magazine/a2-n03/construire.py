@@ -11,7 +11,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes as A_
-from kannaval import loup, chapeau, pantin, tambour, calebassier, calebasse, kwi, chacha, coquille
+from kannaval import loup, chapeau, pantin, ka, calebassier, calebasse, kwi, chacha, coquille
 from kannaval import ROUGE as R_, JAUNE as J_, BLEU as B_, VERT as V_, VIOLET as VI, BLANC as BL, ORANGE as OR
 from personnages import pose, plat, fil, madras
 from antan import double, reponses, en_place, marchande, pois, raies, FRUITS
@@ -33,7 +33,7 @@ def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
 
 # 1 couverture
 pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en kréyòl guadeloupéen', 'N° 3 · Mensuel · Gratuit', 'Le défilé', ['Raconter ce que vous avez vu', 'Poser cinq questions', 'An tan lontan : la rue des masques'], 'rue_schoelcher_haut_rare', 74,
-    '<ellipse cx="105" cy="200" rx="46" ry="58" fill="#10202A" opacity=".28" filter="url(#uflou)"/>' + pantin(105, 196, .92, {}, True) + coiffe(NINA, 40, 298, 1.22, CH) + coiffe(LUDO, 172, 298, 1.22, LU, inv=True) + tambour(105, 301, 1.5)))
+    '<ellipse cx="105" cy="200" rx="46" ry="58" fill="#10202A" opacity=".28" filter="url(#uflou)"/>' + pantin(105, 196, .92, {}, True) + coiffe(NINA, 40, 298, 1.22, CH) + coiffe(LUDO, 172, 298, 1.22, LU, inv=True) + ka(105, 301, 1.5)))
 
 # 2 édito et sommaire
 SOM = [(3, 'En direct', 'Trouver quelqu\'un dans la foule'), (4, 'Une scène, six répliques', 'Tu as vu le défilé ?'), (6, 'La règle du numéro', 'Le passé, sans rien ajouter'), (7, 'À vous de raconter', 'Du direct au souvenir'), (8, 'Décrire quelqu\'un', 'Qui est qui ?'),
@@ -49,7 +49,7 @@ pages.append('<div class="colonne">' + decor('rue_schoelcher', 'width:100%;heigh
 # 3 en direct : tout est au présent, avec « ka »
 SMS = [('g', 'Ola ou yé ? An pa ka vwè-w !', 'Où es-tu ? Je ne te vois pas !'), ('d', 'Douvan légliz-la. Ni onlo moun !', "Devant l'église. Il y a beaucoup de monde !"),
        ('g', 'Ka ou ka vwè ?', 'Que vois-tu ?'), ('d', 'On gwoup ka pasé. Yo ka dansé, yo ka chanté.', 'Un groupe passe. Ils dansent, ils chantent.'),
-       ('g', 'An ka tann tanbou-la !', "J'entends le tambour !"), ('d', 'Vini vitman ! Vaval ka rivé !', 'Viens vite ! Vaval arrive !')]
+       ('g', 'An ka tann tanbou-la !', "J'entends le ka !"), ('d', 'Vini vitman ! Vaval ka rivé !', 'Viens vite ! Vaval arrive !')]
 LA = [('douvan', 'devant'), ('dèyè', 'derrière'), ('bò', 'à côté de'), ('asi', 'sur'), ('an lari-la', 'dans la rue')]
 OU = [('Vaval ka rivé.', 'Vaval arrive.', True), ('An manjé on bokit.', "J'ai mangé un bokit.", False), ('Yo ka chanté.', 'Ils chantent.', True), ('Nina pati.', 'Nina est partie.', False)]
 pages.append(rub('En direct', kr('Ola ou yé ?'), "Nina cherche Ludo dans la foule. Lisez à deux voix, puis changez de rôle.")
@@ -79,7 +79,8 @@ def etiquettes(mots, x0=0):
     o, x = '', x0
     for t, l, c in mots:
         fond, enc = {'ka': ('#C41627', '#FFFDF5'), 'té': ('#1F6FA8', '#FFFDF5'), 'non': ('none', '#C41627')}.get(c, ('#FFFDF5', '#33260F'))
-        o += (f'<rect x="{x+.8}" y="3.4" width="{l}" height="15" fill="#10202A" opacity=".2"/>' if c != 'non' else '') + f'<rect x="{x}" y="2.5" width="{l}" height="15" fill="{fond}" stroke="{"#C41627" if c == "non" else "#7A5A2A"}" stroke-width=".6"{" stroke-dasharray=\'2 1.6\'" if c == "non" else ""}/><text x="{x+l/2}" y="13" text-anchor="middle" font-size="8.4" font-weight="700" fill="{enc}" style="font-family:Lora">{t}</text>'; x += l + 3
+        tirets = " stroke-dasharray='2 1.6'" if c == 'non' else ''
+    o += (f'<rect x="{x+.8}" y="3.4" width="{l}" height="15" fill="#10202A" opacity=".2"/>' if c != 'non' else '') + f'<rect x="{x}" y="2.5" width="{l}" height="15" fill="{fond}" stroke="{"#C41627" if c == "non" else "#7A5A2A"}" stroke-width=".6"{tirets}/><text x="{x+l/2}" y="13" text-anchor="middle" font-size="8.4" font-weight="700" fill="{enc}" style="font-family:Lora">{t}</text>'; x += l + 3
     return svg(f'-1 0 {x+1} 20', o, f'width:{x+1}mm;height:20mm;flex:none')
 L6 = [([('Yo', 16, ''), ('ka', 15, 'ka'), ('dansé', 30, '')], 'Ils dansent.', f'Avec {KR("ka")} : je le vois, en ce moment.'), ([('Yo', 16, ''), ('', 15, 'non'), ('dansé', 30, '')], 'Ils ont dansé.', f'Sans {KR("ka")} : c\'est fait, je raconte.')]
 for a, *_ in L6: kr(' '.join(t for t, *_ in a if t))
@@ -90,13 +91,13 @@ pages.append(rub('La règle du numéro', 'Le passé, sans rien ajouter', "J'ai d
  + boite(12, 131, 114, 68, f'<h2>Attention aux mots qui durent</h2><p>Aimer, avoir, être, savoir ne sont pas des gestes. Seuls, ils sont déjà au présent. Pour le passé, ajoutez {KR("té")}.</p><table class="deux" style="font-size:12.4pt">' + ''.join(f'<tr><td>{KR(a)}<br>{b}</td><td>{KR(c)}<br>{d}</td></tr>' for a, b, c, d in T6[:3]) + '</table>', 'clair', 'font-size:12.4pt;line-height:1.26')
  + boite(132, 131, 66, 68, f"<h2>Et pour dire non ?</h2><p>{KR('Pa')} se met devant, comme toujours.</p><p>{KR('An pa vwè Ludo.')}<br>Je n'ai pas vu Ludo.</p><p style='margin:0'>{KR('An pa ka vwè Ludo.')}<br>Je ne vois pas Ludo.</p>", 'jaune')
  + boite(12, 208, 122, 73, '<h2><span class="cr">✎</span> Dites-le en kréyòl</h2>' + ''.join(f'<p class="lig" style="margin-bottom:3mm"><span style="width:52mm;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(EX6, 1)), 'exo')
- + boite(140, 208, 58, 73, f"<h2>Pour s'en souvenir</h2><p>Le tambour bat, et l'on dit {KR('ka')}.</p><p>Le tambour se tait, et {KR('ka')} s'en va avec lui.</p><p style='margin:0'>Cela tombe bien : le tambour du gwoka s'appelle, lui aussi, le <b>ka</b>.</p>", 'jaune'))
+ + boite(140, 208, 58, 73, f"<h2>Pour s'en souvenir</h2><p>Le ka bat, et l'on dit {KR('ka')}.</p><p>Le ka se tait, et {KR('ka')} s'en va avec lui.</p><p style='margin:0'>Cela tombe bien : l'instrument du gwoka porte le même nom, le <b>ka</b>.</p>", 'jaune'))
 for _, s in EX6: kr(s)
 for a, _, c, _ in T6: kr(a), kr(c)
 
 # 7 du direct au souvenir
 DIR = [('Défilé-la ka pasé.', 'Le défilé passe.', 'Défilé-la pasé.'), ('Nina ka chanté.', 'Nina chante.', 'Nina chanté.'), ('An ka pran on foto.', 'Je prends une photo.', 'An pran on foto.'), ('Nou ka kouri dèyè-y.', 'Nous courons derrière lui.', 'Nou kouri dèyè-y.'), ('An enmé mizik-la.', "J'aime la musique.", 'An té enmé mizik-la.'), ('I ni on bèl chapo.', 'Il a un beau chapeau.', 'I té ni on bèl chapo.')]
-FILM = [('Avan, nou mété mas an nou.', "D'abord, nous avons mis nos masques."), ('Alò, nou désann an lari-la.', 'Alors, nous sommes descendus dans la rue.'), ('Tanbou-la rivé, é nou dansé.', 'Le tambour est arrivé, et nous avons dansé.'), ('A minui, nou té las.', 'À minuit, nous étions fatigués.'), ('Nou rantré, é nou dòmi !', 'Nous sommes rentrés, et nous avons dormi !')]
+FILM = [('Avan, nou mété mas an nou.', "D'abord, nous avons mis nos masques."), ('Alò, nou désann an lari-la.', 'Alors, nous sommes descendus dans la rue.'), ('Tanbou-la rivé, é nou dansé.', 'Le ka est arrivé, et nous avons dansé.'), ('A minui, nou té las.', 'À minuit, nous étions fatigués.'), ('Nou rantré, é nou dòmi !', 'Nous sommes rentrés, et nous avons dormi !')]
 MEL7 = [3, 0, 4, 2, 1]; REP7 = [i + 1 for i in MEL7]
 pages.append(rub('À vous de raconter', 'Du direct au souvenir', "Hier, vous étiez dans la rue. Aujourd'hui, vous racontez.", h=60, pos='50% 62%')
  + boite(12, 82, 186, 88, '<h2><span class="cr">✎</span> Mettez au passé</h2><p>Quatre gestes, puis deux mots qui durent. Que faut-il enlever, que faut-il ajouter ?</p>' + ''.join(f'<p class="lig" style="margin:0 0 1.6mm;flex-wrap:nowrap"><span style="width:92mm;flex:none;white-space:nowrap">{i}. {KR(a)} <small>{b}</small></span> <i></i></p>' for i, (a, b, _) in enumerate(DIR, 1)), 'exo')
@@ -172,9 +173,9 @@ pages += double('La rue des masques', "Autrefois, on ne prenait pas de billet po
     [('rue-schoelcher-1904', 95.9, 'Pointe-à-Pitre : la rue Schœlcher et « l\'automobile public ».'), ('masques-basse-terre', 95.9, 'Basse-Terre : deux masques de la mascarade. Détail.')],
     f"<p>Tout en haut, à droite de la rue : une dame, son ombrelle, son balcon. La meilleure place !</p><p>En bas, la foule attend au bord de la chaussée. Presque tout le monde porte un chapeau.</p><p style='margin:0'>À Basse-Terre, cherchez les rayures, puis les carreaux. Et le visage ? Il est caché : {KR('on mas')}.</p>",
     ('La vie en ce temps-là', "<p>Pas d'écran, pas de haut-parleur : le spectacle, c'est la rue. Les gens se serrent sur les trottoirs, et les dames regardent du balcon.</p><p>Il y a le carnaval des riches et celui des pauvres, mais la musique est pour tous.</p><p style='margin:0'>Sous le masque, on saute, on se moque, on ose. Demain, il faudra redevenir sage.</p>"),
-    ('rue_schoelcher', en_place(marchande('#8E5532', '#FFFDF5', pois('#FFFDF5', '#1F6B5A'), madras(), FRUITS()), 74, 37.5, .4) + en_place(tambour(0, 0, .62), 101, 63, 1) + en_place(marchande('#754123', '#B4502F', pois('#B4502F', '#FFE9C9'), madras(1, '#DDE9EC'), '', forme='fine'), 128, 37.5, .4, True)),
+    ('rue_schoelcher', en_place(marchande('#8E5532', '#FFFDF5', pois('#FFFDF5', '#1F6B5A'), madras(), FRUITS()), 74, 37.5, .4) + en_place(ka(0, 0, .62), 101, 63, 1) + en_place(marchande('#754123', '#B4502F', pois('#B4502F', '#FFE9C9'), madras(1, '#DDE9EC'), '', forme='fine'), 128, 37.5, .4, True)),
     ('Avec quoi se déguiser ?', "<p>Après les fêtes de Noël, les poches sont vides. Alors on ouvre l'armoire, et l'on sort les vieux habits.</p><p style='margin:0'>Une chemise trop grande, un drap, un foulard : voilà un masque. Le « mas a rannyon », en chiffons de toutes les couleurs, garde ce souvenir.</p>"),
-    ('tambour-basse-terre', 90, 58.2, 'La même mascarade : le tambour, au milieu.'),
+    ('tambour-basse-terre', 90, 58.2, 'La même mascarade : le ka, au milieu.'),
     ('Regardez, et répondez', '<p>Deux ou trois mots suffisent, en kréyòl.</p>' + reponses([(a, b) for a, b, _ in AN])),
     'Photos : cartes postales « La Rue Schœlcher et l\'Automobile public », écrite en 1904, et « Basse-Terre, Mascarade ».', ' '.join(f'{i}. {r}.' for i, (*_, r) in enumerate(AN, 1)))
 
@@ -184,7 +185,7 @@ ETAP = [('sec, on le remplit de graines dures', 3), ("le fruit pousse sur l'arbr
 pages.append(rub('La plante du mois', 'Kalbas, la calebasse', "Un fruit que l'on ne mange pas, mais que l'on écoute.", h=44, pos='50% 55%')
  + fenetre(12, 62, 186, 74, 'grand_etang', '<path d="M0 0H186V74H0Z" fill="#FFF6E0" opacity=".38"/>' + calebassier(52, 26, 1.12) + '<ellipse cx="116" cy="66" rx="17" ry="2.4" fill="#10202A" opacity=".22"/>' + kwi(116, 51, 15) + chacha(158, 27, 1.35, 16), '50% 60%')
  + f'<div class="etq" style="left:62mm;top:119mm;width:36mm">{KR("kalbas")}la calebasse</div><div class="etq" style="left:112mm;top:68mm;width:32mm">{KR("kwi")}le coui</div><div class="etq" style="left:158mm;top:122mm;width:34mm"><b style="color:#33260F">chacha</b>le hochet</div>'
- + boite(12, 146, 112, 64, """<h2>Un arbre à vaisselle, un arbre à musique</h2><p>Les fleurs du calebassier sortent à même le tronc et les grosses branches. Le fruit est rond, avec une coque dure et lisse.</p><p>Les Kalinagos le coupaient en deux et le vidaient pour en faire un bol, le coui, parfois décoré au roucou.</p><p style="margin:0">Rempli de graines dures, le même fruit devient le chacha. Dans le gwoka, il répond aux tambours. Au carnaval, il marche avec eux.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(12, 146, 112, 64, """<h2>Un arbre à vaisselle, un arbre à musique</h2><p>Les fleurs du calebassier sortent à même le tronc et les grosses branches. Le fruit est rond, avec une coque dure et lisse.</p><p>Les Kalinagos le coupaient en deux et le vidaient pour en faire un bol, le coui, parfois décoré au roucou.</p><p style="margin:0">Rempli de graines dures, le même fruit devient le chacha. Dans le gwoka, il répond aux ka. Au carnaval, il marche avec eux.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
  + boite(130, 146, 68, 64, '<h2>Les mots de la calebasse</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in KAL) + '</table>', 'jaune vserre', 'font-size:11.6pt')
  + boite(12, 217, 186, 30, """<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">4 février 1794.</b> À Paris, la Convention abolit l'esclavage dans les colonies. Victor Hugues proclame l'abolition en Guadeloupe, mais le travail forcé continue. En 1802, l'esclavage est rétabli par la force. Il faudra attendre 1848.</p>""", 'clair', 'font-size:12.2pt;line-height:1.26')
  + boite(12, 254, 186, 27, '<h2><span class="cr">✎</span> Comment naît un chacha ? Numérotez de 1 à 4</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0;font-size:12pt"><i style="flex:0 0 9mm"></i> {a}</p>' for a, _ in ETAP) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
@@ -196,7 +197,7 @@ zerb = lambda xs, y: ''.join(f'<path d="M{x} {y}q-1.4-7-3.6-10M{x} {y}q0-7 .6-12
 pages.append(rub('La bête du mois', 'Lanbi, le lambi', "Dans le défilé, ce long appel grave qui vous fait lever la tête, c'est lui.", h=44, pos='50% 70%')
  + fenetre(12, 62, 186, 74, 'petite_terre', '<path d="M0 0H186V74H0Z" fill="#6DBBC2"/><path d="M-2 14Q30 8 70 15T150 12T188 15V76H-2Z" fill="#4FA6B1"/><path d="M-2 32Q40 26 88 33T188 30V76H-2Z" fill="#3C93A1"/><path d="M-2 0L30 0L4 74H-2Z M58 0H84L62 74H36Z M122 0H140L128 74H108Z" fill="#DDF4F0" opacity=".16"/><path d="M-2 56Q40 50 93 54T188 52V76H-2Z" fill="#E9D3A0"/>' + zerb((10, 24, 128, 142, 158, 174), 60) + '<ellipse cx="76" cy="62" rx="33" ry="3.4" fill="#10202A" opacity=".24"/>' + coquille(76, 42, .7, -66) + zerb((38, 112, 118), 68), '50% 100%')
  + f'<div class="etq" style="left:128mm;top:70mm;width:44mm">{KR("kal a lanbi")}la coquille du lambi</div>'
- + boite(12, 146, 108, 66, """<h2>Un géant tranquille</h2><p>Le lambi avance lentement sur le fond, parmi les herbes de mer. Il se nourrit de débris de plantes et d'algues. Sa lèvre rose s'ouvre vers trois ou quatre ans ; la coquille peut atteindre 30 centimètres.</p><p>Vidée, elle devient une trompe. Les groupes à po soufflent dedans, à côté des tambours et des chachas. Autrefois, ce son annonçait aussi un décès ou une catastrophe.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
+ + boite(12, 146, 108, 66, """<h2>Un géant tranquille</h2><p>Le lambi avance lentement sur le fond, parmi les herbes de mer. Il se nourrit de débris de plantes et d'algues. Sa lèvre rose s'ouvre vers trois ou quatre ans ; la coquille peut atteindre 30 centimètres.</p><p>Vidée, elle devient une trompe. Les groupes à po soufflent dedans, à côté des ka et des chachas. Autrefois, ce son annonçait aussi un décès ou une catastrophe.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
  + boite(126, 146, 72, 66, '<h2>Les mots du lambi</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in LAN) + '</table>', 'jaune vserre', 'font-size:11.6pt')
  + boite(12, 219, 186, 25, """<h2>À protéger</h2><p style="margin:0">On l'a trop pêché. En Guadeloupe, seuls les marins pêcheurs professionnels peuvent le prendre, à certaines périodes. Le commerce entre pays, coquilles comprises, est surveillé.</p>""", 'jaune', 'font-size:12.4pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;grid-template-columns:1fr 1.12fr;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.4pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(LVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))

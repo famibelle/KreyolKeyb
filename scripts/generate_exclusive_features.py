@@ -28,7 +28,7 @@ RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
 # Les versions qui n'ont pas eu leur propre sortie sur GitHub, et celle qui les
 # a emportées : sans cela le lien de leur annonce mène à une page absente.
-SORTIE_AVEC = {"27.10.0": "27.11.0"}
+SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0"}
 
 # Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
 # Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
@@ -82,7 +82,7 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "Le départ pour la pêche à Pointe-Noire, la case en paille, "
                 "les bains de Dolé, la fontaine du marché de Pointe-à-Pitre, "
                 "la rivière des Pères, la récolte du cacao, la mascarade et "
-                "les tambours, dessinés d'après des cartes postales "
+                "les ka, dessinés d'après des cartes postales "
                 "anciennes. L'édition spéciale compte maintenant seize "
                 "scènes, du matin à la nuit. Vos cartes déjà gagnées gardent "
                 "leur décor."

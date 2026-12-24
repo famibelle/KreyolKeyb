@@ -124,8 +124,8 @@ def cabri(x, y, k=1.0, c='#8A5A34', inv=False):
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'
 
 
-def tambour(x, y, k=1.0, c=ROUGE):
-    """Un tambour à peau, vu de trois quarts, posé debout : la peau est claire, tendue par des cordes. La base est à y = 0."""
+def ka(x, y, k=1.0, c=ROUGE):
+    """Un ka, le tambour guadeloupéen, vu de trois quarts, posé debout : la peau est claire, tendue par des cordes. La base est à y = 0."""
     o = pose('M-15-30L-11 0Q0 4 11 0L15-30Q0-25-15-30Z', c) + ''.join(f'<path d="M{a} {b}L{a*.86+2} -14L{a*.72} {1.6-abs(a)*.12}M{a} {b}L{a*.86-2} -14" fill="none" stroke="#F2E3BE" stroke-width=".7"/>' for a, b in ((-11, -27.6), (-4, -26.4), (4, -26.4), (11, -27.6)))
     o += fil('M-12.9-14Q0-9.6 12.9-14', '#F2B21E', 1.3) + pose('M-15.6-30.6A15.6 4.4 0 0 1 15.6-30.6A15.6 4.4 0 0 1-15.6-30.6Z', '#F4E3C1') + fil('M-15.4-30A15.6 4.4 0 0 0 15.4-30', '#8A5A34', 1.1)
     return f'<g transform="translate({x} {y}) scale({k})">{o}</g>'
