@@ -50,7 +50,19 @@ enum class JeuCarte(
      * gagnées stockent ces identifiants, donc insérer au milieu ou réutiliser
      * un code changerait la provenance de cartes existantes.
      */
-    NWEL("nw", "Chanté Nwèl", "✨", 0xFF1C7A4F.toInt());
+    NWEL("nw", "Chanté Nwèl", "✨", 0xFF1C7A4F.toInt()),
+
+    /**
+     * Pas un jeu : la carte de plus glissée au fond de la pochette d'une
+     * partie, sur un mot que le jeu n'a pas montré. Voir [Surprise].
+     *
+     * Elle a sa provenance à elle, et non celle du jeu, parce que la fiche
+     * d'un jeu compte les mots qu'il peut faire gagner : y verser un mot venu
+     * d'ailleurs rendrait ce compte faux. Ajoutée en fin d'énumération avec un
+     * `id` neuf, comme [NWEL], parce que les cartes stockent ces identifiants.
+     * L'indigo n'est porté par aucun des six jeux ni par le carnet.
+     */
+    SURPRISE("sp", "Surprise", "🌟", 0xFF303F9F.toInt());
 
     /** Le nom affiché : celui du jeu, ou de la provenance qui n'en est pas un. */
     @Suppress("UNUSED_PARAMETER")
@@ -61,7 +73,8 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> = values().filter { it != ACCUEIL && it != CADEAU && it != NWEL }
+        val JEUX: List<JeuCarte> =
+            values().filter { it != ACCUEIL && it != CADEAU && it != NWEL && it != SURPRISE }
     }
 }
 

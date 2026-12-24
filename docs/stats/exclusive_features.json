@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.3.0",
-  "as_of": "2026-12-23",
+  "latest_version": "27.4.0",
+  "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.4.0",
+      "emoji": "🌟",
+      "title": "Une carte surprise au fond de la pochette",
+      "description": "Chaque partie gagnée glisse une carte de plus au fond du sachet, sur un mot que le jeu ne vous a pas montré. C'est le plus souvent un voisin de ce que vous venez de gagner. Elle arrive en dernier, après vos cartes, jamais sur un mot que vous avez déjà, et elle porte sa provenance à elle.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.4.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.4.0_carte_surprise.png",
+      "image_alt": "La carte du mot lanmou, amour, sa fenêtre sur le cimetière de Morne-à-l'Eau, sa phrase d'auteur, et en bas le médaillon Glissée en surprise à l'étincelle."
+    },
     {
       "version": "27.3.0",
       "emoji": "🏵️",

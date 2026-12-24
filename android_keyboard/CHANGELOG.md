@@ -5,6 +5,26 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.4.0] - 2026-12-24
+
+Une carte de plus au fond de chaque pochette, et un sachet qui ne saccade plus.
+
+### ✨ Ajouté
+
+- **Une carte surprise au fond de la pochette** : chaque partie gagnée glisse
+  une carte de plus, sur un mot que le jeu ne vous a pas montré. C'est le
+  plus souvent un voisin de ce que vous venez de gagner : vous trouvez
+  *kou*, la pochette vous donne *gaté*. Elle arrive en dernier, après vos
+  cartes, et jamais sur un mot que vous avez déjà.
+
+### ⚡ Rapidité
+
+- **Le sachet madras va à pleine vitesse** : il redécoupait son contour
+  dentelé et retissait son madras à chaque image, et c'est l'opération que
+  les téléphones modestes paient le plus cher. Le tissage, l'étiquette et le
+  médaillon sont maintenant peints une fois pour toutes : le sachet respire
+  sans à-coups et la carte en sort sans accrocher.
+
 ## [27.3.0] - 2026-12-19
 
 La pochette de cartes arrive en madras.

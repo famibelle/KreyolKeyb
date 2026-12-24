@@ -2053,6 +2053,7 @@ object Ornement {
         // Une carte cédée n'a pas été gagnée : elle a été reçue.
         val dessus = when (jeu) {
             JeuCarte.CADEAU -> R.string.carte_recue_medaillon
+            JeuCarte.SURPRISE -> R.string.carte_surprise_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
@@ -2225,6 +2226,27 @@ object Ornement {
                     val r = if (i % 2 == 0) 7f else 4.2f
                     trait(0f, 0f, cos(a) * r, sin(a) * r)
                 }
+            }
+            // Une étincelle à quatre branches aux côtés creusés, et sa petite
+            // sœur en haut à droite : le signe de la carte de plus. Les
+            // branches sont galbées, là où l'étoile de Chanté Nwèl est faite
+            // de traits droits : les deux emblèmes ne se confondent pas.
+            JeuCarte.SURPRISE -> {
+                p.strokeWidth = 1.2f
+                fun etincelle(dx: Float, dy: Float, r: Float) {
+                    val creux = r * 0.18f
+                    val e = Path().apply {
+                        moveTo(cx + dx, cy + dy - r)
+                        quadTo(cx + dx + creux, cy + dy - creux, cx + dx + r, cy + dy)
+                        quadTo(cx + dx + creux, cy + dy + creux, cx + dx, cy + dy + r)
+                        quadTo(cx + dx - creux, cy + dy + creux, cx + dx - r, cy + dy)
+                        quadTo(cx + dx - creux, cy + dy - creux, cx + dx, cy + dy - r)
+                        close()
+                    }
+                    c.drawPath(e, p)
+                }
+                etincelle(-1f, 1f, 6.6f)
+                etincelle(5f, -5.5f, 2.6f)
             }
         }
         p.style = Paint.Style.FILL

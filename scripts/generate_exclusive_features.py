@@ -48,6 +48,25 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.4.0": [
+        {
+            "emoji": "\U0001F31F",
+            "title": "Une carte surprise au fond de la pochette",
+            "description": (
+                "Chaque partie gagn\u00e9e glisse une carte de plus au fond du sachet, "
+                "sur un mot que le jeu ne vous a pas montr\u00e9. C\'est le plus souvent "
+                "un voisin de ce que vous venez de gagner. Elle arrive en dernier, "
+                "apr\u00e8s vos cartes, jamais sur un mot que vous avez d\u00e9j\u00e0, et elle "
+                "porte sa provenance \u00e0 elle."
+            ),
+            "image": "Screenshots/nouveaute_27.4.0_carte_surprise.png",
+            "image_alt": (
+                "La carte du mot lanmou, amour, sa fen\u00eatre sur le cimeti\u00e8re de "
+                "Morne-\u00e0-l\'Eau, sa phrase d\'auteur, et en bas le m\u00e9daillon "
+                "Gliss\u00e9e en surprise \u00e0 l\'\u00e9tincelle."
+            ),
+        },
+    ],
     "27.3.0": [
         {
             "emoji": "\U0001F3F5\uFE0F",
