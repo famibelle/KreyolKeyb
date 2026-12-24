@@ -5,6 +5,17 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.6.0] - 2026-12-24
+
+Vos cartes à revoir se montrent sur l'accueil au lieu d'être comptées, et le mot du jour passe en tête.
+
+### 🔧 Modifié
+
+- **Les trois premières cartes à revoir sont là, en vrai** : leur paysage, leur mot, leur cadre, sous le titre « À revoir aujourd'hui » et le nombre du jour. L'accueil est le seul endroit où le carnet se voit sans qu'on l'ouvre.
+- **Le mot du jour passe en premier** : c'est le geste du jour, et il prend deux secondes.
+- **Les cartes de l'accueil sont en papier** sur le carton, et leurs titres sont écrits en petites capitales plutôt qu'en orange, qui se lisait mal.
+- La progression quitte l'accueil : elle est le sujet entier de « Kréyòl an mwen », où elle est complète.
+
 ## [27.5.0] - 2026-12-24
 
 L'application change de matière : un carton clair, du papier pour les cartes, et les quatre destinations passées en bas de l'écran, sous le pouce.

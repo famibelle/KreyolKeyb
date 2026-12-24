@@ -48,6 +48,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.6.0": [
+        {
+            "emoji": "\U0001F5C2\uFE0F",
+            "title": "Vos cartes \u00e0 revoir se montrent sur l'accueil",
+            "description": (
+                "L'accueil annon\u00e7ait « 6 cartes \u00e0 revoir » sans en montrer une "
+                "seule. Les trois premi\u00e8res sont maintenant l\u00e0, en vrai : leur "
+                "paysage, leur mot, leur cadre. Un toucher ouvre la r\u00e9vision. Le "
+                "mot du jour, lui, passe en t\u00eate : c'est le geste du jour, et il "
+                "prend deux secondes."
+            ),
+            "image": "Screenshots/nouveaute_27.6.0_accueil.png",
+            "image_alt": (
+                "L'accueil du 24 d\u00e9cembre : la pochette du mot du jour \u00e0 "
+                "d\u00e9chirer, puis trois vignettes de cartes, ank\u00f2, chir\u00e9 et "
+                "sist\u00e8m, sous le titre \u00c0 revoir aujourd'hui et le compte de "
+                "sept cartes."
+            ),
+        },
+    ],
     "27.5.0": [
         {
             "emoji": "\U0001F4D6",

@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.5.0",
+  "latest_version": "27.6.0",
   "as_of": "2026-12-24",
   "features": [
+    {
+      "version": "27.6.0",
+      "emoji": "🗂️",
+      "title": "Vos cartes à revoir se montrent sur l'accueil",
+      "description": "L'accueil annonçait « 6 cartes à revoir » sans en montrer une seule. Les trois premières sont maintenant là, en vrai : leur paysage, leur mot, leur cadre. Un toucher ouvre la révision. Le mot du jour, lui, passe en tête : c'est le geste du jour, et il prend deux secondes.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.6.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.6.0_accueil.png",
+      "image_alt": "L'accueil du 24 décembre : la pochette du mot du jour à déchirer, puis trois vignettes de cartes, ankò, chiré et sistèm, sous le titre À revoir aujourd'hui et le compte de sept cartes."
+    },
     {
       "version": "27.5.0",
       "emoji": "📖",

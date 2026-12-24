@@ -1905,13 +1905,20 @@ class SettingsActivity : AppCompatActivity() {
         allerAOnglet(TAB_JEUX)
     }
 
-    private fun carteAccueil(fond: Int): LinearLayout = LinearLayout(this).apply {
+    /**
+     * Une carte de l'accueil. Sans couleur donnée, c'est une feuille de papier
+     * posée sur le carton ([Matiere.papier]), filet compris : le blanc pur des
+     * cartes d'avant la 27.5.0 ne se détachait plus du carton, et un bloc de
+     * couleur par sujet faisait autant de rubriques concurrentes.
+     */
+    private fun carteAccueil(fond: Int? = null): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setPadding(enDp(18), enDp(16), enDp(18), enDp(16))
-        background = GradientDrawable().apply {
-            cornerRadius = enDp(16).toFloat()
-            setColor(fond)
-        }
+        background = if (fond == null) Matiere.papier(this@SettingsActivity) else
+            GradientDrawable().apply {
+                cornerRadius = enDp(16).toFloat()
+                setColor(fond)
+            }
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT,
             LinearLayout.LayoutParams.WRAP_CONTENT
@@ -1948,21 +1955,33 @@ class SettingsActivity : AppCompatActivity() {
         }
 
     /**
-     * L'accueil d'un utilisateur installé : quatre cartes, de la plus urgente
-     * à la plus lointaine. Les cartes à revoir d'abord, parce que la
-     * répétition espacée ne marche que si l'on revient le jour dit ; le mot du
-     * jour ensuite ; le dernier jeu ; la progression, qui se regarde plutôt
-     * qu'elle ne s'agit.
+     * L'accueil d'un utilisateur installé.
      *
-     * Le mot du jour et la progression lisent le fichier d'usage : ils se
-     * remplissent sur un fil à part pour ne pas figer l'onglet à chaque retour,
-     * qui le reconstruit (LuxKeyb y a perdu 8 secondes d'écran vide sur un
-     * émulateur lent). L'esquisse s'affiche tout de suite.
+     * Jusqu'à la 27.5.0 il portait quatre cartes, les cartes à revoir en
+     * tête sur un aplat violet, puis le mot du jour, le dernier jeu et la
+     * progression. Trois choses ont changé en 27.6.0, portées de LuxKeyb
+     * 74.1.0 :
+     *
+     * - **le mot du jour passe en tête** : c'est le geste du jour, celui pour
+     *   lequel on ouvre l'application, et il prend deux secondes ;
+     * - **les cartes à revoir se montrent** au lieu de s'annoncer. L'aplat
+     *   violet disait « 6 cartes à revoir » sans en montrer une seule, alors
+     *   que ce sont elles qu'on vient chercher, et que l'accueil est le seul
+     *   endroit où le carnet se voit sans qu'on l'ouvre. Voir [sectionARevoir] ;
+     * - **la progression quitte l'accueil** : elle est le sujet entier de
+     *   « Kréyòl an mwen », et sa carte restait sur ses points de suspension
+     *   le temps que le fichier d'usage soit lu, ce qui laissait une carte
+     *   vide en bas de l'écran.
+     *
+     * Le mot du jour lit le fichier d'usage : il se remplit sur un fil à part
+     * pour ne pas figer l'onglet à chaque retour, qui le reconstruit (LuxKeyb
+     * y a perdu 8 secondes d'écran vide sur un émulateur lent). L'esquisse
+     * s'affiche tout de suite.
      */
     private fun creerAccueilDuJour(): LinearLayout {
         val colonne = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        val encre = Color.parseColor("#1C1C1C")
-        val gris = Color.parseColor("#6B6B6B")
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
 
         // La date seule en titre : aucune source du projet ne donne de
         // salutation kréyòl à mettre ici, et on n'en invente pas.
@@ -1972,49 +1991,14 @@ class SettingsActivity : AppCompatActivity() {
             24f, encre, gras = true
         ).apply { setPadding(0, 0, 0, enDp(14)) })
 
-        // 1. Les cartes à revoir. Le nombre est celui de la file du jour,
-        // plafonnée comme dans l'onglet Jé : jamais l'arriéré.
-        val total = Carnet.taille(this)
-        val dues = Carnet.aRevoir(this)
-        val violet = Carnet.COULEUR
-        colonne.addView(carteAccueil(violet).apply {
-            val blanc = Color.WHITE
-            val pale = Color.parseColor("#E8E0FF")
-            when {
-                dues > 0 -> {
-                    addView(texteAccueil(
-                        if (dues == 1) "🔁  1 carte à revoir" else "🔁  $dues cartes à revoir",
-                        20f, blanc, gras = true))
-                    addView(texteAccueil("Quelques minutes suffisent.", 14f, pale))
-                    addView(boutonAccueil("Réviser maintenant", blanc, violet) {
-                        lancerRevisionDepuisAccueil()
-                    })
-                    setOnClickListener { lancerRevisionDepuisAccueil() }
-                }
-                total > 0 -> {
-                    addView(texteAccueil("✅  Rien à revoir aujourd'hui", 20f, blanc, gras = true))
-                    addView(texteAccueil(
-                        if (total == 1) "1 carte dans votre carnet." else "${nombre(total)} cartes dans votre carnet.",
-                        14f, pale))
-                    addView(boutonAccueil("Gagner d'autres cartes", blanc, violet) { ouvrirJeux() })
-                    setOnClickListener { ouvrirJeux() }
-                }
-                else -> {
-                    addView(texteAccueil("📚  Votre carnet est vide", 20f, blanc, gras = true))
-                    addView(texteAccueil(
-                        "Chaque mot trouvé dans un jeu devient une carte à revoir.", 14f, pale))
-                    addView(boutonAccueil("Jouer", blanc, violet) { ouvrirJeux() })
-                    setOnClickListener { ouvrirJeux() }
-                }
-            }
-        })
-
-        // 2. Le mot du jour, rempli en arrière-plan
+        // 1. Le mot du jour, rempli en arrière-plan
         val tvMot = texteAccueil("…", 30f, encre, gras = true)
         val tvGlose = texteAccueil("", 16f, gris).apply { visibility = View.GONE }
         // Cachée tant que la pochette est scellée : sous « À déchirer », elle
         // promettrait la fiche d'un mot qu'on ne connaît pas encore.
-        val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1976D2")).apply {
+        // Bleu assombri en 27.6.0 : sur le papier, le #1976D2 d'avant tombait
+        // à 4,34:1, sous le seuil d'un texte de 14 sp. Celui-ci fait 5,42:1.
+        val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1565C0")).apply {
             setPadding(0, enDp(8), 0, 0)
             visibility = View.GONE
         }
@@ -2026,10 +2010,12 @@ class SettingsActivity : AppCompatActivity() {
                 LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
             ).apply { topMargin = enDp(10) }
         }
-        val carteMot = carteAccueil(Color.WHITE).apply {
-            addView(texteAccueil("MOT DU JOUR", 12f, Color.parseColor("#FF8C00"), gras = true).apply {
-                letterSpacing = 0.1f
-                setPadding(0, 0, 0, enDp(4))
+        val carteMot = carteAccueil().apply {
+            // Surtitre à l'encre atténuée depuis la 27.6.0 : l'orange #FF8C00
+            // d'avant faisait 2,20:1 sur le papier, illisible à 12 sp, et il
+            // criait plus fort que le mot qu'il annonce.
+            addView(Matiere.surtitre(this@SettingsActivity, "Mot du jour").apply {
+                (layoutParams as LinearLayout.LayoutParams).bottomMargin = enDp(4)
             })
             addView(tvMot)
             addView(zoneVignetteMot)
@@ -2038,11 +2024,14 @@ class SettingsActivity : AppCompatActivity() {
         }
         colonne.addView(carteMot)
 
+        // 2. Les cartes à revoir, montrées plutôt qu'annoncées.
+        colonne.addView(sectionARevoir())
+
         // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
         // d'une partie neuve.
         val nomJeu = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
         val emojiJeu = accueilPrefs().getString(PREF_DERNIER_JEU_EMOJI, null)
-        colonne.addView(carteAccueil(Color.WHITE).apply {
+        colonne.addView(carteAccueil().apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             addView(texteAccueil(emojiJeu ?: "🎮", 30f, encre).apply {
@@ -2063,16 +2052,9 @@ class SettingsActivity : AppCompatActivity() {
             setOnClickListener { ouvrirJeux(nomJeu) }
         })
 
-        // 4. La progression, remplie en arrière-plan
-        val tvNiveau = texteAccueil("…", 18f, encre, gras = true)
-        val tvReste = texteAccueil("", 14f, gris)
-        val zoneBarre = FrameLayout(this)
-        colonne.addView(carteAccueil(Color.WHITE).apply {
-            addView(tvNiveau)
-            addView(zoneBarre)
-            addView(tvReste)
-            setOnClickListener { allerAOnglet(TAB_STATS) }
-        })
+        // La progression a quitté l'accueil en 27.6.0 : elle est le sujet
+        // entier de « Kréyòl an mwen », et sa carte restait sur ses points de
+        // suspension le temps que le fichier d'usage soit lu.
 
         Thread {
             val (mot, _) = getWordOfTheDay()
@@ -2084,24 +2066,147 @@ class SettingsActivity : AppCompatActivity() {
             // La vignette est préparée ici, sur le fil de fond : elle lit les
             // gloses, les exemples et le paysage du lieu.
             val vignette = if (ouverte) vignetteDuMotDuJour(mot) else null
-            val decouverts = loadVocabularyStats().wordsDiscovered
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, vignette)
                 else sceller(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, rarete)
-
-                val niveau = CreoleLevels.LEVELS[getCurrentLevelIndex(decouverts)]
-                tvNiveau.text = "${niveau.emoji}  ${niveau.name}"
-                creerBarreNiveau(decouverts)?.let { zoneBarre.addView(it) }
-                tvReste.text = phraseProgression(decouverts) + " ›"
             }
         }.start()
 
-        // Sur une tablette couchée, les quatre cartes tiennent en deux rangées
-        // sous la date (v23.0.0, repris de LuxKeyb 34.2.0).
+        // Sur une tablette couchée, les cartes tiennent en deux rangées sous
+        // la date (v23.0.0, repris de LuxKeyb 34.2.0).
         if (DeuxColonnes.actives(this)) DeuxColonnes.parPaires(colonne, 1)
 
         return colonne
+    }
+
+    /**
+     * Les cartes à revoir aujourd'hui, montrées plutôt qu'annoncées (27.6.0,
+     * porté de LuxKeyb 74.1.0).
+     *
+     * Jusque-là l'accueil disait « 6 cartes à revoir » sur un aplat violet.
+     * On ne voyait pas une seule carte, alors que ce sont elles qu'on vient
+     * chercher, et c'est le seul endroit de l'application où le carnet se
+     * montre sans qu'on l'ouvre. Trois vignettes, les mêmes que celles du
+     * carnet et du calendrier ([CarteCarnet.vignette]), et le compte à droite
+     * du surtitre pour celles qui ne tiennent pas.
+     *
+     * Elles se préparent sur un fil : [CarteCarnet.contenu] lit les gloses,
+     * les exemples et le paysage du lieu, ce qui figerait l'onglet à chaque
+     * retour. D'où les places creusées posées d'emblée, sans lesquelles
+     * l'accueil montre un trou entre son surtitre et son bouton.
+     */
+    private fun sectionARevoir(): View {
+        val bloc = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(4); bottomMargin = enDp(12) }
+        }
+        val file = Carnet.file(this)
+        val total = Carnet.taille(this)
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val violet = Carnet.COULEUR
+
+        // Rien à revoir : une carte de papier, et l'invitation à en gagner.
+        if (file.isEmpty()) {
+            bloc.addView(carteAccueil().apply {
+                if (total > 0) {
+                    addView(texteAccueil("✅  Rien à revoir aujourd'hui", 20f, encre, gras = true))
+                    addView(texteAccueil(
+                        if (total == 1) "1 carte dans votre carnet."
+                        else "${nombre(total)} cartes dans votre carnet.", 14f, gris))
+                    addView(boutonAccueil("Gagner d'autres cartes", violet, Color.WHITE) { ouvrirJeux() })
+                } else {
+                    addView(texteAccueil("📚  Votre carnet est vide", 20f, encre, gras = true))
+                    addView(texteAccueil(
+                        "Chaque mot trouvé dans un jeu devient une carte à revoir.", 14f, gris))
+                    addView(boutonAccueil("Jouer", violet, Color.WHITE) { ouvrirJeux() })
+                }
+                setOnClickListener { ouvrirJeux() }
+            })
+            return bloc
+        }
+
+        // Le compte est celui de la file du jour, plafonnée comme dans
+        // l'onglet Jé : jamais l'arriéré.
+        val dues = Carnet.aRevoir(this)
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(Matiere.surtitre(this@SettingsActivity, "À revoir aujourd'hui").apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+            })
+            addView(texteAccueil(
+                if (dues == 1) "1 carte" else "$dues cartes", 14f, gris, gras = true))
+        })
+
+        // Trois vignettes de front, au plus : au-delà elles deviennent des
+        // timbres où le mot ne se lit plus.
+        val montrees = file.take(3)
+        val ecart = enDp(10)
+        // La largeur utile : l'écran (moins le rail sur tablette) moins les
+        // marges de la colonne de l'accueil. Sur tablette couchée, les cartes
+        // de l'accueil sont ensuite réparties en deux colonnes
+        // ([DeuxColonnes.parPaires]) : ce bloc n'aura que la moitié, et sans
+        // en tenir compte les trois vignettes déborderaient de la sienne.
+        val colonnes = if (DeuxColonnes.actives(this)) 2 else 1
+        val largeur = (LargeurLecture.largeurEcran(this) - enDp(32)) / colonnes - enDp(6) * (colonnes - 1)
+        val cote = ((largeur - ecart * (montrees.size - 1)) / montrees.size).coerceAtMost(enDp(150))
+        val rangee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, cote
+            ).apply { topMargin = enDp(2) }
+        }
+        montrees.indices.forEach { i ->
+            rangee.addView(
+                View(this).apply { background = Matiere.creux(this@SettingsActivity, 14f) },
+                LinearLayout.LayoutParams(cote, cote).apply { if (i > 0) marginStart = ecart }
+            )
+        }
+        bloc.addView(rangee)
+
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(10) }
+            addView(texteAccueil("Quelques minutes suffisent.", 14f, gris).apply {
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+            })
+            addView(boutonAccueil("Réviser maintenant", violet, Color.WHITE) {
+                lancerRevisionDepuisAccueil()
+            }.apply { (layoutParams as LinearLayout.LayoutParams).topMargin = 0 })
+        })
+
+        val ctx = applicationContext
+        Thread {
+            TranslationDictionary.charger(ctx)
+            Carnet.preparer(ctx)
+            val contenus = montrees.map { CarteCarnet.contenu(ctx, it) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                rangee.removeAllViews()
+                contenus.forEachIndexed { i, contenu ->
+                    rangee.addView(
+                        CarteCarnet.vignette(this, contenu, cote).apply {
+                            setOnClickListener { lancerRevisionDepuisAccueil() }
+                        },
+                        LinearLayout.LayoutParams(cote, cote).apply {
+                            if (i > 0) marginStart = ecart
+                        }
+                    )
+                }
+            }
+        }.start()
+        return bloc
     }
 
     /** « Encore N mots avant X » : voir [AccueilDuJour.phraseProgression]. */
@@ -2139,11 +2244,11 @@ class SettingsActivity : AppCompatActivity() {
      * l'accueil, la carte complète restant dans le volet.
      */
     private fun carteCorrecteurAccueil(): LinearLayout {
-        val encre = Color.parseColor("#1C1C1C")
-        val gris = Color.parseColor("#6B6B6B")
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
         val bleu = Color.parseColor("#0080FF")
         val coupe = isSpellCheckerChosenButOff()
-        val carte = carteAccueil(Color.WHITE)
+        val carte = carteAccueil()
         return carte.apply {
             addView(texteAccueil("🔤  Fini le trait rouge sous vos mots", 18f, encre, gras = true))
             addView(texteAccueil(
