@@ -63,9 +63,9 @@ CURATED: dict[str, list[dict[str, str]]] = {
             ),
             "image": "Screenshots/nouveaute_27.5.0_coque.png",
             "image_alt": (
-                "L'onglet J\u00e9 sur fond de carton clair : le titre Klavy\u00e9 Kr\u00e9y\u00f2l "
-                "\u00e0 l'encre, deux pastilles de papier \u00e0 droite, les cartes des jeux, "
-                "et en bas la barre des quatre destinations, J\u00e9 sur sa tuile de "
+                "L'accueil sur fond de carton clair : le titre Klavy\u00e9 Kr\u00e9y\u00f2l \u00e0 "
+                "l'encre, deux pastilles de papier \u00e0 droite, les cartes du jour, et "
+                "en bas la barre des quatre destinations, D\u00e9kolaj sur sa tuile de "
                 "kraft."
             ),
         },
