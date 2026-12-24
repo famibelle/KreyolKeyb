@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Numéro 2 du magazine pour adultes qui discutent (B1) : écrit index.html (18 pages A4).
+"""Numéro 2 du magazine pour adultes qui discutent (B1) : écrit index.html (20 pages A4).
 
     python3 magazine/fabriquer.py b1-n02
 
@@ -32,11 +32,12 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Ils travaillent', "Six façons de dire ce qu'on fait"), (4, 'Pour ou contre', 'Travailler le dimanche ?'), (5, 'Se présenter', "L'entretien d'embauche"), (6, 'La règle du numéro', 'Té ka, et tout revit'), (7, 'À vous de trier', 'Une fois, ou souvent ?'), (8, 'Raconter', 'Le fil du récit'), (9, 'Le bon ton', 'Tenir bon, sans se fâcher'),
-       (10, 'Lecture', 'Le jardin kréyòl'), (12, 'Les mots', 'Un mot, deux usages'), (13, "À vous d'écrire", "Le portrait d'un ancien"), (14, 'An tan lontan', "La canne, du champ à l'usine"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Batiman, et le Mémorial ACTe'), (18, 'Notre application', 'Le défi du mois')]
+       (10, 'Lecture', 'Le jardin kréyòl'), (12, 'Les mots', 'Un mot, deux usages'), (13, "À vous d'écrire", "Le portrait d'un ancien"), (14, 'An tan lontan', "La canne, du champ à l'usine"), (16, 'La plante du mois', 'Kafé, le caféier'), (17, 'La bête du mois', 'Bèf, le bœuf de travail'),
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Batiman, et le Mémorial ACTe'), (20, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('train_canne', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', pp(LUDO, 24, 293, 1.05, geste='parler'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">« Et vous, que faites-vous dans la vie ? » La question arrive vite, et la réponse mérite mieux que deux mots. Ce mois-ci, vous parlez de votre métier, vous défendez un avis, et vous racontez le travail des anciens.</p>')
- + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre treize')
+ + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>dire ce que vous faites</li><li>répondre à un employeur</li><li>raconter une habitude passée</li><li>refuser poliment</li><li>faire un portrait</li></ul>", 'clair')
- + boite(10, 118, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 16, ou au bas de la page.</p>", 'clair')
+ + boite(10, 118, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair')
  + mentions(226, 56, SOURCES + ' Citations : Sylviane Telchid, « Les cahiers créoles du patrimoine de la Caraïbe », n° 4, CRDP de la Guadeloupe, 2008.', 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six métiers
@@ -179,19 +180,49 @@ pages += double("La canne, du champ à l'usine", "Couper, attacher, charger, liv
     ('An tan lontan', '<p>Racontez comme autrefois, avec ' + KR('té ka') + '. Puis dites ce que vous en pensez.</p>' + reponses([(a, b) for a, b, _ in TEKA]) + '<p class="lig" style="margin:0;flex-wrap:nowrap"><span style="white-space:nowrap;width:auto">4. À vous : ' + KR('Dapré mwen, travay-lasa té') + '</span> <i style="flex:1 1 0;min-width:0"></i></p>'),
     'Photos : cartes postales du début du XXe siècle (détails) ; le train, « La Guadeloupe illustrée ».', ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(TEKA, 1)))
 
-# 16 mots croisés et solutions
+# 16 la plante du mois. Chaque fait a sa source dans LIEUX.md ; les mots viennent du corpus et des gloses.
+from nature import pied_kafe, herbe, bef, papier, feuille_ovale, FEUILLE, FEUILLE_CLAIRE, CERISE
+KAF_MOTS = [('kafé', 'le café'), ('flè', 'la fleur'), ('grenn', 'la graine'), ('fèy', 'la feuille'), ('jaden', 'le jardin'), ('travay', 'le travail'), ('mòn', 'la colline')]
+KAF_EX = [('la fleur', 'flè'), ('la graine', 'grenn'), ('la feuille', 'fèy'), ('le jardin', 'jaden')]
+for _, b in KAF_EX: kr(b)
+pages.append(rub('La plante du mois', 'Kafé, le caféier', "Sur la Côte-sous-le-Vent, le café a fait vivre des vallées entières. Il en reste une habitation debout, au fond de la sienne.", h=44, pos='50% 62%')
+ + fenetre(12, 66, 186, 66, 'bouillante', herbe(0, 44, 186, 22)
+           + pied_kafe(58, 57, 1.38) + pied_kafe(138, 59, 1.05)
+           + f'<g transform="translate(176 50) rotate(22)">{papier(feuille_ovale(8.5), FEUILLE_CLAIRE)}</g>'
+           + f'<g transform="translate(20 52) rotate(-20)">{papier(feuille_ovale(7.5), FEUILLE)}</g>')
+ + f'<div class="nappe" style="left:88mm;top:116mm;width:56mm">{KR("kafé")}le caféier, en fleurs et en cerises</div>'
+ + boite(12, 142, 108, 62, """<h2>De la fleur à la cerise</h2><p>Le caféier porte ses branches par paires, étagées le long d'une tige droite. Il fleurit blanc, d'un coup, après la pluie ; puis les fruits mûrissent et rougissent, un à un. On les appelle des cerises, et chacune tient deux graines.</p><p>Gabriel de Clieu développe cette culture en Martinique dans les années 1720, et œuvre pour l'introduire en Guadeloupe. Les vallées de la Côte-sous-le-Vent s'en couvrent, puis le café recule.</p><p style="margin:0">À Vieux-Habitants, la plus ancienne commune de l'île, l'habitation La Grivelière a produit du café <b>jusqu'en 1983</b>. Elle est classée monument historique depuis 1987.</p>""", 'clair', 'font-size:11.6pt;line-height:1.2')
+ + boite(126, 142, 72, 62, '<h2>Les mots du café</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in KAF_MOTS) + '</table>', 'jaune vserre', 'font-size:11.6pt')
+ + boite(12, 210, 186, 32, """<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">1916.</b> Des cuisinières de Pointe-à-Pitre fondent leur mutuelle, une tontine qui paie à chacune un enterrement digne. Ce sont des femmes de métier, souvent employées de maison, qui s'organisent entre elles. C'est de là que vient la fête des cuisinières, le samedi le plus proche du 10 août, jour de saint Laurent, leur patron.</p>""", 'clair', 'font-size:12.2pt;line-height:1.24')
+ + boite(12, 248, 186, 33, '<h2><span class="cr">✎</span> Écrivez chaque partie de la plante, en kréyòl</h2><div class="duo2">' + ''.join(f'<p class="lig"><span style="width:30mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(KAF_EX, 1)) + '</div>', 'exo'))
+
+# 17 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+BEF_MOTS = [('bèf', 'le bœuf'), ('kabwèt', 'la charrette'), ('travay', 'le travail'), ('tè', 'la terre'), ('zèb', "l'herbe"), ('chimen', 'le chemin'), ('chanté', 'chanter')]
+BEF_VF = [('Les attelages courent par catégories A, B et C.', True), ('Les chants de labour servaient à appeler les acheteurs.', False),
+          ('À Marie-Galante, des associations mènent encore des attelages.', True), ("Le bœuf créole est aujourd'hui le plus répandu dans les attelages.", False)]
+pages.append(rub('La bête du mois', 'Bèf, le bœuf de travail', "Il a tiré la canne jusqu'à l'usine. Il tire encore, le dimanche, devant des gradins pleins.", h=44, pos='50% 72%')
+ + fenetre(12, 66, 186, 66, 'cabrouets', herbe(0, 50, 186, 16) + bef(70, 60, 1.42) + bef(148, 54, .78, True), '50% 100%')
+ + f'<div class="nappe" style="left:34mm;top:120mm;width:44mm">{KR("bèf")}le bœuf créole</div>'
+ + boite(12, 142, 108, 62, """<h2>Une bête de travail</h2><p>Longtemps, c'est lui qui a porté la canne coupée jusqu'au bord de la route, et la charrette jusqu'à l'usine. Le travail a changé de main, pas le bœuf : on l'attelle encore, pour le concours.</p><p>Les bœufs-tirants courent par catégories, A, B et C, menés par des associations, à Sainte-Anne comme à Anse-Bertrand, devant des gradins pleins.</p><p style="margin:0">À Marie-Galante, l'inventaire du patrimoine a enregistré les <b>chants de labour</b> : on chantait pour donner la cadence et guider les bêtes. Deux associations y mènent les attelages, Les Forçats et Les Rapides.</p>""", 'clair', 'font-size:11.6pt;line-height:1.2')
+ + boite(126, 142, 72, 62, '<h2>Les mots du bœuf</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in BEF_MOTS) + '</table>', 'jaune vserre', 'font-size:11.6pt')
+ + boite(12, 208, 90, 32, """<h2>Une race qui s'efface</h2><p style="margin:0">Le bœuf créole se fait rare : dans les attelages, il cède la place à des croisés, plus lourds. L'inventaire agricole le note depuis des années.</p>""", 'jaune', 'font-size:11.6pt;line-height:1.22')
+ + boite(108, 208, 90, 32, f"""<h2>Ce que dit le corpus</h2><p style="margin:0">{KR('Poukisa nou ka vwè tout bèf maré bò chimen ?')}<br>« Pourquoi voit-on tous ces bœufs attachés au bord du chemin ? »</p>""", 'clair', 'font-size:11.2pt;line-height:1.2')
+ + boite(12, 244, 186, 37, '<h2><span class="cr">✎</span> Vrai ou faux ?</h2><table class="vf" style="font-size:11.4pt"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(BEF_VF, 1)) + '</table>', 'exo vserre'))
+cite('Poukisa nou ka vwè tout bèf maré bò chimen ?')
+
+# 18 mots croisés et solutions
 DEF = dict(TRAVAY='Le sujet de ce numéro', PATWON="Il dirige l'entreprise", LAJAN='On le gagne, puis il file', JADEN='Il est kréyòl, page 10', ZOUTI='Le coutelas en est un', KANN='Elle donne le sucre', LIZIN='Le train de cannes y arrive', DIMANCH='Faut-il travailler ce jour-là ?', KONMÈS='On y vend, on y achète', TIMOUN='Ils ont besoin de leur famille', BATIMAN='La carte du numéro')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
 sol_ = (S('Page 3', num_l(b for _, b in PART)) + S('Page 7', ' · '.join(f'<b>{i}</b> {k}' for i, (*_, k) in enumerate(TRI, 1))) + S('Page 8', num_l(b.rstrip(',') for _, b, *_ in FIL)) + S('Page 9', num_l(v for _, v, _, _ in TON) + '<br>' + ' · '.join(f'<b>{i}</b> {CS[i-1]}' for i in range(1, 6)))
-  + S('Page 11', num_l(b for _, b in QL)) + S('Page 12', ' · '.join(b for _, b, _ in REC) + '<br>' + ' · '.join(f'<b>{i}</b> {"ABCD"[OO.index(i-1)]}' for i in range(1, 5))))
+  + S('Page 11', num_l(b for _, b in QL)) + S('Page 16', num_l(b for _, b in KAF_EX)) + S('Page 17', ' · '.join(f'<b>{i}</b> {"vrai" if v else "faux"}' for i, (_, v) in enumerate(BEF_VF, 1))) + S('Page 12', ' · '.join(b for _, b, _ in REC) + '<br>' + ' · '.join(f'<b>{i}</b> {"ABCD"[OO.index(i-1)]}' for i in range(1, 5))))
 EC = min(9.6, 94 / LX, 92 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes, ou presque.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 17 la carte
+# 19 la carte
 carte_du_numero('batiman', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Batiman, le bâtiment', h=106, pos='0% 100%')
  + carte_lue('batiman', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -202,14 +233,18 @@ pages.append(rub('La carte du numéro', 'Batiman, le bâtiment', h=106, pos='0% 
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Mimez un métier. L'autre devine : {KR('Ou ka vann pen !')} Puis on échange.</p>", 'jaune'))
 
-# 18 l'application : touches comptées par clavier.js
+# 20 l'application : touches comptées par clavier.js
 PHRASE = 'I té ka travay adan kann.'
 pages.append(promo('b1-n02', 'memorial_acte_haut', 'Une histoire de famille ?<br>Écrivez-la.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Ki travay granpapa a-w té ka fè ?")}</p>', kr('I té ka travay') + ' <u>ad</u>',
     f'<p>Nina vous interroge sur votre grand-père. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre histoire.</li></ol>', 11, PHRASE,
     '<p><b>Le mois prochain :</b> le carnaval</p><p>famibelle.github.io/KreyolKeyb</p>', pos='100% 100%'))
 
-CSS_B1 = '''.treize .som{padding:.55mm 0 .7mm}.treize .som>div{line-height:1.12}.treize .som strong{font-size:12.4pt;line-height:1.1}.treize .som div span{font-size:11pt;line-height:1.1;display:block}.treize .som>b{font-size:15.6pt;line-height:1.1;height:9mm}.ep{display:flex;gap:5mm;margin-bottom:4.6mm}.ep>b{font-family:Lora;font-size:30pt;line-height:.9;color:var(--acc);width:9mm;flex:none}.ep .kr{font-size:15.4pt;line-height:1.22;display:block}.ep small{display:block;font-size:12pt;line-height:1.2;color:#4A4234;margin-top:.8mm}.voc.un td{padding:.9mm 0}.voc.un b{display:block;line-height:1.15}.voc.un small{font-size:11pt;color:#4A4234;font-weight:400;display:block;line-height:1.15}.reg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
+CSS_B1 = '''.nappe{position:absolute;text-align:center;white-space:nowrap;font-size:9.6pt;line-height:1.2;background:#FFFDF5;padding:1.3mm 0 1.6mm;box-shadow:.4mm .7mm 0 rgba(16,32,42,.3)}.nappe b{display:block;font-size:12.8pt}
+.vserre .voc td{padding:.85mm 0}.vserre .vf td,.vserre .vf th{padding:.6mm}
+.solp{font-size:9.5pt;line-height:1.15}
+.quinze .som{padding:.2mm 0 .3mm}.quinze .som>div{line-height:1.08}.quinze .som strong{font-size:11.2pt;line-height:1.06}.quinze .som div span{font-size:10pt;line-height:1.06;display:block}.quinze .som>b{font-size:14pt;line-height:1.1;height:7.4mm}
+.treize .som{padding:.55mm 0 .7mm}.treize .som>div{line-height:1.12}.treize .som strong{font-size:12.4pt;line-height:1.1}.treize .som div span{font-size:11pt;line-height:1.1;display:block}.treize .som>b{font-size:15.6pt;line-height:1.1;height:9mm}.ep{display:flex;gap:5mm;margin-bottom:4.6mm}.ep>b{font-family:Lora;font-size:30pt;line-height:.9;color:var(--acc);width:9mm;flex:none}.ep .kr{font-size:15.4pt;line-height:1.22;display:block}.ep small{display:block;font-size:12pt;line-height:1.2;color:#4A4234;margin-top:.8mm}.voc.un td{padding:.9mm 0}.voc.un b{display:block;line-height:1.15}.voc.un small{font-size:11pt;color:#4A4234;font-weight:400;display:block;line-height:1.15}.reg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
 .tri{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}.tri p{margin:0!important}.mais{padding:7mm 5mm 3mm;background:var(--or)}.mais>h2:first-child{background:#8A5A00!important}
 .nn{display:inline-block;flex:none;width:6.4mm;height:6.4mm;line-height:6.2mm;text-align:center;background:var(--acc);color:#fff;font-size:11.4pt;font-weight:700}.moit{display:grid;grid-template-columns:1fr 1fr;gap:14mm}.moit p{display:flex;align-items:center;gap:3mm;min-height:14.4mm;margin:0 0 2.4mm;line-height:1.2;font-size:13.4pt}.moit .kr{flex:1}.moit u{flex:none;width:3mm;height:3mm;border-radius:50%;background:#1A1A1A;order:9}.moit div+div u{order:0}.moit div+div .nn{order:9}
 .quatre.petit{gap:4mm 5mm}.quatre.petit>div{padding:3mm 5mm}.quatre.petit p{margin:0 0 1mm;font-size:14.4pt}.conj.b1{font-size:14pt}.conj.b1 th{font-size:15pt;padding:1.6mm 3mm;background:var(--acc)!important;color:#FFF8E6!important}.conj.b1 td{padding:1.7mm 3mm;color:#A3174A}.conj.b1 td:first-child{color:#4A4234}
@@ -221,6 +256,7 @@ CSS_B1 = '''.treize .som{padding:.55mm 0 .7mm}.treize .som>div{line-height:1.12}
 .ecou{display:flex;justify-content:center}.ecou svg{width:39mm;height:39mm}.ecou+.pt{font-size:11.4pt;line-height:1.2;margin:1.6mm 0 0}.num p{display:flex;align-items:center;gap:3mm;margin:0 0 1.5mm;font-size:13.4pt}.num i{width:7mm;height:7mm;border:.4mm solid #4A4234;flex:none;background:#fff}.tr{flex-wrap:wrap;margin-bottom:2.2mm;gap:1.4mm}.tr i{flex:0 0 32mm!important}.tr>b:first-child{color:var(--acc);font-family:Lora;font-size:15pt;margin-right:1mm}.sig{font-style:italic;font-size:10.4pt!important}.quatre.petit p{font-size:16pt!important}.quatre.petit small{font-size:12.4pt}.tri .kr{font-size:14.6pt!important}.tri small{font-size:12pt!important}.pour>p .kr,.contre>p .kr{font-size:14.6pt}.pour>p,.contre>p{margin-bottom:4.4mm}.moit.ois p{min-height:8mm;margin:0 0 .8mm}.moit.ois{gap:14mm}'''
 CSS_B1 += '''.tria{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}.tria p{display:flex;align-items:center;gap:3mm;margin:0;min-height:20mm;line-height:1.2}.tria span{flex:1}.tria small{display:block;margin-top:.6mm;color:#4A4234;font-weight:400}.tria i{width:9mm;height:9mm;border:.4mm solid #4A4234;background:#fff;flex:none}
 .banque{display:flex;flex-wrap:wrap;gap:2mm 3mm;margin:0 0 2.4mm}.banque b{background:var(--or);color:#1A1A1A;padding:.5mm 3mm;font-size:13pt}.conj.b1.court td{padding:1.05mm 3mm}.conj.b1.court th{padding:1mm 3mm}'''
-SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Lire'), ('marche_trois_rivieres', 'Discuter'), ('rue_schoelcher', 'Répondre'), ('train_canne', 'Comprendre'), ('riviere_peres', 'Trier'), ('traversee', 'Raconter'), ('datcha', 'Demander'), ('recolte_cacao', 'Lire'), ('riviere_peres', 'Répondre'), ('sofaia', 'Comparer'), ('mamelles', 'Écrire'), ('train_canne', 'Regarder'), ('', 'Raconter'), ('grand_etang', 'Jouer'), ('memorial_acte', 'Découvrir'), ('', '')]
+SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Lire'), ('marche_trois_rivieres', 'Discuter'), ('rue_schoelcher', 'Répondre'), ('train_canne', 'Comprendre'), ('riviere_peres', 'Trier'), ('traversee', 'Raconter'), ('datcha', 'Demander'), ('recolte_cacao', 'Lire'), ('riviere_peres', 'Répondre'), ('sofaia', 'Comparer'), ('mamelles', 'Écrire'), ('train_canne', 'Regarder'), ('', 'Raconter'),
+         ('bouillante', 'Planter'), ('cabrouets', 'Observer'), ('grand_etang', 'Jouer'), ('memorial_acte', 'Découvrir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 2', SUITE, 'b1', range(1, 19))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 2', SUITE, 'b1', range(1, 21))
