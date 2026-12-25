@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.18.1] - 2026-12-25
+
+Sur une tablette, le magazine s'ouvre comme un vrai magazine.
+
+### ✨ Ajouté
+
+- **Deux pages côte à côte** quand la tablette est couchée, jointes à la pliure et dans la même taille qu'avant : c'est la hauteur qui décide de la taille d'une page, la seconde tient dans la place que la première laissait. La couverture reste seule, et la dernière page aussi quand elle tombe impaire, comme lorsqu'on feuillette le numéro sur le site.
+- **Une colonne de lecture** pour la liste des numéros et pour les boutons du lecteur, comme les autres écrans de texte de l'application : sur un grand écran, le petit nuage revient à côté du titre qu'il concerne.
+
 ## [27.18.0] - 2026-12-25
 
 Le magazine *Klavyé Kréyòl* entre dans l'application : on le télécharge et on le lit, même sans réseau.

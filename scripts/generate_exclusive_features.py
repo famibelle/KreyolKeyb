@@ -52,6 +52,32 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.18.1": [
+        {
+            "emoji": "\U0001F4D6",
+            "title": "Sur tablette, le magazine s'ouvre en grand",
+            "description": (
+                "Posez la tablette dans le sens de la largeur et le numéro "
+                "s'ouvre comme un vrai magazine : deux pages côte à côte, "
+                "jointes à la pliure, dans la même taille qu'avant. La "
+                "couverture reste seule, et la dernière page aussi quand elle "
+                "tombe impaire, exactement comme lorsqu'on feuillette le "
+                "magazine sur le site. La liste des numéros, elle, tient "
+                "désormais dans une colonne au milieu de l'écran, le petit "
+                "nuage juste à côté du titre qu'il concerne."
+            ),
+            "image": "Screenshots/nouveaute_27.18.1_magazine_tablette.png",
+            "image_alt": (
+                "Une tablette couchée, le numéro A1 n° 4 « Le cacao » ouvert "
+                "aux pages 2 et 3 : à gauche l'édito « Sa ka santi bon ! » et "
+                "le sommaire, à droite « Sur la table de Man Titin » avec les "
+                "étagères où sont posés kako, lèt, sik, kannèl, miskad, bè, "
+                "pen et tas, la phrase à retenir « Ban-mwen sik-la. » et les "
+                "trois mots chokola, cho, sikré. En haut « 2 et 3 / 18 », en "
+                "bas les boutons « Avant » et « Après »."
+            ),
+        },
+    ],
     "27.18.0": [
         {
             "emoji": "\U0001F4F0",
