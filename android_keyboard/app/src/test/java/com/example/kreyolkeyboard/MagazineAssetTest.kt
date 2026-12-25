@@ -97,6 +97,145 @@ class MagazineAssetTest {
         assertEquals(0L, Magazine.poidsSurLeTelephone(ctx, n))
     }
 
+    /**
+     * Le lecteur monté dans une activité, à la taille donnée.
+     *
+     * Posé dans le contenu plutôt qu'en dialogue : Robolectric n'a pas de
+     * fenêtre à cacher, et c'est l'écran lui-même qu'on veut mesurer.
+     */
+    private fun lecteur(l: Int, h: Int): View {
+        val n = Magazine.numeros(ctx).first()
+        val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val lecteur = LecteurMagazine.pour(n)
+        activite.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, lecteur, "lecture").commitNow()
+        val vue = lecteur.requireView()
+        vue.measure(
+            View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+        )
+        vue.layout(0, 0, l, h)
+        // Pas d'`idle()` ici : l'écran couché pose une animation qui se
+        // reprogramme à chaque trame, et la boucle ne rendrait jamais la
+        // main. Les rangées, elles, sont construites pendant la mise en
+        // page, donc il n'y a rien à attendre.
+        return vue
+    }
+
+    private fun descendre(vue: View, prise: (View) -> Boolean): View? {
+        if (prise(vue)) return vue
+        if (vue is android.view.ViewGroup) {
+            for (i in 0 until vue.childCount) {
+                descendre(vue.getChildAt(i), prise)?.let { return it }
+            }
+        }
+        return null
+    }
+
+    private fun texte(vue: View, morceau: String): android.widget.TextView? =
+        descendre(vue) { it is android.widget.TextView && it.text.contains(morceau) }
+            as android.widget.TextView?
+
+    /** Les pages d'une rangée du lecteur, visibles ou non. */
+    private fun pages(vue: View): List<View> {
+        val l = ArrayList<View>()
+        fun parcourir(v: View) {
+            if (v.javaClass.simpleName == "VuePage") l.add(v)
+            if (v is android.view.ViewGroup) {
+                for (i in 0 until v.childCount) parcourir(v.getChildAt(i))
+            }
+        }
+        parcourir(vue)
+        return l
+    }
+
+    /**
+     * Debout une page, couché la double page : c'est la façon de tenir
+     * l'écran qui décide, pas la taille de l'appareil, donc une tablette
+     * donne les deux selon le sens où on la tient.
+     *
+     * La rangée est comptée plutôt que le compteur lu : la couverture reste
+     * seule des deux côtés, et c'est la rangée qui porte le pliage.
+     */
+    @Test
+    @Config(qualifiers = "fr-w800dp-h1280dp-port-xhdpi")
+    fun deboutLeLecteurMontreUneSeulePage() {
+        val d = ctx.resources.displayMetrics.density
+        val vue = lecteur((800 * d).toInt(), (1280 * d).toInt())
+        assertEquals("une page par rangée", 1, pages(vue).size)
+        assertNotNull("le compteur dit une page seule", texte(vue, "1 / "))
+    }
+
+    @Test
+    @Config(qualifiers = "fr-w1280dp-h800dp-land-xhdpi")
+    fun coucheLeLecteurOuvreDeuxPages() {
+        val d = ctx.resources.displayMetrics.density
+        val vue = lecteur((1280 * d).toInt(), (800 * d).toInt())
+        val rangee = pages(vue)
+        assertEquals("deux pages par rangée", 2, rangee.size)
+        // La couverture reste seule, comme sur le site : la seconde place
+        // s'efface pour la laisser au milieu.
+        assertEquals("la couverture reste seule", View.GONE, rangee[1].visibility)
+        assertNotNull("le compteur dit la page 1", texte(vue, "1 / "))
+    }
+
+    /**
+     * Le plein écran se prend d'un toucher et se rend **au pincement**, le
+     * geste par lequel on referme une photo. Sans ce retour, il n'y aurait
+     * plus rien à toucher pour en sortir.
+     */
+    @Test
+    fun lePleinEcranSeRendAuPincement() {
+        val d = ctx.resources.displayMetrics.density
+        val vue = lecteur((360 * d).toInt(), (800 * d).toInt())
+        val bouton = descendre(vue) { it.contentDescription == "Plein écran" }
+            ?: error("pas de bouton plein écran")
+        val enTete = bouton.parent as View
+        assertEquals(View.VISIBLE, enTete.visibility)
+        bouton.performClick()
+        assertEquals("l'en-tête s'efface", View.GONE, enTete.visibility)
+
+        val page = descendre(vue) { it.javaClass.simpleName == "VuePage" }
+            ?: error("pas de page")
+        pincer(page)
+        assertEquals("l'en-tête revient", View.VISIBLE, enTete.visibility)
+    }
+
+    /** Deux doigts qui se rapprochent, sur la vue donnée. */
+    private fun pincer(vue: View) {
+        val t = android.os.SystemClock.uptimeMillis()
+        val props = arrayOf(
+            android.view.MotionEvent.PointerProperties().apply { id = 0 },
+            android.view.MotionEvent.PointerProperties().apply { id = 1 }
+        )
+        fun coords(x1: Float, x2: Float) = arrayOf(
+            android.view.MotionEvent.PointerCoords().apply { x = x1; y = 300f },
+            android.view.MotionEvent.PointerCoords().apply { x = x2; y = 300f }
+        )
+        fun envoyer(action: Int, n: Int, x1: Float, x2: Float, dt: Long) {
+            val e = android.view.MotionEvent.obtain(
+                t, t + dt, action, n, props, coords(x1, x2),
+                0, 0, 1f, 1f, 0, 0,
+                android.view.InputDevice.SOURCE_TOUCHSCREEN, 0
+            )
+            vue.dispatchTouchEvent(e)
+            e.recycle()
+        }
+        envoyer(android.view.MotionEvent.ACTION_DOWN, 1, 100f, 100f, 0)
+        envoyer(
+            android.view.MotionEvent.ACTION_POINTER_DOWN or (1 shl 8), 2,
+            100f, 900f, 10
+        )
+        envoyer(android.view.MotionEvent.ACTION_MOVE, 2, 200f, 800f, 30)
+        envoyer(android.view.MotionEvent.ACTION_MOVE, 2, 300f, 700f, 50)
+        envoyer(android.view.MotionEvent.ACTION_MOVE, 2, 420f, 520f, 70)
+        envoyer(
+            android.view.MotionEvent.ACTION_POINTER_UP or (1 shl 8), 2,
+            420f, 520f, 90
+        )
+        envoyer(android.view.MotionEvent.ACTION_UP, 1, 420f, 420f, 100)
+    }
+
     /** L'écran lui-même, pour la relecture : il n'est gardé qu'avec `-Pplanche`. */
     @Test
     fun planche() {
