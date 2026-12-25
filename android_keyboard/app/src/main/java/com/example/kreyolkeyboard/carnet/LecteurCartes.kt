@@ -47,7 +47,16 @@ internal class LecteurCartes(
      * les phrases du corpus, les mots voisins, les autres graphies, les
      * sources). `null` pour ne pas proposer le bouton.
      */
-    private val surFicheComplete: ((ContenuCarte) -> Unit)? = null
+    private val surFicheComplete: ((ContenuCarte) -> Unit)? = null,
+    /**
+     * La carte n'est pas au carnet : c'est l'aperçu de celle que le mot
+     * donnerait. Le mot du jour l'ouvre ainsi, et le carnet jamais.
+     *
+     * Une carte qu'on n'a pas gagnée ne se partage pas et n'a ni date ni
+     * numéro : son dos le dit, plutôt que de montrer des cases vides (voir
+     * [FicheDuMot.vue]).
+     */
+    private val apercu: Boolean = false
 ) {
     private val ctx = hote.context
     private val d = ctx.resources.displayMetrics.density
@@ -148,7 +157,9 @@ internal class LecteurCartes(
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
         }
-        boutons.addView(pastille(ctx.getString(R.string.carte_partager)) {
+        // Partager une carte qu'on n'a pas gagnée dirait le contraire de ce
+        // que l'image montre : pas de bouton sur un aperçu.
+        if (!apercu) boutons.addView(pastille(ctx.getString(R.string.carte_partager)) {
             PartageCarte.partager(ctx, cartes[rang])
         }.also { boutonPartager = it })
         surCeder?.let { ceder ->
@@ -319,7 +330,7 @@ internal class LecteurCartes(
         p.translationY = 0f
         voile?.background?.alpha = 255
 
-        val carte = CarteCarnet.complete(ctx, c)
+        val carte = CarteCarnet.complete(ctx, c, apercu)
         carteMontree = carte
         posee = false
         (carte as? Carton)?.ajusteALaHauteur = true
@@ -358,7 +369,7 @@ internal class LecteurCartes(
         montrerVerrou()
 
         provenance?.let { ligne ->
-            val texte = CarteCarnet.provenance(ctx, c.carte)
+            val texte = if (apercu) null else CarteCarnet.provenance(ctx, c.carte)
             ligne.text = texte
             ligne.visibility = if (texte == null) View.INVISIBLE else View.VISIBLE
         }
@@ -545,7 +556,8 @@ internal class LecteurCartes(
         val c = cartes[rang]
         val fiche = dos ?: FicheDuMot.vue(
             ctx, c, carte.width, carte.height,
-            surFicheComplete = surFicheComplete?.let { ouvrir -> { ouvrir(c) } }
+            surFicheComplete = surFicheComplete?.let { ouvrir -> { ouvrir(c) } },
+            apercu = apercu
         ) { retourner() }.also {
             it.cameraDistance = carte.cameraDistance
             it.visibility = View.GONE

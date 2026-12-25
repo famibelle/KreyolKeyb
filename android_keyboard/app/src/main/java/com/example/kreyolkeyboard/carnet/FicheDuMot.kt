@@ -78,7 +78,8 @@ object FicheDuMot {
      *   pied du recto ;
      * - le mot en grand, sa nature, sa rareté en une phrase, son premier sens ;
      * - deux cases côte à côte : d'où vient la carte, et où elle en est de sa
-     *   révision (une jauge d'un cran par niveau) ;
+     *   révision (une jauge d'un cran par niveau) ; en [apercu], une seule
+     *   case, qui dit que la carte reste à gagner ;
      * - en bas, « Voir toute la fiche » quand [surFicheComplete] est donné.
      *
      * Le défilement reste possible, pour un très petit écran ou une police
@@ -87,6 +88,7 @@ object FicheDuMot {
     fun vue(
         context: Context, c: ContenuCarte, largeur: Int, hauteur: Int,
         surFicheComplete: (() -> Unit)? = null,
+        apercu: Boolean = false,
         surToucher: () -> Unit
     ): View {
         val d = context.resources.displayMetrics.density
@@ -125,7 +127,9 @@ object FicheDuMot {
                 }
             })
             addView(View(context), LinearLayout.LayoutParams(0, 1, 1f))
-            addView(TextView(context).apply {
+            // Une carte qu'on n'a pas gagnée n'a pas de numéro de série :
+            // « n° 000 » en annoncerait un.
+            if (!apercu) addView(TextView(context).apply {
                 text = context.getString(
                     R.string.carte_serie, "%03d".format(java.util.Locale.ROOT, c.carte.numero)
                 )
@@ -221,7 +225,12 @@ object FicheDuMot {
                 }
             }
         }
-        colonne.addView(LinearLayout(context).apply {
+        // En aperçu, les deux cases ne diraient rien de vrai : ni date, ni
+        // jeu d'origine, ni niveau de révision. Une seule case le dit, et
+        // dit du même coup comment la gagner.
+        colonne.addView(if (apercu) case(context.getString(R.string.dos_apercu_titre)).apply {
+            addView(ligne(context.getString(R.string.dos_apercu_texte), 13f, TEXTE))
+        } else LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             addView(carteCase, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f))
             addView(revisionCase, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1f).apply {

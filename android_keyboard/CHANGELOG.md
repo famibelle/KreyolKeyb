@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.26.0] - 2026-12-25
+
+Le mot du jour ouvre sa carte.
+
+### 🔧 Modifié
+
+- **Toucher le mot du jour ouvre sa carte**, en grand, à retourner et à incliner, là où il ouvrait la fiche du Dictionnaire. Cette fiche reste à un geste : « Voir toute la fiche », au dos de la carte.
+- **Une carte qu'on n'a pas encore gagnée se présente comme telle** : ni numéro, ni date, ni jeu d'origine, ni partage, et son dos dit comment la gagner.
+
 ## [27.25.0] - 2026-12-25
 
 Les jeux se montrent sur l'accueil au lieu de s'y nommer.

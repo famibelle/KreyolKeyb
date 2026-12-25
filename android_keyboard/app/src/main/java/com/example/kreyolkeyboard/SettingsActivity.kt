@@ -482,6 +482,8 @@ class SettingsActivity : AppCompatActivity() {
         maybeOfferUpdate()
 
         onBackPressedDispatcher.addCallback(this, retourVisite)
+        // La carte du mot du jour se repose au retour, comme celles du carnet.
+        onBackPressedDispatcher.addCallback(this, retourCarteDuJour)
         // Une tablette tournée pendant la visite la reprend à la même étape.
         savedInstanceState?.getInt("visiteEtape", -1)?.takeIf { it >= 0 }?.let { etape ->
             window.decorView.post { lancerVisite(etape) }
@@ -1959,6 +1961,8 @@ class SettingsActivity : AppCompatActivity() {
         // promettrait la fiche d'un mot qu'on ne connaît pas encore.
         // Bleu assombri en 27.6.0 : sur le papier, le #1976D2 d'avant tombait
         // à 4,34:1, sous le seuil d'un texte de 14 sp. Celui-ci fait 5,42:1.
+        // Le libellé est écrit à l'ouverture : la carte si elle se dessine,
+        // le Dictionnaire sinon. Voir [devoilerLeMotDuJour].
         val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1565C0")).apply {
             setPadding(0, enDp(8), 0, 0)
             visibility = View.GONE
@@ -6508,10 +6512,65 @@ class SettingsActivity : AppCompatActivity() {
         // Une carte sans glose ne se dessine pas : le carnet lui-même les
         // refuse ([Carnet.ajouter]), et une vignette vide ne dirait rien.
         if (contenu.glose.isEmpty()) null
-        else com.example.kreyolkeyboard.carnet.CarteCarnet.vignette(this, contenu, enDp(168))
+        else {
+            // Gardé pour le toucher : la carte s'ouvre en grand sans relire
+            // les gloses, les exemples ni le carnet. Voir [ouvrirLaCarteDuJour].
+            carteDuJour = contenu to (possedee != null)
+            com.example.kreyolkeyboard.carnet.CarteCarnet.vignette(this, contenu, enDp(168))
+        }
     } catch (e: Exception) {
         Log.e("SettingsActivity", "Vignette du mot du jour impossible", e)
         null
+    }
+
+    /**
+     * La carte du mot du jour, prête à être ouverte, et si elle est déjà au
+     * carnet. Remplie par [vignetteDuMotDuJour], sur le fil de fond.
+     */
+    @Volatile
+    private var carteDuJour: Pair<com.example.kreyolkeyboard.carnet.ContenuCarte, Boolean>? = null
+
+    /** Le lecteur de cartes ouvert depuis l'accueil, s'il y en a un. */
+    private var lecteurDuJour: com.example.kreyolkeyboard.carnet.LecteurCartes? = null
+
+    private val retourCarteDuJour = object : androidx.activity.OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() { lecteurDuJour?.fermer() }
+    }
+
+    /**
+     * Toucher le mot du jour ouvre **sa carte**, en grand, comme le carnet
+     * l'ouvrirait (27.26.0, demandé par le propriétaire). Elle menait à la
+     * fiche du Dictionnaire ; cette fiche reste à un geste, par « Voir toute
+     * la fiche » au dos de la carte.
+     *
+     * Deux cas, celui de la vignette qui est déjà à l'écran :
+     *
+     * - le mot **est au carnet** : c'est sa vraie carte, avec sa date, son
+     *   numéro et sa révision ;
+     * - il **n'y est pas** : la même carte en aperçu, sans provenance, sans
+     *   numéro et sans partage, et son dos dit qu'elle reste à gagner. Le
+     *   mot du jour n'entre pas au carnet, voir [vignetteDuMotDuJour].
+     */
+    private fun ouvrirLaCarteDuJour() {
+        if (lecteurDuJour?.ouvert == true) return
+        val (contenu, possedee) = carteDuJour ?: return
+        val hote = findViewById<android.widget.FrameLayout>(android.R.id.content) ?: return
+        lecteurDuJour = com.example.kreyolkeyboard.carnet.LecteurCartes(
+            hote, listOf(contenu), 0,
+            surFermeture = {
+                lecteurDuJour = null
+                retourCarteDuJour.isEnabled = false
+            },
+            surFicheComplete = { c ->
+                lecteurDuJour?.fermer()
+                rechercheDemandee = c.carte.forme
+                allerAOnglet(TAB_DICO)
+            },
+            apercu = !possedee
+        ).also {
+            retourCarteDuJour.isEnabled = true
+            it.ouvrir()
+        }
     }
 
     /**
@@ -6587,10 +6646,19 @@ class SettingsActivity : AppCompatActivity() {
             })
         }
         zoneExtras.visibility = View.VISIBLE
-        carte.contentDescription = null
+        // Un mot sans carte dessinable (pas de glose) garde l'ancien chemin :
+        // sa fiche du Dictionnaire.
+        val saCarte = vignette != null && carteDuJour != null
+        tvVersDico.text = if (saCarte) "Ouvrir la carte ›" else "Voir dans le dictionnaire ›"
+        carte.contentDescription =
+            if (saCarte) "Mot du jour, $mot. Ouvrir la carte."
+            else "Mot du jour, $mot. Voir dans le dictionnaire."
         carte.setOnClickListener {
-            rechercheDemandee = mot
-            allerAOnglet(TAB_DICO)
+            if (saCarte) ouvrirLaCarteDuJour()
+            else {
+                rechercheDemandee = mot
+                allerAOnglet(TAB_DICO)
+            }
         }
     }
 

@@ -52,6 +52,29 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.26.0": [
+        {
+            "emoji": "\U0001F5BC\uFE0F",
+            "title": "Le mot du jour ouvre sa carte",
+            "description": (
+                "Une fois la pochette déchirée, toucher le mot du jour ouvre "
+                "sa carte en grand, à retourner du doigt et à incliner comme "
+                "celles du carnet, au lieu d'ouvrir la fiche du dictionnaire. "
+                "Cette fiche reste à un geste, par « Voir toute la fiche » au "
+                "dos de la carte. Tant que le mot n'a pas été gagné dans un "
+                "jeu, sa carte se présente comme telle : sans numéro, sans "
+                "date et sans partage."
+            ),
+            "image": "Screenshots/nouveaute_27.26.0_carte_du_jour.png",
+            "image_alt": (
+                "La carte du mot « kriminèl », très rare, ouverte en grand "
+                "par-dessus l'accueil : son cadre doré, un sous-bois de nuit "
+                "sous la pluie dans sa fenêtre, le mot gravé sur la plaque, "
+                "« criminel(le) » dans le panneau avec le crédit Chalviraj, "
+                "et en dessous le lien « Ouvrir la carte »."
+            ),
+        },
+    ],
     "27.25.0": [
         {
             "emoji": "\U0001F3AF",

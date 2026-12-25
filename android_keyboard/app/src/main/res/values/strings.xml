@@ -80,6 +80,8 @@
     <string name="dos_case_acquise">Carte acquise</string>
     <string name="dos_prochaine_aujourdhui">Prochaine révision : aujourd\'hui</string>
     <string name="dos_prochaine_demain">Prochaine révision : demain</string>
+    <string name="dos_apercu_titre">CETTE CARTE RESTE À GAGNER</string>
+    <string name="dos_apercu_texte">Trouvez ce mot dans un jeu et la carte entre dans votre carnet, avec sa date et son numéro.</string>
     <string name="dos_rarete_0">On le lit tous les jours.</string>
     <string name="dos_rarete_1">On le lit souvent.</string>
     <string name="dos_rarete_2">On le lit de temps en temps.</string>
