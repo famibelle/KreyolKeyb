@@ -10,8 +10,8 @@
       "description": "Où le trouver : ouvrez l'application Klavyé Kréyòl, restez sur le premier onglet, Dékolaj, et descendez jusqu'à la carte « Lire le magazine », sous « Choisir un jeu ». Elle montre la couverture du dernier numéro paru ; touchez-la et tous les numéros s'affichent, avec leur niveau A1, A2 ou B1. Un petit nuage signale ceux qui ne sont pas encore sur votre téléphone : touchez-en un et il vient, en quelques secondes. Un appui long l'efface quand vous l'avez lu. Le PDF à imprimer reste à un toucher.",
       "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.18.0",
       "curated": true,
-      "image": "Screenshots/nouveaute_27.18.0_magazine.png",
-      "image_alt": "L'écran Magazine : en haut « Le dernier numéro », la couverture du A1 n° 4 « Le cacao », 18 pages, « sur le téléphone », et un bouton vert « Lire ». En dessous, « Tous les numéros » : Le manioc, L'ananas en boîte, Le carnaval, Le défilé, Plumes ou ka ?, À table !, Chez le médecin, Le travail, chacun avec sa couverture, son niveau et un petit nuage à droite."
+      "image": "Screenshots/nouveaute_27.18.0_chemin.gif",
+      "image_alt": "Le chemin en images, du début à la fin : l'onglet Dékolaj avec le mot du jour, les cartes à revoir, « Choisir un jeu » puis la carte « Lire le magazine » qui montre la couverture du cacao ; elle s'ouvre sur l'écran Magazine, le dernier numéro en haut avec un bouton vert « Télécharger » et tous les autres dessous, chacun avec son petit nuage ; le bouton devient « Téléchargement… 8 sur 18 », puis « 15 sur 18 », et le numéro s'ouvre tout seul à sa première page ; un double toucher agrandit le sommaire jusqu'à ce qu'il se lise."
     },
     {
       "version": "27.18.0",

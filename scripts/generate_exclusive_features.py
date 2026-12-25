@@ -67,15 +67,17 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "secondes. Un appui long l'efface quand vous l'avez lu. Le "
                 "PDF à imprimer reste à un toucher."
             ),
-            "image": "Screenshots/nouveaute_27.18.0_magazine.png",
+            "image": "Screenshots/nouveaute_27.18.0_chemin.gif",
             "image_alt": (
-                "L'écran Magazine : en haut « Le dernier numéro », la "
-                "couverture du A1 n° 4 « Le cacao », 18 pages, « sur le "
-                "téléphone », et un bouton vert « Lire ». En dessous, « Tous "
-                "les numéros » : Le manioc, L'ananas en boîte, Le "
-                "carnaval, Le défilé, Plumes ou ka ?, À table !, Chez le "
-                "médecin, Le travail, chacun avec sa couverture, son niveau "
-                "et un petit nuage à droite."
+                "Le chemin en images, du début à la fin : l'onglet Dékolaj "
+                "avec le mot du jour, les cartes à revoir, « Choisir un jeu » "
+                "puis la carte « Lire le magazine » qui montre la couverture "
+                "du cacao ; elle s'ouvre sur l'écran Magazine, le dernier "
+                "numéro en haut avec un bouton vert « Télécharger » et tous "
+                "les autres dessous, chacun avec son petit nuage ; le bouton "
+                "devient « Téléchargement… 8 sur 18 », puis « 15 sur 18 », et "
+                "le numéro s'ouvre tout seul à sa première page ; un double "
+                "toucher agrandit le sommaire jusqu'à ce qu'il se lise."
             ),
         },
         {
