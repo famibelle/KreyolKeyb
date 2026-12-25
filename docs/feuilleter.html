@@ -59,7 +59,7 @@ a,button{font:inherit;font-weight:700;color:inherit}
 <script>
 (function () {
   var NUMEROS = {        // titre, dossier de magazine/pages/, nombre de pages
-    'a1-n05': ['La marchande de poisson', 'a1-n05', 18],
+    'a1-n05': ['La marchande de poisson', 'a1-n05', 18], 'a2-n05': ['Départ pour la pêche', 'a2-n05', 20],
     'a1-n04': ['Le cacao', 'a1-n04', 18], 'a2-n04': ['Le manioc', 'a2-n04', 20], 'b1-n04': ['L\'ananas en boîte', 'b1-n04', 20],
     'a1-n03': ['Le carnaval', 'a1-n03', 18], 'a2-n03': ['Le défilé', 'a2-n03', 20], 'b1-n03': ['Plumes ou ka ?', 'b1-n03', 20],
     'a1-n02': ['À table !', 'a1-n02', 18], 'a2-n02': ['Chez le médecin', 'a2-n02', 20], 'b1-n02': ['Le travail', 'b1-n02', 20],
@@ -69,7 +69,7 @@ a,button{font:inherit;font-weight:700;color:inherit}
   var $ = function (i) { return document.getElementById(i); }, pages = $('pages'), loupe = $('loupe'), grande = $('grande');
   var num, page, vues = [], v = 0, attente;
   function lire() {
-    var m = /^#(a1-n05|a1-n04|a2-n04|b1-n04|a1-n03|a2-n03|b1-n03|a1-n02|a2-n02|b1-n02|a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
+    var m = /^#(a1-n05|a2-n05|a1-n04|a2-n04|b1-n04|a1-n03|a2-n03|b1-n03|a1-n02|a2-n02|b1-n02|a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
     N = NUMEROS[m[1]][2];
     return [m[1], Math.min(N, Math.max(1, +m[2] || 1))];
   }

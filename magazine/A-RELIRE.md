@@ -1309,6 +1309,178 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ka fò nou achté ?
 - [ ] Fò nou achté kasav !
 
+## A2, n° 5 : Départ pour la pêche
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An ja manjé
+- [ ] Albè ja bwè kafé-la.
+- [ ] Yo ja pousé kannòt-la.
+- [ ] Yo pòkò mété senn-la.
+- [ ] Albè pòkò vann pwason-la.
+- [ ] I pòkò manjé.
+
+**Page 2**
+
+- [ ] Ou ja lévé ?
+
+**Page 3**
+
+- [ ] Ludo ! Dèmen bonmaten, an ka ay an lanmè. Ou ka vini ?
+- [ ] Wi ! A ki lè ?
+- [ ] A katrè-d-maten, bòdlanmè.
+- [ ] Katrè ? Solèy-la pòkò lévé !
+- [ ] Pwason-la, li, ja lévé !
+- [ ] Dakò ! An ka pòté kafé-la.
+- [ ] A katrè-d-maten.
+- [ ] kafé-la
+
+**Page 4**
+
+- [ ] Bonjou Albè ! Ou ja lévé ?
+- [ ] Wi ! É an ja bwè kafé an mwen.
+- [ ] Ola Ludo ? I pòkò la ?
+- [ ] Awa ! I pòkò rivé.
+
+**Page 5**
+
+- [ ] Mi mwen ! Zòt ja paré ?
+- [ ] Wi ! Annou pousé kannòt-la !
+- [ ] Kimoun ka pòté kafé-la ?
+- [ ] A ki lè yo ka pati ?
+- [ ] Kimoun ja bwè kafé a-y ?
+- [ ] Ès solèy-la ja lévé ?
+- [ ] Ka yo ka pousé ?
+- [ ] Kannòt-la.
+- [ ] Awa, i pòkò lévé.
+- [ ] Bon chans !
+- [ ] Pa pé, lanmè-la kalm.
+- [ ] pousé kannòt-la.
+- [ ] Pousé kannòt-la.
+- [ ] kannòt-la
+- [ ] Solèy-la ja lévé.
+
+**Page 6**
+
+- [ ] I ja pati.
+- [ ] I pòkò pati.
+- [ ] Ou ja fin ?
+- [ ] Awa, an pòkò fin.
+
+**Page 7**
+
+- [ ] Lévé, bwè kafé.
+- [ ] Pousé kannòt-la an dlo.
+- [ ] Mété senn-la.
+- [ ] Rantré, vann pwason-la.
+- [ ] Manjé, é dòmi !
+- [ ] bwè kafé-la.
+- [ ] mété senn-la.
+- [ ] vann pwason-la.
+- [ ] Albè ja vann pwason-la
+- [ ] Vann pwason-la.
+
+**Page 8**
+
+- [ ] Mété senn-la an dlo.
+- [ ] Tann ti moman.
+- [ ] Halé kòd-la ansanm.
+- [ ] Gadé : senn-la plen !
+- [ ] Halé kòd-la !
+
+**Page 9**
+
+- [ ] lalin-la
+- [ ] chapo-la
+- [ ] lank-la
+- [ ] nas-la
+- [ ] pélikan-la
+- [ ] gonmyé-la
+- [ ] kado-la
+
+**Page 10**
+
+- [ ] Lalin-la bèl oswa-la.
+- [ ] An pòkò bwè kafé-la.
+- [ ] Mété chapo a-w !
+- [ ] Kannòt-la ja an dlo.
+- [ ] Senn-la pòkò plen.
+- [ ] Lank-la lou.
+- [ ] Nas-la ja an dlo.
+- [ ] Pélikan-la ka plonjé.
+- [ ] Gonmyé-la gran.
+- [ ] Mi on kado ba-w.
+- [ ] pélikan-la ka plonjé
+- [ ] Kannòt-la ja
+
+**Page 11**
+
+- [ ] Douvanjou, an lévé.
+- [ ] Aprésa, an bwè on kafé.
+- [ ] A sètè, an ay travay.
+- [ ] A midi, an manjé èvè zanmi an mwen.
+- [ ] Lè solèy-la lévé, yo ja lwen.
+- [ ] Pannan yo ka travay, Nina ka dòmi.
+- [ ] Bwè kafé-la avan ou pati.
+- [ ] A sètè,
+- [ ] A midi,
+- [ ] Ou ja bwè kafé ?
+
+**Page 12**
+
+- [ ] Douvanjou, Albè é Ludo pousé kannòt-la an dlo. Nina rété bòdlanmè.
+- [ ] Yo mété senn-la. Yo tann. Lè yo halé-y, i té vid ! Pa menm on balawou.
+- [ ] Ludo té ja las. « Annou rantré ! » Albè di : « Awa, nou pòkò fin. Gadé syèl-la. »
+- [ ] On pélikan té ka volé anlè dlo-la. I plonjé ! « La i ka plonjé, ni pwason », Albè di.
+- [ ] Yo ay la, é yo mété senn-la ankò. Lè yo halé-y, i té plen !
+- [ ] Ludo pran on bèl pwason, é i voyé-y ba pélikan-la. « Mi kado a-w, zanmi ! »
+- [ ] on pélikan
+- [ ] on bèl pwason
+
+**Page 13**
+
+- [ ] Ola Nina rété ?
+- [ ] Poukwa Ludo vlé rantré ?
+- [ ] Ka ki ka volé anlè dlo-la ?
+- [ ] Ka ki ni an dlo-la ?
+- [ ] Ki kado Ludo ka fè ?
+- [ ] Lè kannòt-la rivé,
+- [ ] Nina di :
+- [ ] Gadé syèl-la avan ou mété senn-la !
+
+**Page 15**
+
+- [ ] wòch é kòd
+- [ ] awa, i pòkò pati
+- [ ] Ka yo ni asi tèt a yo ?
+- [ ] Ka ki atè, douvan kannòt-la ?
+- [ ] Ès kannòt-la ja an lanmè ?
+- [ ] Ès ou ja ay an lanmè ?
+
+**Page 17**
+
+- [ ] gran-gozyé
+- [ ] Lésé pélikan-la dòmi !
+
+**Page 18**
+
+- [ ] An pòkò manjé
+- [ ] Kannòt-la ja pati.
+- [ ] Ludo pòkò rivé.
+- [ ] Nou ja bwè kafé-la.
+- [ ] An pòkò manjé.
+- [ ] i té ja las
+- [ ] yo ka manjé, é yo ka dòmi
+- [ ] Kannòt-la ja pati !
+
+**Page 19**
+
+- [ ] An pòkò ouvè kado an mwen.
+
+**Page 20**
+
+- [ ] Zòt ja pati ?
+
 ## B1, n° 1 : Sauver la mangrove
 
 **Exercices, page 14 et phrases à compléter**

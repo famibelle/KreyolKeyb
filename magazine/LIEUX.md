@@ -227,3 +227,23 @@ Pages web lues par extraits de recherche, pas en entier.
 | 17 | Vue sur La Désirade, Petite-Terre et Marie-Galante | decathlon-outdoor.com, randonnée de la Pointe des Châteaux |
 
 Les dates de pêche du lambi ont changé en 2025 et n'ont pas été vérifiées : rien n'est imprimé.
+
+## A2, numéro 5 : « Départ pour la pêche »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 8 | Senne : posée au large par des canots, halée sur la plage par deux équipes, prend des poissons en bancs | fiche Ifremer sur la senne de plage (archimer.ifremer.fr) |
+| 8 | Une autorisation est nécessaire | arrêté préfectoral de 2002 sur la pêche à la senne en Guadeloupe (dm.guadeloupe.developpement-durable.gouv.fr) |
+| 14, 15 | Effort collectif, pantalons retroussés, petit matin, gain modeste ; filets recousus, étalés ou suspendus ; nasses de bois et de lianes, invisibles sous l'eau, court-bouillon et blaff | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 22 à 25 : faits redits, aucun passage repris |
+| 14, 15 | Photos : « Pointe-Noire (Guadeloupe), Départ pour la Pêche » ; « Pointe-Noire, Un coup de Senne » ; « Pointe-Noire, Raccommodage des Filets de Pêche » ; « Guadeloupe, Pêcheurs confectionnant leurs Nasses » | même livre, p. 23 et 25. Cartes postales de plus de cent ans, selon Medhi. Les photos de Martinique des mêmes pages ne sont pas reprises |
+| 16 | Gommier blanc : 35 m, 1,5 m de diamètre, tronc droit, résine blanche appelée « gomme » | karibiodiv.net, « Gommier blanc » |
+| 16 | Forêts humides de la Basse-Terre | ONF, ressources génétiques forestières en Guadeloupe (agriculture.gouv.fr) |
+| 16 | Arbre brûlé au pied, creusé à la hache de pierre, bateau nommé « gommier » | ouvrage sur la pêche antillaise, archimer.ifremer.fr, doc 4511 ; en.wikipedia.org, « Dacryodes excelsa » |
+| 17 | Vol à 10 ou 20 m, plongeon, poche qui retient le poisson | universalis.fr, « Pélican » ; fiche du Parc national de la Guadeloupe |
+| 17 | Le Gosier tient son nom du pélican ; plus de cent couples, colonie abandonnée depuis 2020 (la cause n'est pas imprimée, faute de source sûre) | birdscaribbean.org ; rci.fm, « le nombre d'oiseaux tropicaux en chute libre » |
+| 19 | Pointe-Noire, côte ouest ; nom « viendrait » des roches volcaniques | antillesexception.com ; en.wikipedia.org. Une seule source sur le nom : imprimé au conditionnel |
+| 19 | Sept pêcheurs, timbre de 5 centimes | comptés sur le dessin de l'application et lus sur la carte postale |
+
+« Senn », la senne : Sonny Rupaire l'écrit ainsi (« mwen ka halé senn-la »). « Pòkò » : l'écriture rétablie par le clavier ; « poko » se lit aussi.
