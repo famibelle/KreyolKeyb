@@ -92,13 +92,21 @@ p{margin:0}
 nav.site{margin-bottom:0}
 
 /* ---------- Les magazines ---------- */
-.kiosque{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:28px;max-width:900px}
+/* Le kiosque glisse au doigt, à la molette ou avec les deux boutons. La
+   couverture coupée au bord droit dit qu'il y en a d'autres. */
+.kiosque{--large:clamp(190px,64vw,262px);list-style:none;display:flex;gap:28px;margin:12px -16px 0;padding:16px 16px 22px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-left:16px;-webkit-overflow-scrolling:touch}
+.kiosque li{flex:0 0 var(--large);scroll-snap-align:start}
 .kiosque a{color:inherit;text-decoration:none;display:block}
-.kiosque img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 8px 26px rgba(0,0,0,.22);margin-bottom:14px}
-.kiosque strong{display:block;font-size:19px}
+.kiosque a:focus-visible{outline-offset:4px}
+.kiosque img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 5px 14px rgba(0,0,0,.24);margin-bottom:14px}
+.kiosque strong{display:block;font-size:19px;line-height:1.25}
 .kiosque span{color:var(--ink-soft)}
 .kiosque a:hover strong{text-decoration:underline}
-@media (max-width:640px){.kiosque{grid-template-columns:repeat(3,64vw);gap:18px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity}.kiosque a{scroll-snap-align:start}}
+.kiosque-nav{display:flex;gap:12px;margin-top:8px}
+.kiosque-nav[hidden]{display:none}
+.kiosque-nav button{min-height:48px;padding:0 22px;font:600 17px/1 var(--texte);color:var(--sea);background:transparent;border:2px solid currentColor;border-radius:999px;cursor:pointer}
+.kiosque-nav button:disabled{color:var(--ink-soft);opacity:.55;cursor:default}
+@media (max-width:640px){.kiosque{gap:18px}}
 
 /* ---------- Bandeau d'ouverture ---------- */
 .ouverture{position:relative;overflow:hidden;color:var(--sur-nuit);
@@ -498,10 +506,27 @@ footer.site{margin-top:0}
       <h2 id="t-magazines">Vos <span class="accent">magazines</span></h2>
       <p class="chapo">Des pages à lire, à écrire et à découper pour apprendre le kréyòl. C'est gratuit.</p>
       <p class="chapo"><a href="feuilleter.html#voeux">Spécial 31 décembre&nbsp;: les vœux en kréyòl</a></p>
-      <div class="kiosque">
-        <a href="magazine.html#a1-n05"><img src="magazine/klavye-kreyol-a1-n05-640.webp" width="640" height="906" loading="lazy" alt=""><strong>La marchande de poisson</strong><span>Adultes, niveau A1</span></a>
-        <a href="magazine.html#a2-n05"><img src="magazine/klavye-kreyol-a2-n05-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Départ pour la pêche</strong><span>Adultes, niveau A2</span></a>
-        <a href="magazine.html#b1-n04"><img src="magazine/klavye-kreyol-b1-n04-640.webp" width="640" height="906" loading="lazy" alt=""><strong>L'ananas en boîte</strong><span>Adultes, niveau B1</span></a>
+      <!-- Tous les numéros, du plus récent au premier. Un nouveau numéro s'ajoute en tête. -->
+      <ul class="kiosque" id="kiosque" role="list">
+        <li><a href="magazine.html#a1-n05"><img src="magazine/klavye-kreyol-a1-n05-640.webp" width="640" height="906" loading="lazy" alt=""><strong>La marchande de poisson</strong><span>Niveau A1 · n°&nbsp;5</span></a></li>
+        <li><a href="magazine.html#a2-n05"><img src="magazine/klavye-kreyol-a2-n05-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Départ pour la pêche</strong><span>Niveau A2 · n°&nbsp;5</span></a></li>
+        <li><a href="magazine.html#a1-n04"><img src="magazine/klavye-kreyol-a1-n04-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Le cacao</strong><span>Niveau A1 · n°&nbsp;4</span></a></li>
+        <li><a href="magazine.html#a2-n04"><img src="magazine/klavye-kreyol-a2-n04-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Le manioc</strong><span>Niveau A2 · n°&nbsp;4</span></a></li>
+        <li><a href="magazine.html#b1-n04"><img src="magazine/klavye-kreyol-b1-n04-640.webp" width="640" height="906" loading="lazy" alt=""><strong>L'ananas en boîte</strong><span>Niveau B1 · n°&nbsp;4</span></a></li>
+        <li><a href="magazine.html#a1-n03"><img src="magazine/klavye-kreyol-a1-n03-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Le carnaval</strong><span>Niveau A1 · n°&nbsp;3</span></a></li>
+        <li><a href="magazine.html#a2-n03"><img src="magazine/klavye-kreyol-a2-n03-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Le défilé</strong><span>Niveau A2 · n°&nbsp;3</span></a></li>
+        <li><a href="magazine.html#b1-n03"><img src="magazine/klavye-kreyol-b1-n03-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Plumes ou ka&nbsp;?</strong><span>Niveau B1 · n°&nbsp;3</span></a></li>
+        <li><a href="magazine.html#a1-n02"><img src="magazine/klavye-kreyol-a1-n02-640.webp" width="640" height="906" loading="lazy" alt=""><strong>À table&nbsp;!</strong><span>Niveau A1 · n°&nbsp;2</span></a></li>
+        <li><a href="magazine.html#a2-n02"><img src="magazine/klavye-kreyol-a2-n02-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Chez le médecin</strong><span>Niveau A2 · n°&nbsp;2</span></a></li>
+        <li><a href="magazine.html#b1-n02"><img src="magazine/klavye-kreyol-b1-n02-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Le travail</strong><span>Niveau B1 · n°&nbsp;2</span></a></li>
+        <li><a href="magazine.html#a1"><img src="magazine/klavye-kreyol-a1-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Un samedi au marché</strong><span>Niveau A1 · n°&nbsp;1</span></a></li>
+        <li><a href="magazine.html#a2"><img src="magazine/klavye-kreyol-a2-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Cap sur Marie-Galante</strong><span>Niveau A2 · n°&nbsp;1</span></a></li>
+        <li><a href="magazine.html#b1"><img src="magazine/klavye-kreyol-b1-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Sauver la mangrove</strong><span>Niveau B1 · n°&nbsp;1</span></a></li>
+        <li><a href="magazine.html#voeux"><img src="magazine/klavye-kreyol-hs-n01-640.webp" width="640" height="906" loading="lazy" alt=""><strong>Les vœux en kréyòl</strong><span>Spécial 31 décembre</span></a></li>
+      </ul>
+      <div class="kiosque-nav" id="kiosque-nav" hidden>
+        <button type="button" data-sens="-1" aria-controls="kiosque" aria-label="Avant : magazines plus récents">◀ Avant</button>
+        <button type="button" data-sens="1" aria-controls="kiosque" aria-label="Après : magazines plus anciens">Après ▶</button>
       </div>
     </div>
   </section>
@@ -598,6 +623,29 @@ footer.site{margin-top:0}
 </footer>
 <!-- footer:end -->
 
+<script>
+/* Les deux boutons du kiosque : ils avancent de ce qui tient à l'écran. Sans
+   script, la rangée se fait glisser quand même et les boutons restent cachés. */
+(function () {
+  var rang = document.getElementById('kiosque'), nav = document.getElementById('kiosque-nav');
+  if (!rang || !nav) return;
+  var boutons = nav.querySelectorAll('button'), doux = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function etat() {
+    var fin = rang.scrollWidth - rang.clientWidth;
+    nav.hidden = fin < 2;
+    boutons[0].disabled = rang.scrollLeft < 2;
+    boutons[1].disabled = rang.scrollLeft > fin - 2;
+  }
+  nav.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var c = rang.children, pas = c[1].offsetLeft - c[0].offsetLeft;
+    rang.scrollBy({ left: b.dataset.sens * pas * Math.max(1, Math.floor(rang.clientWidth / pas)), behavior: doux ? 'smooth' : 'auto' });
+  });
+  rang.addEventListener('scroll', etat, { passive: true });
+  addEventListener('resize', etat);
+  etat();
+})();
+</script>
 <script>
 // Le compteur se lit dans le même fichier que la jauge des ambassadeurs :
 // un seul chiffre, une seule source. Arrondi au millier inférieur, donc
