@@ -52,6 +52,26 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.22.0": [
+        {
+            "emoji": "\U0001F3B4",
+            "title": "La pochette devient un vrai sachet de cartes",
+            "description": (
+                "Une fente pour le suspendre, le nom en grand, trois cartes "
+                "en éventail devant la pointe des Châteaux, et une pastille "
+                "qui compte ce qu'il contient : le sachet que vous déchirez "
+                "après une partie change d'allure, et garde son madras. "
+                "Penchez le téléphone, la lumière glisse dessus. Un petit "
+                "dessin dans le coin rappelle le jeu qui vous l'a donné."
+            ),
+            "image": "Screenshots/nouveaute_27.22.0_sachet_madras.png",
+            "image_alt": (
+                "Deux sachets de madras fermés, « Mot du jour » avec une "
+                "carte et « Sanblé » avec trois, puis un sachet ouvert : la "
+                "bande de métal s'envole et une carte bleue en sort."
+            ),
+        },
+    ],
     "27.21.0": [
         {
             "emoji": "\U0001F3B2",

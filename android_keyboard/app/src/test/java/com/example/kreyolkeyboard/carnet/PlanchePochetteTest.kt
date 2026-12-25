@@ -73,7 +73,7 @@ class PlanchePochetteTest {
         )
         val empreintes = HashSet<Int>()
         for ((nom, e) in etats) {
-            val pochette = Dechirure.poser(hote, 3, animations = true, meilleure = Rarete.RARE) {}
+            val pochette = Dechirure.poser(hote, 3, animations = true, meilleure = Rarete.RARE, picto = JeuCarte.MOTS_MELANGES.emoji) {}
             pochette.instantFige = 1400L
             pochette.phaseFigee = 0.45f
             pochette.figer(e.first, e.second, e.third)
@@ -115,7 +115,7 @@ class PlanchePochetteTest {
     fun leSachetEstUnTissageDePlusieursCouleurs() {
         val ctx = RuntimeEnvironment.getApplication()
         val hote = FrameLayout(ctx)
-        val pochette = Dechirure.poser(hote, 3, animations = true, meilleure = Rarete.RARE) {}
+        val pochette = Dechirure.poser(hote, 3, animations = true, meilleure = Rarete.RARE, picto = JeuCarte.MOTS_MELANGES.emoji) {}
         pochette.instantFige = 1400L
         pochette.phaseFigee = 0.45f
         pochette.figer(0f, 0f, 0f)

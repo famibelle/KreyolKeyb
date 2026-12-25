@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.21.0",
+  "latest_version": "27.22.0",
   "as_of": "2026-12-25",
   "features": [
+    {
+      "version": "27.22.0",
+      "emoji": "🎴",
+      "title": "La pochette devient un vrai sachet de cartes",
+      "description": "Une fente pour le suspendre, le nom en grand, trois cartes en éventail devant la pointe des Châteaux, et une pastille qui compte ce qu'il contient : le sachet que vous déchirez après une partie change d'allure, et garde son madras. Penchez le téléphone, la lumière glisse dessus. Un petit dessin dans le coin rappelle le jeu qui vous l'a donné.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.22.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.22.0_sachet_madras.png",
+      "image_alt": "Deux sachets de madras fermés, « Mot du jour » avec une carte et « Sanblé » avec trois, puis un sachet ouvert : la bande de métal s'envole et une carte bleue en sort."
+    },
     {
       "version": "27.21.0",
       "emoji": "🎲",
