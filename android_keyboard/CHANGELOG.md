@@ -5,6 +5,20 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.22.0] - 2026-12-25
+
+La pochette devient un vrai sachet de cartes à collectionner, toujours en madras.
+
+### ✨ Ajouté
+
+- **Un sachet à suspendre** : une soudure de métal avec sa fente, le nom en grand, trois cartes en éventail devant la pointe des Châteaux et sa croix, et une pastille qui compte les cartes.
+- **Une lumière qui suit la main** : le reflet glisse sur le sachet quand on penche le téléphone, et le film se creuse sous le doigt.
+- **D'où vient la pochette** : un petit dessin dans le coin rappelle le jeu qui l'a donnée.
+
+### 🔧 Modifié
+
+- **Le même sachet sur l'accueil** : la carte du mot du jour montre en petit la pochette qu'on va déchirer.
+
 ## [27.21.0] - 2026-12-25
 
 Les cinq autres jeux rejoignent *Fraz a twou* sur la table : tuiles en relief, perles de progression, bilan sur papier.

@@ -6,14 +6,22 @@ import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Canvas
+import android.graphics.ComposeShader
 import android.graphics.Color
 import android.graphics.DashPathEffect
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
+import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorManager
 import android.graphics.Typeface
 import android.view.MotionEvent
 import android.view.View
@@ -22,12 +30,12 @@ import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
 import com.example.kreyolkeyboard.R
 import kotlin.math.abs
+import kotlin.math.exp
 import kotlin.math.max
 
 /**
- * La pochette scellée d'une carte en papier, qu'on déchire du doigt avant de
- * voir ses cartes. Idées 23 et 25 de `IDEES-A-EXPLORER.md`, portées de
- * LuxKeyb (son état au `3129870d`).
+ * La pochette scellée, qu'on déchire du doigt avant de voir ses cartes. Idées
+ * 23 et 25 de `IDEES-A-EXPLORER.md`, portées de LuxKeyb.
  *
  * On glisse le doigt le long des pointillés ; la bande du haut se détache à
  * mesure, puis s'envole, et la pochette ordinaire ([Booster]) prend le
@@ -36,36 +44,22 @@ import kotlin.math.max
  * attendre.
  *
  * Elle précède **chaque partie gagnée** : « la récompense se prend, elle ne
- * se reçoit pas ». LuxKeyb l'avait d'abord écartée, le retournement étant
- * déjà la récompense, puis le propriétaire l'a demandée le lendemain pour
- * tous les jeux. La carte d'accueil, elle, passe directement par [Booster] :
- * elle est offerte, pas gagnée.
+ * se reçoit pas ». La carte d'accueil, elle, passe directement par
+ * [Booster] : elle est offerte, pas gagnée.
  *
- * **Elle est en papier kraft, pas en film plastique.** Leur 45.2.0 l'a
- * repeinte en sachet de kiosque, brillant, à soudures cannelées et fente de
- * suspension. C'est un changement de matière, et la matière de ce carnet est
- * le papier : les trente paysages sont des feuilles découpées à grain et
- * tranche de kraft (voir la skill `direction-artistique`). Le sachet
- * plastifié reste l'idée 24, ouverte, et c'est au propriétaire de trancher.
- *
- * **Depuis le 2026-12-19, ce papier est imprimé madras**, à la demande du
- * propriétaire. Les couleurs ne sont pas choisies ici : elles sont relevées
- * sur l'image de madras de la lettre de décembre (les boules et le ruban),
- * safran dominant, rouge, or, orange et vert, avec les fils blancs. Trois
- * traitements ont été rendus et comparés avant le choix : le ruban de madras
- * sur le kraft, les bandes larges en papier découpé, et le tissu entier, qui
- * l'emporte parce que c'est le seul qu'on reconnaît sans qu'on l'explique.
+ * **Un sachet de cartes, en madras.** Le propriétaire avait refusé le film
+ * plastifié le 2026-12-19 pour garder le papier ; le 2026-12-25 il a donné le
+ * sachet de LuxKeyb pour modèle, « mais garde le madras ». La construction
+ * est donc la leur ([FaceSachet]) et le tissu reste le nôtre : les cinq
+ * couleurs de [MADRAS] sont relevées sur l'image de la lettre de décembre
+ * 2026, pas choisies ici.
  *
  * Le madras **s'arrête au sachet** : [KRAFT] habille toujours les vingt-quatre
- * portes du calendrier ([ChanteNwel]) et le dos de la carte qui monte de la
- * pochette.
+ * portes du calendrier ([ChanteNwel]) et le dos des cartes.
  *
- * Le nom est passé sur une étiquette de papier crème, celle qu'on colle sur
- * un paquet : en or sur le safran, « Sanblé » ne se lisait plus.
- *
- * Le sachet ne porte pas le nom d'un jeu : une partie gagnée à n'importe
- * lequel des six ouvre la même pochette. Il porte celui de la collection,
- * **Sanblé**, forme attestée dans `creole_translations.json`.
+ * Le nom est celui de la collection, **Sanblé**, forme attestée dans
+ * `creole_translations.json` : les six jeux mènent à la même pochette. Seul
+ * le petit pictogramme du coin dit d'où elle vient.
  */
 @SuppressLint("ViewConstructor")
 class Dechirure(
@@ -80,13 +74,12 @@ class Dechirure(
      * six y mènent. Le mot du jour passe le sien (idée 31).
      */
     private val titre: String = NOM_DOS.lowercase().replaceFirstChar { it.uppercase() },
+    /** Le pictogramme de la provenance, dans le coin du sachet ; rien s'il n'y en a pas. */
+    private val picto: String? = null,
     private val surOuverte: () -> Unit
-) : View(context) {
+) : View(context), android.hardware.SensorEventListener {
 
     private val d = resources.displayMetrics.density
-    /** Le fond du madras : les bandes se posent dessus, voir [madras]. */
-    private val couleur = MADRAS_SAFRAN
-
     /** Part déchirée, de 0 à 1 ; elle ne revient jamais en arrière. */
     var avance = 0f
         internal set(v) {
@@ -111,7 +104,7 @@ class Dechirure(
         color = 0xCCFFFFFF.toInt()
         pathEffect = DashPathEffect(floatArrayOf(7f * d, 6f * d), 0f)
     }
-    /** Le filet sombre qui double les pointillés : voir son usage dans [onDraw]. */
+    /** Le filet sombre qui double les pointillés : le blanc seul se perdait sur le madras. */
     private val filet = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeWidth = 2.6f * d
@@ -141,6 +134,7 @@ class Dechirure(
     internal var phaseFigee: Float? = null
 
     private val consigne = context.getString(R.string.dechirer_consigne)
+    private val compte = context.resources.getQuantityString(R.plurals.dechirer_cartes, nombre, nombre)
 
     /**
      * Le logo Potomitan au cœur du médaillon : notre [Ornement.dosOrne]
@@ -149,11 +143,16 @@ class Dechirure(
     private val logo: Bitmap? = runCatching {
         android.graphics.BitmapFactory.decodeResource(resources, R.drawable.logo_potomitan)
     }.getOrNull()
-    private val compte = context.resources.getQuantityString(R.plurals.dechirer_cartes, nombre, nombre)
+
+    /** Ce qui ne bouge pas sur le sachet, rendu une fois : voir [FaceSachet]. */
+    private val sachet = FaceSachet(
+        context, titre, nombre,
+        context.resources.getQuantityString(R.plurals.sachet_cartes, nombre), picto, d
+    )
 
     init {
         isClickable = true
-        contentDescription = consigne
+        contentDescription = "$consigne. $compte"
         setBackgroundColor(0xE6101418.toInt())
         if (!animations) post { finir() }
     }
@@ -162,11 +161,188 @@ class Dechirure(
         val lw = w * 0.62f
         val lh = lw * 1.42f
         corps.set((w - lw) / 2f, (h - lh) / 2f - 20f * d, (w + lw) / 2f, (h + lh) / 2f - 20f * d)
-        preparerFace()
+        preparerSachet()
     }
 
-    /** La hauteur de la ligne de déchirure, à 15 % du haut de la pochette. */
-    private val ligne get() = corps.top + corps.height() * 0.15f
+    /**
+     * La ligne de déchirure, à 10 % du haut de la pochette : le bas de la
+     * soudure du haut, qui descend jusqu'aux pointillés (propriétaire,
+     * 2026-12-14). Elle était à 15 % ; la maquette du 2026-12-22 l'a remontée
+     * pour laisser la place aux six étages de la face.
+     */
+    private val ligne get() = corps.top + corps.height() * 0.10f
+
+    /** Le haut de la soudure du bas, à la hauteur de la maquette (24 sur 420). */
+    private val basSoudure get() = corps.bottom - corps.height() * 24f / 420f
+
+    // --- La face du sachet (maquette du 2026-12-22, idées 1 à 17 de IDEES-POCHETTE.md) ---
+
+    private val paintFace = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    private var shFace: BitmapShader? = null
+    private var shFond: BitmapShader? = null
+    private var shDevant: BitmapShader? = null
+    private var shOmbrage: BitmapShader? = null
+    private var shTextes: BitmapShader? = null
+    private var shStries: BitmapShader? = null
+    private var shPlis: BitmapShader? = null
+    private val matrice = Matrix()
+    /** Le voile de lumière et son point chaud (idée 2), centrés sur l'origine et déplacés par [matrice]. */
+    private var voile: RadialGradient? = null
+    /** Les deux reflets en biais, déplacés le long de la diagonale. */
+    private var biais: LinearGradient? = null
+    /** Le reflet irisé des bords (idée 11), tourné par l'inclinaison. */
+    private var irise: SweepGradient? = null
+    private val paintIrise = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.SCREEN)
+    }
+    /** Les plis et les stries sous la lampe : refaits seulement quand la lampe a bougé. */
+    private var plisAllumes: Shader? = null
+    private var striesAllumees: Shader? = null
+    private var lampeFaiteX = Float.NaN
+    private var lampeFaiteY = Float.NaN
+    private val paintOmbre = Paint(Paint.FILTER_BITMAP_FLAG).apply { color = 0xFF3C1E0A.toInt() }
+
+    /**
+     * La teinte de la lampe, prise une fois à l'ouverture (idée 5) : blanc
+     * bleuté le jour, chaud le soir, bleu la nuit. La pochette ne reste pas
+     * ouverte assez longtemps pour changer d'heure.
+     */
+    private val lampe: Int = run {
+        val h = java.util.Calendar.getInstance().get(java.util.Calendar.HOUR_OF_DAY)
+        when {
+            h >= 21 || h < 6 -> 0xFFDCE6FF.toInt()
+            h >= 16 -> 0xFFFFE8C2.toInt()
+            else -> 0xFFF4F8FF.toInt()
+        }
+    }
+    /** La nuit, la lampe éclaire moins (k = 0,7 dans la maquette). */
+    private val forceLampe = if (lampe == 0xFFDCE6FF.toInt()) 0.7f else 1f
+
+    /** Les deux moitiés du sachet, refaites seulement quand la déchirure avance. */
+    private val cheminBande = Path()
+    private val cheminCorps = Path()
+    private var cheminsFaits = -1f
+
+    /** Rend la face fixe et les dégradés de la lumière, à la taille du sachet. */
+    private fun preparerSachet() {
+        if (corps.isEmpty) return
+        val l = corps.width()
+        val h = corps.height()
+        val contour = Path()
+        contour.moveTo(0f, 0f)
+        sertiLocal(contour, 0f, 0f, l, true)
+        val haut = ligne - corps.top
+        val bas = basSoudure - corps.top
+        var y = 4f * d
+        while (y < h - 4f * d) { contour.lineTo(l - sachet.retrait(y, haut, bas), y); y += 3f * d }
+        contour.lineTo(l, h)
+        sertiLocal(contour, h, l, 0f, false)
+        y = h - 4f * d
+        while (y > 4f * d) { contour.lineTo(sachet.retrait(y, haut, bas), y); y -= 3f * d }
+        contour.close()
+        sachet.preparer(l, h, contour, haut, bas)
+        fun sh(b: Bitmap?) = b?.let { BitmapShader(it, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP) }
+        shFace = sh(sachet.face); shFond = sh(sachet.fond); shDevant = sh(sachet.devant)
+        shOmbrage = sh(sachet.ombrage); shTextes = sh(sachet.textes)
+        shStries = sh(sachet.stries); shPlis = sh(sachet.plis)
+        val t = lampe and 0xFFFFFF
+        fun a(v: Float) = ((v * forceLampe * 255).toInt().coerceIn(0, 255) shl 24) or t
+        // Le voile (rayon 0,8 de la largeur, 0,35 puis 0,17 à mi-course) et le
+        // point chaud (rayon 0,12, 0,85) réunis en un seul dégradé : un seul
+        // remplissage par image. Peint en blanc par-dessus, ce qui revient au
+        // mode « écran » de la maquette pour une lumière blanche.
+        voile = RadialGradient(
+            0f, 0f, l * 0.8f,
+            intArrayOf(a(0.9f), a(0.29f), a(0.17f), a(0f)),
+            floatArrayOf(0f, 0.15f, 0.45f, 1f), Shader.TileMode.CLAMP
+        )
+        val diag = (l + h) / 2f
+        biais = LinearGradient(
+            0f, 0f, diag, diag,
+            intArrayOf(a(0f), a(0f), a(0.40f), a(0f), a(0f), a(0.60f), a(0f), a(0f)),
+            floatArrayOf(0f, 0.285f, 0.36f, 0.435f, 0.515f, 0.55f, 0.585f, 1f),
+            Shader.TileMode.CLAMP
+        )
+        irise = SweepGradient(
+            0f, 0f,
+            intArrayOf(0x8CFF78A0.toInt(), 0x8CFFE678.toInt(), 0x8C78FFC8.toInt(), 0x9978BEFF.toInt(), 0x8CD28CFF.toInt(), 0x8CFF78A0.toInt()),
+            null
+        )
+        creux = null
+        eclatCreux = null
+        lampeFaiteX = Float.NaN
+        cheminsFaits = -1f
+    }
+
+    /** Le serti d'un bord, dans le repère du sachet : voir [serti]. */
+    private fun sertiLocal(chemin: Path, y: Float, de: Float, a: Float, haut: Boolean) {
+        val pas = 6f * d
+        val sens = if (a > de) 1f else -1f
+        var x = de
+        var i = 0
+        while ((a - x) * sens > 0f) {
+            chemin.lineTo(x, y + (if (i % 2 == 0) 0f else 4f * d) * (if (haut) 1f else -1f))
+            x += pas / 2f * sens; i++
+        }
+        chemin.lineTo(a, y)
+    }
+
+    // --- L'inclinaison du téléphone (idée 1) ---
+
+    private val posture = Posture(this, 0.18f)
+    private var capteurs: SensorManager? = null
+    /** Le roulis et le tangage retenus, de -1 à 1 : ce qui déplace la lampe. */
+    private var roulis = if (animations) 0f else -0.25f
+    private var tangage = if (animations) 0f else -0.2f
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        if (sachet.face == null) preparerSachet()
+        if (!animations || Pochette.animationsReduites(context)) return
+        val manager = context.getSystemService(Context.SENSOR_SERVICE) as? SensorManager ?: return
+        val capteur = manager.getDefaultSensor(Sensor.TYPE_GRAVITY)
+            ?: manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER)
+            ?: return
+        manager.registerListener(this, capteur, SensorManager.SENSOR_DELAY_UI)
+        capteurs = manager
+    }
+
+    override fun onSensorChanged(evenement: SensorEvent) {
+        posture.echantillon(evenement.values)
+        if (abs(posture.roulis - roulis) < 0.008f && abs(posture.tangage - tangage) < 0.008f) return
+        roulis = posture.roulis
+        tangage = posture.tangage
+        if (!finie) relancer()
+    }
+
+    override fun onAccuracyChanged(capteur: Sensor?, precision: Int) = Unit
+
+    /** Pour les captures : penche le téléphone sans capteur. */
+    internal fun incliner(roulis: Float, tangage: Float) {
+        this.roulis = roulis
+        this.tangage = tangage
+        invalidate()
+    }
+
+    /** Le souffle du reflet, de -0,23 à 0,23 : voir [respirer]. */
+    private var souffle = 0f
+
+    /** La lampe, dans le repère du sachet (formules de la maquette, idée 1). */
+    private val lampeX get() = corps.width() * (0.42f + 0.95f * roulis + 0.6f * souffle)
+    private val lampeY get() = corps.height() * (0.36f + 0.78f * tangage)
+
+    /** Un bruit lent et doux, pour que le sachet bouge comme une main et non comme une boucle (idée 9). */
+    private fun bruitDoux(t: Double): Float =
+        (0.5 * kotlin.math.sin(t * 1.7 + 0.3) + 0.3 * kotlin.math.sin(t * 2.9 + 1.1) + 0.2 * kotlin.math.sin(t * 4.3 + 2.0)).toFloat()
+
+    // --- Le doigt qui enfonce le film (idée 10) ---
+
+    private var doigtX = 0f
+    private var doigtY = 0f
+    private val plisDoigt = FloatArray(6)
+    private val paintCreux = Paint(Paint.ANTI_ALIAS_FLAG)
+    private var creux: RadialGradient? = null
+    private var eclatCreux: RadialGradient? = null
 
     /**
      * L'heure de l'animation, en millisecondes depuis la pose : l'horloge, ou
@@ -185,13 +361,16 @@ class Dechirure(
      * toujours avec les animations réduites.
      */
     private fun respirer(c: Canvas) {
-        if (!animations || finie || doigtPose || avance > 0f) { reflet = 0f; return }
+        if (!animations || finie || doigtPose || avance > 0f) { souffle = 0f; return }
         val t = instant() / 1000.0
+        // Trois rythmes premiers entre eux, plus un bruit doux sur chacun
+        // (idée 9) : la boucle ne se voit plus.
         val flotte = kotlin.math.sin(2 * Math.PI * t / 3.2).toFloat()
         val penche = kotlin.math.sin(2 * Math.PI * t / 4.6).toFloat()
-        c.translate(0f, flotte * 4f * d)
-        c.rotate(penche * 1.2f, corps.centerX(), corps.bottom)
-        reflet = kotlin.math.sin(2 * Math.PI * t / 5.4).toFloat() * 0.18f
+        val bob = flotte * 4f * (0.8f + 0.25f * bruitDoux(t * 0.7)) + 1.4f * bruitDoux(t * 1.3 + 4)
+        c.translate(0f, bob * d)
+        c.rotate(penche * 1.2f + 0.5f * bruitDoux(t * 0.9 + 9), corps.centerX(), corps.bottom)
+        souffle = kotlin.math.sin(2 * Math.PI * t / 5.4).toFloat() * 0.18f + 0.05f * bruitDoux(t * 0.5 + 2)
     }
 
     /**
@@ -237,8 +416,7 @@ class Dechirure(
     private fun creerEclats(graine: Long) {
         eclats.clear()
         val r = java.util.Random(graine)
-        // Le sachet étant madras, le papier qui s'en détache l'est aussi : les
-        // éclats prennent ses cinq couleurs plutôt qu'un brun décliné.
+        // Le sachet étant madras, ce qui s'en détache l'est aussi.
         val teintes = intArrayOf(
             MADRAS_SAFRAN, MADRAS_ROUGE, MADRAS_OR, MADRAS_ORANGE, MADRAS_VERT, Color.WHITE
         )
@@ -370,61 +548,26 @@ class Dechirure(
         c.restore()
     }
 
-    private val paintDos = Paint(Paint.ANTI_ALIAS_FLAG).apply { isFilterBitmap = true }
-
-    /** Les dos déjà gravés, par largeur en pixels : voir [dosPret]. */
-    private val dosEnBoite = HashMap<Int, Bitmap>()
-
-    /**
-     * Un dos gravé à la taille demandée, rendu une seule fois.
-     *
-     * [Ornement.dosOrne] est le dessin le plus cher de l'appli : trois
-     * rosaces guillochées, une différence de chemins, la ferronnerie des
-     * quatre angles, quarante perles et deux textes sur arc. LuxKeyb l'a
-     * mesuré à 95 ms à cette taille-là (Skia en logiciel, 2026-12-14), et
-     * leur sachet le redessinait **à chaque image** pendant que la carte
-     * sort : le flottement avançait cinq fois par seconde au lieu de
-     * soixante, visible à l'œil sur un Redmi.
-     *
-     * Rien là-dedans ne change d'une image à l'autre : ni la rareté, ni la
-     * taille. On le rend donc une fois dans une image en mémoire, qu'il
-     * suffit ensuite de poser, et qu'on rend à la mémoire quand la vue sort.
-     * Notre pochette en papier n'a qu'un seul dos là où la leur en a quatre,
-     * mais c'est le plus grand, et le correctif vaut pour lui seul.
-     */
-    private fun dosPret(largeur: Float): Bitmap {
-        val l = largeur.toInt().coerceAtLeast(1)
-        dosEnBoite[l]?.let { return it }
-        val h = (l * Ornement.HAUTEUR / Ornement.LARGEUR).toInt().coerceAtLeast(1)
-        val bmp = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888)
-        val toile = Canvas(bmp)
-        toile.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
-        Ornement.dosOrne(toile, meilleure, KRAFT, NOM_DOS, logo)
-        dosEnBoite[l] = bmp
-        return bmp
-    }
-
     /**
      * L'image suivante du repos, demandée sur la seule zone du sachet.
      *
-     * Une pochette est une vue plein écran posée par-dessus le carnet :
+     * Une pochette est une vue plein écran posée par-dessus le carnet, et
      * redemander toute la vue oblige le téléphone à recomposer tout l'écran,
-     * les cartes du carnet comprises, à chaque battement du flottement. La
-     * zone tient compte du flottement (4 points) et du tangage (1,2 degré
-     * autour du bas du sachet, soit 2 % de sa hauteur en haut), plus le rayon
-     * de la lueur qui court sur les pointillés.
+     * le carnet et ses cartes compris, à chaque battement. Sur le A21s, le
+     * dessin ne coûte plus que 3,5 ms sur le fil principal mais la carte
+     * graphique en passait 50 par image à refaire ce qu'on ne voit même pas
+     * bouger. La zone demandée tient compte du flottement (quelques points)
+     * et du tangage (1,2 degré autour du bas du sachet, soit jusqu'à 3 % de
+     * sa hauteur en haut).
      */
     private fun relancer() {
         if (corps.isEmpty) { postInvalidateOnAnimation(); return }
-        val m = corps.height() * 0.04f + (RAYON_LUEUR + 4f) * d
+        val m = corps.height() * 0.04f + 10f * d + sachet.margeOmbre
         postInvalidateOnAnimation(
             (corps.left - m).toInt(), (corps.top - m).toInt(),
             (corps.right + m).toInt(), (corps.bottom + m).toInt()
         )
     }
-
-    /** Le décalage du reflet métallisé, de -0,18 à 0,18 : voir [respirer]. */
-    private var reflet = 0f
 
     override fun onDraw(c: Canvas) {
         if (corps.isEmpty) return
@@ -482,8 +625,6 @@ class Dechirure(
         if (avance < 1f) {
             val debut = max(coupe, corps.left + 6f * d)
             val fin = corps.right - 6f * d
-            // Le blanc seul perdait son contraste sur l'or du madras : un
-            // filet sombre dessous le tient sur n'importe quelle bande.
             c.drawLine(debut, ligne + 1.4f * d, fin, ligne + 1.4f * d, filet)
             c.drawLine(debut, ligne, fin, ligne, pointilles)
             if (animations && !finie && !doigtPose && fin > debut) {
@@ -527,311 +668,365 @@ class Dechirure(
         return res
     }
 
-    /** Dessine la pochette entière, découpée entre [haut] et [bas]. */
-    private fun dessinerPochette(c: Canvas, haut: Float, bas: Float, alpha: Int) {
-        c.save()
-        // Le bord de la bande et du corps : une déchirure en dents de scie le
-        // long de la partie déjà ouverte.
-        val chemin = Path()
+    /**
+     * Le contour d'une moitié : la bande ([haut] au haut du sachet) ou le
+     * corps, déchirés en dents de scie le long de la partie déjà ouverte. Le
+     * corps a la taille pincée sous les soudures (idée 6).
+     */
+    private fun contourMoitie(chemin: Path, haut: Float, bas: Float) {
+        chemin.reset()
         val dent = 4f * d
         val coupe = corps.left + corps.width() * avance
-        val bord = { y: Float, depuisHaut: Boolean ->
-            var x = corps.left
-            var i = 0
-            while (x < coupe) {
-                chemin.lineTo(x, y + if (i % 2 == 0) 0f else if (depuisHaut) dent else -dent)
-                x += dent * 1.6f; i++
-            }
-            chemin.lineTo(coupe, y)
-        }
         if (haut == corps.top) {
             // La bande : sertie en haut, déchirée en bas.
             chemin.moveTo(corps.left, haut)
             serti(chemin, haut, corps.left, corps.right)
             chemin.lineTo(corps.right, bas)
             chemin.lineTo(coupe, bas)
-            val pts = mutableListOf<Pair<Float, Float>>()
             var x = coupe; var i = 0
             while (x > corps.left) {
-                pts += x to bas + if (i % 2 == 0) 0f else dent
+                chemin.lineTo(x, bas + if (i % 2 == 0) 0f else dent)
                 x -= dent * 1.6f; i++
             }
-            pts.forEach { (px, py) -> chemin.lineTo(px, py) }
             chemin.lineTo(corps.left, bas)
-            chemin.close()
         } else {
-            // Le corps : déchiré en haut, serti en bas.
+            // Le corps : déchiré en haut, pincé sur les flancs, serti en bas.
+            val h0 = ligne - corps.top
+            val b0 = basSoudure - corps.top
             chemin.moveTo(corps.left, haut)
-            bord(haut, true)
+            var x = corps.left; var i = 0
+            while (x < coupe) {
+                chemin.lineTo(x, haut + if (i % 2 == 0) 0f else dent)
+                x += dent * 1.6f; i++
+            }
+            chemin.lineTo(coupe, haut)
             chemin.lineTo(corps.right, haut)
+            var y = haut
+            while (y < bas) { chemin.lineTo(corps.right - sachet.retrait(y - corps.top, h0, b0), y); y += 3f * d }
             chemin.lineTo(corps.right, bas)
             serti(chemin, bas, corps.right, corps.left)
-            chemin.close()
+            y = bas
+            while (y > haut) { chemin.lineTo(corps.left + sachet.retrait(y - corps.top, h0, b0), y); y -= 3f * d }
         }
-        // Le contour est **rempli**, jamais découpé. `Canvas.clipPath` coûte
-        // environ 22 ms par appel sur un téléphone d'entrée de gamme, quelle
-        // que soit la forme : la carte graphique ne sait découper nativement
-        // qu'un rectangle et fabrique un masque pour tout le reste (mesuré par
-        // LuxKeyb sur un A21s le 2026-12-14, 112 images en 5 s par un chemin
-        // dentelé comme par un rectangle arrondi, 308 par un `clipRect`). Deux
-        // appels par image au repos, trois pendant la déchirure, et le sachet
-        // plafonnait à vingt-deux images par seconde chez eux ; le nôtre, qui
-        // tisse en plus son madras à chaque image, ne pouvait pas faire mieux.
-        //
-        // Reste un découpage **rectangulaire**, lui gratuit : il ne dentelle
-        // rien, il sépare la bande du haut du corps, puisque les deux moitiés
-        // sont dessinées par deux appels qui poseraient chacun la face entière
-        // de l'autre. Sans lui, le haut du sachet resterait en place pendant
-        // que la bande s'envole.
-        c.clipRect(corps.left - 4f * d, haut, corps.right + 4f * d, bas + dent)
-        paintFace.shader = shFond
+        chemin.close()
+    }
+
+    /**
+     * Dessine une moitié du sachet, entre [haut] et [bas] : la face de la
+     * maquette du 2026-12-22, validée par le propriétaire.
+     *
+     * Le contour est **rempli**, jamais découpé : `Canvas.clipPath` coûte
+     * environ 22 ms par appel sur un téléphone d'entrée de gamme (A21s,
+     * mesuré le 2026-12-14), parce que la carte graphique ne sait découper
+     * nativement qu'un rectangle. Chaque couche de [FaceSachet] est donc posée
+     * comme le motif d'un pinceau ([BitmapShader]) avec lequel on remplit le
+     * contour : même image, dents et déchirure comprises, sans masque. Les
+     * deux contours sont gardés d'une image à l'autre tant que la déchirure
+     * n'avance pas, pour que le téléphone garde aussi leur tracé en mémoire.
+     *
+     * Reste un découpage **rectangulaire**, lui gratuit : il sépare les deux
+     * moitiés, que trois appels dessinent chacune sans savoir ce que pose
+     * l'autre. Sans lui, le haut du sachet restait en place pendant que la
+     * bande s'envolait.
+     *
+     * De bas en haut : l'ombre portée (idée 8), le film et ses rayons, le
+     * château, l'éventail et les collines de papier, qui glissent d'autant
+     * plus qu'ils sont près (idée 13) ; l'ombrage et les soudures ; les stries
+     * sous la lampe (idée 4) ; les textes ; les plis sous la lampe (idée 3) ;
+     * les deux reflets en biais et le voile (idées 1 et 2) ; le reflet irisé
+     * des bords (idée 11) ; les textes encore, à moitié, pour qu'aucun reflet
+     * ne les efface (idée 17) ; la fente ; le creux du doigt (idée 10).
+     */
+    private fun dessinerPochette(c: Canvas, haut: Float, bas: Float, alpha: Int) {
+        val face = shFace ?: return
+        if (cheminsFaits != avance) {
+            contourMoitie(cheminBande, corps.top, ligne)
+            contourMoitie(cheminCorps, ligne, corps.bottom)
+            cheminsFaits = avance
+        }
+        val bande = haut == corps.top
+        val chemin = if (bande) cheminBande else cheminCorps
+        val l = corps.width()
+        val h = corps.height()
+        val lx = lampeX
+        val ly = lampeY
+        val m = sachet.marge
+        c.save()
+        // L'ombre portée, sous le corps seulement : la bande qui s'envole ne
+        // doit pas laisser son ombre derrière elle. Elle part à l'opposé de la
+        // lampe.
+        if (!bande) sachet.ombre?.let { o ->
+            c.save()
+            c.clipRect(-width.toFloat(), ligne + 6f * d, 2f * width, 3f * height)
+            paintOmbre.alpha = alpha
+            c.drawBitmap(
+                o,
+                corps.left - sachet.margeOmbre - (lx / l - 0.5f) * sachet.x(14f),
+                corps.top - sachet.margeOmbre + sachet.x(10f),
+                paintOmbre
+            )
+            c.restore()
+        }
+        c.clipRect(corps.left - 4f * d, haut, corps.right + 4f * d, bas + 4f * d)
         paintFace.alpha = alpha
-        c.drawPath(chemin, paintFace)
-        // Le reflet métallisé, en biais : la seule couche qui change d'une
-        // image à l'autre, puisqu'elle suit le flottement (voir [respirer]).
-        p.shader = LinearGradient(
-            corps.left, corps.top, corps.right, corps.top + corps.width(),
-            intArrayOf(0x00FFFFFF, 0x40FFFFFF, 0x00FFFFFF),
-            floatArrayOf(0.3f + reflet, 0.45f + reflet, 0.6f + reflet), Shader.TileMode.CLAMP
-        )
-        p.alpha = alpha
-        c.drawPath(chemin, p)
-        p.shader = null
-        paintFace.shader = shDevant
-        paintFace.alpha = alpha
-        c.drawPath(chemin, paintFace)
+        val px = roulis * sachet.x(7f)
+        val py = tangage * sachet.x(3f)
+        fun peindre(motif: Shader, dx: Float = 0f, dy: Float = 0f) {
+            matrice.setTranslate(corps.left - m + dx, corps.top - m + dy)
+            motif.setLocalMatrix(matrice)
+            paintFace.shader = motif
+            c.drawPath(chemin, paintFace)
+        }
+        peindre(face)
+        shFond?.let { peindre(it, px * 0.35f, py * 0.35f) }
+        eventail(c, alpha, px * 0.7f, py * 0.7f)
+        shDevant?.let { peindre(it, px * 1.15f, py * 1.1f) }
+        shOmbrage?.let { peindre(it) }
+        allumerLeFilm(lx, ly)
+        striesAllumees?.let { st ->
+            paintFace.shader = st
+            for (soudureHaut in booleanArrayOf(true, false)) {
+                val y0 = if (soudureHaut) corps.top else basSoudure
+                val y1 = if (soudureHaut) ligne else corps.bottom
+                val e = (ly - ((y0 + y1) / 2f - corps.top)) / (h * 0.55f)
+                paintFace.alpha = (alpha * 0.86f * forceLampe * exp(-e * e)).toInt()
+                c.drawRect(corps.left, y0, corps.right, y1, paintFace)
+            }
+            paintFace.alpha = alpha
+        }
+        shTextes?.let { peindre(it) }
+        plisAllumes?.let { paintFace.shader = it; c.drawPath(chemin, paintFace) }
+        biais?.let { b ->
+            val dec = (souffle + (0.35f * roulis + 0.15f * tangage).coerceIn(-0.4f, 0.4f)) * (l + h) / 2f
+            matrice.setTranslate(corps.left + dec, corps.top + dec)
+            b.setLocalMatrix(matrice)
+            paintFace.shader = b
+            c.drawPath(chemin, paintFace)
+        }
+        voile?.let { v ->
+            matrice.setTranslate(corps.left + lx, corps.top + ly)
+            v.setLocalMatrix(matrice)
+            paintFace.shader = v
+            c.drawPath(chemin, paintFace)
+        }
+        if (!bande) irise?.let { ir ->
+            c.save()
+            c.translate(corps.left, corps.top)
+            // Sous la déchirure : les bandes partent de la ligne.
+            c.clipRect(-4f * d, ligne - corps.top + 4f * d, l + 4f * d, h)
+            matrice.setRotate(Math.toDegrees((roulis * 2.2f + tangage).toDouble()).toFloat())
+            matrice.postTranslate(lx, ly)
+            ir.setLocalMatrix(matrice)
+            paintIrise.shader = ir
+            paintIrise.alpha = alpha
+            c.drawPath(sachet.bandes, paintIrise)
+            c.restore()
+        }
+        shTextes?.let {
+            paintFace.alpha = alpha * 140 / 255
+            peindre(it)
+            paintFace.alpha = alpha
+        }
+        paintFace.shader = null
+        oeillet(c, alpha)
+        if (!bande && doigtPose && !glisse && doigtY > ligne + 8f * d) creuser(c)
         c.restore()
     }
 
-    // ----------------------------------------- la face peinte une fois
-
     /**
-     * Le fond du sachet (le tissage et son étiquette) et son devant (le
-     * médaillon, le nom, le compte), rendus **une seule fois** à la taille du
-     * sachet, puis posés en texture dans le contour par [dessinerPochette].
-     *
-     * Rien là-dedans ne change d'une image à l'autre : ni le madras, qui est
-     * un tissage de cotes fixes, ni le médaillon, ni les deux textes. Peints
-     * à chaque image, ils coûtaient une centaine de rectangles, un découpage
-     * rond pour le logo et une ombre portée de texte, le tout deux ou trois
-     * fois par image. Même correctif que [dosPret] pour le dos gravé, et même
-     * raison : ce qui ne bouge pas se peint une fois.
-     *
-     * Deux images et non une seule, parce que le reflet qui glisse passe
-     * **entre** les deux : sur le tissage, sous le nom.
+     * Refait les plis et les stries sous la lampe, quand elle a bougé d'un
+     * demi-point : ce sont deux motifs masqués par un dégradé centré sur elle.
+     * Au repos, rien n'est refait.
      */
-    private var fondFace: Bitmap? = null
-    private var devantFace: Bitmap? = null
-    private var shFond: Shader? = null
-    private var shDevant: Shader? = null
-    // La couleur du fond du madras sous la texture : si l'image n'a pas pu
-    // être rendue (mémoire), le sachet est safran uni plutôt que noir.
-    private val paintFace = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        .apply { color = couleur }
-
-    /** Rend la face à la taille du sachet. Appelée au premier calibrage de [corps]. */
-    private fun preparerFace() {
-        rendreLaFace()
-        if (corps.isEmpty) return
-        val dent = 4f * d
-        // Le coin est **arrondi au pixel** : posée à un demi-pixel près, la
-        // texture serait rééchantillonnée et tout le tissage perdrait son net.
-        val ox = kotlin.math.floor(corps.left - dent)
-        val oy = kotlin.math.floor(corps.top - dent)
-        val l = kotlin.math.ceil(corps.right + dent - ox).toInt().coerceAtLeast(1)
-        val h = kotlin.math.ceil(corps.bottom + dent - oy).toInt().coerceAtLeast(1)
-        // Le repère de l'image est celui de la vue, décalé sur ce coin : le
-        // dessin ci-dessous garde donc les cotes qu'il avait quand il se
-        // peignait à même l'écran.
-        fun toile(bmp: Bitmap) = Canvas(bmp).apply { translate(-ox, -oy) }
-        val fond = runCatching { Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888) }
-            .getOrNull() ?: return
-        peindreFond(toile(fond), dent)
-        val devant = runCatching { Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888) }
-            .getOrNull() ?: return
-        peindreDevant(toile(devant))
-        val place = Matrix().apply { setTranslate(ox, oy) }
-        shFond = BitmapShader(fond, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-            .apply { setLocalMatrix(place) }
-        shDevant = BitmapShader(devant, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP)
-            .apply { setLocalMatrix(place) }
-        fondFace = fond
-        devantFace = devant
-    }
-
-    private fun rendreLaFace() {
-        shFond = null
-        shDevant = null
-        fondFace?.recycle(); fondFace = null
-        devantFace?.recycle(); devantFace = null
-    }
-
-    /** Le dégradé du papier et le madras qui le couvre. */
-    private fun peindreFond(c: Canvas, dent: Float) {
-        p.shader = LinearGradient(
-            corps.left, corps.top, corps.right, corps.bottom,
-            intArrayOf(eclaircir(couleur, 0.25f), couleur, assombrir(couleur, 0.35f)),
-            floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
-        )
-        p.alpha = 255
-        c.drawRect(corps.left, corps.top - dent, corps.right, corps.bottom + dent, p)
-        p.shader = null
-        madras(c, 255, dent)
-    }
-
-    /** Le médaillon, le nom sur son étiquette et le compte des cartes. */
-    private fun peindreDevant(c: Canvas) {
-        val alpha = 255
-        // L'emblème et le nom. LuxKeyb grave le nom de son jeu de cartes
-        // imprimées ; ici le sachet ne vient d'aucun jeu en particulier, les
-        // six y mènent, alors il porte le nom de la collection.
-        // Le logo est opaque sur fond blanc : posé tel quel sur le kraft il
-        // fait un autocollant carré. On lui donne une pastille ronde crème
-        // cerclée d'or, et on le découpe dedans : ça se lit comme l'étiquette
-        // imprimée d'un paquet.
-        logo?.let { l ->
-            val r = corps.width() * 0.19f
-            val cx = corps.centerX()
-            val cy = corps.centerY() + corps.width() * 0.02f
-            val pastille = Paint(Paint.ANTI_ALIAS_FLAG)
-            pastille.color = 0xFFF6EFE2.toInt()
-            pastille.alpha = alpha
-            c.drawCircle(cx, cy, r, pastille)
-            c.save()
-            val rond = Path().apply { addCircle(cx, cy, r * 0.92f, Path.Direction.CW) }
-            c.clipPath(rond)
-            val cote = r * 2f * 0.92f
-            paintDos.alpha = alpha
-            c.drawBitmap(
-                l, android.graphics.Rect(0, 0, l.width, l.height),
-                android.graphics.RectF(cx - cote / 2f, cy - cote / 2f, cx + cote / 2f, cy + cote / 2f),
-                paintDos
+    private fun allumerLeFilm(lx: Float, ly: Float) {
+        if (abs(lx - lampeFaiteX) < 0.5f * d && abs(ly - lampeFaiteY) < 0.5f * d) return
+        lampeFaiteX = lx
+        lampeFaiteY = ly
+        val m = sachet.marge
+        matrice.setTranslate(corps.left - m, corps.top - m)
+        shPlis?.let { pl ->
+            pl.setLocalMatrix(matrice)
+            val masque = RadialGradient(
+                corps.left + lx, corps.top + ly, corps.width() * 0.5f,
+                intArrayOf(0xFF000000.toInt(), 0x73000000, 0), floatArrayOf(0f, 0.55f, 1f), Shader.TileMode.CLAMP
             )
+            plisAllumes = ComposeShader(pl, masque, PorterDuff.Mode.DST_IN)
+        }
+        shStries?.let { st ->
+            st.setLocalMatrix(matrice)
+            // exp(-(x/26)²) de la maquette, en neuf paliers.
+            val r = sachet.x(26f)
+            val masque = LinearGradient(
+                corps.left + lx - 2f * r, 0f, corps.left + lx + 2f * r, 0f,
+                intArrayOf(0, 0x1B000000, 0x5E000000, 0xC7000000.toInt(), 0xFF000000.toInt(), 0xC7000000.toInt(), 0x5E000000, 0x1B000000, 0),
+                floatArrayOf(0f, 0.125f, 0.25f, 0.375f, 0.5f, 0.625f, 0.75f, 0.875f, 1f), Shader.TileMode.CLAMP
+            )
+            striesAllumees = ComposeShader(st, masque, PorterDuff.Mode.DST_IN)
+        }
+    }
+
+    /**
+     * Le creux sous le doigt (idée 10) : un anneau sombre du côté opposé à la
+     * lampe, un point clair de l'autre, et trois plis qui rayonnent. Il ne
+     * vit que le temps d'un appui : dès que le doigt glisse, c'est la
+     * déchirure qui parle.
+     */
+    private fun creuser(c: Canvas) {
+        val lx = corps.left + lampeX
+        val ly = corps.top + lampeY
+        val ox = -(lx - doigtX) / corps.width() * sachet.x(6f)
+        val oy = -(ly - doigtY) / corps.height() * sachet.x(6f)
+        val r = sachet.x(24f)
+        val anneau = creux ?: RadialGradient(
+            0f, 0f, r, intArrayOf(0x0D3C0000, 0x663C0000, 0x003C0000), floatArrayOf(0.17f, 0.58f, 1f), Shader.TileMode.CLAMP
+        ).also { creux = it }
+        val point = eclatCreux ?: RadialGradient(
+            0f, 0f, sachet.x(10f), 0x8CFFFFFF.toInt(), 0x00FFFFFF, Shader.TileMode.CLAMP
+        ).also { eclatCreux = it }
+        paintCreux.style = Paint.Style.FILL
+        c.save(); c.translate(doigtX + ox, doigtY + oy)
+        paintCreux.shader = anneau
+        c.drawCircle(0f, 0f, r, paintCreux)
+        c.restore()
+        c.save(); c.translate(doigtX - ox, doigtY - oy)
+        paintCreux.shader = point
+        c.drawCircle(0f, 0f, sachet.x(10f), paintCreux)
+        c.restore()
+        paintCreux.shader = null
+        paintCreux.style = Paint.Style.STROKE
+        paintCreux.strokeCap = Paint.Cap.ROUND
+        for (i in 0 until 3) {
+            val a = plisDoigt[2 * i]
+            val co = kotlin.math.cos(a); val si = kotlin.math.sin(a)
+            val r0 = sachet.x(9f); val r1 = sachet.x(9f + plisDoigt[2 * i + 1])
+            val o = sachet.x(0.8f)
+            paintCreux.color = 0x4D460000
+            paintCreux.strokeWidth = sachet.x(1.6f)
+            c.drawLine(doigtX + co * r0 + o, doigtY + si * r0 + o, doigtX + co * r1 + o, doigtY + si * r1 + o, paintCreux)
+            paintCreux.color = 0xB3FFFFFF.toInt()
+            paintCreux.strokeWidth = sachet.x(0.9f)
+            c.drawLine(doigtX + co * r0, doigtY + si * r0, doigtX + co * r1, doigtY + si * r1, paintCreux)
+        }
+        paintCreux.style = Paint.Style.FILL
+    }
+
+    /**
+     * L'œillet de suspension, percé dans la soudure du haut : il laisse voir
+     * ce qu'il y a derrière la pochette, comme un vrai trou. Il est dessiné,
+     * pas découpé (un `CLEAR` traverserait aussi le voile et montrerait le
+     * carnet en pleine lumière).
+     */
+    private fun oeillet(c: Canvas, alpha: Int) {
+        val x = corps.centerX()
+        // Au milieu de la soudure du haut, qui va du bord aux pointillés.
+        val y = (corps.top + ligne) / 2f
+        // La fente de suspension telle qu'elle est percée sur les sachets du
+        // commerce : un simple oblong aux bouts ronds. Essayée en trou de
+        // serrure (une fente coiffée d'un rond), elle se lisait comme une
+        // paire de lunettes à cette taille.
+        val l = 32f * d
+        val h = 10f * d
+        val trou = Path().apply {
+            addRoundRect(x - l / 2f, y - h / 2f, x + l / 2f, y + h / 2f, h / 2f, h / 2f, Path.Direction.CW)
+        }
+        p.shader = null
+        p.color = 0xFF0B0F14.toInt()
+        p.alpha = alpha * 225 / 255
+        c.drawPath(trou, p)
+        // Le bourrelet du poinçon, dessous@: la découpe a de l'épaisseur.
+        c.save()
+        c.translate(0f, 1.3f * d)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.3f * d
+        p.color = Color.WHITE
+        p.alpha = alpha * 85 / 255
+        c.drawPath(trou, p)
+        c.restore()
+        p.style = Paint.Style.FILL
+        p.alpha = alpha
+    }
+
+    /**
+     * L'éventail de dos de cartes, à la place de l'emblème seul : trois cartes
+     * posées en bouquet, celle du milieu bien droite. C'est ce que montrent
+     * tous les sachets de cartes : ce qu'il y a dedans.
+     */
+    private fun eventail(c: Canvas, alpha: Int, dx: Float, dy: Float) {
+        // Aux mesures de la maquette : des dos de 86 sur un sachet de 280,
+        // écartés de 50 et ouverts de 15 degrés, autour du centre des rayons.
+        val l = sachet.x(86f)
+        val bmp = dosPret(l)
+        val h = bmp.height.toFloat()
+        val cx = corps.left + sachet.eventailX + dx
+        val cy = corps.top + sachet.eventailY + dy
+        val arrondi = l * 14f / Ornement.LARGEUR
+        for ((angle, ecart) in ECARTS_EVENTAIL) {
+            c.save()
+            c.translate(cx + sachet.x(ecart), cy + if (ecart != 0f) sachet.x(12f) else 0f)
+            c.rotate(angle)
+            c.translate(-l / 2f, -h / 2f)
+            // L'ombre du dos sur le film, en deux passes douces.
+            paintColonne.style = Paint.Style.FILL
+            paintColonne.shader = null
+            paintColonne.color = 0xFF280000.toInt()
+            paintColonne.alpha = alpha * 40 / 255
+            c.drawRoundRect(-sachet.x(2f), sachet.x(1f), l + sachet.x(2f), h + sachet.x(5f), arrondi * 1.4f, arrondi * 1.4f, paintColonne)
+            paintColonne.alpha = alpha * 60 / 255
+            c.drawRoundRect(0f, sachet.x(2f), l, h + sachet.x(3f), arrondi, arrondi, paintColonne)
+            paintDos.alpha = alpha
+            c.drawBitmap(bmp, 0f, 0f, paintDos)
             c.restore()
-            pastille.style = Paint.Style.STROKE
-            pastille.strokeWidth = 2f * d
-            pastille.color = 0xFFD4A62A.toInt()
-            pastille.alpha = alpha
-            c.drawCircle(cx, cy, r, pastille)
         }
-        texte.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
-        // Le corps suit la longueur : « Sanblé » tient large, « Mot du jour »
-        // déborderait du sachet à la même taille.
-        texte.textSize = corps.width() * 0.15f * (6f / titre.length.coerceAtLeast(6)).coerceAtLeast(0.62f)
-        // Brun d'encre sur l'étiquette crème : l'or d'avant se perdait dans le
-        // safran du madras.
-        texte.color = 0xFF5A3A1C.toInt()
-        texte.alpha = alpha
-        c.drawText(titre, corps.centerX(), corps.top + corps.height() * 0.30f, texte)
-        texte.typeface = Typeface.DEFAULT_BOLD
-        texte.textSize = corps.width() * 0.075f
-        texte.color = Color.WHITE
-        texte.alpha = alpha
-        // Le blanc tient sur le safran, mais pas sur l'or ni sur une bande
-        // claire : l'ombre porte le compte quelle que soit la bande dessous.
-        texte.setShadowLayer(3.5f * d, 0f, 1.5f * d, 0xAA000000.toInt())
-        c.drawText(compte.uppercase(), corps.centerX(), corps.bottom - corps.height() * 0.12f, texte)
-        texte.clearShadowLayer()
     }
 
     /**
-     * Le madras imprimé sur le papier du sachet.
+     * Un dos gravé à la taille demandée, rendu une seule fois.
      *
-     * Un vrai tissage, pas une texture : la **chaîne** (les bandes verticales)
-     * est opaque, la **trame** (les horizontales) translucide, si bien que les
-     * croisements foncent tout seuls comme le fait un tissu. Les deux lisent la
-     * même séquence [MADRAS], la trame décalée de quatre bandes pour que le
-     * motif ne se referme pas en damier. Un fil blanc borde chaque bande verte,
-     * comme sur l'image de référence.
+     * [Ornement.dosOrne] est le dessin le plus cher de l'appli : trois
+     * rosaces guillochées, une différence de chemins, la ferronnerie des
+     * quatre angles, quarante perles et deux textes sur arc. Mesuré à 24 ms
+     * à la taille de l'éventail (Skia en logiciel, 2026-12-14). Le sachet le
+     * redessinait **trois fois par image** pendant qu'il respire, et une
+     * quatrième, plus grande, pendant que la carte sort : une image coûtait
+     * 116 ms au repos, si bien que le flottement avançait cinq fois par
+     * seconde au lieu de soixante. Filmé par le propriétaire sur un Redmi,
+     * le sachet tenait la même position cinq images de film d'affilée, puis
+     * sautait d'un coup.
      *
-     * Les largeurs sont en **dp** : le carreau garde la même taille à l'œil
-     * d'un téléphone à une tablette, là où une largeur en part du sachet
-     * l'aurait grossi avec lui.
-     *
-     * Appelée depuis [dessinerPochette], donc **deux fois** par image, une pour
-     * la bande du haut et une pour le corps, avec le même repère [corps] : le
-     * motif se poursuit d'un morceau à l'autre tant que la déchirure n'a pas
-     * écarté les deux.
+     * Rien là-dedans ne change d'une image à l'autre : ni la rareté, ni le
+     * jeu, ni la taille. On le rend donc une fois dans une image en mémoire,
+     * qu'il suffit ensuite de poser. Les deux tailles demandées pèsent
+     * ensemble moins de deux mégaoctets, rendues quand le sachet entre en
+     * scène et rendues à la mémoire quand il en sort.
      */
-    private fun madras(c: Canvas, alpha: Int, dent: Float) {
-        val x0 = corps.left
-        val x1 = corps.right
-        val y0 = corps.top - dent
-        val y1 = corps.bottom + dent
-        val m = Paint()
-        m.color = MADRAS_SAFRAN
-        m.alpha = alpha
-        c.drawRect(x0, y0, x1, y1, m)
-        var x = x0
-        var i = 0
-        while (x < x1) {
-            val (col, large) = MADRAS[i % MADRAS.size]
-            val l = large * d
-            if (col != MADRAS_SAFRAN) {
-                m.color = col; m.alpha = alpha
-                c.drawRect(x, y0, minOf(x + l, x1), y1, m)
-                if (col == MADRAS_VERT) {
-                    m.color = Color.WHITE; m.alpha = (alpha * 0.8f).toInt()
-                    c.drawRect(x - 2f * d, y0, x, y1, m)
-                }
-            }
-            x += l; i++
-        }
-        var y = y0
-        i = DECALAGE_TRAME
-        while (y < y1) {
-            val (col, large) = MADRAS[i % MADRAS.size]
-            val l = large * d
-            if (col != MADRAS_SAFRAN) {
-                m.color = col; m.alpha = (alpha * 0.5f).toInt()
-                c.drawRect(x0, y, x1, minOf(y + l, y1), m)
-                if (col == MADRAS_VERT) {
-                    m.color = Color.WHITE; m.alpha = (alpha * 0.5f).toInt()
-                    c.drawRect(x0, y - 2f * d, x1, y, m)
-                }
-            }
-            y += l; i++
-        }
-        // Le volume du sachet, rendu par-dessus : le dégradé de [dessinerPochette]
-        // est peint sous le madras, qui est opaque et le couvrirait.
-        val v = Paint(Paint.ANTI_ALIAS_FLAG)
-        v.shader = LinearGradient(
-            x0, y0, x1, y1,
-            intArrayOf(0x2BFFFFFF, 0x00000000, 0x47000000),
-            floatArrayOf(0f, 0.5f, 1f), Shader.TileMode.CLAMP
-        )
-        v.alpha = alpha
-        c.drawRect(x0, y0, x1, y1, v)
-        etiquette(c, alpha)
+    private fun dosPret(largeur: Float): Bitmap {
+        val l = largeur.toInt().coerceAtLeast(1)
+        dosEnBoite[l]?.let { return it }
+        val h = (l * Ornement.HAUTEUR / Ornement.LARGEUR).toInt().coerceAtLeast(1)
+        val bmp = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888)
+        val toile = Canvas(bmp)
+        toile.scale(l / Ornement.LARGEUR, h / Ornement.HAUTEUR)
+        Ornement.dosOrne(toile, meilleure, KRAFT, NOM_DOS, logo)
+        dosEnBoite[l] = bmp
+        return bmp
     }
 
-    /**
-     * L'étiquette de papier crème qui porte le nom.
-     *
-     * Elle existe parce que le madras a pris le fond : l'or du titre s'y
-     * perdait. Cerclée d'or comme la pastille du logo, pour que les deux se
-     * lisent comme deux étiquettes du même paquet. Elle est peinte **avant** le
-     * reflet, donc la lumière qui glisse passe dessus comme sur le reste.
-     */
-    private fun etiquette(c: Canvas, alpha: Int) {
-        val w = corps.width()
-        val milieu = corps.top + corps.height() * 0.30f
-        val r = RectF(
-            corps.left + w * 0.07f, milieu - w * 0.155f,
-            corps.right - w * 0.07f, milieu + w * 0.055f
-        )
-        val m = Paint(Paint.ANTI_ALIAS_FLAG)
-        m.color = Color.BLACK
-        m.alpha = (alpha * 0.22f).toInt()
-        c.drawRect(r.left + 3f * d, r.top + 4f * d, r.right + 3f * d, r.bottom + 4f * d, m)
-        m.color = 0xFFF6EFE2.toInt()
-        m.alpha = alpha
-        c.drawRect(r, m)
-        m.style = Paint.Style.STROKE
-        m.strokeWidth = 1.6f * d
-        m.color = 0xFFD4A62A.toInt()
-        m.alpha = alpha
-        c.drawRect(r, m)
+    private val dosEnBoite = HashMap<Int, Bitmap>()
+    private val paintDos = Paint(Paint.FILTER_BITMAP_FLAG)
+
+    override fun onDetachedFromWindow() {
+        super.onDetachedFromWindow()
+        capteurs?.unregisterListener(this)
+        capteurs = null
+        posture.oublier()
+        dosEnBoite.values.forEach { it.recycle() }
+        dosEnBoite.clear()
+        // Les couches de la face : rendues à la mémoire, refaites si la vue
+        // revient (voir [onAttachedToWindow]).
+        shFace = null; shFond = null; shDevant = null; shOmbrage = null
+        shTextes = null; shStries = null; shPlis = null
+        plisAllumes = null; striesAllumees = null
+        sachet.liberer()
     }
 
     /** Le bord serti d'un sachet : de petites dents régulières. */
@@ -861,6 +1056,14 @@ class Dechirure(
             MotionEvent.ACTION_DOWN -> {
                 departX = ev.x; departY = ev.y; avanceDepart = avance; glisse = false
                 doigtPose = true
+                // Le creux du doigt (idée 10) : trois plis tirés au sort.
+                doigtX = ev.x; doigtY = ev.y
+                val r = java.util.Random()
+                for (i in 0 until 3) {
+                    plisDoigt[2 * i] = i * 2.1f + r.nextFloat() * 1.2f
+                    plisDoigt[2 * i + 1] = 10f + r.nextFloat() * 8f
+                }
+                invalidate()
                 parent?.requestDisallowInterceptTouchEvent(true)
             }
             MotionEvent.ACTION_MOVE -> {
@@ -943,15 +1146,6 @@ class Dechirure(
         override fun onAnimationEnd(animation: android.animation.Animator) = f()
     })
 
-    override fun onDetachedFromWindow() {
-        // Les dos gravés et la face du sachet sont rendus à la mémoire :
-        // voir [dosPret] et [preparerFace].
-        dosEnBoite.values.forEach { it.recycle() }
-        dosEnBoite.clear()
-        rendreLaFace()
-        super.onDetachedFromWindow()
-    }
-
     companion object {
         /** La période de la lueur des pointillés, repos compris, en millisecondes. */
         const val PERIODE_LUEUR = 1800L
@@ -964,9 +1158,7 @@ class Dechirure(
         /** Le rayon de la lueur, en dp. */
         const val RAYON_LUEUR = 14f
 
-        /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
-        /** Le kraft du sachet : le brun du papier, pas une couleur de jeu. */
-        /** Le papier de la pochette, partagé avec les portes de [ChanteNwel]. */
+        /** Le papier du dos des cartes, partagé avec les portes de [ChanteNwel]. */
         internal const val KRAFT = 0xFF6D4C41.toInt()
 
         // Le madras du sachet. Les cinq couleurs sont **relevées** sur l'image
@@ -980,7 +1172,7 @@ class Dechirure(
         /**
          * La séquence de bandes du madras, largeur en dp : des bandes inégales
          * séparées par le safran du fond. Lue par la chaîne et par la trame,
-         * voir [madras]. Les mêmes valeurs au quart de cette taille donnaient
+         * voir [FaceSachet]. Les mêmes valeurs au quart de cette taille donnaient
          * une texture plutôt qu'un carreau.
          *
          * **Deux bandes vertes et non une.** Avec une seule, le vert tombait à
@@ -1003,15 +1195,20 @@ class Dechirure(
             get() = NOM_DOS.lowercase().replaceFirstChar { it.uppercase() }
 
         /** Le nom gravé sur le dos que le sachet montre : la collection. */
-        private const val NOM_DOS = "SANBLÉ"
+        internal const val NOM_DOS = "SANBLÉ"
 
+        /** L'éventail : l'angle de chaque dos et son écart au centre, en points de la maquette ; celui du milieu en dernier, devant. */
+        internal val ECARTS_EVENTAIL = listOf(-15f to -50f, 15f to 50f, 0f to 0f)
+
+        /** Pose la pochette scellée sur [hote], qui s'ouvre dans [surOuverte]. */
         fun poser(
             hote: ViewGroup, nombre: Int, animations: Boolean,
             meilleure: Rarete = Rarete.COMMUN,
             titre: String = TITRE_PAR_DEFAUT,
+            picto: String? = null,
             surOuverte: () -> Unit
         ): Dechirure =
-            Dechirure(hote.context, nombre, animations, meilleure, titre, surOuverte).also {
+            Dechirure(hote.context, nombre, animations, meilleure, titre, picto, surOuverte).also {
                 hote.addView(it, ViewGroup.LayoutParams(-1, -1))
                 // Voir [FigerOrientation] : une rotation pendant la déchirure
                 // recréait l'activité et emportait la pochette avant qu'elle

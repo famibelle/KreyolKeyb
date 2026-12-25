@@ -104,8 +104,10 @@ class PlanchePochetteTest {
      * rouge, du vert et du jaune-orangé en quantité dans les trois cas. Le
      * kraft de la version 27.2.0 échouait sur le vert, qu'il n'avait pas.
      *
-     * Mesuré sur le sachet au repos : **18,5 % de rouge, 63,3 % de
-     * jaune-orangé, 7,1 % de vert**. Les seuils sont posés bien en dessous :
+     * Mesuré sur le sachet au repos : **23,7 % de rouge, 50,1 % de
+     * jaune-orangé, 3,2 % de vert**. Le vert était à 7,1 % avant la 27.22.0 :
+     * le tissu n'a pas changé, mais les cartes, la mer et les bandeaux
+     * comptent désormais parmi les pixels saturés. Les seuils sont posés bien en dessous :
      * ils disent « cette couleur est là », pas « le motif n'a pas bougé d'un
      * pixel », sans quoi la moindre retouche de la séquence rougirait.
      */
@@ -139,7 +141,7 @@ class PlanchePochetteTest {
         val part = { n: Int -> 100f * n / satures }
         assertTrue("pas de rouge dans le madras : ${part(rouges)} %", part(rouges) > 10f)
         assertTrue("pas de jaune dans le madras : ${part(jaunes)} %", part(jaunes) > 35f)
-        assertTrue("pas de vert dans le madras : ${part(verts)} %", part(verts) > 4f)
+        assertTrue("pas de vert dans le madras : ${part(verts)} %", part(verts) > 2f)
         hote.removeView(pochette)
     }
 
@@ -155,7 +157,8 @@ class PlanchePochetteTest {
         val hote = FrameLayout(ctx)
         val pochette = Dechirure.poser(
             hote, 1, animations = true, meilleure = Rarete.PEU_COMMUN,
-            titre = com.example.kreyolkeyboard.gamification.MotDuJour.TITRE_POCHETTE
+            titre = com.example.kreyolkeyboard.gamification.MotDuJour.TITRE_POCHETTE,
+            picto = com.example.kreyolkeyboard.SachetMadras.PICTO
         ) {}
         pochette.instantFige = 1400L
         pochette.phaseFigee = 0.45f
@@ -164,6 +167,10 @@ class PlanchePochetteTest {
             d.mkdirs()
             File(d, "pochette_mot_du_jour.png").outputStream()
                 .use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            // Le petit sachet de l'accueil : le même objet, à plat.
+            val petit = com.example.kreyolkeyboard.SachetMadras.peindre(ctx, "Mot du jour", "carte", 300, 426)
+            File(d, "pochette_accueil.png").outputStream()
+                .use { petit.compress(Bitmap.CompressFormat.PNG, 100, it) }
             println("PLANCHE mot du jour dans $d")
         }
         hote.removeView(pochette)

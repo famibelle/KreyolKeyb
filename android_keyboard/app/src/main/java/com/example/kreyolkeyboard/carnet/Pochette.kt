@@ -155,7 +155,8 @@ object Pochette {
                         hote, contenus.size, anime,
                         (contenus + listOfNotNull(surprise))
                             .maxByOrNull { it.rarete.ordinal }?.rarete ?: Rarete.COMMUN,
-                        titre ?: Dechirure.TITRE_PAR_DEFAUT
+                        titre ?: Dechirure.TITRE_PAR_DEFAUT,
+                        picto = jeu.emoji
                     ) {
                         if (fragment.isAdded && encoreValide()) cartes() else surFin()
                     }

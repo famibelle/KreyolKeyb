@@ -227,7 +227,13 @@ fléchit peu, aucune source ne donne de tables) ; les synonymes en cartes,
     recrée l'activité et emporte la pochette avant qu'elle ait rendu ses
     cartes.
 
-24. ❌ **Le sachet plastifié : refusé par le propriétaire le 2026-12-19
+24. ✅ **Le sachet de cartes, en madras : demandé par le propriétaire le
+    2026-12-25** (« prends ce sachet en modèle mais garde le madras »),
+    `27.22.0`, `carnet/FaceSachet.kt`. Cela annule le refus ci-dessous pour
+    la construction du sachet ; le tissu, lui, reste. Le château et les
+    collines du modèle sont devenus la pointe des Châteaux et l'écume.
+
+    *Avant :* ❌ **Le sachet plastifié : refusé par le propriétaire le 2026-12-19
     (« pas sur un sachet plastifié »). La pochette reste en kraft.** *Examiné le 2026-12-19, pas porté.* Leur 45.2.0
     remplace le papier par un film brillant à soudures cannelées et fente de
     suspension, d'après un sachet du commerce. **C'est un changement de

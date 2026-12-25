@@ -6318,7 +6318,7 @@ class SettingsActivity : AppCompatActivity() {
         zoneExtras.visibility = View.GONE
         zoneScellee.removeAllViews()
         zoneScellee.addView(SachetMadras(this).apply {
-            layoutParams = LinearLayout.LayoutParams(enDp(100), enDp(130)).apply {
+            layoutParams = LinearLayout.LayoutParams(enDp(100), enDp(142)).apply {
                 rightMargin = enDp(16)
             }
         })
@@ -6349,7 +6349,7 @@ class SettingsActivity : AppCompatActivity() {
         val racine = findViewById<ViewGroup>(android.R.id.content) ?: return
         com.example.kreyolkeyboard.carnet.Dechirure.poser(
             racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), vu.rarete,
-            MotDuJour.TITRE_POCHETTE
+            MotDuJour.TITRE_POCHETTE, picto = SachetMadras.PICTO
         ) {
             MotDuJour.marquerOuverte(this, vu.mot)
             // La vignette lit les gloses, les exemples et le paysage :
