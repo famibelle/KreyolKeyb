@@ -52,6 +52,49 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.18.0": [
+        {
+            "emoji": "\U0001F4F0",
+            "title": "Le magazine est dans l'application",
+            "description": (
+                "Les douze numéros parus de « Klavyé Kréyòl », avec leur "
+                "couverture, au bas de l'onglet Dékolaj. Un petit nuage "
+                "signale ceux qui ne sont pas encore sur votre téléphone : "
+                "touchez-en un et il vient, en quelques secondes. Un appui "
+                "long l'efface quand vous l'avez lu. Le PDF à imprimer reste "
+                "à un toucher."
+            ),
+            "image": "Screenshots/nouveaute_27.18.0_magazine.png",
+            "image_alt": (
+                "L'écran Magazine : en haut « Le dernier numéro », la "
+                "couverture du A1 n° 4 « Le cacao », 18 pages, « sur le "
+                "téléphone », et un bouton vert « Lire ». En dessous, « Tous "
+                "les numéros » : Le manioc, Le carnaval, Le défilé, Plumes "
+                "ou ka ?, À table !, Chez le médecin, Le travail, Un samedi "
+                "au marché, chacun avec sa couverture, son niveau et un "
+                "petit nuage à droite."
+            ),
+        },
+        {
+            "emoji": "\U0001F4D6",
+            "title": "Un numéro téléchargé se lit sans réseau",
+            "description": (
+                "Page après page, avec deux grands boutons, et un double "
+                "toucher pour agrandir le texte autant qu'il faut. Une fois "
+                "le numéro sur le téléphone, plus rien n'est demandé à "
+                "Internet : vous pouvez le lire en avion, dans le bus ou là "
+                "où ça ne capte pas."
+            ),
+            "image": "Screenshots/nouveaute_27.18.0_magazine_lecture.png",
+            "image_alt": (
+                "La page 3 sur 18 du numéro « Le cacao » : « Sur la table de "
+                "Man Titin », des étagères où sont posés le cacao, le lait, "
+                "le sucre et la cannelle avec leurs étiquettes kako, lèt, "
+                "sik, kannèl, la phrase à retenir « Ban-mwen sik-la. », et "
+                "en bas les boutons « Avant » et « Après »."
+            ),
+        },
+    ],
     "27.17.0": [
         {
             "emoji": "\U0001F4DD",
