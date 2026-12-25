@@ -28,7 +28,7 @@ RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
 # Les versions qui n'ont pas eu leur propre sortie sur GitHub, et celle qui les
 # a emportées : sans cela le lien de leur annonce mène à une page absente.
-SORTIE_AVEC = {"27.10.0": "27.11.0"}
+SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0"}
 
 # Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
 # Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
@@ -57,7 +57,7 @@ CURATED: dict[str, list[dict[str, str]]] = {
             "emoji": "\U0001F4F0",
             "title": "Le magazine est dans l'application",
             "description": (
-                "Les douze numéros parus de « Klavyé Kréyòl », avec leur "
+                "Tous les numéros parus de « Klavyé Kréyòl », avec leur "
                 "couverture, au bas de l'onglet Dékolaj. Un petit nuage "
                 "signale ceux qui ne sont pas encore sur votre téléphone : "
                 "touchez-en un et il vient, en quelques secondes. Un appui "
@@ -69,10 +69,10 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "L'écran Magazine : en haut « Le dernier numéro », la "
                 "couverture du A1 n° 4 « Le cacao », 18 pages, « sur le "
                 "téléphone », et un bouton vert « Lire ». En dessous, « Tous "
-                "les numéros » : Le manioc, Le carnaval, Le défilé, Plumes "
-                "ou ka ?, À table !, Chez le médecin, Le travail, Un samedi "
-                "au marché, chacun avec sa couverture, son niveau et un "
-                "petit nuage à droite."
+                "les numéros » : Le manioc, L'ananas en boîte, Le "
+                "carnaval, Le défilé, Plumes ou ka ?, À table !, Chez le "
+                "médecin, Le travail, chacun avec sa couverture, son niveau "
+                "et un petit nuage à droite."
             ),
         },
         {

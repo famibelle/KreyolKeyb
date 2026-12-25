@@ -1657,6 +1657,186 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ou pito plim oben tanbou ?
 - [ ] Mwen, sé tanbou-la an enmé !
 
+## B1, n° 4 : L'ananas en boîte
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Zannanna-la kalé : pa ni zékal ankò.
+- [ ] Bwèt-la fèmé : ou pé mété-y anlè tab-la.
+- [ ] Papyé-la kolé : gadé bèl koulè-la !
+- [ ] Si an té patwon, an té ké péyé moun byen.
+- [ ] Si machin-la té pété, nou té ké pran kouto-la.
+- [ ] Si lapli té ka tonbé, nou té ké rété an kaz-la.
+- [ ] Si ou té las, ou té ké pé dòmi.
+- [ ] Si zannanna-la té pli dou, timoun-la té ké manjé-y.
+
+**Page 2**
+
+- [ ] Ka yo ka fè ?
+
+**Page 3**
+
+- [ ] on patwon
+- [ ] Ki travay a zòt ?
+- [ ] Travay an mwen, sé
+
+**Page 4**
+
+- [ ] Machin-la ka kalé-y pou vou !
+- [ ] Awa ! An pito kouto an mwen.
+- [ ] Machin-la ka travay pli vit.
+- [ ] Do a moun pa ka fè-yo mal.
+- [ ] Sa ka kouté mwens lajan.
+- [ ] Kouto danjéré pou dwèt.
+- [ ] Machin-la ka pran travay a moun.
+- [ ] Lanmen ka vwè sa machin pa ka vwè.
+- [ ] Lè i pété, pon moun pa ka travay.
+- [ ] Nou ka palé, nou ka ri ansanm.
+- [ ] Sa ka dépann di travay-la.
+- [ ] Annou pran toulédé !
+- [ ] Ka ou ka pito ?
+
+**Page 5**
+
+- [ ] Ki travay ou té ka fè ?
+- [ ] A ki lè ou té ka lévé ?
+- [ ] Ka ou té enmé ?
+- [ ] Titin, ki travay granmanman a-w té ka fè ?
+- [ ] I té ka travay an lizin a zannanna, Lapwent.
+- [ ] Ka yo té ka fè la ?
+- [ ] Yo té ka kalé zannanna, é mété-y an bwèt.
+- [ ] É li, ola i té yé ?
+- [ ] Doubout douvan on tab, tout lajouné.
+- [ ] Mésyé ! Travay-la té rèd !
+- [ ] Zannanna-la
+
+**Page 6**
+
+- [ ] Yo ka kalé zannanna-la.
+- [ ] Zannanna-la kalé.
+- [ ] Yo fèmé bwèt-la.
+- [ ] Bwèt-la fèmé.
+- [ ] Yo planté jaden-la.
+- [ ] Jaden-la planté.
+- [ ] Yo vann sé zannanna-la.
+- [ ] Sé zannanna-la vann.
+- [ ] Yo kuit diri-la.
+- [ ] Diri-la kuit.
+- [ ] Bwèt-la fèmé
+- [ ] Sé Nina ki kalé-y.
+- [ ] Yo kalé-y
+- [ ] I kalé
+- [ ] Bwèt-la
+
+**Page 7**
+
+- [ ] Manjé-la paré ?
+- [ ] Wi, i ja paré.
+- [ ] Travay-la fèt ?
+- [ ] Awa, i pòkò fèt.
+- [ ] Had-la lavé ?
+- [ ] Wi, tout lavé !
+- [ ] Ludo é Nina la. Yo ka manjé.
+- [ ] An Gwadloup, yo ka palé kréyòl.
+- [ ] Lapòt-la fèmé.
+- [ ] Yo ka vann zannanna laplas.
+- [ ] Sé timoun-la fen. Yo vlé manjé.
+- [ ] Manjé-la ja kuit.
+- [ ] Yo di-mwen ou té malad.
+- [ ] Travay-la fin.
+- [ ] Akaz an mwen, yo ka
+- [ ] Antan lontan, yo té ka
+- [ ] Alè, yo pa ka
+
+**Page 8**
+
+- [ ] Yo ka planté-y.
+- [ ] Yo ka koupé-y, chayé-y.
+- [ ] Yo ka kalé-y.
+- [ ] Yo ka mété-y an bwèt.
+- [ ] Yo ka kuit sé bwèt-la.
+- [ ] Yo ka kolé papyé-la.
+- [ ] pa ni zékal ankò.
+- [ ] ou pé mété-y anlè tab-la.
+- [ ] gadé bèl koulè-la !
+- [ ] Avan yo kalé-y, yo ka lavé-y.
+
+**Page 9**
+
+- [ ] Sé fòt a-w !
+- [ ] Ou pa ka travay byen !
+- [ ] Annou gadé sa ansanm.
+- [ ] An pa ka fè sa !
+- [ ] An pé fè-y, mé dèmen.
+- [ ] An pa ni tout lajan an mwen.
+- [ ] Èspliké-mwen sa ankò, souplé.
+- [ ] An las. Annou pozé tibwen.
+- [ ] Padon, an ta.
+- [ ] Sa two lou, vini édé-mwen !
+- [ ] Mé fò pa ou dézèspéré…
+
+**Page 11**
+
+- [ ] Misyé, Pè Pyè
+- [ ] Dépi karann-senk lanné, i
+- [ ] Nou ka mandé-w
+- [ ] Si ou pa dakò, nou
+
+**Page 12**
+
+- [ ] Si an té ni tan, an té ké vini.
+- [ ] Si ou té la, nou té ké ri.
+- [ ] Si yo té ka péyé-nou byen, nou té ké rété.
+- [ ] Si an té patwon,
+- [ ] Si machin-la té pété,
+- [ ] Si lapli té ka tonbé,
+- [ ] Si ou té las,
+- [ ] Si zannanna-la té pli dou,
+- [ ] nou té ké rété an kaz-la.
+- [ ] timoun-la té ké manjé-y.
+- [ ] an té ké péyé moun byen.
+- [ ] ou té ké pé dòmi.
+- [ ] nou té ké pran kouto-la.
+- [ ] Si an té ni onlo lajan,
+- [ ] Sa té ké byen nou pasé pa sendika-la avan…
+
+**Page 13**
+
+- [ ] An ka travay an on lékòl.
+- [ ] Bonmaten-la, yo ka ouvè lapòt-la.
+- [ ] Apré sa, yo ka ranjé tout biten.
+- [ ] Sa ki rèd, sé rété doubout.
+- [ ] Si nou té dé, sa té ké alé pli vit.
+
+**Page 15**
+
+- [ ] Ka ki anlè tab-la ?
+- [ ] Onlo zannanna
+- [ ] Adan ki biten yo ka mété-yo ?
+- [ ] Adan on pannyé
+- [ ] Ès sé fanm-la asiz ?
+- [ ] Awa, yo doubout
+- [ ] Asi foto-la, yo ka
+
+**Page 16**
+
+- [ ] Fèmé dlo-la !
+
+**Page 17**
+
+- [ ] foufou-la
+- [ ] Bonjou, ti foufou ! Ban-mwen chans !
+
+**Page 19**
+
+- [ ] Zannanna-la kalé, ou pé manjé-y.
+- [ ] Ou ka kalé zannanna !
+
+**Page 20**
+
+- [ ] Asi foto-la, ola yo yé ?
+- [ ] Yo ka travay an lizin-la.
+
 ## Klavyé Kréyòl, spécial 31 décembre : Les vœux en kréyòl
 
 **Page 2**

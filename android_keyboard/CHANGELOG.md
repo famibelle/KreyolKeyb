@@ -11,7 +11,7 @@ Le magazine *Klavyé Kréyòl* entre dans l'application : on le télécharge et 
 
 ### ✨ Ajouté
 
-- **Le magazine au bas de Dékolaj** : une carte montre la couverture du dernier numéro paru et ouvre l'écran Magazine, avec les douze numéros des séries A1, A2, B1 et le hors-série.
+- **Le magazine au bas de Dékolaj** : une carte montre la couverture du dernier numéro paru et ouvre l'écran Magazine, avec tous les numéros parus des séries A1, A2, B1 et le hors-série.
 - **Un petit nuage** marque les numéros qui ne sont pas encore sur le téléphone. Un toucher le fait venir, en quelques secondes, avec le compte des pages ; un appui long l'efface et dit ce qu'il libère.
 - **La lecture hors ligne**, page après page, deux grands boutons, et un double toucher ou deux doigts pour agrandir le texte autant qu'il faut. Un numéro interrompu reprend là où il s'était arrêté et ne redemande que les pages manquantes.
 - **Le PDF à imprimer** reste à un toucher, comme sur le site.
