@@ -18,16 +18,16 @@ class WordSearchGridAdapter(
     private val puzzle: WordSearchPuzzle,
     /**
      * Le rang, dans la grille, du mot trouvé qui colore la case [Int], ou
-     * `null` si aucun mot trouvé ne la couvre (27.20.0). Tenu par l'écran pour
+     * `null` si aucun mot trouvé ne la couvre (27.21.0). Tenu par l'écran pour
      * survivre à une rotation : l'adaptateur, lui, est refait avec la vue.
      */
     private val teinte: (Int) -> Int? = { null }
 ) : BaseAdapter() {
 
-    /** La gélule du tracé, posée sur la grille par l'écran (27.20.0). */
+    /** La gélule du tracé, posée sur la grille par l'écran (27.21.0). */
     var gelule: Gelule? = null
 
-    /** Chaque tracé rendu d'au moins deux cases, et s'il a donné un mot : la précision du bilan (27.20.0). */
+    /** Chaque tracé rendu d'au moins deux cases, et s'il a donné un mot : la précision du bilan (27.21.0). */
     var surTrace: ((Boolean) -> Unit)? = null
 
     /** Faux en animations réduites : la gélule s'efface sans fondu. */
@@ -80,8 +80,8 @@ class WordSearchGridAdapter(
         // Afficher la lettre
         textView.text = getCharAt(position).toString()
         
-        // La table de jeu (27.20.0) : chaque lettre est une tuile en relief.
-        // Trouvée, elle prend la couleur de son mot (27.20.0), encre foncée de
+        // La table de jeu (27.21.0) : chaque lettre est une tuile en relief.
+        // Trouvée, elle prend la couleur de son mot (27.21.0), encre foncée de
         // la même famille (5,34:1 au moins) ; le tracé en cours, lui, est la
         // gélule posée par-dessus.
         val rang = teinte(position)

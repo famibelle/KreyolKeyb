@@ -29,7 +29,7 @@ import java.io.File
 import java.time.Duration
 
 /**
- * Le banc des jeux sur la table (27.20.0) : ouvre un jeu dans la vraie
+ * Le banc des jeux sur la table (27.21.0) : ouvre un jeu dans la vraie
  * activité et le joue par de vrais gestes, animations comprises. Une classe
  * de test par jeu ; avec `-Pplanche=<dossier>`, elles gardent les images.
  */

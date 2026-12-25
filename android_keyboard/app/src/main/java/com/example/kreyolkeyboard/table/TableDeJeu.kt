@@ -26,7 +26,7 @@ import com.example.kreyolkeyboard.R
  * relief**, un seul bouton plein par écran, les règles derrière un « ? ».
  *
  * Les couleurs viennent de [Matiere] : le menu et les jeux sont la même table.
- * Fraz a twou l'a inaugurée ; les six jeux s'y jouent depuis la 27.20.0.
+ * Fraz a twou l'a inaugurée ; les six jeux s'y jouent depuis la 27.21.0.
  */
 object TableDeJeu {
 

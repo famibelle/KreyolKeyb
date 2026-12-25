@@ -14,7 +14,7 @@ import com.example.kreyolkeyboard.wordsearch.CouleursDesMots
 import com.example.kreyolkeyboard.wordsearch.WordSearchGridAdapter
 import com.example.kreyolkeyboard.wordsearch.WordSearchWord
 
-/** Les Mots Mêlés au surligneur (27.20.0, d'après `GeluleWuertsichTest` de LuxKeyb). */
+/** Les Mots Mêlés au surligneur (27.21.0, d'après `GeluleWuertsichTest` de LuxKeyb). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

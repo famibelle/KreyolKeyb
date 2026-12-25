@@ -103,7 +103,7 @@ object Glisser {
     }
 
     /**
-     * Le glisser à cibles multiples (Mo an plas, 27.20.0, porté de LuxKeyb 71.3.0) : la tuile suit le
+     * Le glisser à cibles multiples (Mo an plas, 27.21.0, porté de LuxKeyb 71.3.0) : la tuile suit le
      * doigt, et c'est l'appelant qui sait ce qu'il y a dessous. [survol]
      * reçoit la position du doigt (coordonnées d'écran) à chaque pas, puis
      * `NaN, NaN` quand le geste finit ; [lacher] reçoit le point où l'on a

@@ -170,7 +170,7 @@ object Gerbe {
     }
 
     /**
-     * L'étiquette d'un mot trouvé (27.20.0, portée de LuxKeyb 70.9.0) : une pastille blanche
+     * L'étiquette d'un mot trouvé (27.21.0, portée de LuxKeyb 70.9.0) : une pastille blanche
      * cernée de [bord] qui surgit au point ([x], [y]) de la fenêtre, se tient
      * un instant, puis monte en s'effaçant. [texte] dit le mot et son sens :
      * la récompense est la leçon. Elle ne prend ni le doigt ni le focus.

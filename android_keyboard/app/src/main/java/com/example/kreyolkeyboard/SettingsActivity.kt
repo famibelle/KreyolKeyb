@@ -2020,6 +2020,25 @@ class SettingsActivity : AppCompatActivity() {
             setPadding(0, enDp(8), 0, 0)
             visibility = View.GONE
         }
+        // La pochette scellée, montrée au lieu d'être dite (27.20.0) : le
+        // sachet de madras et les trois faits qu'on peut donner sans déflorer
+        // le mot. Voir [sceller].
+        val zoneScellee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            // Largeur imposée : en wrap_content, la colonne à poids se mesure
+            // à sa largeur désirée puis se fait rogner, et le texte est coupé.
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            visibility = View.GONE
+        }
+        // Ce que la carte ajoute une fois ouverte : la phrase d'auteur et son
+        // crédit, les pastilles de rareté et de source, le mot voisin. Voir
+        // [devoilerLeMotDuJour].
+        val zoneExtras = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
         // Le mot du jour se montre comme une carte du carnet une fois sa
         // pochette ouverte : voir [devoilerLeMotDuJour].
         val zoneVignetteMot = FrameLayout(this).apply {
@@ -2035,9 +2054,11 @@ class SettingsActivity : AppCompatActivity() {
             addView(Matiere.surtitre(this@SettingsActivity, "Mot du jour").apply {
                 (layoutParams as LinearLayout.LayoutParams).bottomMargin = enDp(4)
             })
+            addView(zoneScellee)
             addView(tvMot)
             addView(zoneVignetteMot)
             addView(tvGlose)
+            addView(zoneExtras)
             addView(tvVersDico)
         }
         colonne.addView(carteMot)
@@ -2070,48 +2091,8 @@ class SettingsActivity : AppCompatActivity() {
             setOnClickListener { ouvrirJeux(nomJeu) }
         })
 
-        // 4. Le magazine. Il paraît chaque mois et l'application ne le disait
-        // nulle part : on ne le trouvait que par le site. La carte montre la
-        // couverture du dernier numéro, parce qu'une couverture dit ce qu'il y
-        // a dedans mieux qu'une ligne de texte. Rien n'est téléchargé et
-        // aucune permission réseau n'est demandée : voir [Magazine].
-        val couvertureMagazine = ImageView(this).apply {
-            background = Matiere.creux(this@SettingsActivity, 3f)
-            scaleType = ImageView.ScaleType.FIT_XY
-            layoutParams = LinearLayout.LayoutParams(enDp(34), enDp(48)).apply {
-                rightMargin = enDp(14)
-            }
-        }
-        val titreMagazine = texteAccueil("Lire le magazine", 18f, encre, gras = true)
-        val sousTitreMagazine = texteAccueil("Gratuit, un numéro par mois", 14f, gris)
-        colonne.addView(carteAccueil().apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(couvertureMagazine)
-            addView(LinearLayout(this@SettingsActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                addView(titreMagazine)
-                addView(sousTitreMagazine)
-            })
-            addView(texteAccueil("›", 26f, gris))
-            setOnClickListener { EcranMagazine().show(supportFragmentManager, "magazine") }
-        })
-
-        // La liste et la couverture se lisent dans les actifs : sur un fil,
-        // comme le mot du jour, pour ne pas figer l'onglet à chaque retour.
-        Thread {
-            val dernier = Magazine.numeros(this).firstOrNull()
-            val image = dernier?.let { Magazine.couverture(this, it) }
-            runOnUiThread {
-                if (isFinishing || isDestroyed || dernier == null) return@runOnUiThread
-                if (image != null) {
-                    couvertureMagazine.setImageBitmap(image)
-                    couvertureMagazine.background = null
-                }
-                sousTitreMagazine.text = "${dernier.titre} · ${dernier.sousTitre()}"
-            }
-        }.start()
+        // 4. Le magazine, en grand depuis la 27.20.0 : voir [carteMagazine].
+        colonne.addView(carteMagazine())
 
         // La progression a quitté l'accueil en 27.6.0 : elle est le sujet
         // entier de « Kréyòl an mwen », et sa carte restait sur ses points de
@@ -2119,18 +2100,34 @@ class SettingsActivity : AppCompatActivity() {
 
         Thread {
             val (mot, _) = getWordOfTheDay()
-            val glose = TranslationDictionary.traduire(this, mot)
+            val entree = TranslationDictionary.entree(this, mot)
+            val glose = entree?.glose
             val ouverte = MotDuJour.estOuverte(this, mot)
             val rarete = com.example.kreyolkeyboard.carnet.Rarete.pourRang(
                 com.example.kreyolkeyboard.carnet.Carnet.rang(this, mot)
             )
-            // La vignette est préparée ici, sur le fil de fond : elle lit les
-            // gloses, les exemples et le paysage du lieu.
+            // Tout ce que les actifs savent de ce mot, lu ici : les gloses,
+            // les phrases du corpus, les compteurs de frappe et le paysage.
+            val vu = MotDuJourVu(
+                mot = mot,
+                glose = glose,
+                rarete = rarete,
+                source = entree?.libelleSource ?: "",
+                voisin = entree?.complement?.voisins?.firstOrNull(),
+                phrase = TranslationDictionary.exemples(this, mot).firstOrNull(),
+                foisEcrit = com.example.kreyolkeyboard.carnet.PreuveDeFrappe.foisEcrite(this, mot)
+            )
             val vignette = if (ouverte) vignetteDuMotDuJour(mot) else null
             runOnUiThread {
                 if (isFinishing || isDestroyed) return@runOnUiThread
-                if (ouverte) devoilerLeMotDuJour(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, vignette)
-                else sceller(carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot, mot, glose, rarete)
+                if (ouverte) devoilerLeMotDuJour(
+                    carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot,
+                    zoneScellee, zoneExtras, vu, vignette
+                )
+                else sceller(
+                    carteMot, tvMot, tvGlose, tvVersDico, zoneVignetteMot,
+                    zoneScellee, zoneExtras, vu
+                )
             }
         }.start()
 
@@ -2139,6 +2136,243 @@ class SettingsActivity : AppCompatActivity() {
         if (DeuxColonnes.actives(this)) DeuxColonnes.parPaires(colonne, 1)
 
         return colonne
+    }
+
+    /** Une pastille de l'accueil : un mot court sur une pilule de couleur. */
+    private fun pastilleAccueil(texte: String, fond: String, encre: Int) =
+        TextView(this).apply {
+            text = texte
+            textSize = 11f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(encre)
+            background = Matiere.pilule(this@SettingsActivity, fond, 10f)
+            setPadding(enDp(8), enDp(2), enDp(8), enDp(3))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { rightMargin = enDp(6) }
+        }
+
+    /** Le filet qui sépare deux lignes d'une même carte. */
+    private fun filetAccueil(hautMarge: Int = 13, basMarge: Int = 11) = View(this).apply {
+        setBackgroundColor(Matiere.couleur(Matiere.FILET))
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, enDp(1)
+        ).apply { topMargin = enDp(hautMarge); bottomMargin = enDp(basMarge) }
+    }
+
+    /**
+     * La carte du magazine sur l'accueil (27.20.0).
+     *
+     * Elle était une ligne : une couverture de 34 × 48 dp, « Lire le magazine »,
+     * « Gratuit, un numéro par mois », un chevron. À cette taille une
+     * couverture n'est plus une image, c'est une tache, et la carte disait
+     * qu'un magazine existe sans dire ce qu'il y a dedans ce mois-ci. Elle
+     * prend maintenant la couverture en 96 dp, le titre du numéro, et un
+     * bouton qui dit quoi faire. Mesuré sur la maquette : sur un écran de
+     * 844 dp, les cinq cartes tiennent encore sans défiler.
+     *
+     * **Deux états, et le second parle de vous** :
+     *
+     * - un numéro commencé et pas fini ([Magazine.derniereLecture]) : la carte
+     *   propose de le reprendre, page à l'appui, et la parution du mois passe
+     *   en une ligne sous un filet. Un numéro lu jusqu'au bout ne se reprend
+     *   pas, l'accueil revient alors à la couverture ;
+     * - sinon : le numéro du mois, avec une pastille « Nouveau » **tant qu'il
+     *   n'a pas été ouvert**. Une pastille qui reste allumée après coup
+     *   apprend à ne plus la croire.
+     *
+     * Tout ce qui lit les actifs ou les préférences se fait sur un fil, comme
+     * le mot du jour et les cartes à revoir : la liste, les couvertures et la
+     * page retenue. L'esquisse (la place creusée et deux lignes) est posée
+     * d'emblée, sinon l'accueil montre un trou le temps d'un démarrage à
+     * froid.
+     */
+    private fun carteMagazine(): View {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val carte = carteAccueil()
+        carte.addView(Matiere.surtitre(this, "Le magazine").apply {
+            (layoutParams as LinearLayout.LayoutParams).bottomMargin = enDp(8)
+        })
+        val esquisse = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(View(this@SettingsActivity).apply {
+                background = Matiere.creux(this@SettingsActivity, 3f)
+                layoutParams = LinearLayout.LayoutParams(enDp(96), enDp(136)).apply {
+                    rightMargin = enDp(14)
+                }
+            })
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(texteAccueil("Lire le magazine", 19f, encre, gras = true))
+                addView(texteAccueil("Gratuit, un numéro par mois", 13f, gris))
+            })
+        }
+        carte.addView(esquisse)
+
+        Thread {
+            val numeros = Magazine.numeros(this)
+            val dernier = numeros.firstOrNull()
+            val reprise = Magazine.derniereLecture(this)
+            val imageDernier = dernier?.let { Magazine.couverture(this, it) }
+            val imageReprise = reprise?.let { Magazine.couverture(this, it.numero) }
+            val nouveau = dernier != null && !Magazine.estOuvert(this, dernier)
+            runOnUiThread {
+                if (isFinishing || isDestroyed || dernier == null) return@runOnUiThread
+                carte.removeView(esquisse)
+                if (reprise != null && reprise.numero.id != dernier.id) {
+                    remplirReprise(carte, reprise, imageReprise, dernier, imageDernier, nouveau)
+                } else if (reprise != null) {
+                    remplirReprise(carte, reprise, imageReprise, null, null, false)
+                } else {
+                    remplirNumeroDuMois(carte, dernier, imageDernier, nouveau, numeros.size)
+                }
+            }
+        }.start()
+        return carte
+    }
+
+    /** La couverture d'un numéro, posée ou en attente. */
+    private fun couvertureMagazine(image: Bitmap?, largeur: Int, hauteur: Int, margeDroite: Int) =
+        ImageView(this).apply {
+            scaleType = ImageView.ScaleType.FIT_XY
+            if (image != null) setImageBitmap(image)
+            else background = Matiere.creux(this@SettingsActivity, 3f)
+            layoutParams = LinearLayout.LayoutParams(enDp(largeur), enDp(hauteur)).apply {
+                rightMargin = enDp(margeDroite)
+            }
+        }
+
+    /** Le numéro du mois : couverture en grand, niveau, titre, « Lire ». */
+    private fun remplirNumeroDuMois(
+        carte: LinearLayout, n: Magazine.Numero, image: Bitmap?, nouveau: Boolean, total: Int
+    ) {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(couvertureMagazine(image, 96, 136, 14))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    addView(pastilleAccueil(n.niveau, Matiere.KRAFT, Color.WHITE))
+                    if (nouveau) addView(pastilleAccueil("Nouveau", "#27864D", Color.WHITE))
+                })
+                addView(texteAccueil(n.titre, 19f, encre, gras = true).apply {
+                    setPadding(0, enDp(6), 0, 0)
+                })
+                addView(texteAccueil("${n.sousTitre()} · gratuit", 13f, gris))
+                addView(boutonAccueil("Lire", Matiere.couleur("#27864D"), Color.WHITE) {
+                    ouvrirLeMagazine(n, 1)
+                })
+            })
+        })
+        carte.addView(texteAccueil("Tous les numéros ($total) ›", 14f, Matiere.couleur("#1565C0")).apply {
+            setPadding(0, enDp(10), 0, 0)
+            setOnClickListener { EcranMagazine().show(supportFragmentManager, "magazine") }
+        })
+        carte.setOnClickListener { EcranMagazine().show(supportFragmentManager, "magazine") }
+        carte.contentDescription = "Le magazine. ${n.annonce()}"
+    }
+
+    /** Un numéro commencé : où l'on s'est arrêté, et de quoi continuer. */
+    private fun remplirReprise(
+        carte: LinearLayout, lecture: Magazine.Lecture, image: Bitmap?,
+        paru: Magazine.Numero?, imageParu: Bitmap?, nouveau: Boolean
+    ) {
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val n = lecture.numero
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(couvertureMagazine(image, 72, 102, 14))
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(texteAccueil("Reprendre ${n.titre}", 19f, encre, gras = true))
+                addView(texteAccueil(
+                    "Page ${lecture.page} sur ${n.pages} · ${n.niveau} · ${n.numero}", 13f, gris
+                ).apply { setPadding(0, enDp(4), 0, 0) })
+                // La barre est un graphique, pas un texte : la ligne au-dessus
+                // dit déjà la page, et c'est elle que lit TalkBack.
+                addView(LinearLayout(this@SettingsActivity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    background = Matiere.creux(this@SettingsActivity, 4f)
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.MATCH_PARENT, enDp(7)
+                    ).apply { topMargin = enDp(9) }
+                    addView(View(this@SettingsActivity).apply {
+                        background = GradientDrawable().apply {
+                            cornerRadius = enDp(4).toFloat()
+                            setColor(Matiere.couleur("#27864D"))
+                        }
+                        layoutParams = LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.MATCH_PARENT, lecture.avance
+                        )
+                    })
+                    addView(View(this@SettingsActivity).apply {
+                        layoutParams = LinearLayout.LayoutParams(
+                            0, LinearLayout.LayoutParams.MATCH_PARENT, 1f - lecture.avance
+                        )
+                    })
+                })
+                addView(boutonAccueil("Continuer", Matiere.couleur("#27864D"), Color.WHITE) {
+                    ouvrirLeMagazine(n, lecture.page)
+                })
+            })
+        })
+        carte.setOnClickListener { ouvrirLeMagazine(n, lecture.page) }
+        carte.contentDescription =
+            "Reprendre ${n.titre}, page ${lecture.page} sur ${n.pages}"
+
+        // La parution du mois, en une ligne : elle ne vole pas la place de la
+        // lecture en cours, mais elle ne se cache pas non plus.
+        if (paru == null) return
+        carte.addView(filetAccueil())
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            isClickable = true
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+            addView(couvertureMagazine(imageParu, 30, 42, 11))
+            // Deux lignes courtes plutôt qu'une longue : entre la vignette et
+            // la pastille il reste 217 dp, et « La marchande de poisson vient
+            // de paraître » s'y fait rogner au lieu de passer à la ligne.
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(texteAccueil(paru.titre, 13f, encre, gras = true))
+                addView(texteAccueil("vient de paraître", 12f, gris))
+            })
+            if (nouveau) addView(pastilleAccueil("Nouveau", "#27864D", Color.WHITE))
+            setOnClickListener { EcranMagazine().show(supportFragmentManager, "magazine") }
+        })
+    }
+
+    /**
+     * Ouvre un numéro : directement à sa page s'il est sur le téléphone, et
+     * sinon l'écran du magazine, qui sait le télécharger et dire où ça en est.
+     */
+    private fun ouvrirLeMagazine(n: Magazine.Numero, page: Int) {
+        if (Magazine.estTelecharge(this, n)) {
+            LecteurMagazine.pour(n, page).show(supportFragmentManager, "lecture")
+        } else {
+            EcranMagazine().show(supportFragmentManager, "magazine")
+        }
     }
 
     /**
@@ -6005,34 +6239,132 @@ class SettingsActivity : AppCompatActivity() {
      * attend, et personne ne perd rien à ne pas ouvrir l'appli un jour. Pas
      * de jours de suite comptés, pas de notification.
      */
+    /**
+     * Ce que les actifs savent du mot du jour, lu une fois sur le fil de
+     * fond : la glose, la rareté, la source de la glose, un mot voisin, une
+     * phrase du corpus et le nombre de fois que le mot a été écrit au
+     * clavier. La carte scellée et la carte ouverte y puisent toutes les
+     * deux, chacune ce qu'elle peut dire.
+     */
+    private data class MotDuJourVu(
+        val mot: String,
+        val glose: String?,
+        val rarete: com.example.kreyolkeyboard.carnet.Rarete,
+        val source: String,
+        val voisin: String?,
+        val phrase: TranslationDictionary.Exemple?,
+        val foisEcrit: Int
+    )
+
+    /**
+     * Les nombres en toutes lettres, jusqu'à vingt : « de neuf lettres » se
+     * lit, « de 9 lettres » se compte. Aucun mot du dictionnaire ne dépasse,
+     * et au-delà le chiffre fait l'affaire.
+     */
+    private fun enLettres(n: Int): String = when (n) {
+        1 -> "une"; 2 -> "deux"; 3 -> "trois"; 4 -> "quatre"; 5 -> "cinq"
+        6 -> "six"; 7 -> "sept"; 8 -> "huit"; 9 -> "neuf"; 10 -> "dix"
+        11 -> "onze"; 12 -> "douze"; 13 -> "treize"; 14 -> "quatorze"
+        15 -> "quinze"; 16 -> "seize"; 17 -> "dix-sept"; 18 -> "dix-huit"
+        19 -> "dix-neuf"; 20 -> "vingt"
+        else -> n.toString()
+    }
+
+    /**
+     * Ce qu'on peut dire d'un mot sans le dire (27.20.0).
+     *
+     * Trois faits, tous tirés des actifs livrés et des compteurs de l'appareil :
+     * son rang de fréquence, sa longueur, et s'il a déjà été écrit au clavier.
+     * Aucun ne révèle le mot, et chacun donne une raison de déchirer la
+     * pochette, là où la carte ne disait que « Votre mot du jour est dans sa
+     * pochette ».
+     */
+    private fun indiceDuMot(vu: MotDuJourVu): String {
+        val rarete = getString(vu.rarete.libelle).lowercase(Locale.FRENCH)
+        val frappe = if (vu.foisEcrit == 0) "que vous n'avez jamais écrit"
+        else "que vous avez déjà écrit"
+        return "Un mot $rarete, de ${enLettres(vu.mot.length)} lettres, $frappe."
+    }
+
+    /**
+     * Le mot du jour dans sa pochette : on la déchire pour le découvrir
+     * (idée 31 de `IDEES-A-EXPLORER.md`, d'après LuxKeyb 45.1.0).
+     *
+     * Leur phrase vaut ici mot pour mot : « c'est le seul rituel quotidien
+     * qui ne donne rien ». Une carte qui affiche son mot d'emblée se lit en
+     * passant ; un sachet à ouvrir se prend.
+     *
+     * La pochette est **gardée par mot et non par date** : oubliée, elle
+     * attend, et personne ne perd rien à ne pas ouvrir l'appli un jour. Pas
+     * de jours de suite comptés, pas de notification.
+     *
+     * **Depuis la 27.20.0 la pochette se montre** ([SachetMadras]) au lieu de
+     * s'annoncer en texte. Le sachet de madras est déjà dessiné dans
+     * l'application, c'est celui qu'on déchire après une partie, et il dit en
+     * une image ce que « ✂ À déchirer » disait mal sur une carte vide. À
+     * côté, l'indice ([indiceDuMot]) et un bouton qui nomme le geste.
+     */
     private fun sceller(
         carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
-        zoneVignette: FrameLayout, mot: String, glose: String?,
-        rarete: com.example.kreyolkeyboard.carnet.Rarete
+        zoneVignette: FrameLayout, zoneScellee: LinearLayout, zoneExtras: LinearLayout,
+        vu: MotDuJourVu
     ) {
-        tvMot.text = "✂  À déchirer"
-        tvGlose.text = "Votre mot du jour est dans sa pochette"
-        tvGlose.visibility = View.VISIBLE
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        tvMot.visibility = View.GONE
+        tvGlose.visibility = View.GONE
         tvVersDico.visibility = View.GONE
         zoneVignette.visibility = View.GONE
-        carte.setOnClickListener {
-            val racine = findViewById<ViewGroup>(android.R.id.content) ?: return@setOnClickListener
-            com.example.kreyolkeyboard.carnet.Dechirure.poser(
-                racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), rarete,
-                MotDuJour.TITRE_POCHETTE
-            ) {
-                MotDuJour.marquerOuverte(this, mot)
-                // La vignette lit les gloses, les exemples et le paysage :
-                // jamais sur le fil principal, et la carte d'accueil se
-                // complète quand elle arrive.
-                Thread {
-                    val v = vignetteDuMotDuJour(mot)
-                    runOnUiThread {
-                        if (isFinishing || isDestroyed) return@runOnUiThread
-                        devoilerLeMotDuJour(carte, tvMot, tvGlose, tvVersDico, zoneVignette, mot, glose, v)
-                    }
-                }.start()
+        zoneExtras.visibility = View.GONE
+        zoneScellee.removeAllViews()
+        zoneScellee.addView(SachetMadras(this).apply {
+            layoutParams = LinearLayout.LayoutParams(enDp(100), enDp(130)).apply {
+                rightMargin = enDp(16)
             }
+        })
+        zoneScellee.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            addView(texteAccueil("Votre mot du jour est dans sa pochette", 19f, encre, gras = true))
+            addView(texteAccueil(indiceDuMot(vu), 13f, gris).apply {
+                setPadding(0, enDp(6), 0, 0)
+            })
+            addView(boutonAccueil("Déchirer", Matiere.couleur("#27864D"), Color.WHITE) {
+                dechirerLaPochette(carte, tvMot, tvGlose, tvVersDico, zoneVignette, zoneScellee, zoneExtras, vu)
+            })
+        })
+        zoneScellee.visibility = View.VISIBLE
+        carte.contentDescription = "Mot du jour. ${indiceDuMot(vu)} Déchirer la pochette."
+        carte.setOnClickListener {
+            dechirerLaPochette(carte, tvMot, tvGlose, tvVersDico, zoneVignette, zoneScellee, zoneExtras, vu)
+        }
+    }
+
+    /** Le sachet déchiré, et la carte complétée quand le disque a répondu. */
+    private fun dechirerLaPochette(
+        carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
+        zoneVignette: FrameLayout, zoneScellee: LinearLayout, zoneExtras: LinearLayout,
+        vu: MotDuJourVu
+    ) {
+        val racine = findViewById<ViewGroup>(android.R.id.content) ?: return
+        com.example.kreyolkeyboard.carnet.Dechirure.poser(
+            racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), vu.rarete,
+            MotDuJour.TITRE_POCHETTE
+        ) {
+            MotDuJour.marquerOuverte(this, vu.mot)
+            // La vignette lit les gloses, les exemples et le paysage :
+            // jamais sur le fil principal, et la carte d'accueil se
+            // complète quand elle arrive.
+            Thread {
+                val v = vignetteDuMotDuJour(vu.mot)
+                runOnUiThread {
+                    if (isFinishing || isDestroyed) return@runOnUiThread
+                    devoilerLeMotDuJour(
+                        carte, tvMot, tvGlose, tvVersDico, zoneVignette,
+                        zoneScellee, zoneExtras, vu, v
+                    )
+                }
+            }.start()
         }
     }
 
@@ -6078,11 +6410,30 @@ class SettingsActivity : AppCompatActivity() {
         null
     }
 
-    /** Le mot du jour une fois sa pochette ouverte. */
+    /**
+     * Le mot du jour une fois sa pochette ouverte.
+     *
+     * La vignette porte le mot et son sens ; depuis la 27.20.0 la carte dit en
+     * plus ce que les actifs savent et que rien n'affichait : **la phrase du
+     * corpus avec son crédit**, la rareté et la source de la glose en
+     * pastilles, et un mot voisin quand Chalviraj en donne un (1 123 mots en
+     * portent). La phrase n'est là qu'un jour sur quatre : mesuré sur le
+     * vivier glosé, 42 % de la bande la plus courante ont une phrase et 6 %
+     * de la plus rare, soit 24 % une fois pondéré par le tirage de
+     * [MotDuJour]. C'est pourquoi la vignette reste le socle de la carte et
+     * la phrase un surcroît, jamais l'inverse.
+     *
+     * Le crédit accompagne la phrase partout où elle s'affiche : ce sont des
+     * extraits d'auteurs, et la source voyage avec l'extrait.
+     */
     private fun devoilerLeMotDuJour(
         carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
-        zoneVignette: FrameLayout, mot: String, glose: String?, vignette: View?
+        zoneVignette: FrameLayout, zoneScellee: LinearLayout, zoneExtras: LinearLayout,
+        vu: MotDuJourVu, vignette: View?
     ) {
+        val mot = vu.mot
+        val glose = vu.glose
+        zoneScellee.visibility = View.GONE
         tvVersDico.visibility = View.VISIBLE
         zoneVignette.removeAllViews()
         if (vignette != null) {
@@ -6104,6 +6455,35 @@ class SettingsActivity : AppCompatActivity() {
                 tvGlose.visibility = View.GONE
             }
         }
+        val encre = Matiere.couleur(Matiere.ENCRE)
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        zoneExtras.removeAllViews()
+        vu.phrase?.let { ex ->
+            zoneExtras.addView(texteAccueil(ex.phrase, 17f, encre).apply {
+                setPadding(0, enDp(12), 0, 0)
+            })
+            if (ex.credit.isNotEmpty()) {
+                zoneExtras.addView(texteAccueil(ex.credit, 11f, gris).apply {
+                    setPadding(0, enDp(5), 0, 0)
+                })
+            }
+        }
+        val pastilles = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(10) }
+            addView(pastilleAccueil(getString(vu.rarete.libelle), Matiere.CREUX, encre))
+            if (vu.source.isNotEmpty()) addView(pastilleAccueil(vu.source, Matiere.CREUX, encre))
+        }
+        zoneExtras.addView(pastilles)
+        vu.voisin?.let {
+            zoneExtras.addView(texteAccueil("Mot voisin : $it", 13f, gris).apply {
+                setPadding(0, enDp(8), 0, 0)
+            })
+        }
+        zoneExtras.visibility = View.VISIBLE
+        carte.contentDescription = null
         carte.setOnClickListener {
             rechercheDemandee = mot
             allerAOnglet(TAB_DICO)
@@ -6238,7 +6618,7 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     /**
-     * Fragment « Mots Mêlés », sur la table de jeu depuis la 27.20.0 (d'après
+     * Fragment « Mots Mêlés », sur la table de jeu depuis la 27.21.0 (d'après
      * LuxKeyb 70.2.0 à 70.10.0) : une grille de tuiles sur son tapis violet, un
      * tracé qui s'étire comme un surligneur, et chaque mot trouvé garde sa propre
      * couleur, dans la grille comme dans la liste.
@@ -6715,7 +7095,7 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     /**
-     * Fragment « Mots Mélangés », sur la table de jeu depuis la 27.20.0 (d'après
+     * Fragment « Mots Mélangés », sur la table de jeu depuis la 27.21.0 (d'après
      * LuxKeyb 71.4.0) : des lettres de bois qu'on touche ou qu'on glisse dans les
      * creux du mot. La dernière posée, le mot se vérifie seul ; s'il n'est pas
      * juste, la rangée se secoue, les lettres reviennent, et l'on réessaie.
@@ -7381,7 +7761,7 @@ class SettingsActivity : AppCompatActivity() {
     /**
      * Fragment « Mo an Karénaj » : deviner un mot kréyòl de 5 lettres en 6 essais.
      *
-     * Sur la table de jeu depuis la 27.20.0 (d'après LuxKeyb 68.0.0) : les lettres
+     * Sur la table de jeu depuis la 27.21.0 (d'après LuxKeyb 68.0.0) : les lettres
      * s'écrivent directement dans la rangée en cours, le champ de saisie ne se
      * voit plus ; validées, elles se retournent une à une. Les rouleaux, la série
      * de jours et le tirage au sort de LuxKeyb ne sont pas portés.
@@ -7477,6 +7857,9 @@ class SettingsActivity : AppCompatActivity() {
             val tapis = TableDeJeu.tapis(activity, couleurJeu)
             gridBoard = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
+                // Les tuiles du mot trouvé grandissent un instant : rien ne les rogne.
+                clipChildren = false
+                clipToPadding = false
                 // Les cases ne s'étirent pas sur une tablette.
                 layoutParams = LinearLayout.LayoutParams(
                     minOf(LargeurLecture.largeurEcran(activity) - 2 * dp(16f) - 2 * dp(12f), dp(400f)),
@@ -7634,6 +8017,8 @@ class SettingsActivity : AppCompatActivity() {
                 val enCours = !gameOver && rang == currentAttempt && aRetourner < 0
                 val ligne = LinearLayout(activity).apply {
                     setPadding(dp(4f), dp(3f), dp(4f), dp(3f))
+                    clipChildren = false
+                    clipToPadding = false
                     // La rangée en cours est cerclée du vert du jeu.
                     if (enCours) background = GradientDrawable().apply {
                         cornerRadius = dp(11f).toFloat()
@@ -8653,7 +9038,7 @@ class SettingsActivity : AppCompatActivity() {
      *   le pavé ne bouge jamais. « Solution » est à l'autre bout du
      *   défilement, sous la liste des définitions.
      *
-     * Sur la table de jeu depuis la 27.20.0 (d'après LuxKeyb 71.0.0). Les
+     * Sur la table de jeu depuis la 27.21.0 (d'après LuxKeyb 71.0.0). Les
      * indices de LuxKeyb ne sont pas portés.
      */
     class CrosswordFragment : Fragment(), JeuAuClavier {
@@ -10113,7 +10498,7 @@ class SettingsActivity : AppCompatActivity() {
      * joueur cherche leur place. Le seul jeu qui se joue sans savoir un mot de
      * kréyòl ; le sens est la récompense.
      *
-     * Sur la table de jeu depuis la 27.20.0 (d'après LuxKeyb 71.3.0) : les mots
+     * Sur la table de jeu depuis la 27.21.0 (d'après LuxKeyb 71.3.0) : les mots
      * sont des tuiles de bois, qu'on glisse dans la grille, ou qu'on touche avant
      * de toucher une case. Les confettis plein écran et le « coup double » sont
      * partis avec l'ancien écran.

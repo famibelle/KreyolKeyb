@@ -13,7 +13,7 @@ import com.example.kreyolkeyboard.mokarenaj.LetterState
 import com.example.kreyolkeyboard.mokarenaj.color
 import com.example.kreyolkeyboard.mokarenaj.encre
 
-/** Mo an Karénaj sur la table (27.20.0, d'après `TableWuertrietTest` de LuxKeyb). */
+/** Mo an Karénaj sur la table (27.21.0, d'après `TableWuertrietTest` de LuxKeyb). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

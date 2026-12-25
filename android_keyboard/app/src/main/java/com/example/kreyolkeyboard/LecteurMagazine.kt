@@ -58,8 +58,17 @@ class LecteurMagazine : DialogFragment() {
 
     companion object {
         private const val ARG_ID = "numero"
-        fun pour(n: Magazine.Numero): LecteurMagazine = LecteurMagazine().apply {
-            arguments = Bundle().apply { putString(ARG_ID, n.id) }
+        private const val ARG_PAGE = "page"
+
+        /**
+         * Ouvre [n] à sa page [page]. L'accueil y passe la page retenue par
+         * [Magazine.derniereLecture], pour reprendre là où l'on s'est arrêté.
+         */
+        fun pour(n: Magazine.Numero, page: Int = 1): LecteurMagazine = LecteurMagazine().apply {
+            arguments = Bundle().apply {
+                putString(ARG_ID, n.id)
+                putInt(ARG_PAGE, page.coerceIn(1, n.pages))
+            }
         }
     }
 
@@ -89,7 +98,8 @@ class LecteurMagazine : DialogFragment() {
         setStyle(STYLE_NORMAL, android.R.style.Theme_DeviceDefault_Light_NoActionBar)
         val id = arguments?.getString(ARG_ID)
         numero = Magazine.numeros(requireContext()).firstOrNull { it.id == id }
-        page = savedInstanceState?.getInt("page") ?: 1
+        page = savedInstanceState?.getInt("page")
+            ?: arguments?.getInt(ARG_PAGE)?.takeIf { it > 0 } ?: 1
         plein = savedInstanceState?.getBoolean("plein") ?: false
     }
 
@@ -297,9 +307,17 @@ class LecteurMagazine : DialogFragment() {
     }
 
     /** Met à jour ce qui dit où l'on est. */
+    /**
+     * Met à jour le compteur et les deux pastilles, et **note la page**.
+     *
+     * La note est ici plutôt que dans `onPageSelected` parce que `dire()` est
+     * aussi appelée à l'ouverture : un numéro touché sans qu'on tourne une
+     * seule page compte comme ouvert, ce qui éteint sa pastille « Nouveau ».
+     */
     private fun dire() {
         val n = numero ?: return
         val ouvertes = vues.getOrNull(v) ?: return
+        Magazine.noterLecture(requireContext(), n, ouvertes.first())
         compteur.text = if (ouvertes.size > 1) {
             "${ouvertes[0]} et ${ouvertes[1]} / ${n.pages}"
         } else "${ouvertes[0]} / ${n.pages}"

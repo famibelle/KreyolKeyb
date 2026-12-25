@@ -5,7 +5,7 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [27.20.0] - 2026-12-25
+## [27.21.0] - 2026-12-25
 
 Les cinq autres jeux rejoignent *Fraz a twou* sur la table : tuiles en relief, perles de progression, bilan sur papier.
 
@@ -27,6 +27,17 @@ Les cinq autres jeux rejoignent *Fraz a twou* sur la table : tuiles en relief, p
 ### 🐛 Corrigé
 
 - **Mots Mélangés** : après une première partie, changer de difficulté tirait encore les mots de la précédente.
+
+## [27.20.0] - 2026-12-25
+
+Le magazine prend sa place sur l'accueil, et le mot du jour en dit davantage.
+
+### ✨ Ajouté
+
+- **Le magazine en grand sur l'accueil** : la couverture du numéro du mois, son titre, son niveau et un bouton « Lire ». Une pastille « Nouveau » le signale tant que vous ne l'avez pas ouvert.
+- **Reprendre un numéro commencé** : l'accueil propose de rouvrir le numéro en cours à la page où vous l'aviez laissé, avec une barre qui dit où vous en êtes. La parution du mois reste annoncée dessous.
+- **La pochette du mot du jour se montre** : le sachet de madras est dessiné sur la carte, avec trois choses vraies sur le mot qu'il cache, sa rareté, sa longueur et si vous l'avez déjà écrit au clavier.
+- **Le mot du jour une fois ouvert** : sa phrase d'auteur quand le corpus en donne une, avec le crédit, sa rareté, la source de son sens et un mot voisin.
 
 ## [27.19.0] - 2026-12-25
 

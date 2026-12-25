@@ -15,7 +15,7 @@ import com.example.kreyolkeyboard.crossword.CrosswordGrid
 import com.example.kreyolkeyboard.crossword.CrosswordWord
 
 /**
- * La grille de Mokwaré et de Mo an plas (27.20.0, d'après LuxKeyb 71.0.0 et
+ * La grille de Mokwaré et de Mo an plas (27.21.0, d'après LuxKeyb 71.0.0 et
  * 71.3.0) : des cases en relief de [cote] pixels, posées sur le tapis du jeu.
  * Elle ne fait que dessiner ; ce qu'une case vaut, chaque jeu le dit par
  * [peindre].

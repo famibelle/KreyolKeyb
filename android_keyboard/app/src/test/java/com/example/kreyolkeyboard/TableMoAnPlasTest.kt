@@ -13,7 +13,7 @@ import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.crossword.CrosswordWord
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
 
-/** Mo an plas sur la table (27.20.0, d'après `TableWuertplazTest` de LuxKeyb). */
+/** Mo an plas sur la table (27.21.0, d'après `TableWuertplazTest` de LuxKeyb). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

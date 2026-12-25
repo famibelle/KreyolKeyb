@@ -23,7 +23,7 @@ import com.example.kreyolkeyboard.table.TableDeJeu
 /**
  * Le bilan de fin de partie (27.17.0, d'après LuxKeyb 70.7.0) : les étoiles,
  * le score, trois cases de chiffres, « Relire les phrases », puis les mots de
- * la partie avec leur sens. Commun aux six jeux depuis la 27.20.0.
+ * la partie avec leur sens. Commun aux six jeux depuis la 27.21.0.
  *
  * Il vient **après** la pochette, qui a déjà montré les cartes : il ne les
  * recompte pas, il redonne les mots à lire une dernière fois.

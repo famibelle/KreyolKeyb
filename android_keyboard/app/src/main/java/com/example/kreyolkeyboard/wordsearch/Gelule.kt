@@ -10,7 +10,7 @@ import android.view.View
 import android.widget.GridView
 
 /**
- * Les couleurs des mots trouvés (27.20.0, portées de LuxKeyb 70.8.0) : chaque mot garde la
+ * Les couleurs des mots trouvés (27.21.0, portées de LuxKeyb 70.8.0) : chaque mot garde la
  * sienne, et la grille devient un patchwork de ce qu'on a trouvé. Un fond
  * pastel et une encre foncée de la même famille, mesurés : le plus faible
  * tient 5,34:1. La liste reprend la même couleur pour le même mot.
@@ -45,7 +45,7 @@ object CouleursDesMots {
 }
 
 /**
- * La gélule du tracé des Mots Mêlés (27.20.0, portée de LuxKeyb 70.8.0) : au lieu de colorer les cases une
+ * La gélule du tracé des Mots Mêlés (27.21.0, portée de LuxKeyb 70.8.0) : au lieu de colorer les cases une
  * à une, une gélule orange pâle s'étire sous le doigt d'une case à l'autre,
  * comme un surligneur. Un mot trouvé la fait virer au vert menthe un court
  * instant avant qu'elle ne s'efface et que le mot prenne sa couleur ; un

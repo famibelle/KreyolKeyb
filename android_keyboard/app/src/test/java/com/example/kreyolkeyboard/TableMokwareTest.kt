@@ -9,7 +9,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import android.widget.TextView
 
-/** Mokwaré sur la table (27.20.0, d'après `TableKraizwuertTest` de LuxKeyb). */
+/** Mokwaré sur la table (27.21.0, d'après `TableKraizwuertTest` de LuxKeyb). */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)

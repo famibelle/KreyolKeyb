@@ -25,7 +25,7 @@ fun LetterState.color(): Int = when (this) {
 }
 
 /**
- * L'encre de la lettre sur sa tuile (27.20.0) : blanche sur le vert (5,13:1)
+ * L'encre de la lettre sur sa tuile (27.21.0) : blanche sur le vert (5,13:1)
  * et le gris (6,19:1), sombre sur le jaune (10,45:1, là où le blanc ne
  * faisait que 1,63:1).
  */
