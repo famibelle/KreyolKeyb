@@ -52,6 +52,32 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.18.1": [
+        {
+            "emoji": "\U0001F4D6",
+            "title": "Sur tablette, le magazine s'ouvre en grand",
+            "description": (
+                "Posez la tablette dans le sens de la largeur et le numéro "
+                "s'ouvre comme un vrai magazine : deux pages côte à côte, "
+                "jointes à la pliure, dans la même taille qu'avant. La "
+                "couverture reste seule, et la dernière page aussi quand elle "
+                "tombe impaire, exactement comme lorsqu'on feuillette le "
+                "magazine sur le site. La liste des numéros, elle, tient "
+                "désormais dans une colonne au milieu de l'écran, le petit "
+                "nuage juste à côté du titre qu'il concerne."
+            ),
+            "image": "Screenshots/nouveaute_27.18.1_magazine_tablette.png",
+            "image_alt": (
+                "Une tablette couchée, le numéro A1 n° 4 « Le cacao » ouvert "
+                "aux pages 2 et 3 : à gauche l'édito « Sa ka santi bon ! » et "
+                "le sommaire, à droite « Sur la table de Man Titin » avec les "
+                "étagères où sont posés kako, lèt, sik, kannèl, miskad, bè, "
+                "pen et tas, la phrase à retenir « Ban-mwen sik-la. » et les "
+                "trois mots chokola, cho, sikré. En haut « 2 et 3 / 18 », en "
+                "bas les boutons « Avant » et « Après »."
+            ),
+        },
+    ],
     "27.18.0": [
         {
             "emoji": "\U0001F4F0",
@@ -67,15 +93,17 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "secondes. Un appui long l'efface quand vous l'avez lu. Le "
                 "PDF à imprimer reste à un toucher."
             ),
-            "image": "Screenshots/nouveaute_27.18.0_magazine.png",
+            "image": "Screenshots/nouveaute_27.18.0_chemin.gif",
             "image_alt": (
-                "L'écran Magazine : en haut « Le dernier numéro », la "
-                "couverture du A1 n° 4 « Le cacao », 18 pages, « sur le "
-                "téléphone », et un bouton vert « Lire ». En dessous, « Tous "
-                "les numéros » : Le manioc, L'ananas en boîte, Le "
-                "carnaval, Le défilé, Plumes ou ka ?, À table !, Chez le "
-                "médecin, Le travail, chacun avec sa couverture, son niveau "
-                "et un petit nuage à droite."
+                "Le chemin en images, du début à la fin : l'onglet Dékolaj "
+                "avec le mot du jour, les cartes à revoir, « Choisir un jeu » "
+                "puis la carte « Lire le magazine » qui montre la couverture "
+                "du cacao ; elle s'ouvre sur l'écran Magazine, le dernier "
+                "numéro en haut avec un bouton vert « Télécharger » et tous "
+                "les autres dessous, chacun avec son petit nuage ; le bouton "
+                "devient « Téléchargement… 8 sur 18 », puis « 15 sur 18 », et "
+                "le numéro s'ouvre tout seul à sa première page ; un double "
+                "toucher agrandit le sommaire jusqu'à ce qu'il se lise."
             ),
         },
         {

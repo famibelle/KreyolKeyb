@@ -34,6 +34,13 @@ import androidx.fragment.app.DialogFragment
  * Les couvertures (138 Ko dans l'APK) se décodent sur un fil : douze images
  * décodées pendant que l'écran s'ouvre feraient sauter des trames, et les
  * places creusées évitent que la liste bouge quand elles arrivent.
+ *
+ * **Sur une tablette, la page est tenue à la colonne de lecture**
+ * ([LargeurLecture.margeFenetre]), comme les écrans de texte de l'onglet
+ * Dékolaj. Étalée sur les 1 280 dp d'une tablette couchée, la liste rejetait
+ * le petit nuage à l'autre bout de la table, à plus de mille points du titre
+ * qu'il concerne, et la couverture du dernier numéro devenait un timbre collé
+ * au bord d'une carte vide. Vu sur l'émulateur 10 pouces le 2026-12-25.
  */
 class EcranMagazine : DialogFragment() {
 
@@ -76,12 +83,16 @@ class EcranMagazine : DialogFragment() {
         // Bord à bord (Android 15+) : la fenêtre du dialogue passe sous la
         // barre d'état et sous celle de navigation. Sans ces encarts, le titre
         // se superpose à l'heure, vu sur l'émulateur le 2026-12-25.
+        val colonneLecture = LargeurLecture.margeFenetre(ctx)
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(colonne) { vue, encarts ->
             val barres = encarts.getInsets(
                 androidx.core.view.WindowInsetsCompat.Type.systemBars() or
                     androidx.core.view.WindowInsetsCompat.Type.displayCutout()
             )
-            vue.setPadding(barres.left, barres.top, barres.right, barres.bottom)
+            vue.setPadding(
+                barres.left + colonneLecture, barres.top,
+                barres.right + colonneLecture, barres.bottom
+            )
             encarts
         }
         colonne.addView(LinearLayout(ctx).apply {
