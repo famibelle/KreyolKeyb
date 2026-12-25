@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.23.0] - 2026-12-25
+
+Toute l'application s'ouvre sans attendre le clavier.
+
+### 🔧 Modifié
+
+- **Les quatre onglets dès la première ouverture** : les jeux, les cartes, le dictionnaire et « Kréyòl an mwen » restaient cachés tant que le clavier n'avait pas été activé, alors qu'ils n'en ont pas besoin.
+- **L'accueil reste entier avec un autre clavier** : le mot du jour, les cartes à revoir, le dernier jeu et le magazine disparaissaient dès qu'on passait à un autre clavier.
+- **« Votre clavier kréyòl dort » tient en une carte** : le bouton pour le rechoisir est en haut de l'accueil, et le mode d'emploi se déplie si besoin.
+
 ## [27.22.0] - 2026-12-25
 
 La pochette devient un vrai sachet de cartes à collectionner, toujours en madras.

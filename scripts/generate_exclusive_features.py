@@ -28,7 +28,7 @@ RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
 # Les versions qui n'ont pas eu leur propre sortie sur GitHub, et celle qui les
 # a emportées : sans cela le lien de leur annonce mène à une page absente.
-SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0"}
+SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0", "27.22.0": "27.23.0"}
 
 # Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
 # Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
@@ -52,6 +52,28 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.23.0": [
+        {
+            "emoji": "\U0001F513",
+            "title": "Tout est ouvert, même sans le clavier",
+            "description": (
+                "Les jeux, les cartes, le dictionnaire et le mot du jour vous "
+                "attendent dès la première ouverture, avant même d'avoir "
+                "installé le clavier. Et si vous passez à un autre clavier, "
+                "l'accueil garde tout : une seule carte, en haut, propose de "
+                "revenir au kréyòl."
+            ),
+            "image": "Screenshots/nouveaute_27.23.0_accueil_ouvert.png",
+            "image_alt": (
+                "Deux accueils côte à côte, avec les quatre onglets Dékolaj, "
+                "Jé, Dictionnaire et Kréyòl an mwen. À gauche, la première "
+                "ouverture : l'installation, puis « Pas besoin d'attendre le "
+                "clavier ». À droite, un autre clavier est choisi : la carte "
+                "« Votre clavier kréyòl dort », puis la pochette du mot du "
+                "jour et le carnet."
+            ),
+        },
+    ],
     "27.22.0": [
         {
             "emoji": "\U0001F3B4",

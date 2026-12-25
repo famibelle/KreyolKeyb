@@ -4,12 +4,12 @@ import com.example.kreyolkeyboard.gamification.CreoleLevels
 import java.text.NumberFormat
 import java.util.Locale
 
-/** Ce que montre l'onglet Dékolaj. */
+/** Ce qui ouvre l'onglet Dékolaj ; l'accueil du jour, lui, est toujours là (27.23.0). */
 enum class ModeAccueil {
-    /** Le parcours d'installation : le clavier n'est pas (ou plus) actif. */
+    /** L'installation d'abord, l'accueil ensuite : le clavier n'est pas (ou plus) actif. */
     INSTALLATION,
 
-    /** La journée : cartes à revoir, mot du jour, dernier jeu, progression. */
+    /** L'accueil en tête, la configuration repliée sous une ligne. */
     DU_JOUR
 }
 
@@ -21,10 +21,10 @@ enum class ModeAccueil {
 object AccueilDuJour {
 
     /**
-     * L'accueil du jour ne remplace l'installation qu'une fois celle-ci menée à
+     * L'accueil du jour ne passe devant l'installation qu'une fois celle-ci menée à
      * terme au moins une fois, et tant que le clavier est activé **et**
      * sélectionné. Un clavier désélectionné par une mise à jour ramène au
-     * parcours, avec la carte « Revenir au clavier kréyòl » en tête.
+     * parcours, avec la carte « Votre clavier kréyòl dort » en tête.
      */
     fun mode(installationTermineeUneFois: Boolean, active: Boolean, selectionne: Boolean): ModeAccueil =
         if (installationTermineeUneFois && active && selectionne) ModeAccueil.DU_JOUR

@@ -151,15 +151,9 @@ class SettingsActivity : AppCompatActivity() {
     /**
      * Le bandeau, séparé de la barre des onglets depuis la 27.5.0 : celle-ci
      * est passée en bas de l'écran sur téléphone, le bandeau reste en haut.
-     * Les deux se cachent ensemble tant que le clavier n'a pas été activé.
+     * Les deux ne s'effacent que le temps d'une partie ([pleinEcranJeu]).
      */
     private lateinit var enTete: LinearLayout
-
-    /**
-     * La coque est masquée parce que le clavier n'est pas encore installé :
-     * sortir d'une partie ne doit pas la faire réapparaître.
-     */
-    private var coqueMasqueeParInstallation = false
 
     /**
      * Étape dépliée dans la carte « Configuration rapide » : null laisse
@@ -719,19 +713,12 @@ class SettingsActivity : AppCompatActivity() {
         requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
     }
 
-    // Mode « première ouverture » : tant que le clavier n'a jamais été activé,
-    // la barre d'onglets et le swipe sont masqués pour concentrer sur la
-    // configuration. Le flag ne se pose qu'une fois : un utilisateur configuré
-    // qui désélectionne plus tard le clavier garde l'accès à tout.
-    //
-    // Le mode restreint s'arrêtait auparavant à la configuration *complète* —
-    // clavier activé **et** sélectionné comme clavier courant. C'était trop
-    // tard : quelqu'un qui a activé le clavier puis essayé un autre, ou qu'une
-    // mise à jour système a désélectionné, se retrouvait renvoyé dans le
-    // tunnel, sans jeux ni statistiques, alors qu'il connaît déjà
-    // l'application. Or ces onglets ne dépendent que des actifs livrés et
-    // marchent sans clavier installé. La barre revient donc dès l'activation,
-    // et ne repart plus.
+    // Jusqu'à la 27.22.0, la barre d'onglets et le balayage restaient masqués
+    // tant que le clavier n'avait jamais été activé. Le propriétaire a relevé
+    // le 2026-12-25 que cela désactivait « plein de fonctions » : les jeux, le
+    // carnet et le dictionnaire ne lisent que les actifs livrés et marchent
+    // sans clavier. Tout est donc ouvert dès la première seconde, et
+    // l'installation garde la tête de Dékolaj au lieu de fermer le reste.
     private fun onboardingPrefs() =
         getSharedPreferences("kreyol_onboarding_prefs", Context.MODE_PRIVATE)
 
@@ -755,56 +742,7 @@ class SettingsActivity : AppCompatActivity() {
             onboardingPrefs().edit().putBoolean("onboarding_completed", true).apply()
             return
         }
-        if (!aDejaActiveLeClavier()) {
-            tabBar.visibility = View.GONE
-            enTete.visibility = View.GONE
-            coqueMasqueeParInstallation = true
-            viewPager.isUserInputEnabled = false
-        }
         majBandeauInstallation()
-    }
-
-    /**
-     * Le clavier a-t-il déjà été activé, maintenant ou par le passé ?
-     *
-     * `funnel_keyboard_enabled` est horodaté une seule fois, au premier passage
-     * à l'état activé : il survit donc à une désactivation, à une mise à jour
-     * système qui désélectionne le clavier, ou au détour par un autre clavier.
-     */
-    private fun aDejaActiveLeClavier(): Boolean =
-        isKeyboardEnabled() || onboardingPrefs().contains("funnel_keyboard_enabled")
-
-    /**
-     * Rend la navigation dès l'activation, sans attendre la sélection.
-     *
-     * [onOnboardingCompleted] ne se déclenche qu'à la configuration complète ;
-     * sans ce complément, quelqu'un qui active le clavier puis referme le
-     * sélecteur système resterait enfermé jusqu'à sa prochaine ouverture de
-     * l'application, alors que la condition d'accès est déjà remplie.
-     */
-    fun revelerNavigationSiClavierActive() {
-        majBandeauInstallation()
-        if (tabBar.visibility == View.VISIBLE) return
-        if (!aDejaActiveLeClavier()) return
-        revelerCoque()
-        viewPager.isUserInputEnabled = true
-    }
-
-    /**
-     * Fait apparaître le bandeau et la barre des destinations en fondu.
-     *
-     * Les deux étaient une seule vue jusqu'à la 27.5.0 ; depuis qu'ils sont
-     * séparés, ils doivent se révéler ensemble, sans quoi l'écran
-     * d'installation garderait un bandeau sans barre.
-     */
-    private fun revelerCoque() {
-        coqueMasqueeParInstallation = false
-        listOf(enTete, tabBar).forEach { vue ->
-            if (vue.visibility == View.VISIBLE) return@forEach
-            vue.visibility = View.VISIBLE
-            vue.alpha = 0f
-            vue.animate().alpha(1f).setDuration(400).start()
-        }
     }
 
     /**
@@ -819,9 +757,6 @@ class SettingsActivity : AppCompatActivity() {
      */
     internal fun pleinEcranJeu(actif: Boolean) {
         if (!::enTete.isInitialized) return
-        // Tant que le clavier n'est pas actif, la coque est déjà masquée :
-        // ne pas la faire réapparaître en sortant d'une partie.
-        if (!actif && coqueMasqueeParInstallation) return
         val visible = if (actif) View.GONE else View.VISIBLE
         enTete.visibility = visible
         tabBar.visibility = visible
@@ -831,13 +766,11 @@ class SettingsActivity : AppCompatActivity() {
      * Le bandeau d'installation ne paraît que sur Dékolaj, et seulement tant
      * que le clavier n'a jamais été configuré.
      *
-     * Il était posé une fois pour toutes, ce qui suffisait quand Dékolaj
-     * était le seul onglet atteignable avant configuration. Maintenant que les
-     * trois le sont, il se superposerait au bas de la grille des Mots Mêlés et
-     * de la liste des statistiques — un rappel permanent qui mangerait le
-     * contenu qu'il est censé faire découvrir.
+     * Ailleurs, il se superposerait au bas de la grille des Mots Mêlés et de
+     * la liste des statistiques : un rappel permanent qui mangerait le contenu
+     * qu'on est venu voir.
      */
-    private fun majBandeauInstallation() {
+    fun majBandeauInstallation() {
         if (!::bottomInstallBanner.isInitialized) return
         // Une fois le clavier activé, l'étape 2 s'ouvre d'elle-même (sélecteur
         // ouvert au retour des réglages) et sa carte porte son propre bouton :
@@ -853,14 +786,12 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     // Appelé par l'onboarding quand la configuration vient d'aboutir :
-    // pose le flag et révèle la navigation avec un léger fondu
+    // pose le flag et retire le bandeau d'installation
     fun onOnboardingCompleted() {
         val prefs = onboardingPrefs()
         if (!prefs.getBoolean("onboarding_completed", false)) {
             prefs.edit().putBoolean("onboarding_completed", true).apply()
         }
-        viewPager.isUserInputEnabled = true
-        revelerCoque()
         if (bottomInstallBanner.visibility == View.VISIBLE) {
             bottomInstallBanner.animate().alpha(0f).setDuration(300)
                 .withEndAction { bottomInstallBanner.visibility = View.GONE }
@@ -1569,20 +1500,18 @@ class SettingsActivity : AppCompatActivity() {
         // revenir. Une fois l'autre clavier actif, il n'y a plus rien à
         // chercher dans le clavier, et le seul chemin de retour passe par
         // l'application ou par la petite icône de la barre de navigation. La
-        // carte est donc placée en tête, avant même la configuration rapide.
+        // carte est donc placée en tête, et le reste de l'accueil la suit.
         val clavierEndormi = hasCompletedBefore && isEnabled && !isSelected
         if (clavierEndormi) {
             mainLayout.addView(creerClavierEndormi())
             mainLayout.addView(createSpacing(16))
         }
 
-        // Accueil du jour (22.5.0, repris de LuxKeyb 29.4.0). Une fois le
-        // clavier installé et l'installation déjà menée à terme une fois,
-        // l'onglet ne s'ouvre plus sur la configuration, faite pour de bon, mais
-        // sur ce qui fait revenir : les cartes à revoir, le mot du jour, le
-        // dernier jeu, la progression. Tout ce qui concerne la configuration
-        // passe dans un volet replié, sous une seule ligne. Tant que le clavier
-        // n'est pas actif, rien ne change.
+        // L'accueil du jour est là dans tous les cas depuis la 27.23.0 : le mot
+        // du jour, les cartes à revoir, les jeux et le magazine n'ont pas
+        // besoin du clavier, et repasser un moment sur un autre suffisait à les
+        // perdre. Le mode ne décide plus que de la configuration : repliée sous
+        // une ligne quand le clavier est prêt, en tête de page sinon.
         val modeDuJour = AccueilDuJour.mode(hasCompletedBefore, isEnabled, isSelected) == ModeAccueil.DU_JOUR
         val cible: LinearLayout = if (!modeDuJour) mainLayout else LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -1614,7 +1543,6 @@ class SettingsActivity : AppCompatActivity() {
         if (isEnabled && isSelected) {
             cible.addView(createReadyBanner(aEcritUnMot()))
             cible.addView(createSpacing(12))
-            if (!modeDuJour) cible.addView(ligneReglagesClavier())
         }
 
         // Carte de configuration, isolée dans son propre conteneur : déplier
@@ -1630,11 +1558,23 @@ class SettingsActivity : AppCompatActivity() {
         }
         remplirCarteConfig(conteneurConfig, isEnabled, isSelected, hasCompletedBefore, showIncompleteNudge)
         // Clavier endormi : la carte de configuration redirait avec un anneau
-        // 1/3 ce que la page vient de dire. Il n'y a qu'une chose à faire, et
-        // l'écran tient alors en une hauteur, sans défilement.
+        // 1/3 ce que la carte du haut vient de dire.
         if (!clavierEndormi) {
             cible.addView(conteneurConfig)
             cible.addView(createSpacing(24))
+        }
+
+        // Clavier pas encore prêt : l'accueil suit la configuration au lieu
+        // d'attendre qu'elle soit faite.
+        if (!modeDuJour) {
+            if (!hasCompletedBefore) mainLayout.addView(texteAccueil(
+                "Pas besoin d'attendre le clavier : les jeux, les cartes et le " +
+                    "dictionnaire sont déjà ouverts.",
+                16f, Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+            ).apply { setPadding(0, 0, 0, enDp(16)) })
+            mainLayout.addView(creerAccueilDuJour())
+            mainLayout.addView(ligneReglagesClavier())
+            mainLayout.addView(createSpacing(16))
         }
 
         // Essai du clavier : un vrai clavier interactif avec suggestions
@@ -1859,7 +1799,7 @@ class SettingsActivity : AppCompatActivity() {
                 allerAOnglet(TAB_STATS)
             }
 
-            // L'accueil du jour a sa propre carte de progression
+            // L'accueil du jour mène déjà à la progression
             if (!modeDuJour) mainLayout.addView(statsLinkCard)
         }
 
@@ -1973,7 +1913,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
     /**
-     * L'accueil d'un utilisateur installé.
+     * L'accueil du jour, montré à tous, clavier installé ou non.
      *
      * Jusqu'à la 27.5.0 il portait quatre cartes, les cartes à revoir en
      * tête sur un aplat violet, puis le mot du jour, le dernier jeu et la
@@ -4711,9 +4651,10 @@ class SettingsActivity : AppCompatActivity() {
      * fois qu'un autre clavier est actif, le seul chemin de retour passe par
      * cette page, et l'observation de terrain est que personne n'en revient
      * tout seul. Elle portait une carte orange, trois paragraphes et un bouton
-     * bleu. Le titre dit maintenant l'état, trois jalons disent où l'on en
-     * est, une note de papier montre le nom à chercher dans la liste
-     * d'Android, et un seul bouton agit.
+     * bleu. Une carte dit maintenant l'état, le nom à chercher, et porte le
+     * bouton ; les trois jalons et la note de papier qui montre la ligne
+     * d'Android se déplient sous « Comment faire ? » (27.23.0), pour que
+     * l'accueil du jour reste à l'écran.
      *
      * **La ligne dessinée ne porte ni bouton radio ni coche** : la liste
      * d'Android n'a pas la même forme d'un téléphone à l'autre. Ce qui ne
@@ -4731,16 +4672,50 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
 
-        colonne.addView(texteAccueil("Votre clavier kréyòl dort", 24f, encre, gras = true))
-        colonne.addView(texteAccueil(
-            "Il est toujours installé. C'est un autre clavier qui s'ouvre " +
-                "quand vous écrivez : il suffit de rechoisir le nôtre.",
-            16f, gris
-        ).apply { setPadding(0, 0, 0, enDp(12)) })
+        // Le mode d'emploi, replié : depuis la 27.23.0 l'accueil suit cette
+        // carte, et la page entière d'avant le repoussait hors de l'écran.
+        val aide = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
+        colonne.addView(Matiere.carte(this).apply {
+            addView(texteAccueil("Votre clavier kréyòl dort", 20f, encre, gras = true))
+            addView(texteAccueil(
+                "Un autre clavier s'ouvre quand vous écrivez. Dans la liste, " +
+                    "touchez « ${getString(R.string.keyboard_name)} ».",
+                16f, gris
+            ).apply { setPadding(0, enDp(4), 0, enDp(8)) })
+            addView(Button(this@SettingsActivity).apply {
+                text = "Rechoisir le clavier kréyòl"
+                textSize = 18f
+                isAllCaps = false
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                background = Matiere.pilule(this@SettingsActivity, vert, 28f)
+                stateListAnimator = null
+                minHeight = enDp(56)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                setOnClickListener { openInputMethodPicker() }
+            })
+            addView(texteAccueil("Comment faire ?", 16f, Color.parseColor("#1565C0")).apply {
+                gravity = Gravity.CENTER
+                minHeight = enDp(48)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    val ouvrir = aide.visibility != View.VISIBLE
+                    aide.visibility = if (ouvrir) View.VISIBLE else View.GONE
+                    text = if (ouvrir) "Refermer l'aide" else "Comment faire ?"
+                }
+            })
+        })
+        colonne.addView(aide)
 
         // Les trois jalons de l'activation. Le point plein marque celui qui
         // reste à faire : on voit d'un coup d'œil où l'on en est.
-        colonne.addView(LinearLayout(this).apply {
+        aide.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, 0, 0, enDp(16))
@@ -4778,7 +4753,7 @@ class SettingsActivity : AppCompatActivity() {
 
         // La note de papier : la ligne à toucher, dessinée comme Android la
         // montrera. C'est la seule chose à retenir.
-        colonne.addView(Matiere.carte(this).apply {
+        aide.addView(Matiere.carte(this).apply {
             addView(texteAccueil("Dans la liste qui s'ouvre, touchez :", 16f, encre))
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
@@ -4798,7 +4773,7 @@ class SettingsActivity : AppCompatActivity() {
                         marginEnd = enDp(12)
                     }
                 })
-                addView(texteAccueil("Klavyé Kréyòl Karukera", 16f, encre))
+                addView(texteAccueil(getString(R.string.keyboard_name), 16f, encre))
             })
             addView(texteAccueil(
                 "Le nom peut être présenté différemment selon le téléphone. " +
@@ -4806,22 +4781,7 @@ class SettingsActivity : AppCompatActivity() {
             ))
         })
 
-        // Le seul bouton de l'écran.
-        colonne.addView(Button(this).apply {
-            text = "Rechoisir le clavier kréyòl"
-            textSize = 18f
-            isAllCaps = false
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.WHITE)
-            background = Matiere.pilule(this@SettingsActivity, vert, 28f)
-            stateListAnimator = null
-            minHeight = enDp(56)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = enDp(6) }
-            setOnClickListener { openInputMethodPicker() }
-        })
-        colonne.addView(texteAccueil(
+        aide.addView(texteAccueil(
             "Sans passer par ici : touchez la petite icône de clavier en bas " +
                 "de l'écran pendant que vous écrivez. Le même choix s'ouvre.",
             14f, gris
@@ -4832,11 +4792,11 @@ class SettingsActivity : AppCompatActivity() {
 
         // Le clavier lui-même, endormi : la disposition par défaut en gris,
         // sous la page. Il est là, il attend.
-        colonne.addView(texteAccueil("Il attend", 14f, gris).apply {
+        aide.addView(texteAccueil("Il attend", 14f, gris).apply {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(0, 0, 0, enDp(10))
         })
-        colonne.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
+        aide.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ))
         return colonne
@@ -6058,12 +6018,10 @@ class SettingsActivity : AppCompatActivity() {
             rootView?.removeAllViews()
             rootView?.addView(activity.createOnboardingContent())
             if (lastKnownEnabled && lastKnownSelected) {
-                // Configuration aboutie : révéler la navigation (idempotent)
+                // Configuration aboutie (idempotent)
                 activity.onOnboardingCompleted()
             } else {
-                // Activé mais pas encore sélectionné : la navigation revient
-                // quand même, elle ne dépend que de l'activation.
-                activity.revelerNavigationSiClavierActive()
+                activity.majBandeauInstallation()
             }
             Log.d("SettingsActivity", "🔄 Contenu de l'onboarding rafraîchi (enabled=$lastKnownEnabled, selected=$lastKnownSelected, spellChecker=$lastKnownSpellCheckerOn)")
         }

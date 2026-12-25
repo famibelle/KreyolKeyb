@@ -1,14 +1,24 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.22.0",
+  "latest_version": "27.23.0",
   "as_of": "2026-12-25",
   "features": [
+    {
+      "version": "27.23.0",
+      "emoji": "🔓",
+      "title": "Tout est ouvert, même sans le clavier",
+      "description": "Les jeux, les cartes, le dictionnaire et le mot du jour vous attendent dès la première ouverture, avant même d'avoir installé le clavier. Et si vous passez à un autre clavier, l'accueil garde tout : une seule carte, en haut, propose de revenir au kréyòl.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.23.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.23.0_accueil_ouvert.png",
+      "image_alt": "Deux accueils côte à côte, avec les quatre onglets Dékolaj, Jé, Dictionnaire et Kréyòl an mwen. À gauche, la première ouverture : l'installation, puis « Pas besoin d'attendre le clavier ». À droite, un autre clavier est choisi : la carte « Votre clavier kréyòl dort », puis la pochette du mot du jour et le carnet."
+    },
     {
       "version": "27.22.0",
       "emoji": "🎴",
       "title": "La pochette devient un vrai sachet de cartes",
       "description": "Une fente pour le suspendre, le nom en grand, trois cartes en éventail devant la pointe des Châteaux, et une pastille qui compte ce qu'il contient : le sachet que vous déchirez après une partie change d'allure, et garde son madras. Penchez le téléphone, la lumière glisse dessus. Un petit dessin dans le coin rappelle le jeu qui vous l'a donné.",
-      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.22.0",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.23.0",
       "curated": true,
       "image": "Screenshots/nouveaute_27.22.0_sachet_madras.png",
       "image_alt": "Deux sachets de madras fermés, « Mot du jour » avec une carte et « Sanblé » avec trois, puis un sachet ouvert : la bande de métal s'envole et une carte bleue en sort."
