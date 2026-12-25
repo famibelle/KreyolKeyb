@@ -510,6 +510,124 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Ka ou ka bwè ?
 
+## A1, n° 5 : La marchande de poisson
+
+**Page 4**
+
+- [ ] Bonjou Titin ! Ki pwason ou ni ?
+- [ ] Gadé ! Vivanno, dorad é balawou.
+- [ ] Kijan vivanno-la ka vann ?
+- [ ] Douz éwo on kilo. I fré !
+- [ ] Ki pwason ou ni ?
+
+**Page 5**
+
+- [ ] An vlé pwason-lasa !
+- [ ] Dakò ! An ka pézé-y ba-w.
+- [ ] Kijan i ka vann ?
+- [ ] Kijan dorad-la ka vann ?
+- [ ] Pwason-la fré ?
+- [ ] Ou vlé pwason-lasa ?
+- [ ] Wi, i sòti an dlo bonmaten-la !
+- [ ] An ni ton é balawou.
+- [ ] Awa, i two gwo.
+- [ ] Dis éwo on kilo.
+- [ ] pwason-lasa
+
+**Page 6**
+
+- [ ] sé pwason-lasa
+- [ ] Sa sé on chadwon.
+
+**Page 7**
+
+- [ ] on liv
+- [ ] dé kilo
+- [ ] On kilo ton, souplé.
+- [ ] An vlé on liv balawou.
+- [ ] Ou pé nétwayé-y ?
+- [ ] Dé kilo balawou
+- [ ] On liv vivanno
+- [ ] Twa kilo dorad
+- [ ] Dé kilo ton
+
+**Page 8**
+
+- [ ] Konmen vivanno ?
+- [ ] Konmen dorad ?
+- [ ] Konmen balawou ?
+- [ ] Konmen tòti ?
+- [ ] Man Titin ni swasanndis lanné.
+
+**Page 9**
+
+- [ ] lanbi-la
+- [ ] chatou-la
+- [ ] chadwon-la
+- [ ] kannòt-la
+- [ ] nas-la
+- [ ] balans-la
+- [ ] sitwon-la
+- [ ] rézen-la
+
+**Page 10**
+
+- [ ] Pwason-lasa fré.
+- [ ] An vlé dé krab.
+- [ ] Mi on bèl lanbi !
+- [ ] Chatou-la ni uit pat.
+- [ ] Pa touché chadwon-la !
+- [ ] Tòti-la ka najé.
+- [ ] Kannòt-la asi dlo-la.
+- [ ] Nas-la plen !
+- [ ] Mété-y asi balans-la.
+- [ ] Lanmè-la bèl jòdila.
+- [ ] Tibwen sitwon, souplé.
+- [ ] Rézen-la dou.
+
+**Page 12**
+
+- [ ] Ou ni on pwason an do a-w !
+
+**Page 13**
+
+- [ ] Pa touché-y ! Rété lwen, é pa limé limyè.
+
+**Page 14**
+
+- [ ] Jòdila sé dimanch. Nina é Ludo bòdlanmè. Kannòt a Albè ka rivé.
+- [ ] « Bonjou Albè ! Ou ni pwason jòdila ? » « Wi, nas-la té plen ! Gadé vivanno-lasa : i ka pézé dé kilo ! »
+- [ ] Nina ka gadé dlo-la. « Ludo ! On tòti ! I ka najé dousman. »
+- [ ] « Pa fè dézòd ! » Tòti-la ka gadé-yo, é i ka pati.
+- [ ] Ludo ka achté vivanno-la. Nina ka achté on liv balawou.
+- [ ] A midi, yo ay a kaz a Man Titin. Koubouyon-la ka santi bon. « Annou manjé ! »
+- [ ] a midi
+
+**Page 15**
+
+- [ ] Bonjou ! Ou ni
+- [ ] Ki pwason ou enmé ?
+
+**Page 16**
+
+- [ ] krab-lasa
+- [ ] balans-lasa
+- [ ] sé lanbi-lasa
+- [ ] sé machann-lasa
+- [ ] An vlé ton-lasa.
+- [ ] dé chodyè
+- [ ] on lanmen
+
+**Page 17**
+
+- [ ] Karant éwo, i two chè !
+- [ ] An vlé tala.
+
+**Page 18**
+
+- [ ] Ka ou vlé jòdila ?
+- [ ] On kilo dorad, souplé !
+
 ## A2, n° 1 : Cap sur Marie-Galante
 
 **Exercices, page 14 et phrases à compléter**
@@ -1515,7 +1633,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.
 
-## B1, n° 3 : Plumes ou tambours ?
+## B1, n° 3 : Plumes ou ka ?
 
 **Exercices, page 14 et phrases à compléter**
 

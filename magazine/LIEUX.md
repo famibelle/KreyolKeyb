@@ -206,3 +206,24 @@ Pages web lues par extraits de recherche, pas en entier.
 | 19 | 268 producteurs en 2010, 196 en 2020 sur 193 hectares | Agreste, DAAF Guadeloupe, recensement agricole 2020 |
 
 « Étiquette » n'est pas attesté dans le corpus : la page 8 dit « papyé-la », le papier.
+
+## A1, numéro 5 : « La marchande de poisson »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 7 | Les prix au kilo | inventés pour l'exercice, et la page le dit |
+| 11 | Goût des fruits de mer hérité des Caraïbes, sauces, marchandes qui prolongent le travail des pêcheurs | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 108 et 109 : faits redits, aucun passage repris |
+| 11 | Photos : « La Guadeloupe illustrée, 173. Marchandes de homards et de crabes » ; « Guadeloupe, Marchandes de roussins » | même livre, mêmes pages. Cartes postales de plus de cent ans, selon Medhi |
+| 11 | Le « homard » de la photo est une langouste | archimer.ifremer.fr, doc 4566 : aux Antilles, les langoustes sont appelées homards |
+| 11 | « Roussins » | **sens non trouvé** : la page le dit et pose la question aux lecteurs |
+| 12 | Raisinier : résiste au sel et au vent, retient le sable, pieds mâles et femelles, fruits mûrs en été, crus ou en gelée | en.wikipedia.org, « Coccoloba uvifera » ; gardeningsolutions.ifas.ufl.edu ; societebotaniquedefrance.fr, Annales 2010 ; DEAL Guadeloupe, fiche 2.7 |
+| 12 | Mancenillier : sève brûlante, même portée par la pluie, anneau rouge sur le tronc | tameteo.com ; gralon.com ; lonelyplanet.fr, Guadeloupe, sécurité |
+| 13 | Tortue verte : plus de cent kilos, herbes et algues, retour à la plage natale tous les 2 à 5 ans, une centaine d'œufs | fisheries.noaa.gov, « Green Turtle » ; seamap.env.duke.edu |
+| 13 | Trois espèces pondent en Guadeloupe ; luth à partir de mars, verte à partir de juillet | ONCFS, notes publiées par la DEAL Guadeloupe |
+| 13 | Protégées, œufs compris, depuis 1991 | arrêté du 2 octobre 1991, JO du 19 novembre 1991 (faolex.fao.org, widecast.org) |
+| 17 | Croix dressée en 1951 pour les cent ans du diocèse, remplacée par une croix de 10 m et 9 t | rci.fm, « Une croix à la pointe des Châteaux ». L'année du remplacement varie selon les sources : non imprimée |
+| 17 | Vue sur La Désirade, Petite-Terre et Marie-Galante | decathlon-outdoor.com, randonnée de la Pointe des Châteaux |
+
+Les dates de pêche du lambi ont changé en 2025 et n'ont pas été vérifiées : rien n'est imprimé.
