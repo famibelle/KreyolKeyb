@@ -24,6 +24,14 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- Le seul usage du réseau de toute l'application : télécharger un numéro
+         du magazine, à la demande, depuis famibelle.github.io, pour le lire
+         ensuite hors ligne (voir Magazine.kt). Le clavier, lui, n'appelle
+         jamais le réseau : les dictionnaires, les n-grammes et le carnet sont
+         dans l'appareil, et rien de ce qui est tapé ne sort. La politique de
+         confidentialité le dit dans ces termes. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"

@@ -5,6 +5,21 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.18.0] - 2026-12-25
+
+Le magazine *Klavyé Kréyòl* entre dans l'application : on le télécharge et on le lit, même sans réseau.
+
+### ✨ Ajouté
+
+- **Le magazine au bas de Dékolaj** : une carte montre la couverture du dernier numéro paru et ouvre l'écran Magazine, avec tous les numéros parus des séries A1, A2, B1 et le hors-série.
+- **Un petit nuage** marque les numéros qui ne sont pas encore sur le téléphone. Un toucher le fait venir, en quelques secondes, avec le compte des pages ; un appui long l'efface et dit ce qu'il libère.
+- **La lecture hors ligne**, page après page, deux grands boutons, et un double toucher ou deux doigts pour agrandir le texte autant qu'il faut. Un numéro interrompu reprend là où il s'était arrêté et ne redemande que les pages manquantes.
+- **Le PDF à imprimer** reste à un toucher, comme sur le site.
+
+### 🔧 Modifié
+
+- **L'autorisation Internet est demandée pour le magazine, et pour lui seul.** Le clavier, les suggestions, les jeux, le carnet et le dictionnaire continuent de travailler entièrement dans l'appareil, et le téléchargement n'envoie aucune donnée. La politique de confidentialité détaille cette autorisation, numéro par numéro, comme les quatre autres.
+
 ## [27.17.0] - 2026-12-24
 
 *Fraz a twou* se joue maintenant sur une table, avec des tuiles de bois.

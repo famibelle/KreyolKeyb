@@ -1,7 +1,7 @@
 # Politique de Confidentialité - Klavyé Kréyòl Karukera • Potomitan™
 
 **Date d'entrée en vigueur :** 19 septembre 2025  
-**Dernière mise à jour :** 19 octobre 2026  
+**Dernière mise à jour :** 24 décembre 2026  
 **Version :** 2.3  
 **Application :** Klavyé Kréyòl Karukera • Potomitan™  
 **Nom du package :** com.potomitan.kreyolkeyboard
@@ -34,7 +34,7 @@
 - **100% gratuit :** Aucune fonctionnalité premium, aucun achat intégré
 - **Open Source :** Code source disponible sur GitHub
 - **Éducatif :** Promotion de la langue et culture créole
-- **Respect de la vie privée :** Aucune collecte de données, fonctionnement 100% hors ligne
+- **Respect de la vie privée :** Aucune collecte de données ; le clavier fonctionne 100% hors ligne
 
 ---
 
@@ -71,7 +71,7 @@
 - **Chiffrement au repos :** Non applicable (aucun stockage de données sur nos serveurs)
 - **Suppression des données :** Non applicable (aucune donnée collectée à supprimer)
 - **Privacy by Design :** L'architecture de l'app empêche toute collecte de données par conception
-- **Fonctionnement hors ligne :** Traitement 100% local, aucune connexion Internet requise
+- **Fonctionnement hors ligne :** Traitement 100% local ; écrire, corriger, jouer et réviser ne demande aucune connexion
 - **Aucun suivi tiers :** Pas d'analytics, pas de SDK publicitaires
 - **Aucun serveur backend :** Aucune infrastructure collectant ou stockant des données utilisateur
 - **Sandbox Android :** L'app fonctionne dans le bac à sable Android avec permissions restreintes
@@ -107,7 +107,7 @@ Les utilisateurs ont un contrôle total sur l'application et leurs données :
 - **Aucun compte requis :** Aucune création de compte, connexion ou inscription nécessaire
 - **Désinstaller = Suppression complète :** La désinstallation supprime toutes les données de l'app de l'appareil
 - **Pas de sync cloud :** Les données ne quittent jamais votre appareil, rien n'est stocké à distance
-- **Mode hors ligne :** L'app fonctionne 100% hors ligne, Internet non requis
+- **Mode hors ligne :** Le clavier fonctionne 100% hors ligne ; la seule fonction qui utilise Internet est le téléchargement d'un numéro du magazine, que vous demandez vous-même
 
 ---
 
@@ -201,9 +201,10 @@ Les données suivantes existent **uniquement sur votre appareil** et ne sont **j
 
 ### Comment Nous Protégeons Votre Vie Privée :
 
-1. **Aucune Connexion Internet Requise :**
-   - L'app fonctionne 100% hors ligne - vous pouvez l'utiliser en mode avion
-   - Aucune requête réseau n'est faite vers des serveurs externes
+1. **Aucune Connexion Internet Requise pour Écrire :**
+   - Le clavier, les suggestions, les jeux et le carnet fonctionnent 100% hors ligne - vous pouvez les utiliser en mode avion
+   - La seule requête réseau que l'app sache faire est le téléchargement d'un numéro du magazine, à votre demande, depuis le site du projet
+   - Cette requête ne transmet aucune donnée : elle demande un fichier, elle n'en envoie pas
    - Aucune transmission de données à des tiers
    - Vous pouvez vérifier ceci avec des outils de surveillance réseau Android
 
@@ -289,6 +290,15 @@ Notre app demande les autorisations Android suivantes. Voici exactement pourquoi
 **Contrôle utilisateur :** Refusez-la à l'invite, ou retirez-la dans Infos app > Autorisations ; tout fonctionne alors comme avant, sauf l'échange de cartes  
 **Emplacement des données :** Aucune - rien n'est stocké ni transmis
 
+### 5️⃣ INTERNET (Automatique, sans invite)
+
+**Ce qu'elle fait :** Permet de télécharger un numéro du magazine *Klavyé Kréyòl* pour le lire ensuite sans réseau  
+**Pourquoi nous en avons besoin :** Uniquement pour cela. Le clavier, les suggestions, les jeux, le carnet et le dictionnaire n'appellent jamais le réseau : tout est dans l'appareil  
+**Impact sur la vie privée :** Le téléchargement ne part qu'après votre toucher sur un numéro, vers une seule adresse, `famibelle.github.io`, qui héberge le site du projet. Il ne **transmet aucune donnée** : ni votre nom, ni un identifiant, ni ce que vous avez tapé, ni votre progression. Les pages descendues restent sur le téléphone, et un appui long sur un numéro les efface  
+**Ce qu'elle NE PEUT PAS faire :** Envoyer quoi que ce soit de ce que vous écrivez. Aucun serveur ne reçoit de données de l'app : nous n'en avons aucun  
+**Contrôle utilisateur :** Ne touchez aucun numéro et rien ne part. Le mode avion n'empêche ni le clavier ni les jeux de fonctionner, ni de relire un numéro déjà téléchargé  
+**Emplacement des données :** Les pages du magazine, dans l'espace privé de l'app sur le téléphone. Elles ne partent ni dans la sauvegarde cloud ni dans le transfert vers un nouveau téléphone
+
 ### 🧹 Autorisations Retirées en Version 10.14.3
 
 **WRITE_USER_DICTIONARY** et **READ_EXTERNAL_STORAGE** figuraient au manifeste des versions antérieures sans qu'aucune ligne de code ne les appelle. La première avait été ajoutée pour le dictionnaire personnel de la 10.5.0, fonction supprimée dès la 10.6.0. Elles ne sont plus demandées : une autorisation affichée sur la fiche Play doit correspondre à un usage réel.
@@ -297,7 +307,6 @@ Notre app demande les autorisations Android suivantes. Voici exactement pourquoi
 
 Nous ne demandons **intentionnellement pas** les autorisations courantes suivantes :
 
-- **INTERNET :** Pas nécessaire (l'app fonctionne hors ligne)
 - **ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION :** Pas de suivi de localisation
 - **RECORD_AUDIO / MICROPHONE :** Pas d'enregistrement vocal
 - **READ_CONTACTS / WRITE_CONTACTS :** Pas d'accès aux contacts
@@ -308,7 +317,7 @@ Nous ne demandons **intentionnellement pas** les autorisations courantes suivant
 - **READ_CALL_LOG :** Pas d'historique d'appels
 - **BLUETOOTH / NFC :** Pas de collecte de données sans fil
 
-**L'absence de l'autorisation INTERNET est particulièrement significative** - cela signifie que l'app ne peut pas envoyer de données même si elle le voulait.
+**L'autorisation INTERNET n'a qu'un seul appelant dans tout le code**, le téléchargement d'un numéro du magazine (détaillé plus haut) : l'app ne possède aucun serveur à qui envoyer des données, et aucune ligne qui enverrait ce que vous tapez.
 
 ---
 
@@ -356,7 +365,7 @@ Nous notifierions les utilisateurs si nous changions un jour cette architecture 
 ### Pourquoi c'est sûr pour les enfants :
 
 - **Aucune collecte de données :** Les informations des enfants ne sont jamais collectées, stockées ou partagées
-- **Aucune interaction en ligne :** L'app est 100% hors ligne sans chat, forums ou fonctionnalités sociales
+- **Aucune interaction en ligne :** Ni chat, ni forum, ni fonctionnalité sociale, ni compte ; le magazine se télécharge, il ne se commente pas
 - **Aucune publicité :** Pas de pubs, pas de marketing ciblé, pas de profilage comportemental
 - **Contenu éducatif :** Promotion de l'apprentissage de la langue et de la sensibilisation culturelle
 - **Aucun achat intégré :** Complètement gratuit sans invite de paiement
@@ -786,7 +795,7 @@ Nous nous engageons aux plus hauts standards de confidentialité :
 
 ### Les Bases :
 - 🔒 **Zéro collecte de données :** Nous ne collectons, ne stockons ni ne partageons AUCUNE donnée personnelle
-- 📱 **100% hors ligne :** L'app fonctionne sans Internet, aucune transmission de données
+- 📱 **Hors ligne :** Le clavier fonctionne sans Internet, et aucune donnée n'est jamais transmise
 - 🚫 **Aucun suivi :** Pas d'analytics, pas de pubs, pas de SDK tiers
 - 🎓 **App éducative :** Construite pour promouvoir l'apprentissage de la langue créole
 - 🆓 **Complètement gratuite :** Pas d'achats intégrés, pas de fonctionnalités premium
@@ -849,7 +858,7 @@ En installant et utilisant **Klavyé Kréyòl Karukera • Potomitan™**, vous 
 
 1. Vous avez lu et compris cette Politique de Confidentialité
 2. Vous consentez aux pratiques décrites ici (qui sont essentiellement : nous ne faisons rien avec vos données)
-3. Vous comprenez que l'app fonctionne hors ligne et ne collecte aucune donnée personnelle
+3. Vous comprenez que le clavier fonctionne hors ligne, que seul le téléchargement d'un numéro du magazine utilise Internet, et que l'app ne collecte aucune donnée personnelle
 4. Vous pouvez révoquer les autorisations ou désinstaller à tout moment
 5. Vous comprenez que cette politique peut être mise à jour, et vous serez notifié des changements importants
 

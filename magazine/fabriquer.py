@@ -91,4 +91,9 @@ if __name__ == '__main__':
             if site and not ko:
                 for x in ('pdf', 'epub'): shutil.copy(M / nom / f'sortie/klavye-kreyol-{nom}.{x}', SITE)
                 une_du_site(nom); feuilles(nom, tmp); print('  copié dans docs/magazine/')
+    # La liste que l'application affiche est écrite depuis docs/feuilleter.html :
+    # une liste que seul un pas séparé tiendrait à jour vieillirait, et l'écran
+    # Magazine du clavier annoncerait un numéro de moins qu'il n'en existe.
+    if site and not rate:
+        subprocess.run([sys.executable, str(M.parent / 'scripts' / 'generate_magazine_asset.py')], check=False)
     sys.exit(rate)
