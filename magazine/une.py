@@ -114,13 +114,16 @@ def bas_de_page(y):
 BORD = 'M-4 126C26 112 52 118 78 110S130 96 156 102S196 92 214 98'
 def couverture(couleur, niveau, sous, infos, titre, accroches, lieu, haut, corps):
     """couleur : le papier, le titre du magazine, le texte. haut : de combien descendre le paysage (mm)."""
+    if parution():      # le mois se lit en premier ; « Mensuel » passe dans les mentions légales
+        assert 'Mensuel' in infos, infos
+        infos = f'<b class="mois">{parution().capitalize()}</b> · ' + infos.replace(' · Mensuel', '')
     fond, encre, txt = couleur; feuille = BORD + 'V-4H-4Z'
     return (f'<img src="../decors/{lieu}.jpg" style="position:absolute;left:0;top:{haut}mm;width:210mm;height:297mm;object-fit:cover">'
             + svg('0 0 210 297', DEFS + f'<path d="{feuille}" transform="translate(1 4)" fill="#10202A" opacity=".55" filter="url(#uflou)"/><path d="{feuille}" transform="translate(0 1.5)" fill="#FFFBF0"/><path d="{feuille}" fill="{fond}"/><path d="{feuille}" fill="url(#ugrain)" opacity=".05" style="mix-blend-mode:multiply"/>'
                   + corps + f'<text x="105" y="50" text-anchor="middle" font-size="38" font-weight="700" textLength="186" lengthAdjust="spacingAndGlyphs" fill="{encre}" style="font-family:Lora">Klavyé Kréyòl</text>', 'position:absolute;inset:0;width:210mm;height:297mm')
             + f'<div class="une" style="color:{txt}"><p class="uhaut"{" style=top:7mm" if issn() else ""}><span>{sous}</span><span>{infos}{"<br>" + issn() if issn() else ""}</span></p><h1>{titre}</h1><p class="uacc2">{"<br>".join(accroches)}</p>'
             + f'<b class="univ" style="background:{encre};color:{fond if fond != "#FFC72E" else "#FFF8E6"}">{niveau}</b></div>')
-CSS_UNE = ('.une{position:absolute;inset:0}.une p{margin:0}.uhaut{position:absolute;left:12mm;right:12mm;top:11mm;display:flex;justify-content:space-between;font-size:12pt;font-weight:600;line-height:1.2}.uhaut span+span{text-align:right}'
+CSS_UNE = ('.une{position:absolute;inset:0}.une p{margin:0}.uhaut{position:absolute;left:12mm;right:12mm;top:11mm;display:flex;align-items:baseline;justify-content:space-between;font-size:12pt;font-weight:600;line-height:1.2}.uhaut span+span{text-align:right}.uhaut .mois{font-size:15pt;font-weight:700}'
            '.une h1{position:absolute;left:12mm;top:60mm;font-family:Lora;font-size:36pt;line-height:1;color:inherit;margin:0;white-space:nowrap}.uacc2{position:absolute;left:12mm;top:78mm;font-size:15pt;font-weight:600;line-height:1.32}'
            '.univ{position:absolute;right:12mm;top:61.5mm;font-size:15pt;line-height:1;font-weight:700;padding:2.2mm 4.6mm}')
 PALETTES = dict(n01='--pap:#FFC72E;--ptx:#3A1A08;--acc:#C41627;--exo:#1F6B3A;--ton:#FFF0C4;--or:#FFE08A;--fil:#E9C46A', a1='--pap:#0E5C73;--ptx:#FFF6E0;--acc:#0E5C73;--exo:#C41627;--ton:#E1EEF1;--or:#FBE6B5;--fil:#A9C9D2', a2='--pap:#F4E3BE;--ptx:#33260F;--acc:#B31224;--exo:#2F6B3C;--ton:#F8EDD3;--or:#E6EFD6;--fil:#DCC592', b1='--pap:#4A2444;--ptx:#FFF3E0;--acc:#6B2A5E;--exo:#1F6B5A;--ton:#F4E8F0;--or:#FBE6B5;--fil:#D9BFD2',
