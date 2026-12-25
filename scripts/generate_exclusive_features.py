@@ -52,6 +52,29 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.24.0": [
+        {
+            "emoji": "\U0001F5FA\uFE0F",
+            "title": "Vwayaj : les six jeux en un voyage",
+            "description": (
+                "Trente-deux étapes vous emmènent de la Place de la Victoire "
+                "aux Saintes, une par lieu de vos cartes, en six régions. "
+                "Chaque étape est une partie d'un des six jeux : la franchir "
+                "ouvre la suivante, et le plus grand nombre de mots que vous "
+                "y avez gagnés reste inscrit sur son jeton. Hors du voyage, "
+                "tous les jeux restent ouverts, à toutes leurs difficultés."
+            ),
+            "image": "Screenshots/nouveaute_27.24.0_voyage.png",
+            "image_alt": (
+                "L'écran « Vwayaj » : une route en pointillés monte de jalon "
+                "en jalon, l'étape 1 « Place de la Victoire » est entourée de "
+                "vert, les suivantes portent un cadenas (Mémorial ACTe, "
+                "Morne-à-l'Eau, Fort Delgrès, Matouba), un panneau de bois "
+                "annonce « Les lieux de mémoire · 0 / 6 », et en bas la fiche "
+                "de l'étape propose « Jouer » à Mots Mêlés."
+            ),
+        },
+    ],
     "27.23.0": [
         {
             "emoji": "\U0001F513",

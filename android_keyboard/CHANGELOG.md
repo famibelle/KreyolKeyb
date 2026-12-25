@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.24.0] - 2026-12-25
+
+Les six jeux s'enchaînent en un voyage à travers la Guadeloupe.
+
+### ✨ Ajouté
+
+- **Vwayaj, votre voyage** : trente-deux étapes, une par lieu de vos cartes, en six régions, de la Place de la Victoire aux Saintes. Chaque étape est une partie d'un des six jeux ; la franchir ouvre la suivante. Hors du voyage, tous les jeux restent ouverts, à toutes leurs difficultés.
+- **Une étape garde ses mots** : le plus grand nombre de mots gagnés en une partie reste inscrit sur son jeton, et l'étape se rejoue autant de fois qu'on veut.
+- **Le voyage dans « Kréyòl an mwen »** : une bande montre où vous en êtes, la région que vous traversez, et reprend le voyage d'une touche.
+
 ## [27.23.0] - 2026-12-25
 
 Toute l'application s'ouvre sans attendre le clavier.

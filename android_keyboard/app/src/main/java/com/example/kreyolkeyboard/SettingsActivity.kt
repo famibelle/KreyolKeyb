@@ -246,6 +246,9 @@ class SettingsActivity : AppCompatActivity() {
         /** Nom de la révision dans GamesFragment.jeux : « Réviser maintenant » l'ouvre. */
         private const val JEU_SONJE = "Sonjé"
 
+        /** Le voyage : pas un jeu, l'ordre proposé entre eux. */
+        private const val JEU_VOYAGE = "Vwayaj"
+
         /** Code de la demande de permission POST_NOTIFICATIONS (pastille de niveau). */
         private const val REQUEST_NOTIFICATIONS = 4201
 
@@ -5245,6 +5248,8 @@ class SettingsActivity : AppCompatActivity() {
         // attendent derrière leur chevron.
         statsContainer.addView(levelContainer)
         statsContainer.addView(wordContainer)
+        statsContainer.addView(Matiere.surtitre(this, "Votre voyage"))
+        statsContainer.addView(carteDuVoyage())
         statsContainer.addView(Matiere.surtitre(this, "Vos mots"))
         statsContainer.addView(carteDeVosMots(stats, listOf(
             wordsToDiscoverContainer, top5Container, discoveredWordsContainer
@@ -5256,6 +5261,86 @@ class SettingsActivity : AppCompatActivity() {
         return mainLayout
     }
     
+    /**
+     * Le voyage, en un aperçu : la bande des jalons autour de l'étape en
+     * cours, le lieu où l'on en est, et de quoi reprendre (porté de LuxKeyb
+     * 74.7.0, qui a sorti leur carte du dessus des jeux pour la mettre ici).
+     *
+     * Tout se lit dans les préférences du voyage, jamais sur le disque lourd :
+     * c'est assez rapide pour le fil principal, comme la bannière du hub.
+     */
+    private fun carteDuVoyage(): View {
+        val v = com.example.kreyolkeyboard.voyage.Voyage
+        val actuelle = v.actuelle(this)
+        val etape = v.etape(actuelle)
+        val carte = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            background = Matiere.papier(this@SettingsActivity, 16f)
+            setPadding(enDp(10), enDp(10), enDp(10), enDp(12))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+            isClickable = true
+            setOnClickListener {
+                jeuDemande = JEU_VOYAGE
+                allerAOnglet(TAB_JEUX)
+            }
+        }
+        // Cinq jalons autour de celui du jour : deux derrière, deux devant.
+        val debut = (actuelle - 2).coerceIn(1, maxOf(1, v.taille - 4))
+        carte.addView(com.example.kreyolkeyboard.voyage.ApercuVoyage(this).apply {
+            jalons = (debut until debut + 5).filter { it <= v.taille }.map { n ->
+                com.example.kreyolkeyboard.voyage.ApercuVoyage.Jalon(
+                    n, v.mots(this@SettingsActivity, n),
+                    v.ouverte(this@SettingsActivity, n), n == actuelle,
+                    v.etape(n)?.nom.orEmpty()
+                )
+            }
+            region = etape?.region?.nom.orEmpty()
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        })
+        carte.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(enDp(8), enDp(12), enDp(4), 0)
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
+                addView(TextView(this@SettingsActivity).apply {
+                    text = "Étape $actuelle sur ${v.taille}"
+                    textSize = 18f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(Matiere.couleur(Matiere.ENCRE))
+                })
+                addView(TextView(this@SettingsActivity).apply {
+                    val faites = v.franchies(this@SettingsActivity)
+                    text = buildString {
+                        append(etape?.nom ?: "")
+                        if (etape != null) append("  ·  ")
+                        append(if (faites <= 1) "$faites étape franchie" else "$faites étapes franchies")
+                    }
+                    textSize = 14f
+                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                })
+            })
+            addView(TextView(this@SettingsActivity).apply {
+                text = "Continuer  ›"
+                textSize = 14f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                setPadding(enDp(14), enDp(8), enDp(14), enDp(8))
+                background = Matiere.pilule(this@SettingsActivity, "#27864D", 20f)
+            })
+        })
+        return carte
+    }
+
     /**
      * « Vos mots » : les deux chiffres, puis la première ligne des mots
      * découverts et un chevron qui ouvre les listes entières.
@@ -6999,6 +7084,9 @@ class SettingsActivity : AppCompatActivity() {
         /** La pochette, une fois la grille complète. */
         private fun ouvrirPochette() {
             val grille = currentPuzzle
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(it, JeuCarte.MOTS_MELES, null, gagnes.size)
+            }
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -7630,6 +7718,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun endGame() {
             val manche = gameWords
             memoire.finie = true
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MOTS_MELANGES, null, gagnes.size
+                )
+            }
             // La table garde le dernier mot jusqu'à la prochaine partie.
             memoire.currentWordIndex = gameWords.size - 1
             actions.visibility = View.GONE
@@ -8250,6 +8343,11 @@ class SettingsActivity : AppCompatActivity() {
             (context?.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(editGuess.windowToken, 0)
             memoire.neuve = gagnee && Carnet.ajouter(requireContext(), mot, JeuCarte.MO_AN_KARENAJ)
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MO_AN_KARENAJ, null, if (gagnee) 1 else 0
+                )
+            }
 
             enleverPochette()
             Pochette.ouvrir(
@@ -8409,6 +8507,10 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Une étape du voyage s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.voyage.Voyage
+                .palierDemande(requireContext(), JeuCarte.FRAZ_A_TWOU)
+                ?.let { difficulty = ClozeDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
             val dp = { v: Float -> TableDeJeu.dp(activity, v) }
 
@@ -8879,6 +8981,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun endRound() {
             val manche = round
             memoire.finie = true
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.FRAZ_A_TWOU, difficulty.level, gagnes.size
+                )
+            }
             btnSuite.visibility = View.GONE
             enleverPochette()
             Pochette.ouvrir(
@@ -9104,6 +9211,10 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Une étape du voyage s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.voyage.Voyage
+                .palierDemande(requireContext(), JeuCarte.MOKWARE)
+                ?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             val colonne = LinearLayout(activity).apply {
@@ -9698,6 +9809,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun ouvrirPochette() {
             val partie = session ?: return
             val grille = partie.grid
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MOKWARE, difficulte.level, resolus.size
+                )
+            }
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -9881,6 +9997,8 @@ class SettingsActivity : AppCompatActivity() {
         private var grilleChoix: View? = null
 
         private var tvCarnetTotal: TextView? = null
+        private var tvVoyageProgres: TextView? = null
+        private var tvBarreRetour: TextView? = null
         private var tvCarnetRevision: TextView? = null
         private var tvCarnetDetail: TextView? = null
 
@@ -9916,6 +10034,19 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🔡", "Mo an plas", "Casez les mots donnés dans la grille vide",
                 "#00796B") { ChasseCroiseFragment() }
         )
+
+        /**
+         * Le voyage s'ouvre dans le même cadre qu'un jeu, mais par sa
+         * bannière et non par une tuile : il ne fait que proposer un ordre
+         * entre les six jeux, et tous restent ouverts en dehors de lui
+         * (voir [com.example.kreyolkeyboard.voyage.Voyage]).
+         */
+        private val voyage = Jeu(
+            "🗺️", JEU_VOYAGE, "Un ordre à travers la Guadeloupe", "#27864D"
+        ) { com.example.kreyolkeyboard.voyage.VoyageFragment() }
+
+        /** Tout ce qui s'ouvre dans le cadre : les sept jeux, puis le voyage. */
+        private val ouvrables: List<Jeu> get() = jeux + voyage
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -9958,10 +10089,15 @@ class SettingsActivity : AppCompatActivity() {
             rootView = colonne
             // Après une rotation, on rouvre le jeu qui était ouvert, et le
             // même : le système l'a restauré dans son cadre, avec sa partie.
-            activity.jeuOuvert.takeIf { it in jeux.indices }?.let { i ->
+            val ouvrable = ouvrables
+            val ouvert = activity.jeuOuvert.takeIf { it in ouvrable.indices }
+            ouvert?.let { i ->
                 val restaure = childFragmentManager.findFragmentById(R.id.conteneur_jeu)
-                if (restaure != null) ouvrirLeJeu(jeux[i], restaure) else ouvrirLeJeu(jeux[i])
+                if (restaure != null) ouvrirLeJeu(ouvrable[i], restaure) else ouvrirLeJeu(ouvrable[i])
             }
+            // Rien d'ouvert : aucune étape du voyage n'est en cours, et la
+            // prochaine partie jouée librement ne compte pour aucune.
+            if (ouvert == null) com.example.kreyolkeyboard.voyage.Voyage.quitter(activity)
             return colonne
         }
 
@@ -9998,12 +10134,13 @@ class SettingsActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
-                addView(TextView(activity).apply {
+                tvBarreRetour = TextView(activity).apply {
                     text = "‹  Tous les jeux"
                     textSize = 16f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(Color.parseColor("#1976D2"))
-                })
+                }
+                addView(tvBarreRetour)
                 setOnClickListener { fermerLeJeu() }
             }
 
@@ -10040,6 +10177,7 @@ class SettingsActivity : AppCompatActivity() {
             // **derrière** lui. Ici, l'onglet est le contenu de l'activité et
             // la pochette d'une case s'ouvre comme celle d'une partie.
             banniereNwel(activity)?.let { colonne.addView(it) }
+            colonne.addView(banniereVoyage(activity))
 
             // Deux cartes par ligne : une carte pleine largeur pour chacun
             // aurait poussé les derniers jeux hors de l'écran, là où on ne les
@@ -10265,16 +10403,95 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        /**
+         * La bannière du voyage, sous celle du carnet.
+         *
+         * Comme elle, elle ne lit que des préférences : les étapes franchies
+         * et le lieu où l'on en est. Rien ici ne touche aux actifs, un onglet
+         * qui s'ouvre n'a pas à attendre le disque.
+         */
+        private fun banniereVoyage(activity: SettingsActivity): View {
+            val d = resources.displayMetrics.density
+            fun dp(v: Float) = (v * d).toInt()
+            val accent = Color.parseColor(voyage.couleur)
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(18f) }
+                background = GradientDrawable().apply {
+                    cornerRadius = 16f * d
+                    setColor(accent)
+                }
+                addView(TextView(activity).apply {
+                    text = voyage.emoji
+                    textSize = 30f
+                    setPadding(0, 0, dp(14f), 0)
+                })
+                addView(LinearLayout(activity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                    )
+                    addView(TextView(activity).apply {
+                        text = "Vwayaj"
+                        textSize = 18f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                    })
+                    tvVoyageProgres = TextView(activity).apply {
+                        textSize = 13f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                    }
+                    addView(tvVoyageProgres)
+                    addView(TextView(activity).apply {
+                        text = "Les six jeux, étape par étape, de lieu en lieu."
+                        textSize = 13f
+                        setTextColor(0xFFC9E7D4.toInt())
+                        setPadding(0, dp(2f), 0, 0)
+                    })
+                })
+                addView(TextView(activity).apply {
+                    text = "Ouvrir  ›"
+                    textSize = 14f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(accent)
+                    setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
+                    background = GradientDrawable().apply {
+                        cornerRadius = 20f * d
+                        setColor(Color.WHITE)
+                    }
+                })
+                isClickable = true
+                setOnClickListener { ouvrirLeJeu(voyage) }
+                majBanniereVoyage()
+            }
+        }
+
+        private fun majBanniereVoyage() {
+            val ctx = context ?: return
+            val v = com.example.kreyolkeyboard.voyage.Voyage
+            val etape = v.etape(v.actuelle(ctx))
+            tvVoyageProgres?.text =
+                "Étape ${etape?.numero ?: 1} sur ${v.taille}" +
+                    (etape?.let { "  ·  ${it.nom}" } ?: "")
+        }
+
         override fun onResume() {
             super.onResume()
             majBanniereCarnet()
+            majBanniereVoyage()
             // Un jeu demandé depuis l'accueil (« Rejouer », « Réviser maintenant »)
             val activite = activity as? SettingsActivity ?: return
             activite.jeuDemande?.let { nom ->
                 val revision = activite.revisionDemandee
                 activite.jeuDemande = null
                 activite.revisionDemandee = false
-                jeux.firstOrNull { it.nom == nom }?.let { jeu ->
+                ouvrables.firstOrNull { it.nom == nom }?.let { jeu ->
                     if (revision && nom == JEU_SONJE) ouvrirLeJeu(jeu, BoiteFragment.pourRevision())
                     else ouvrirLeJeu(jeu)
                 }
@@ -10409,10 +10626,18 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun ouvrirLeJeu(jeu: Jeu, fragment: Fragment = jeu.fabrique()) {
             val conteneur = conteneurJeu ?: return
-            // Sonjé a sa propre carte sur l'accueil : seul un jeu devient
-            // « votre dernier jeu »
-            if (jeu.nom != JEU_SONJE) (activity as? SettingsActivity)?.retenirDernierJeu(jeu.emoji, jeu.nom)
-            (activity as? SettingsActivity)?.jeuOuvert = jeux.indexOf(jeu)
+            // Sonjé a sa propre carte sur l'accueil, et le voyage n'est pas
+            // une partie à reprendre : seul un jeu devient « votre dernier
+            // jeu »
+            if (jeu.nom != JEU_SONJE && jeu !== voyage) {
+                (activity as? SettingsActivity)?.retenirDernierJeu(jeu.emoji, jeu.nom)
+            }
+            (activity as? SettingsActivity)?.jeuOuvert = ouvrables.indexOf(jeu)
+            // Un jeu lancé depuis le voyage y ramène, et la barre le dit.
+            val depuisLeVoyage = jeu !== voyage &&
+                com.example.kreyolkeyboard.voyage.Voyage.enCours(requireContext()) != null
+            tvBarreRetour?.text =
+                if (depuisLeVoyage) "‹  Retour au voyage" else "‹  Tous les jeux"
             if (!fragment.isAdded) {
                 childFragmentManager.beginTransaction().apply {
                     // Un seul jeu à la fois dans le cadre.
@@ -10422,16 +10647,45 @@ class SettingsActivity : AppCompatActivity() {
             }
             grilleChoix?.visibility = View.GONE
             conteneur.visibility = View.VISIBLE
-            barreRetour?.visibility = View.VISIBLE
+            // Le voyage porte son propre chevron de sortie dans son en-tête.
+            barreRetour?.visibility = if (jeu === voyage) View.GONE else View.VISIBLE
             // Le bandeau et la barre des destinations s'effacent : on sort par
             // « Retour aux jeux » ou par le retour d'Android (27.5.0).
             (activity as? SettingsActivity)?.pleinEcranJeu(true)
             retourAuChoix.isEnabled = true
         }
 
-        private fun fermerLeJeu() {
+        /**
+         * Une étape lancée depuis le voyage : le jeu de l'étape s'ouvre, et sa
+         * barre de retour ramène au voyage.
+         */
+        fun jouerDepuisLeVoyage(nom: String) {
+            jeux.firstOrNull { it.nom == nom }?.let { ouvrirLeJeu(it) }
+        }
+
+        /**
+         * Public, et non `private` : le voyage ferme son propre écran par le
+         * chevron de son en-tête.
+         */
+        fun fermerLeJeu() {
             val conteneur = conteneurJeu ?: return
+            // La fin d'une étape ramène au voyage, qui montre ce qu'elle a
+            // donné, plutôt qu'au choix des jeux.
+            val ctx = context
+            if (ctx != null && com.example.kreyolkeyboard.voyage.Voyage.enCours(ctx) != null) {
+                com.example.kreyolkeyboard.voyage.Voyage.quitter(ctx)
+                val sur = (activity as? SettingsActivity)?.jeuOuvert ?: -1
+                if (sur != ouvrables.indexOf(voyage)) {
+                    ouvrirLeJeu(voyage)
+                    return
+                }
+            }
             (activity as? SettingsActivity)?.jeuOuvert = -1
+            // Le hub redevient visible sans repasser par onResume : les deux
+            // bannières se remettraient à jour au prochain onglet, trop tard
+            // pour la partie qu'on vient de finir.
+            majBanniereCarnet()
+            majBanniereVoyage()
             childFragmentManager.findFragmentById(conteneur.id)?.let {
                 childFragmentManager.beginTransaction().remove(it).commit()
             }
@@ -10448,6 +10702,8 @@ class SettingsActivity : AppCompatActivity() {
             conteneurJeu = null
             barreRetour = null
             grilleChoix = null
+            tvVoyageProgres = null
+            tvBarreRetour = null
         }
     }
 
@@ -10549,6 +10805,10 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Une étape du voyage s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.voyage.Voyage
+                .palierDemande(requireContext(), JeuCarte.MO_AN_PLAS)
+                ?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             val colonne = LinearLayout(activity).apply {
@@ -11122,6 +11382,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun ouvrirPochette() {
             val partie = session ?: return
             val grille = partie.grid
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MO_AN_PLAS, difficulte.level, resolus.size
+                )
+            }
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,

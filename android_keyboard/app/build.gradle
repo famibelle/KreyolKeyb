@@ -58,8 +58,8 @@ android {
         minSdk = 24
         targetSdk = 36
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 272300
-        versionName "27.23.0"
+        versionCode = 272400
+        versionName "27.24.0"
         
         // Améliorer la compatibilité Samsung ULTRA
         multiDexEnabled true

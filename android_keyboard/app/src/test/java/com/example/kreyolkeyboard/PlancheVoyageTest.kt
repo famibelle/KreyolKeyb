@@ -1,0 +1,189 @@
+package com.example.kreyolkeyboard
+
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.view.View
+import android.widget.TextView
+import com.example.kreyolkeyboard.voyage.Voyage
+import com.example.kreyolkeyboard.voyage.VoyageFragment
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import java.io.File
+
+/**
+ * L'écran du voyage, monté pour de vrai.
+ *
+ * Il ne suffit pas que le modèle soit juste : la route porte trente-deux
+ * jalons et six panneaux, et ce qui s'y casse (un nom de lieu rogné, une
+ * fiche sans bouton, un panneau sur un jeton) ne se voit qu'en regardant.
+ * Ce test monte le fragment dans une vraie activité, vérifie ce qui doit
+ * s'y lire, et garde les planches avec `-Pplanche=<dossier>`.
+ */
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "fr-w360dp-h800dp-xhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class PlancheVoyageTest {
+
+    private val dossier: File? =
+        System.getProperty("planche")?.takeIf { it.isNotBlank() }?.let { File(it) }
+    private val ctx: Context get() = RuntimeEnvironment.getApplication()
+
+    @Before
+    fun vider() {
+        ctx.getSharedPreferences("kreyol_voyage_prefs", Context.MODE_PRIVATE)
+            .edit().clear().commit()
+    }
+
+    @Test
+    fun laFicheDitOuLOnEstEtCeQuOnVaJouer() {
+        val vue = ecran()
+        val etape = Voyage.ETAPES.first()
+        assertNotNull("le titre manque", texte(vue, "Vwayaj"))
+        assertNotNull("le lieu de l'étape manque", texte(vue, etape.nom))
+        assertNotNull("le jeu de l'étape manque", texte(vue, etape.jeu.nom))
+        assertNotNull("le bouton manque", texte(vue, "Jouer"))
+        assertNotNull("les étapes franchies manquent", texte(vue, "0 / ${Voyage.taille}"))
+    }
+
+    @Test
+    fun uneEtapeFranchieSeRejoueEtLaSuivanteSOuvre() {
+        franchir(1)
+        val vue = ecran()
+        val deuxieme = Voyage.etape(2)!!
+        // La fiche s'ouvre là où l'on en est, c'est-à-dire sur l'étape 2.
+        assertNotNull("l'étape en cours a changé", texte(vue, deuxieme.nom))
+        assertNotNull("le gain de la partie n'est pas dit", texte(vue, "Étape 1 franchie"))
+        assertNotNull("le total n'a pas bougé", texte(vue, "1 / ${Voyage.taille}"))
+    }
+
+    @Test
+    fun uneEtapeFermeeNeSeJouePas() {
+        val vue = ecran()
+        val fragment = dernierFragment!!
+        // Toucher une étape loin devant : la fiche la montre fermée.
+        val vueVoyage = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueVoyage }
+        assertNotNull("la route manque", vueVoyage)
+        (vueVoyage as com.example.kreyolkeyboard.voyage.VueVoyage).surEtape?.invoke(9)
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        val bouton = texte(fragment.requireView(), "Franchissez l'étape 8")
+        assertNotNull("une étape fermée devrait le dire", bouton)
+        assertTrue("le bouton d'une étape fermée devrait être éteint", bouton?.isEnabled == false)
+    }
+
+    @Test
+    fun planche() {
+        if (dossier == null) return
+        File(dossier, "maquette").mkdirs()
+        garder(ecran(), "voyage_depart.png")
+
+        // Un voyage commencé : neuf étapes franchies, deux régions ouvertes.
+        (1..9).forEach { franchir(it) }
+        garder(ecran(), "voyage_en_cours.png")
+
+        // Le hub des jeux, où la bannière du voyage vient sous celle du
+        // carnet : c'est par là qu'on y entre.
+        val hub = SettingsActivity.GamesFragment()
+        activite!!.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, hub, "hub").commitNow()
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        val vh = hub.requireView()
+        val dh = ctx.resources.displayMetrics.density
+        vh.measure(
+            View.MeasureSpec.makeMeasureSpec((360 * dh).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec((800 * dh).toInt(), View.MeasureSpec.EXACTLY)
+        )
+        vh.layout(0, 0, (360 * dh).toInt(), (800 * dh).toInt())
+        assertNotNull("la bannière du voyage manque", texte(vh, "Étape 10 sur 32"))
+        garder(vh, "voyage_hub.png")
+        activite!!.supportFragmentManager.beginTransaction().remove(hub).commitNow()
+
+        // L'aperçu de « Kréyòl an mwen », construit par réflexion : la carte
+        // est privée, et son onglet demande les statistiques d'usage.
+        val carte = SettingsActivity::class.java
+            .getDeclaredMethod("carteDuVoyage").apply { isAccessible = true }
+            .invoke(activite!!) as View
+        val d = ctx.resources.displayMetrics.density
+        val l = (360 * d).toInt()
+        carte.measure(
+            View.MeasureSpec.makeMeasureSpec(l - (32 * d).toInt(), View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
+        )
+        carte.layout(0, 0, carte.measuredWidth, carte.measuredHeight)
+        val b = Bitmap.createBitmap(carte.measuredWidth, carte.measuredHeight, Bitmap.Config.ARGB_8888)
+        b.eraseColor(Matiere.couleur(Matiere.FOND))
+        carte.draw(Canvas(b))
+        File(dossier, "maquette/voyage_apercu.png").outputStream().use {
+            b.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
+
+    // ---- Les outils du test.
+
+    private var activite: SettingsActivity? = null
+    private var dernierFragment: VoyageFragment? = null
+
+    /** Le fragment du voyage, monté dans une activité et mis en page. */
+    private fun ecran(): View {
+        val a = activite ?: Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+            .also { activite = it }
+        dernierFragment?.let {
+            a.supportFragmentManager.beginTransaction().remove(it).commitNow()
+        }
+        val fragment = VoyageFragment()
+        dernierFragment = fragment
+        a.supportFragmentManager.beginTransaction()
+            .add(android.R.id.content, fragment, "voyage").commitNow()
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+        val vue = fragment.requireView()
+        val d = ctx.resources.displayMetrics.density
+        val l = (360 * d).toInt()
+        val h = (800 * d).toInt()
+        vue.measure(
+            View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.EXACTLY)
+        )
+        vue.layout(0, 0, l, h)
+        // La fenêtre a sa hauteur : la route peut se poser sur l'étape en
+        // cours. Dans l'application, la mise en page le déclenche ; ici,
+        // elle est faite à la main.
+        fragment.placerLeDefilement()
+        return vue
+    }
+
+    private fun garder(vue: View, nom: String) {
+        val b = Bitmap.createBitmap(vue.width, vue.height, Bitmap.Config.ARGB_8888)
+        vue.draw(Canvas(b))
+        File(dossier, "maquette/$nom").outputStream().use {
+            b.compress(Bitmap.CompressFormat.PNG, 100, it)
+        }
+    }
+
+    private fun franchir(numero: Int) {
+        val etape = Voyage.etape(numero)!!
+        Voyage.lancer(ctx, numero)
+        Voyage.surPartieFinie(ctx, etape.jeu, etape.palier, 2 + numero % 3)
+        Voyage.quitter(ctx)
+    }
+
+    private fun descendre(vue: View, prise: (View) -> Boolean): View? {
+        if (prise(vue)) return vue
+        if (vue is android.view.ViewGroup) {
+            for (i in 0 until vue.childCount) {
+                descendre(vue.getChildAt(i), prise)?.let { return it }
+            }
+        }
+        return null
+    }
+
+    private fun texte(vue: View, morceau: String): TextView? =
+        descendre(vue) { it is TextView && it.text.contains(morceau) } as TextView?
+}
