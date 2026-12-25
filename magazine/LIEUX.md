@@ -247,3 +247,27 @@ Pages web lues par extraits de recherche, pas en entier.
 | 19 | Sept pêcheurs, timbre de 5 centimes | comptés sur le dessin de l'application et lus sur la carte postale |
 
 « Senn », la senne : Sonny Rupaire l'écrit ainsi (« mwen ka halé senn-la »). « Pòkò » : l'écriture rétablie par le clavier ; « poko » se lit aussi.
+
+## B1, numéro 5 : « Le port et le charbon »
+
+Les pages web n'ont été lues que par extraits de recherche. Le livre a été lu en entier pour les pages citées.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 8 | Paniers de 25 à 50 kilos, à Fort-de-France | uniondesfemmesmartinique.com ; la1ere.franceinfo.fr, « les charbonnières » (hommage de l'Union des femmes de Martinique) |
+| 10 | Sidoni, le cahier et la file | récit inventé pour le magazine, et présenté comme tel sur la page |
+| 12 | 1951, égalité de salaire « pour un travail de valeur égale » | Organisation internationale du travail, convention n° 100, 29 juin 1951 (hrlibrary.umn.edu, ilo100) |
+| 14 | Le port, porte du monde avant l'avion ; terrailles, foule, petits commerces autour | « Scènes des Antilles antan lontan », HC Éditions, 2009, pages 20 et 21 |
+| 14 | Parc à charbon à la pointe Fouillole, 1862 | pop.culture.gouv.fr, notice Mérimée IA97100211 |
+| 15 | Femmes, panier sur la tête, poussière noire, maigre salaire | même livre, pages 26 et 27. Ses photos de porteuses viennent de Fort-de-France : elles ne sont pas reprises, et la page le dit |
+| 15 | Syndicat et caisse d'entraide ; rond-point des Charbonnières, 25 mars 2017 | uniondesfemmesmartinique.com ; map.herstoryproject.eu, port de Fort-de-France |
+| 14, 15, 17 | Photos : débarquement de terrailles, dépôt de charbon, marché au charbon, débarquement de la morue, toutes à Pointe-à-Pitre | cartes postales anciennes, même livre |
+| 15 | Le marché vend du charbon de bois | ce que montre la photo (sacs, vente au détail) ; à confirmer par Medhi |
+| 16 | Campêche : épines, fleurs jaunes de février à mai, miel, teinture rouge à noire exportée du XVIIe au XIXe siècle, bon charbon, origine Mexique et Amérique centrale | gwadabotanica.fr ; tela-botanica.org, Smart'Flore ; en.wikipedia.org, « Haematoxylum campechianum ». La hauteur varie selon les sources : non imprimée |
+| 16 | 28 avril, sécurité et santé au travail | ilo.org |
+| 17 | Barbillon de la morue ; Atlantique Nord | gnb.ca, fiche « morue » ; peche.com |
+| 17 | Morue de moindre qualité vendue à la Caraïbe pour nourrir les esclaves | heritage.nf.ca, commerce du XIXe siècle ; « West India cure » |
+| 17 | Moratoire canadien, 2 juillet 1992 | thecanadianencyclopedia.ca |
+| 19 | LKP, 20 janvier 2009, 44 jours, une cinquantaine d'organisations | universalis.fr ; eurofound.europa.eu ; fr.wikipedia.org |
+
+« Pwofitasyon » : sens du Wiktionnaire (« comportement abusif »). « Ravèt pa ni rézon douvan poul » : relevé chez Sonny Rupaire, mais proverbe commun, imprimé sans nom d'auteur.
