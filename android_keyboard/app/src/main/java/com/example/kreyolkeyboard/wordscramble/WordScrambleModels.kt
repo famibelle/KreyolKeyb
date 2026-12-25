@@ -59,10 +59,9 @@ object WordScrambleData {
                 val wordArray = jsonArray.getJSONArray(i)
                 val word = wordArray.getString(0)
                 
-                // Filtrer par longueur selon difficulté
-                if (isValidForDifficulty(word, difficulty)) {
-                    words.add(word)
-                }
+                // Tout le dictionnaire : le cache sert aux trois difficultés,
+                // le tri par longueur se fait à la sortie.
+                words.add(word)
             }
             
             cachedWords = words

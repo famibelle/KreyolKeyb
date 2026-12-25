@@ -23,7 +23,7 @@ import com.example.kreyolkeyboard.table.TableDeJeu
 /**
  * Le bilan de fin de partie (27.17.0, d'après LuxKeyb 70.7.0) : les étoiles,
  * le score, trois cases de chiffres, « Relire les phrases », puis les mots de
- * la partie avec leur sens. Commun aux jeux ; Fraz a twou l'inaugure.
+ * la partie avec leur sens. Commun aux six jeux depuis la 27.20.0.
  *
  * Il vient **après** la pochette, qui a déjà montré les cartes : il ne les
  * recompte pas, il redonne les mots à lire une dernière fois.
@@ -60,28 +60,47 @@ object BilanPartie {
     fun precision(justes: Int, ratees: Int): Int =
         if (justes + ratees <= 0) 0 else Math.round(justes * 100f / (justes + ratees))
 
+    /** Mo an Karénaj : trois étoiles jusqu'au troisième essai, deux jusqu'au cinquième. */
+    fun etoilesPourEssais(essais: Int): Int = when {
+        essais <= 3 -> 3
+        essais <= 5 -> 2
+        else -> 1
+    }
+
+    /** Les jeux de grille : trois étoiles sans reprise, deux jusqu'à deux. */
+    fun etoilesPourReprises(reprises: Int): Int = when {
+        reprises <= 0 -> 3
+        reprises <= 2 -> 2
+        else -> 1
+    }
+
+    /**
+     * [score] et [sur] nuls : le jeu ne compte pas de points sur un total.
+     * [nbEtoiles] nul : pas d'étoiles (une partie perdue, un jeu sans note).
+     */
     fun montrer(
         context: Context,
         titre: String,
         message: String,
-        score: Int,
-        sur: Int,
+        score: Int?,
+        sur: Int?,
         cases: List<Case>,
         mots: List<Mot>,
         relire: (() -> Unit)?,
         rejouer: () -> Unit,
-        fermer: () -> Unit
+        fermer: () -> Unit,
+        nbEtoiles: Int? = if (score != null && sur != null) etoiles(score, sur) else null,
+        couleur: Int = Matiere.couleur(Encres.ORANGE)
     ): Dialog {
         val anime = !Pochette.animationsReduites(context)
-        val nbEtoiles = etoiles(score, sur)
         val colonne = colonne(context)
 
         val rang = LinearLayout(context).apply {
             gravity = Gravity.CENTER
-            contentDescription = context.getString(R.string.bilan_etoiles, nbEtoiles)
+            contentDescription = context.getString(R.string.bilan_etoiles, nbEtoiles ?: 0)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         }
-        repeat(3) { i ->
+        if (nbEtoiles != null) repeat(3) { i ->
             val pleine = i < nbEtoiles
             rang.addView(TextView(context).apply {
                 // La forme dit l'état autant que la couleur : pleine ou creuse.
@@ -98,9 +117,12 @@ object BilanPartie {
                 }
             })
         }
-        colonne.addView(rang)
+        // Une partie perdue n'a pas d'étoiles : trois creuses seraient une note.
+        if (nbEtoiles != null) colonne.addView(rang)
         colonne.addView(texte(context, titre, 22f, gras = true, centre = true))
-        colonne.addView(texte(context, "$score / $sur", 34f, gras = true, centre = true))
+        if (score != null) colonne.addView(
+            texte(context, if (sur != null) "$score / $sur" else "$score", 34f, gras = true, centre = true)
+        )
         colonne.addView(texte(context, message, 15f, centre = true, encre = Matiere.ENCRE_ATTENUEE))
 
         val rangee = LinearLayout(context)
@@ -109,11 +131,11 @@ object BilanPartie {
                 0, LinearLayout.LayoutParams.MATCH_PARENT, 1f
             ).apply { if (i > 0) marginStart = dp(context, 8f) })
         }
-        colonne.addView(rangee, pleineLargeur(context, 14f))
+        if (cases.isNotEmpty()) colonne.addView(rangee, pleineLargeur(context, 14f))
 
         if (relire != null) {
             colonne.addView(TableDeJeu.boutonContour(
-                context, context.getString(R.string.bilan_relire), Matiere.couleur(Encres.ORANGE)
+                context, context.getString(R.string.bilan_relire), couleur
             ).apply { setOnClickListener { relire() } }, pleineLargeur(context, 14f))
         }
 
@@ -127,7 +149,7 @@ object BilanPartie {
             addView(TableDeJeu.boutonContour(context, context.getString(R.string.fermer), Matiere.couleur(Matiere.ENCRE_ATTENUEE)).apply {
                 setOnClickListener { dialogue.cancel() }
             }, LinearLayout.LayoutParams(0, dp(context, 48f), 1f))
-            addView(TableDeJeu.boutonPlein(context, context.getString(R.string.bilan_rejouer), Matiere.couleur(Encres.ORANGE)).apply {
+            addView(TableDeJeu.boutonPlein(context, context.getString(R.string.bilan_rejouer), couleur).apply {
                 setOnClickListener { dialogue.dismiss(); rejouer() }
             }, LinearLayout.LayoutParams(0, dp(context, 48f), 1f).apply { marginStart = dp(context, 10f) })
         }
@@ -136,7 +158,7 @@ object BilanPartie {
         // le joueur l'ait voulu, et le bilan doit alors revenir.
         dialogue.setOnCancelListener { fermer() }
         dialogue.show()
-        if (nbEtoiles > 0 && anime) lancerPapiers(dialogue, rang, 200L + nbEtoiles * 220L)
+        if (nbEtoiles != null && nbEtoiles > 0 && anime) lancerPapiers(dialogue, rang, couleur, 200L + nbEtoiles * 220L)
         return dialogue
     }
 
@@ -249,7 +271,7 @@ object BilanPartie {
     /** Un mot sur sa plaque de bois, et son sens à côté. */
     private fun ligneDuMot(ctx: Context, mot: Mot): View = LinearLayout(ctx).apply {
         gravity = Gravity.CENTER_VERTICAL
-        contentDescription = "${mot.forme}, ${mot.glose}"
+        contentDescription = if (mot.glose.isEmpty()) mot.forme else "${mot.forme}, ${mot.glose}"
         importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         addView(TextView(ctx).apply {
             text = mot.forme
@@ -274,14 +296,14 @@ object BilanPartie {
     }
 
     /** Une petite gerbe de papier sous les étoiles, sans bruit. */
-    private fun lancerPapiers(dialogue: Dialog, rang: View, delai: Long) {
+    private fun lancerPapiers(dialogue: Dialog, rang: View, couleur: Int, delai: Long) {
         rang.postDelayed({
             val hote = dialogue.findViewById<ViewGroup>(android.R.id.content)
             if (!dialogue.isShowing || hote == null || !rang.isAttachedToWindow) return@postDelayed
             val ou = IntArray(2).also { rang.getLocationInWindow(it) }
             Gerbe.lancer(
                 hote, ou[0] + rang.width / 2f, ou[1] + rang.height * 0.8f,
-                Gerbe.couleursJuste(Matiere.couleur(Encres.ORANGE)), nombre = 24, duree = 1_100L
+                Gerbe.couleursJuste(couleur), nombre = 24, duree = 1_100L
             )
         }, delai)
     }

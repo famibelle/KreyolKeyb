@@ -57,7 +57,22 @@ data class WordSearchWord(
     val startCol: Int,
     val direction: WordDirection,
     var isFound: Boolean = false
-)
+) {
+    /** Les cases du mot dans une grille de côté [cote], de la première lettre à la dernière. */
+    fun cases(cote: Int): List<Int> {
+        val (dl, dc) = when (direction) {
+            WordDirection.HORIZONTAL -> 0 to 1
+            WordDirection.VERTICAL -> 1 to 0
+            WordDirection.DIAGONAL_DOWN_RIGHT -> 1 to 1
+            WordDirection.DIAGONAL_DOWN_LEFT -> 1 to -1
+            WordDirection.HORIZONTAL_REVERSE -> 0 to -1
+            WordDirection.VERTICAL_REVERSE -> -1 to 0
+            WordDirection.DIAGONAL_UP_RIGHT -> -1 to 1
+            WordDirection.DIAGONAL_UP_LEFT -> -1 to -1
+        }
+        return word.indices.map { (startRow + dl * it) * cote + startCol + dc * it }
+    }
+}
 
 enum class WordDirection {
     HORIZONTAL,

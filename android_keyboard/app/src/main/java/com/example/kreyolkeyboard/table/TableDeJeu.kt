@@ -15,6 +15,7 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.appcompat.app.AlertDialog
 import com.example.kreyolkeyboard.Matiere
 import com.example.kreyolkeyboard.R
 
@@ -25,7 +26,7 @@ import com.example.kreyolkeyboard.R
  * relief**, un seul bouton plein par écran, les règles derrière un « ? ».
  *
  * Les couleurs viennent de [Matiere] : le menu et les jeux sont la même table.
- * Fraz a twou s'y joue ; les autres jeux y passeront un par un.
+ * Fraz a twou l'a inaugurée ; les six jeux s'y jouent depuis la 27.20.0.
  */
 object TableDeJeu {
 
@@ -34,9 +35,13 @@ object TableDeJeu {
     const val FILET = Matiere.FILET
     const val ENCRE = Matiere.ENCRE
     const val ENCRE_ATTENUEE = Matiere.ENCRE_ATTENUEE
+    const val GRAVEE = Matiere.GRAVEE
     const val BOIS_CLAIR = Matiere.BOIS_CLAIR
     const val BOIS = Matiere.BOIS
     const val BOIS_BORD = Matiere.BOIS_BORD
+
+    /** Le bord d'une tuile blanche : le beige de l'ombre du papier. */
+    const val BORD_BLANC = "#E0D9CC"
 
     /** Le mot écrit sur une tuile de bois : 8,02:1 dessus. */
     const val ENCRE_BOIS = "#3E2723"
@@ -237,6 +242,62 @@ object TableDeJeu {
             addView(perles)
             addView(droite)
         }
+
+    /** Une ligne de texte de la progression : le compteur, atténué, ou le score, en gras. */
+    fun compteur(ctx: Context, gras: Boolean = false): TextView = TextView(ctx).apply {
+        textSize = if (gras) 14f else 13f
+        setTextColor(Color.parseColor(if (gras) ENCRE else ENCRE_ATTENUEE))
+        if (gras) setTypeface(null, Typeface.BOLD)
+        maxLines = 1
+    }
+
+    /** Le tapis du jeu, prêt à recevoir son plateau. */
+    fun tapis(ctx: Context, couleurJeu: Int): LinearLayout = LinearLayout(ctx).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
+        layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+        ).apply { bottomMargin = dp(ctx, 12f) }
+        poserTapis(this, couleurJeu)
+        clipChildren = false
+        clipToPadding = false
+    }
+
+    /**
+     * Une case de grille : sa face, qu'on recolore, posée sur un bord beige
+     * de 2 dp. Rend le fond de la vue et la face.
+     */
+    fun caseDeGrille(ctx: Context): Pair<Drawable, GradientDrawable> {
+        val r = dp(ctx, 4f).toFloat()
+        val face = GradientDrawable().apply { cornerRadius = r; setColor(Color.WHITE) }
+        val bord = GradientDrawable().apply { cornerRadius = r; setColor(Color.parseColor(BORD_BLANC)) }
+        return LayerDrawable(arrayOf(bord, face)).apply { setLayerInset(1, 0, 0, 0, dp(ctx, 2f)) } to face
+    }
+
+    /** Les règles et les crédits, derrière le « ? » de l'en-tête. */
+    fun montrerRegles(ctx: Context, texte: String) {
+        AlertDialog.Builder(ctx)
+            .setTitle(ctx.getString(R.string.jeu_regles))
+            .setMessage(texte)
+            .setPositiveButton(android.R.string.ok, null)
+            .show()
+    }
+
+    /**
+     * Une nouvelle partie ne jette pas celle en cours sans le demander : les
+     * icônes sont en haut, là où la main passe. [commencee] faux : rien à
+     * perdre, [nouvelle] part tout de suite. [reprise] suit un refus.
+     */
+    fun demanderNouvellePartie(ctx: Context, commencee: Boolean, reprise: () -> Unit = {}, nouvelle: () -> Unit) {
+        if (!commencee) { nouvelle(); return }
+        AlertDialog.Builder(ctx)
+            .setTitle(ctx.getString(R.string.jeu_nouvelle_partie) + " ?")
+            .setMessage(ctx.getString(R.string.jeu_abandonner))
+            .setPositiveButton(ctx.getString(R.string.jeu_nouvelle_partie)) { _, _ -> nouvelle() }
+            .setNegativeButton(ctx.getString(R.string.jeu_continuer)) { d, _ -> d.cancel() }
+            .setOnCancelListener { reprise() }
+            .show()
+    }
 
     /** L'état d'une tuile de bois sur la table : voir [peindreTuile]. */
     enum class EtatTuile { LIBRE, ETEINTE, VIDE }

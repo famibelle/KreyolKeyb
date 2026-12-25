@@ -13,6 +13,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
 import android.view.animation.AccelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import android.view.animation.LinearInterpolator
 import android.view.animation.OvershootInterpolator
 import android.widget.FrameLayout
@@ -149,6 +150,97 @@ object Gerbe {
                         start()
                     }
                 }.start()
+        }
+    }
+
+    /** « mot · sens », le mot en gras (à l'[encre] donnée) ; le mot seul si le sens manque. */
+    fun motEtSens(mot: String, sens: String?, encre: Int? = null): CharSequence =
+        android.text.SpannableString(if (sens.isNullOrBlank()) mot else "$mot · $sens").apply {
+            setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, mot.length, 0)
+            if (encre != null) setSpan(android.text.style.ForegroundColorSpan(encre), 0, mot.length, 0)
+        }
+
+    /** La boîte qui contient toutes les [vues], dans la fenêtre. */
+    fun boite(vues: List<View>): RectF? {
+        val o = IntArray(2)
+        return vues.map {
+            it.getLocationInWindow(o)
+            RectF(o[0].toFloat(), o[1].toFloat(), (o[0] + it.width).toFloat(), (o[1] + it.height).toFloat())
+        }.reduceOrNull { a, b -> a.apply { union(b) } }
+    }
+
+    /**
+     * L'étiquette d'un mot trouvé (27.20.0, portée de LuxKeyb 70.9.0) : une pastille blanche
+     * cernée de [bord] qui surgit au point ([x], [y]) de la fenêtre, se tient
+     * un instant, puis monte en s'effaçant. [texte] dit le mot et son sens :
+     * la récompense est la leçon. Elle ne prend ni le doigt ni le focus.
+     */
+    fun etiquette(hote: ViewGroup, x: Float, y: Float, texte: CharSequence, bord: Int, encre: Int) {
+        val ctx = hote.context
+        val d = ctx.resources.displayMetrics.density
+        val bulle = TextView(ctx).apply {
+            text = texte
+            textSize = 15f
+            setTextColor(encre)
+            gravity = Gravity.CENTER
+            maxLines = 2
+            maxWidth = (hote.width * 0.8f).toInt()
+            setPadding((14 * d).toInt(), (6 * d).toInt(), (14 * d).toInt(), (7 * d).toInt())
+            background = GradientDrawable().apply {
+                cornerRadius = 18 * d
+                setColor(Color.WHITE)
+                setStroke((2.5f * d).toInt(), bord)
+            }
+            elevation = 12 * d
+            isClickable = false
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            alpha = 0f
+        }
+        hote.addView(
+            bulle,
+            FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.TOP or Gravity.START)
+        )
+        bulle.post {
+            if (bulle.parent == null) return@post
+            val h = IntArray(2).also { hote.getLocationInWindow(it) }
+            bulle.x = (x - h[0] - bulle.width / 2f).coerceIn(4 * d, hote.width - bulle.width - 4 * d)
+            bulle.y = y - h[1] - bulle.height / 2f
+            bulle.scaleX = 0.5f
+            bulle.scaleY = 0.5f
+            bulle.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(200)
+                .setInterpolator(OvershootInterpolator(2.2f)).withEndAction {
+                    bulle.animate().setStartDelay(700).alpha(0f).translationYBy(-44 * d).setDuration(520)
+                        .setInterpolator(DecelerateInterpolator())
+                        .withEndAction { (bulle.parent as? ViewGroup)?.removeView(bulle) }.start()
+                }.start()
+        }
+    }
+
+    /**
+     * Soulève les cases d'un mot l'une après l'autre, comme une vague. Rien
+     * en animations réduites. Chaque case revient exactement à sa taille :
+     * une rotation au milieu de la vague ne laisse pas de case grossie.
+     */
+    fun vague(cases: List<View>, anime: Boolean) {
+        if (!anime) return
+        cases.forEachIndexed { i, case ->
+            case.animate().cancel()
+            case.scaleX = 1f
+            case.scaleY = 1f
+            case.animate()
+                .setStartDelay(i * 40L)
+                .scaleX(1.28f).scaleY(1.28f)
+                .setDuration(90)
+                // L'animateur d'une vue garde son dernier interpolateur : sans
+                // celui-ci, la montée de la vague suivante rebondirait.
+                .setInterpolator(DecelerateInterpolator())
+                .withEndAction {
+                    case.animate()
+                        .setStartDelay(0)
+                        .scaleX(1f).scaleY(1f)
+                        .setDuration(150)
+                        .setInterpolator(OvershootInterpolator(3f))
+                }
         }
     }
 

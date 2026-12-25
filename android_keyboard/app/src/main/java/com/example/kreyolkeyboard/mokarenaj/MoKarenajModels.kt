@@ -2,6 +2,8 @@ package com.example.kreyolkeyboard.mokarenaj
 
 import android.content.Context
 import android.graphics.Color
+import com.example.kreyolkeyboard.Encres
+import com.example.kreyolkeyboard.table.TableDeJeu
 import org.json.JSONArray
 import java.io.BufferedReader
 import java.io.InputStreamReader
@@ -14,11 +16,32 @@ enum class LetterState {
     EMPTY, ABSENT, PRESENT, CORRECT
 }
 
+/** Le fond d'une tuile jouée ; une case vide est un creux de la table. */
 fun LetterState.color(): Int = when (this) {
-    LetterState.CORRECT -> Color.parseColor("#4CAF50")
+    LetterState.CORRECT -> Color.parseColor(Encres.VERT)
     LetterState.PRESENT -> Color.parseColor("#FFC107")
-    LetterState.ABSENT -> Color.parseColor("#9E9E9E")
-    LetterState.EMPTY -> Color.parseColor("#E0E0E0")
+    LetterState.ABSENT -> Color.parseColor("#616161")
+    LetterState.EMPTY -> Color.parseColor(TableDeJeu.CREUX)
+}
+
+/**
+ * L'encre de la lettre sur sa tuile (27.20.0) : blanche sur le vert (5,13:1)
+ * et le gris (6,19:1), sombre sur le jaune (10,45:1, là où le blanc ne
+ * faisait que 1,63:1).
+ */
+fun LetterState.encre(): Int = when (this) {
+    LetterState.CORRECT, LetterState.ABSENT -> Color.WHITE
+    LetterState.PRESENT, LetterState.EMPTY -> Color.parseColor(TableDeJeu.ENCRE)
+}
+
+/**
+ * Le signe dans le coin de la tuile : la bonne place ou la mauvaise ne se lit
+ * pas qu'à la couleur (deutéranopie, noir et blanc).
+ */
+fun LetterState.marque(): String? = when (this) {
+    LetterState.CORRECT -> "✓"
+    LetterState.PRESENT -> "↔"
+    else -> null
 }
 
 data class MoKarenajRow(

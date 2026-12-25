@@ -103,6 +103,78 @@ object Glisser {
     }
 
     /**
+     * Le glisser à cibles multiples (Mo an plas, 27.20.0, porté de LuxKeyb 71.3.0) : la tuile suit le
+     * doigt, et c'est l'appelant qui sait ce qu'il y a dessous. [survol]
+     * reçoit la position du doigt (coordonnées d'écran) à chaque pas, puis
+     * `NaN, NaN` quand le geste finit ; [lacher] reçoit le point où l'on a
+     * lâché après avoir glissé, et décide de poser, refuser ou ramener ;
+     * [toucher] est l'appui sans bouger, et le clic de TalkBack.
+     */
+    @SuppressLint("ClickableViewAccessibility")
+    fun brancherLibre(
+        tuile: View,
+        survol: (Float, Float) -> Unit,
+        lacher: (Float, Float) -> Unit,
+        toucher: () -> Unit,
+        actif: () -> Boolean,
+        prise: () -> Unit = {}
+    ) {
+        val seuil = ViewConfiguration.get(tuile.context).scaledTouchSlop
+        var x0 = 0f
+        var y0 = 0f
+        var bouge = false
+        var tenue = false
+        tuile.setOnTouchListener { v, e ->
+            when (e.actionMasked) {
+                MotionEvent.ACTION_DOWN -> {
+                    if (!actif() || !v.isEnabled) return@setOnTouchListener false
+                    tenue = true
+                    bouge = false
+                    x0 = e.rawX
+                    y0 = e.rawY
+                    v.parent?.requestDisallowInterceptTouchEvent(true)
+                    v.isPressed = true
+                    true
+                }
+                MotionEvent.ACTION_MOVE -> {
+                    if (!tenue) return@setOnTouchListener false
+                    val dx = e.rawX - x0
+                    val dy = e.rawY - y0
+                    if (!bouge && dx * dx + dy * dy < seuil * seuil) return@setOnTouchListener true
+                    if (!bouge) {
+                        bouge = true
+                        v.isPressed = false
+                        v.translationZ = 8 * v.resources.displayMetrics.density
+                        v.scaleX = 1.06f
+                        v.scaleY = 1.06f
+                        prise()
+                    }
+                    v.translationX = dx
+                    v.translationY = dy
+                    survol(e.rawX, e.rawY)
+                    true
+                }
+                MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                    if (!tenue) return@setOnTouchListener false
+                    tenue = false
+                    v.isPressed = false
+                    v.parent?.requestDisallowInterceptTouchEvent(false)
+                    if (bouge) survol(Float.NaN, Float.NaN)
+                    when {
+                        e.actionMasked == MotionEvent.ACTION_CANCEL -> ramener(v)
+                        !bouge -> if (actif()) toucher()
+                        actif() -> lacher(e.rawX, e.rawY)
+                        else -> ramener(v)
+                    }
+                    true
+                }
+                else -> false
+            }
+        }
+        tuile.setOnClickListener { if (actif()) toucher() }
+    }
+
+    /**
      * Fait voler [tuile] de là où elle est jusqu'au centre de [cible]
      * (fenêtre), à la hauteur de la cible ; [fin] suit l'atterrissage.
      */
