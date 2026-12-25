@@ -153,7 +153,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 
 1. `docs/feuilleter.html` : une ligne par numéro dans `NUMEROS` (titre, dossier, nombre de pages), et sa clé dans l'expression de `lire()`. Le spécial du 31 décembre est `#voeux`. Un n° 2 a sa clé, `#a1-n02`, placée avant `a1` dans l'expression ; garder `#a1` et `#a1-5` valables : ces liens ont été envoyés à des lecteurs.
 2. `docs/magazine.html` : la fiche du numéro, dans la section `#a1`, `#a2` ou `#b1`. « Feuilleter » est le bouton principal, « Imprimer le PDF » et « Télécharger l'EPUB » viennent après. L'image de la carte est `docs/magazine/carte-<mot>.webp`, à copier à la main. Le numéro précédent reste en ligne, à la même adresse.
-3. `docs/index.html` : la bande « Vos magazines » (couverture, titre, niveau).
+3. `docs/index.html` : la bande « Vos magazines » fait défiler tous les numéros, du plus récent au premier. Ajouter le nouveau **en tête** de la liste `#kiosque` (couverture, titre, niveau et numéro), sans retirer les autres.
 4. Ouvrir ces pages dans Chromium, à 1 280, 390 et 320 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html`, essayer « Avant », « Après », le glissé du doigt, l'agrandissement et le retour.
 5. Pousser la branche de travail. **Demander avant de fusionner dans `main`**, à chaque fois : c'est ce qui met en ligne.
 6. Attendre la fin du déploiement (`pages build and deployment`), puis comparer les fichiers du site à ceux du dépôt. Vérifier trop tôt donne l'ancienne version.

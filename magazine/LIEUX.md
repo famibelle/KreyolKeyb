@@ -206,3 +206,68 @@ Pages web lues par extraits de recherche, pas en entier.
 | 19 | 268 producteurs en 2010, 196 en 2020 sur 193 hectares | Agreste, DAAF Guadeloupe, recensement agricole 2020 |
 
 « Étiquette » n'est pas attesté dans le corpus : la page 8 dit « papyé-la », le papier.
+
+## A1, numéro 5 : « La marchande de poisson »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 7 | Les prix au kilo | inventés pour l'exercice, et la page le dit |
+| 11 | Goût des fruits de mer hérité des Caraïbes, sauces, marchandes qui prolongent le travail des pêcheurs | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 108 et 109 : faits redits, aucun passage repris |
+| 11 | Photos : « La Guadeloupe illustrée, 173. Marchandes de homards et de crabes » ; « Guadeloupe, Marchandes de roussins » | même livre, mêmes pages. Cartes postales de plus de cent ans, selon Medhi |
+| 11 | Le « homard » de la photo est une langouste | archimer.ifremer.fr, doc 4566 : aux Antilles, les langoustes sont appelées homards |
+| 11 | « Roussins » | un crustacé : **témoignage oral** transmis par Medhi le 25 décembre 2026. Aucune source écrite trouvée ; l'espèce exacte reste inconnue, et la page ne la donne pas |
+| 12 | Raisinier : résiste au sel et au vent, retient le sable, pieds mâles et femelles, fruits mûrs en été, crus ou en gelée | en.wikipedia.org, « Coccoloba uvifera » ; gardeningsolutions.ifas.ufl.edu ; societebotaniquedefrance.fr, Annales 2010 ; DEAL Guadeloupe, fiche 2.7 |
+| 12 | Mancenillier : sève brûlante, même portée par la pluie, anneau rouge sur le tronc | tameteo.com ; gralon.com ; lonelyplanet.fr, Guadeloupe, sécurité |
+| 13 | Tortue verte : plus de cent kilos, herbes et algues, retour à la plage natale tous les 2 à 5 ans, une centaine d'œufs | fisheries.noaa.gov, « Green Turtle » ; seamap.env.duke.edu |
+| 13 | Trois espèces pondent en Guadeloupe ; luth à partir de mars, verte à partir de juillet | ONCFS, notes publiées par la DEAL Guadeloupe |
+| 13 | Protégées, œufs compris, depuis 1991 | arrêté du 2 octobre 1991, JO du 19 novembre 1991 (faolex.fao.org, widecast.org) |
+| 17 | Croix dressée en 1951 pour les cent ans du diocèse, remplacée par une croix de 10 m et 9 t | rci.fm, « Une croix à la pointe des Châteaux ». L'année du remplacement varie selon les sources : non imprimée |
+| 17 | Vue sur La Désirade, Petite-Terre et Marie-Galante | decathlon-outdoor.com, randonnée de la Pointe des Châteaux |
+
+Les dates de pêche du lambi ont changé en 2025 et n'ont pas été vérifiées : rien n'est imprimé.
+
+## A2, numéro 5 : « Départ pour la pêche »
+
+Pages web lues par extraits de recherche, pas en entier.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 8 | Senne : posée au large par des canots, halée sur la plage par deux équipes, prend des poissons en bancs | fiche Ifremer sur la senne de plage (archimer.ifremer.fr) |
+| 8 | Une autorisation est nécessaire | arrêté préfectoral de 2002 sur la pêche à la senne en Guadeloupe (dm.guadeloupe.developpement-durable.gouv.fr) |
+| 14, 15 | Effort collectif, pantalons retroussés, petit matin, gain modeste ; filets recousus, étalés ou suspendus ; nasses de bois et de lianes, invisibles sous l'eau, court-bouillon et blaff | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 22 à 25 : faits redits, aucun passage repris |
+| 14, 15 | Photos : « Pointe-Noire (Guadeloupe), Départ pour la Pêche » ; « Pointe-Noire, Un coup de Senne » ; « Pointe-Noire, Raccommodage des Filets de Pêche » ; « Guadeloupe, Pêcheurs confectionnant leurs Nasses » | même livre, p. 23 et 25. Cartes postales de plus de cent ans, selon Medhi. Les photos de Martinique des mêmes pages ne sont pas reprises |
+| 16 | Gommier blanc : 35 m, 1,5 m de diamètre, tronc droit, résine blanche appelée « gomme » | karibiodiv.net, « Gommier blanc » |
+| 16 | Forêts humides de la Basse-Terre | ONF, ressources génétiques forestières en Guadeloupe (agriculture.gouv.fr) |
+| 16 | Arbre brûlé au pied, creusé à la hache de pierre, bateau nommé « gommier » | ouvrage sur la pêche antillaise, archimer.ifremer.fr, doc 4511 ; en.wikipedia.org, « Dacryodes excelsa » |
+| 17 | Vol à 10 ou 20 m, plongeon, poche qui retient le poisson | universalis.fr, « Pélican » ; fiche du Parc national de la Guadeloupe |
+| 17 | Le Gosier tient son nom du pélican ; plus de cent couples, colonie abandonnée depuis 2020 (la cause n'est pas imprimée, faute de source sûre) | birdscaribbean.org ; rci.fm, « le nombre d'oiseaux tropicaux en chute libre » |
+| 19 | Pointe-Noire, côte ouest ; nom « viendrait » des roches volcaniques | antillesexception.com ; en.wikipedia.org. Une seule source sur le nom : imprimé au conditionnel |
+| 19 | Sept pêcheurs, timbre de 5 centimes | comptés sur le dessin de l'application et lus sur la carte postale |
+
+« Senn », la senne : Sonny Rupaire l'écrit ainsi (« mwen ka halé senn-la »). « Pòkò » : l'écriture rétablie par le clavier ; « poko » se lit aussi.
+
+## B1, numéro 5 : « Le port et le charbon »
+
+Les pages web n'ont été lues que par extraits de recherche. Le livre a été lu en entier pour les pages citées.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 8 | Paniers de 25 à 50 kilos, à Fort-de-France | uniondesfemmesmartinique.com ; la1ere.franceinfo.fr, « les charbonnières » (hommage de l'Union des femmes de Martinique) |
+| 10 | Sidoni, le cahier et la file | récit inventé pour le magazine, et présenté comme tel sur la page |
+| 12 | 1951, égalité de salaire « pour un travail de valeur égale » | Organisation internationale du travail, convention n° 100, 29 juin 1951 (hrlibrary.umn.edu, ilo100) |
+| 14 | Le port, porte du monde avant l'avion ; terrailles, foule, petits commerces autour | « Scènes des Antilles antan lontan », HC Éditions, 2009, pages 20 et 21 |
+| 14 | Parc à charbon à la pointe Fouillole, 1862 | pop.culture.gouv.fr, notice Mérimée IA97100211 |
+| 15 | Femmes, panier sur la tête, poussière noire, maigre salaire | même livre, pages 26 et 27. Ses photos de porteuses viennent de Fort-de-France : elles ne sont pas reprises, et la page le dit |
+| 15 | Syndicat et caisse d'entraide ; rond-point des Charbonnières, 25 mars 2017 | uniondesfemmesmartinique.com ; map.herstoryproject.eu, port de Fort-de-France |
+| 14, 15, 17 | Photos : débarquement de terrailles, dépôt de charbon, marché au charbon, débarquement de la morue, toutes à Pointe-à-Pitre | cartes postales anciennes, même livre |
+| 15 | Le marché vend du charbon de bois | ce que montre la photo (sacs, vente au détail) ; à confirmer par Medhi |
+| 16 | Campêche : épines, fleurs jaunes de février à mai, miel, teinture rouge à noire exportée du XVIIe au XIXe siècle, bon charbon, origine Mexique et Amérique centrale | gwadabotanica.fr ; tela-botanica.org, Smart'Flore ; en.wikipedia.org, « Haematoxylum campechianum ». La hauteur varie selon les sources : non imprimée |
+| 16 | 28 avril, sécurité et santé au travail | ilo.org |
+| 17 | Barbillon de la morue ; Atlantique Nord | gnb.ca, fiche « morue » ; peche.com |
+| 17 | Morue de moindre qualité vendue à la Caraïbe pour nourrir les esclaves | heritage.nf.ca, commerce du XIXe siècle ; « West India cure » |
+| 17 | Moratoire canadien, 2 juillet 1992 | thecanadianencyclopedia.ca |
+| 19 | LKP, 20 janvier 2009, 44 jours, une cinquantaine d'organisations | universalis.fr ; eurofound.europa.eu ; fr.wikipedia.org |
+
+« Pwofitasyon » : sens du Wiktionnaire (« comportement abusif »). « Ravèt pa ni rézon douvan poul » : relevé chez Sonny Rupaire, mais proverbe commun, imprimé sans nom d'auteur.

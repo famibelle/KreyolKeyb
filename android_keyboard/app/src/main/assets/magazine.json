@@ -3,6 +3,30 @@
  "site": "https://famibelle.github.io/KreyolKeyb/",
  "numeros": [
   {
+   "id": "a1-n05",
+   "cle": "a1-n05",
+   "niveau": "A1",
+   "titre": "La marchande de poisson",
+   "numero": "n° 5",
+   "pages": 18
+  },
+  {
+   "id": "a2-n05",
+   "cle": "a2-n05",
+   "niveau": "A2",
+   "titre": "Départ pour la pêche",
+   "numero": "n° 5",
+   "pages": 20
+  },
+  {
+   "id": "b1-n05",
+   "cle": "b1-n05",
+   "niveau": "B1",
+   "titre": "Le port et le charbon",
+   "numero": "n° 5",
+   "pages": 20
+  },
+  {
    "id": "a1-n04",
    "cle": "a1-n04",
    "niveau": "A1",

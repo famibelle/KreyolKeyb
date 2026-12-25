@@ -510,6 +510,124 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Ka ou ka bwè ?
 
+## A1, n° 5 : La marchande de poisson
+
+**Page 4**
+
+- [ ] Bonjou Titin ! Ki pwason ou ni ?
+- [ ] Gadé ! Vivanno, dorad é balawou.
+- [ ] Kijan vivanno-la ka vann ?
+- [ ] Douz éwo on kilo. I fré !
+- [ ] Ki pwason ou ni ?
+
+**Page 5**
+
+- [ ] An vlé pwason-lasa !
+- [ ] Dakò ! An ka pézé-y ba-w.
+- [ ] Kijan i ka vann ?
+- [ ] Kijan dorad-la ka vann ?
+- [ ] Pwason-la fré ?
+- [ ] Ou vlé pwason-lasa ?
+- [ ] Wi, i sòti an dlo bonmaten-la !
+- [ ] An ni ton é balawou.
+- [ ] Awa, i two gwo.
+- [ ] Dis éwo on kilo.
+- [ ] pwason-lasa
+
+**Page 6**
+
+- [ ] sé pwason-lasa
+- [ ] Sa sé on chadwon.
+
+**Page 7**
+
+- [ ] on liv
+- [ ] dé kilo
+- [ ] On kilo ton, souplé.
+- [ ] An vlé on liv balawou.
+- [ ] Ou pé nétwayé-y ?
+- [ ] Dé kilo balawou
+- [ ] On liv vivanno
+- [ ] Twa kilo dorad
+- [ ] Dé kilo ton
+
+**Page 8**
+
+- [ ] Konmen vivanno ?
+- [ ] Konmen dorad ?
+- [ ] Konmen balawou ?
+- [ ] Konmen tòti ?
+- [ ] Man Titin ni swasanndis lanné.
+
+**Page 9**
+
+- [ ] lanbi-la
+- [ ] chatou-la
+- [ ] chadwon-la
+- [ ] kannòt-la
+- [ ] nas-la
+- [ ] balans-la
+- [ ] sitwon-la
+- [ ] rézen-la
+
+**Page 10**
+
+- [ ] Pwason-lasa fré.
+- [ ] An vlé dé krab.
+- [ ] Mi on bèl lanbi !
+- [ ] Chatou-la ni uit pat.
+- [ ] Pa touché chadwon-la !
+- [ ] Tòti-la ka najé.
+- [ ] Kannòt-la asi dlo-la.
+- [ ] Nas-la plen !
+- [ ] Mété-y asi balans-la.
+- [ ] Lanmè-la bèl jòdila.
+- [ ] Tibwen sitwon, souplé.
+- [ ] Rézen-la dou.
+
+**Page 12**
+
+- [ ] Ou ni on pwason an do a-w !
+
+**Page 13**
+
+- [ ] Pa touché-y ! Rété lwen, é pa limé limyè.
+
+**Page 14**
+
+- [ ] Jòdila sé dimanch. Nina é Ludo bòdlanmè. Kannòt a Albè ka rivé.
+- [ ] « Bonjou Albè ! Ou ni pwason jòdila ? » « Wi, nas-la té plen ! Gadé vivanno-lasa : i ka pézé dé kilo ! »
+- [ ] Nina ka gadé dlo-la. « Ludo ! On tòti ! I ka najé dousman. »
+- [ ] « Pa fè dézòd ! » Tòti-la ka gadé-yo, é i ka pati.
+- [ ] Ludo ka achté vivanno-la. Nina ka achté on liv balawou.
+- [ ] A midi, yo ay a kaz a Man Titin. Koubouyon-la ka santi bon. « Annou manjé ! »
+- [ ] a midi
+
+**Page 15**
+
+- [ ] Bonjou ! Ou ni
+- [ ] Ki pwason ou enmé ?
+
+**Page 16**
+
+- [ ] krab-lasa
+- [ ] balans-lasa
+- [ ] sé lanbi-lasa
+- [ ] sé machann-lasa
+- [ ] An vlé ton-lasa.
+- [ ] dé chodyè
+- [ ] on lanmen
+
+**Page 17**
+
+- [ ] Karant éwo, i two chè !
+- [ ] An vlé tala.
+
+**Page 18**
+
+- [ ] Ka ou vlé jòdila ?
+- [ ] On kilo dorad, souplé !
+
 ## A2, n° 1 : Cap sur Marie-Galante
 
 **Exercices, page 14 et phrases à compléter**
@@ -1191,6 +1309,178 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ka fò nou achté ?
 - [ ] Fò nou achté kasav !
 
+## A2, n° 5 : Départ pour la pêche
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An ja manjé
+- [ ] Albè ja bwè kafé-la.
+- [ ] Yo ja pousé kannòt-la.
+- [ ] Yo pòkò mété senn-la.
+- [ ] Albè pòkò vann pwason-la.
+- [ ] I pòkò manjé.
+
+**Page 2**
+
+- [ ] Ou ja lévé ?
+
+**Page 3**
+
+- [ ] Ludo ! Dèmen bonmaten, an ka ay an lanmè. Ou ka vini ?
+- [ ] Wi ! A ki lè ?
+- [ ] A katrè-d-maten, bòdlanmè.
+- [ ] Katrè ? Solèy-la pòkò lévé !
+- [ ] Pwason-la, li, ja lévé !
+- [ ] Dakò ! An ka pòté kafé-la.
+- [ ] A katrè-d-maten.
+- [ ] kafé-la
+
+**Page 4**
+
+- [ ] Bonjou Albè ! Ou ja lévé ?
+- [ ] Wi ! É an ja bwè kafé an mwen.
+- [ ] Ola Ludo ? I pòkò la ?
+- [ ] Awa ! I pòkò rivé.
+
+**Page 5**
+
+- [ ] Mi mwen ! Zòt ja paré ?
+- [ ] Wi ! Annou pousé kannòt-la !
+- [ ] Kimoun ka pòté kafé-la ?
+- [ ] A ki lè yo ka pati ?
+- [ ] Kimoun ja bwè kafé a-y ?
+- [ ] Ès solèy-la ja lévé ?
+- [ ] Ka yo ka pousé ?
+- [ ] Kannòt-la.
+- [ ] Awa, i pòkò lévé.
+- [ ] Bon chans !
+- [ ] Pa pé, lanmè-la kalm.
+- [ ] pousé kannòt-la.
+- [ ] Pousé kannòt-la.
+- [ ] kannòt-la
+- [ ] Solèy-la ja lévé.
+
+**Page 6**
+
+- [ ] I ja pati.
+- [ ] I pòkò pati.
+- [ ] Ou ja fin ?
+- [ ] Awa, an pòkò fin.
+
+**Page 7**
+
+- [ ] Lévé, bwè kafé.
+- [ ] Pousé kannòt-la an dlo.
+- [ ] Mété senn-la.
+- [ ] Rantré, vann pwason-la.
+- [ ] Manjé, é dòmi !
+- [ ] bwè kafé-la.
+- [ ] mété senn-la.
+- [ ] vann pwason-la.
+- [ ] Albè ja vann pwason-la
+- [ ] Vann pwason-la.
+
+**Page 8**
+
+- [ ] Mété senn-la an dlo.
+- [ ] Tann ti moman.
+- [ ] Halé kòd-la ansanm.
+- [ ] Gadé : senn-la plen !
+- [ ] Halé kòd-la !
+
+**Page 9**
+
+- [ ] lalin-la
+- [ ] chapo-la
+- [ ] lank-la
+- [ ] nas-la
+- [ ] pélikan-la
+- [ ] gonmyé-la
+- [ ] kado-la
+
+**Page 10**
+
+- [ ] Lalin-la bèl oswa-la.
+- [ ] An pòkò bwè kafé-la.
+- [ ] Mété chapo a-w !
+- [ ] Kannòt-la ja an dlo.
+- [ ] Senn-la pòkò plen.
+- [ ] Lank-la lou.
+- [ ] Nas-la ja an dlo.
+- [ ] Pélikan-la ka plonjé.
+- [ ] Gonmyé-la gran.
+- [ ] Mi on kado ba-w.
+- [ ] pélikan-la ka plonjé
+- [ ] Kannòt-la ja
+
+**Page 11**
+
+- [ ] Douvanjou, an lévé.
+- [ ] Aprésa, an bwè on kafé.
+- [ ] A sètè, an ay travay.
+- [ ] A midi, an manjé èvè zanmi an mwen.
+- [ ] Lè solèy-la lévé, yo ja lwen.
+- [ ] Pannan yo ka travay, Nina ka dòmi.
+- [ ] Bwè kafé-la avan ou pati.
+- [ ] A sètè,
+- [ ] A midi,
+- [ ] Ou ja bwè kafé ?
+
+**Page 12**
+
+- [ ] Douvanjou, Albè é Ludo pousé kannòt-la an dlo. Nina rété bòdlanmè.
+- [ ] Yo mété senn-la. Yo tann. Lè yo halé-y, i té vid ! Pa menm on balawou.
+- [ ] Ludo té ja las. « Annou rantré ! » Albè di : « Awa, nou pòkò fin. Gadé syèl-la. »
+- [ ] On pélikan té ka volé anlè dlo-la. I plonjé ! « La i ka plonjé, ni pwason », Albè di.
+- [ ] Yo ay la, é yo mété senn-la ankò. Lè yo halé-y, i té plen !
+- [ ] Ludo pran on bèl pwason, é i voyé-y ba pélikan-la. « Mi kado a-w, zanmi ! »
+- [ ] on pélikan
+- [ ] on bèl pwason
+
+**Page 13**
+
+- [ ] Ola Nina rété ?
+- [ ] Poukwa Ludo vlé rantré ?
+- [ ] Ka ki ka volé anlè dlo-la ?
+- [ ] Ka ki ni an dlo-la ?
+- [ ] Ki kado Ludo ka fè ?
+- [ ] Lè kannòt-la rivé,
+- [ ] Nina di :
+- [ ] Gadé syèl-la avan ou mété senn-la !
+
+**Page 15**
+
+- [ ] wòch é kòd
+- [ ] awa, i pòkò pati
+- [ ] Ka yo ni asi tèt a yo ?
+- [ ] Ka ki atè, douvan kannòt-la ?
+- [ ] Ès kannòt-la ja an lanmè ?
+- [ ] Ès ou ja ay an lanmè ?
+
+**Page 17**
+
+- [ ] gran-gozyé
+- [ ] Lésé pélikan-la dòmi !
+
+**Page 18**
+
+- [ ] An pòkò manjé
+- [ ] Kannòt-la ja pati.
+- [ ] Ludo pòkò rivé.
+- [ ] Nou ja bwè kafé-la.
+- [ ] An pòkò manjé.
+- [ ] i té ja las
+- [ ] yo ka manjé, é yo ka dòmi
+- [ ] Kannòt-la ja pati !
+
+**Page 19**
+
+- [ ] An pòkò ouvè kado an mwen.
+
+**Page 20**
+
+- [ ] Zòt ja pati ?
+
 ## B1, n° 1 : Sauver la mangrove
 
 **Exercices, page 14 et phrases à compléter**
@@ -1515,7 +1805,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.
 
-## B1, n° 3 : Plumes ou tambours ?
+## B1, n° 3 : Plumes ou ka ?
 
 **Exercices, page 14 et phrases à compléter**
 
@@ -1836,6 +2126,200 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Asi foto-la, ola yo yé ?
 - [ ] Yo ka travay an lizin-la.
+
+## B1, n° 5 : Le port et le charbon
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] Sé Ludo ki konté sé pannyé-la.
+- [ ] Moun ki ka palé fò pa toujou ni rézon.
+- [ ] Sé yo ki ka lévé avan solèy-la.
+- [ ] Di-nou sa ki pasé yè.
+- [ ] Bato-la rivé : annou lévé !
+- [ ] Pannyé-la plen : pa mété ayen ankò.
+- [ ] Chaj-la lou : vini édé-mwen !
+- [ ] Nou ka travay menm jan, mé yo ka péyé-nou mwens.
+- [ ] An pa siyé papyé-la davwa an pa li-y.
+- [ ] I ka lévé avan solèy-la pou timoun a-y pé manjé.
+- [ ] Nou tout rété doubout, alòs yo kouté-nou.
+- [ ] Pa pati san ou konté lajan a-w.
+
+**Page 2**
+
+- [ ] Sa pa jis !
+- [ ] Sa pa jis.
+
+**Page 3**
+
+- [ ] Menm travay, menm lajan.
+- [ ] Nou ni dwa palé.
+- [ ] Yo pa ka kouté-nou.
+- [ ] Fò yo respèkté moun ki ka travay.
+- [ ] Sa, sé pwofitasyon.
+- [ ] Sa ki pa jis, sé
+- [ ] Menm travay, menm
+- [ ] Menm travay, menm lajan !
+
+**Page 4**
+
+- [ ] An ka ay vwè-yo alè !
+- [ ] Atann. Annou konté avan.
+- [ ] Si ou pa di ayen, ayen pé ké chanjé.
+- [ ] Ou ni dwa mandé.
+- [ ] Lè yonn ka palé, lézòt ka palé.
+- [ ] Pli ou ka atann, pli i rèd.
+- [ ] Fò ou sav tout biten avan.
+- [ ] Kolè pa ka édé-w.
+- [ ] Yo pé mété-w dèwò.
+- [ ] Dèmen, tèt a-w ké pli kalm.
+- [ ] Ékri sa ou vwè.
+- [ ] Annou ay ansanm.
+- [ ] Mandé sendika-la.
+
+**Page 5**
+
+- [ ] I manké on jou.
+- [ ] Senk jou, kat péyé.
+- [ ] Bonjou Misyé. An ni pou palé ba-w.
+- [ ] Bonjou Ludo. Ka ki ni ?
+- [ ] Sé lajan-la ou ban-mwen la. I manké on jou.
+- [ ] On jou ? Ou sèten ?
+- [ ] Wi. An travay senk jou, ou péyé-mwen kat.
+- [ ] Kité-mwen gadé... Ou ni rézon.
+- [ ] Mèsi. Ki lè an pé pasé chèché-y ?
+- [ ] Pannyé-la ou vann-mwen la,
+- [ ] An travay senk jou.
+
+**Page 6**
+
+- [ ] Fanm-la ki ka pòté chabon-la las.
+- [ ] Chabon-la i ka pòté la lou.
+- [ ] Fanm-la ki ka palé la sé manman an mwen.
+- [ ] Pannyé-la ou ka pòté la lou.
+- [ ] Nonm-la ki ka konté la ka manti.
+- [ ] Di sa ou vwè.
+- [ ] pannyé-la ou vwè la
+- [ ] Sa ki rèd
+
+**Page 7**
+
+- [ ] Lajan-la ou ban-mwen la pa bon.
+- [ ] Mi papyé-la yo mandé-mwen siyé la.
+- [ ] An pa ka konprann sa ou ka di la.
+- [ ] Travay-la nou ka fè la rèd.
+- [ ] Tala ki asi tab-la.
+- [ ] Nonm-la ki doubout la.
+- [ ] Ki pannyé ?
+- [ ] Pannyé-la ou pòté la.
+- [ ] Sé Ludo
+- [ ] konté sé pannyé-la.
+- [ ] ou ban-mwen la pa bon.
+- [ ] ka palé fò pa toujou ni rézon.
+- [ ] Mi papyé-la
+- [ ] yo mandé-mwen siyé la.
+- [ ] ka lévé avan solèy-la.
+- [ ] pasé yè.
+- [ ] An pa ka konprann sa
+- [ ] nou ka fè la rèd.
+- [ ] palé fò
+- [ ] Moun an enmé, sé moun ki
+- [ ] Sa an pa enmé, sé
+- [ ] Travay-la an té vlé fè la, sé
+
+**Page 8**
+
+- [ ] Bato-la rivé.
+- [ ] Yo ka plen pannyé-la.
+- [ ] Fanm-la ka mété-y asi tèt a-y.
+- [ ] I ka monté asi planch-la.
+- [ ] I ka lagé chabon-la.
+- [ ] I ka viré chèché on dòt.
+- [ ] annou lévé !
+- [ ] pa mété ayen ankò.
+- [ ] Chaj-la
+- [ ] vini édé-mwen !
+- [ ] Bato-la rivé !
+- [ ] bato-la rivé
+
+**Page 9**
+
+- [ ] Zòt sé volè !
+- [ ] An konté karant, ou ékri trant.
+- [ ] Ou pa janmen ka kouté !
+- [ ] Kité-mwen fin palé, souplé.
+- [ ] Sé toujou menm biten !
+- [ ] Sa rivé twa fwa mwa-lasa.
+- [ ] Vini, nou ké ay ansanm.
+- [ ] Mèsi. An ka konté asi-w.
+- [ ] An travay senk jou, pa kat.
+- [ ] An ké li-y avan an siyé-y.
+- [ ] Kité-mwen réponn, souplé.
+
+**Page 10**
+
+- [ ] Sé fanm-la ki ka pòté chabon-la ja la.
+- [ ] Pa gadé dlo-la
+- [ ] gadé do a moun ki douvan-w la.
+- [ ] Trant pannyé
+- [ ] An pòté karant.
+- [ ] Sa an ékri la, i ékri.
+- [ ] Sa ou ékri la, sé pa sa an pòté.
+- [ ] An konté épi-y. Karant.
+- [ ] Nou pa ka pati toutan ou pa réglé sa.
+- [ ] Mèsi, Misyé
+- [ ] Sé pa on kado. Sé sa ou dwèt-mwen.
+- [ ] do a moun ki douvan-w la
+- [ ] trant pannyé
+- [ ] sa ou dwèt-mwen
+
+**Page 11**
+
+- [ ] Misyé, an vwè
+- [ ] Fanm-la ki douvan-mwen la
+- [ ] Si ou pa réglé sa, nou
+- [ ] Sa nou vlé, sé
+
+**Page 12**
+
+- [ ] An vini davwa sa pa jis.
+- [ ] An ka kouté-w, mé an pa dakò.
+- [ ] Pa siyé san ou li.
+- [ ] Davwa, mé, san
+- [ ] Nou ka travay menm jan,
+- [ ] An pa siyé papyé-la
+- [ ] I ka lévé avan solèy-la
+- [ ] Nou tout rété doubout,
+- [ ] Pa pati
+- [ ] alòs yo kouté-nou.
+- [ ] mé yo ka péyé-nou mwens.
+- [ ] san ou konté lajan a-w.
+- [ ] pou timoun a-y pé manjé.
+- [ ] davwa an pa li-y.
+- [ ] An pa dakò davwa
+
+**Page 13**
+
+- [ ] An ka ékri-w pou on biten ki pa bon.
+- [ ] Sa an vlé, sé lajan a jou-lasa.
+- [ ] An ka atann répons a-w avan vandrèdi.
+
+**Page 15**
+
+- [ ] Ola tout chabon-la ?
+- [ ] Bò dlo-la, anba pyébwa-la
+- [ ] Kijan ou ka monté asi bato-la ?
+- [ ] Asi on planch
+- [ ] Adan ki biten yo ka vann chabon-la ?
+- [ ] Adan sak
+- [ ] Moun an pa ka vwè asi foto-la, sé
+
+**Page 19**
+
+- [ ] Pwofitasyon, sé lè moun ki ni fòs ka pran sa ki ta-w.
+
+**Page 20**
+
+- [ ] Ka an ka di-yo ?
 
 ## Klavyé Kréyòl, spécial 31 décembre : Les vœux en kréyòl
 
