@@ -207,6 +207,70 @@ object Magazine {
         null
     }
 
+    // ------------------------------------------------------------------
+    // La mémoire de lecture (27.20.0)
+    //
+    // Deux choses, et rien de plus : la page où l'on s'est arrêté dans chaque
+    // numéro, et le fait qu'un numéro ait été ouvert au moins une fois. La
+    // première fait la carte « Reprendre » de l'accueil, la seconde fait
+    // taire la pastille « Nouveau » quand elle a cessé d'être vraie.
+    //
+    // Elles vivent dans `kreyol_accueil_prefs`, à côté du dernier jeu joué,
+    // et pour la même raison : c'est une trace d'usage. `data_extraction_rules.xml`
+    // en exclut le fichier du transfert d'appareil, et les deux fichiers de
+    // règles ferment le nuage ; `BackupRulesTest` le vérifie. Rien ne sort
+    // du téléphone, pas même vers un autre téléphone.
+    // ------------------------------------------------------------------
+
+    private const val PREFS_LECTURE = "kreyol_accueil_prefs"
+    private const val CLE_DERNIER = "magazine_dernier_lu"
+
+    private fun prefs(ctx: Context) =
+        ctx.getSharedPreferences(PREFS_LECTURE, Context.MODE_PRIVATE)
+
+    /** Ce qu'on sait d'une lecture commencée. */
+    data class Lecture(val numero: Numero, val page: Int) {
+        /** La part du numéro déjà tournée, de 0 à 1, pour la barre d'avancement. */
+        val avance: Float get() = (page.toFloat() / numero.pages).coerceIn(0f, 1f)
+
+        /** Vrai quand il reste des pages à lire : sinon il n'y a rien à reprendre. */
+        val aReprendre: Boolean get() = page in 1 until numero.pages
+    }
+
+    /**
+     * Note la page ouverte, et que ce numéro a été ouvert.
+     *
+     * Appelée à chaque page tournée : c'est un `apply()`, donc une écriture
+     * asynchrone, et la valeur écrasée est toujours celle du même numéro.
+     */
+    fun noterLecture(ctx: Context, n: Numero, page: Int) {
+        prefs(ctx).edit()
+            .putString(CLE_DERNIER, n.id)
+            .putInt("magazine_page_${n.id}", page)
+            .putBoolean("magazine_ouvert_${n.id}", true)
+            .apply()
+    }
+
+    /** La page où l'on s'est arrêté dans ce numéro, 0 s'il n'a jamais été ouvert. */
+    fun pageLue(ctx: Context, n: Numero): Int = prefs(ctx).getInt("magazine_page_${n.id}", 0)
+
+    /** Vrai si ce numéro a déjà été ouvert : la pastille « Nouveau » s'éteint alors. */
+    fun estOuvert(ctx: Context, n: Numero): Boolean =
+        prefs(ctx).getBoolean("magazine_ouvert_${n.id}", false)
+
+    /**
+     * Le dernier numéro ouvert, avec sa page, ou `null` si aucun ne l'a été
+     * ou si celui-là est fini.
+     *
+     * Un numéro lu jusqu'au bout ne se « reprend » pas : l'accueil revient
+     * alors à la couverture du mois.
+     */
+    fun derniereLecture(ctx: Context): Lecture? {
+        val id = prefs(ctx).getString(CLE_DERNIER, null) ?: return null
+        val n = numeros(ctx).firstOrNull { it.id == id } ?: return null
+        return Lecture(n, pageLue(ctx, n)).takeIf { it.aReprendre }
+    }
+
     /**
      * Ouvre une adresse dans le navigateur du téléphone. `NEW_TASK` parce que
      * l'écran est un dialogue : sans lui, la page s'ouvrirait dans la pile de

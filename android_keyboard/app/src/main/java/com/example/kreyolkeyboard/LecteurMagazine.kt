@@ -2,6 +2,7 @@ package com.example.kreyolkeyboard
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
@@ -19,66 +20,103 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import androidx.activity.OnBackPressedCallback
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.fragment.app.DialogFragment
+import androidx.recyclerview.widget.RecyclerView
+import androidx.viewpager2.widget.ViewPager2
 
 /**
  * La lecture d'un numéro téléchargé, page à page, sans réseau.
  *
  * Elle suit la page du site (`docs/feuilleter.html`), faite pour quelqu'un de
- * peu à l'aise avec un téléphone : deux gros boutons, un doigt pour agrandir,
- * un « ‹ » pour revenir. Rien d'autre : pas de sommaire, pas de réglage, pas
- * de signet. Qui cherche une page précise la tourne.
+ * peu à l'aise avec un téléphone : on tourne les pages du doigt, deux grosses
+ * pastilles font la même chose pour qui préfère viser, et un « ‹ » revient.
+ * Rien d'autre : pas de sommaire, pas de réglage, pas de signet.
  *
- * Une page pèse environ 1 400 × 2 000 pixels, soit 11 Mo une fois décodée :
- * **seules les pages affichées sont en mémoire**, les anciennes recyclées, et
- * le décodage se fait sur un fil. Garder les pages voisines ferait 33 Mo pour
- * avancer d'un doigt.
+ * **Tout se fait au doigt** (demande du propriétaire, 2026-12-25) : glisser
+ * pour tourner, pincer pour agrandir, double toucher pour agrandir d'un coup,
+ * et un pincement qui referme pour sortir du plein écran.
  *
- * **Une tablette couchée ouvre deux pages côte à côte**, comme la page à
- * feuilleter du site au-delà de 900 px, et avec son pliage : la couverture
- * seule, puis 2-3, 4-5, et la dernière seule si elle tombe impaire. Ce n'est
- * pas de la place perdue reprise : la hauteur est ce qui limite la taille
- * d'une page, donc la seconde tient dans le vide que laissait la première
- * sans que rien rapetisse. Une page seule reste centrée, à la même taille.
+ * **Debout une page, couché la double page.** Ce n'est plus la taille de
+ * l'écran qui décide mais la façon dont on le tient : une tablette tenue
+ * debout montre une page en grand, couchée elle ouvre le numéro comme un vrai
+ * magazine, avec le pliage du site : la couverture seule, puis 2-3, 4-5, et la
+ * dernière seule si elle tombe impaire. La rotation refait l'écran, et la page
+ * ouverte est retrouvée.
+ *
+ * **Le glissement est celui d'un [ViewPager2]**, pas une animation écrite à la
+ * main : il suit le doigt, s'arrête où il faut, se lance d'une chiquenaude et
+ * sait se laisser déborder par une page agrandie. Son prix est en mémoire :
+ * une page pèse 1 405 × 1 988 pixels, soit 11 Mo une fois décodée, et pour
+ * qu'on voie la suivante arriver il en faut deux de front. Le cache de vues
+ * est donc mis à zéro et chaque page est recyclée dès que sa vue l'est : on
+ * garde la double page qu'on lit et celle qui entre, jamais davantage.
  */
 class LecteurMagazine : DialogFragment() {
 
     companion object {
         private const val ARG_ID = "numero"
-        fun pour(n: Magazine.Numero): LecteurMagazine = LecteurMagazine().apply {
-            arguments = Bundle().apply { putString(ARG_ID, n.id) }
+        private const val ARG_PAGE = "page"
+
+        /**
+         * Ouvre [n] à sa page [page]. L'accueil y passe la page retenue par
+         * [Magazine.derniereLecture], pour reprendre là où l'on s'est arrêté.
+         */
+        fun pour(n: Magazine.Numero, page: Int = 1): LecteurMagazine = LecteurMagazine().apply {
+            arguments = Bundle().apply {
+                putString(ARG_ID, n.id)
+                putInt(ARG_PAGE, page.coerceIn(1, n.pages))
+            }
         }
     }
 
     private var numero: Magazine.Numero? = null
 
-    /** Vrai sur une tablette couchée : deux pages côte à côte. */
-    private var double = false
-
-    /** La première page de la double page ouverte ; ce qui survit à une rotation. */
+    /** La première page ouverte : ce qui survit à une rotation. */
     private var page = 1
 
-    /** Les pages ouvertes, une ou deux par vue, dans l'ordre du numéro. */
+    /** Le pliage du numéro : une ou deux pages par vue, dans l'ordre. */
     private var vues: List<List<Int>> = emptyList()
-    private var v = 0
 
-    private val images = arrayOfNulls<Bitmap>(2)
-    private lateinit var vuesPage: List<VuePage>
+    /** Vrai quand l'écran est couché : deux pages côte à côte. */
+    private var double = false
+
+    private var plein = false
+
+    private lateinit var pager: ViewPager2
+    private lateinit var enTete: View
+    private lateinit var barre: View
     private lateinit var compteur: TextView
     private lateinit var avant: TextView
     private lateinit var apres: TextView
+    private lateinit var agrandir: TextView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setStyle(STYLE_NORMAL, android.R.style.Theme_DeviceDefault_Light_NoActionBar)
         val id = arguments?.getString(ARG_ID)
         numero = Magazine.numeros(requireContext()).firstOrNull { it.id == id }
-        page = savedInstanceState?.getInt("page") ?: 1
+        page = savedInstanceState?.getInt("page")
+            ?: arguments?.getInt(ARG_PAGE)?.takeIf { it > 0 } ?: 1
+        plein = savedInstanceState?.getBoolean("plein") ?: false
     }
+
+    /**
+     * Un [androidx.activity.ComponentDialog] plutôt que le dialogue ordinaire :
+     * lui seul porte un `onBackPressedDispatcher`, et c'est par là que le
+     * retour sort d'abord du plein écran au lieu de fermer le lecteur. Le
+     * geste de retour d'Android 13 ne passe plus par une touche, donc un
+     * écouteur de touches ne suffirait pas.
+     */
+    override fun onCreateDialog(savedInstanceState: Bundle?): android.app.Dialog =
+        androidx.activity.ComponentDialog(requireContext(), theme)
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putInt("page", page)
+        outState.putBoolean("plein", plein)
     }
 
     override fun onCreateView(
@@ -89,7 +127,7 @@ class LecteurMagazine : DialogFragment() {
         val ctx = requireContext()
         fun dp(v: Float) = Matiere.dp(ctx, v)
         val n = numero
-        double = DeuxColonnes.actives(ctx)
+        double = ctx.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
         val marge = LargeurLecture.margeFenetre(ctx)
         val colonne = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
@@ -107,6 +145,7 @@ class LecteurMagazine : DialogFragment() {
         compteur = TextView(ctx).apply {
             textSize = 15f
             setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+            setPadding(dp(10f), 0, dp(6f), 0)
         }
 
         // Bord à bord (Android 15+) : la fenêtre du dialogue passe sous la
@@ -114,16 +153,27 @@ class LecteurMagazine : DialogFragment() {
         // se superpose à l'heure, vu sur l'émulateur le 2026-12-25.
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(colonne) { vue, encarts ->
             val barres = encarts.getInsets(
-                androidx.core.view.WindowInsetsCompat.Type.systemBars() or
-                    androidx.core.view.WindowInsetsCompat.Type.displayCutout()
+                WindowInsetsCompat.Type.systemBars() or
+                    WindowInsetsCompat.Type.displayCutout()
             )
             vue.setPadding(barres.left, barres.top, barres.right, barres.bottom)
             encarts
         }
-        colonne.addView(LinearLayout(ctx).apply {
+
+        agrandir = TextView(ctx).apply {
+            text = "⤢"
+            textSize = 22f
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+            setPadding(dp(12f), dp(2f), dp(4f), dp(6f))
+            isClickable = true
+            isFocusable = true
+            contentDescription = "Plein écran"
+            setOnClickListener { pleinEcran(true) }
+        }
+        enTete = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(4f) + marge, dp(6f), dp(16f) + marge, dp(4f))
+            setPadding(dp(4f) + marge, dp(6f), dp(12f) + marge, dp(4f))
             addView(TextView(ctx).apply {
                 text = "‹"
                 textSize = 30f
@@ -140,65 +190,93 @@ class LecteurMagazine : DialogFragment() {
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(Matiere.couleur(Matiere.ENCRE))
                 maxLines = 1
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                )
             })
             addView(compteur)
-        })
-
-        vuesPage = List(if (double) 2 else 1) {
-            VuePage(ctx).apply {
-                setBackgroundColor(Matiere.couleur(Matiere.CREUX))
-                layoutParams = LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1f
-                )
-            }
+            addView(agrandir)
         }
-        colonne.addView(LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(8f), 0, dp(8f), dp(8f))
+        colonne.addView(enTete)
+
+        monter(n)
+        pager = ViewPager2(ctx).apply {
+            adapter = Pages()
+            // Le cache de vues à zéro : une vue qui sort est recyclée tout de
+            // suite, donc sa page est rendue à la mémoire tout de suite.
+            (getChildAt(0) as? RecyclerView)?.setItemViewCacheSize(0)
+            setPageTransformer(null)
+            setCurrentItem(v, false)
+            registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+                override fun onPageSelected(position: Int) {
+                    v = position
+                    page = vues[position].first()
+                    dire()
+                }
+            })
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-            )
-            vuesPage.forEachIndexed { i, vue ->
-                if (i > 0) addView(View(ctx).apply {
-                    layoutParams = LinearLayout.LayoutParams(dp(8f), 1)
-                })
-                addView(vue)
-            }
-        })
+            ).apply { setMargins(dp(8f), 0, dp(8f), dp(8f)) }
+        }
+        colonne.addView(pager)
 
-        avant = bouton("‹ Avant") { allerA(v - 1) }
-        apres = bouton("Après ›") { allerA(v + 1) }
-        colonne.addView(LinearLayout(ctx).apply {
+        avant = bouton("‹ Page précédente") { aller(v - 1) }
+        apres = bouton("Page suivante ›") { aller(v + 1) }
+        barre = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
-            // Les deux boutons tiennent dans la colonne de lecture : sur une
-            // tablette couchée ils faisaient chacun la moitié de l'écran.
+            // Les deux pastilles tiennent dans la colonne de lecture : sur une
+            // tablette couchée elles faisaient chacune la moitié de l'écran.
             setPadding(dp(12f) + marge, 0, dp(12f) + marge, dp(14f))
             addView(avant)
             addView(View(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(dp(10f), 1)
             })
             addView(apres)
-        })
+        }
+        colonne.addView(barre)
 
-        monter(n)
-        montrer()
+        dire()
         return colonne
     }
 
-    /** Un bouton large : ils se touchent sans viser, comme sur le site. */
+    override fun onStart() {
+        super.onStart()
+        // Le plein écran survit à une rotation, et la fenêtre est neuve.
+        pleinEcran(plein)
+        // Pas de dialogue quand l'écran est posé dans une activité, ce que
+        // font les planches de relecture : il n'y a alors rien à intercepter.
+        val fenetre = dialog as? androidx.activity.ComponentDialog ?: return
+        fenetre.onBackPressedDispatcher.addCallback(
+            this, object : OnBackPressedCallback(true) {
+                override fun handleOnBackPressed() {
+                    if (plein) pleinEcran(false) else {
+                        isEnabled = false
+                        dismiss()
+                    }
+                }
+            }
+        )
+    }
+
+    /** Une pastille large : elle se touche sans viser, comme sur le site. */
     private fun bouton(libelle: String, action: () -> Unit): TextView =
         TextView(requireContext()).apply {
             text = libelle
-            textSize = 17f
+            textSize = 16f
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
+            maxLines = 1
             background = Matiere.pilule(context, "#27864D", 26f)
-            setPadding(0, Matiere.dp(context, 14f), 0, Matiere.dp(context, 14f))
+            setPadding(
+                Matiere.dp(context, 6f), Matiere.dp(context, 14f),
+                Matiere.dp(context, 6f), Matiere.dp(context, 14f)
+            )
             isClickable = true
             isFocusable = true
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            layoutParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            )
             setOnClickListener { action() }
         }
 
@@ -206,8 +284,9 @@ class LecteurMagazine : DialogFragment() {
      * Le pliage du numéro : la couverture seule, puis les pages par deux, et
      * la dernière seule quand elle tombe impaire. C'est celui de la page à
      * feuilleter du site, à la ligne près, pour qu'un numéro s'ouvre au même
-     * endroit sur les deux. Sur un téléphone chaque vue n'a qu'une page.
+     * endroit sur les deux. Debout, chaque vue n'a qu'une page.
      */
+    private var v = 0
     private fun monter(n: Magazine.Numero) {
         val l = ArrayList<List<Int>>()
         var p = 1
@@ -221,66 +300,137 @@ class LecteurMagazine : DialogFragment() {
         page = l[v].first()
     }
 
-    private fun allerA(cible: Int) {
+    /** Tourne la page avec le glissement, comme le ferait le doigt. */
+    private fun aller(cible: Int) {
         if (cible < 0 || cible >= vues.size) return
-        v = cible
-        page = vues[v].first()
-        montrer()
+        pager.setCurrentItem(cible, true)
     }
 
+    /** Met à jour ce qui dit où l'on est. */
     /**
-     * Décode la page demandée sur un fil et la pose. Le numéro de trame
-     * ([marque]) empêche une page lente d'écraser celle qu'on regarde quand on
-     * tourne vite.
+     * Met à jour le compteur et les deux pastilles, et **note la page**.
+     *
+     * La note est ici plutôt que dans `onPageSelected` parce que `dire()` est
+     * aussi appelée à l'ouverture : un numéro touché sans qu'on tourne une
+     * seule page compte comme ouvert, ce qui éteint sa pastille « Nouveau ».
      */
-    private var marque = 0
-    private fun montrer() {
+    private fun dire() {
         val n = numero ?: return
-        val ctx = requireContext()
         val ouvertes = vues.getOrNull(v) ?: return
+        Magazine.noterLecture(requireContext(), n, ouvertes.first())
         compteur.text = if (ouvertes.size > 1) {
             "${ouvertes[0]} et ${ouvertes[1]} / ${n.pages}"
         } else "${ouvertes[0]} / ${n.pages}"
         avant.alpha = if (v > 0) 1f else .35f
         apres.alpha = if (v < vues.size - 1) 1f else .35f
-        val cette = ++marque
-        vuesPage.forEachIndexed { i, vue ->
-            val numeroPage = ouvertes.getOrNull(i)
-            if (numeroPage == null) {
-                // La couverture, et la dernière page quand elle tombe impaire :
-                // la seconde vue s'efface pour que la page seule reste centrée.
-                vue.visibility = View.GONE
-                vue.poser(null)
-                images[i]?.recycle()
-                images[i] = null
-                return@forEachIndexed
-            }
-            vue.visibility = View.VISIBLE
-            vue.cote = if (ouvertes.size > 1) (if (i == 0) -1 else 1) else 0
-            val fichier = Magazine.fichierPage(ctx, n, numeroPage).path
-            Thread {
-                val lue = try {
-                    BitmapFactory.decodeFile(fichier)
-                } catch (e: OutOfMemoryError) {
-                    null
-                }
-                vue.post {
-                    if (!isAdded || cette != marque) { lue?.recycle(); return@post }
-                    val ancienne = images[i]
-                    images[i] = lue
-                    vue.poser(lue)
-                    ancienne?.recycle()
-                }
-            }.start()
+    }
+
+    /**
+     * Le plein écran : la page seule, sans en-tête, sans pastilles et sans les
+     * barres du système. On y entre par le « ⤢ » et **on en sort en pinçant**,
+     * le geste qui referme une photo sur un téléphone ; la touche Retour en
+     * sort aussi, avant de fermer le lecteur.
+     */
+    private fun pleinEcran(actif: Boolean) {
+        plein = actif
+        if (!::enTete.isInitialized) return
+        enTete.visibility = if (actif) View.GONE else View.VISIBLE
+        barre.visibility = if (actif) View.GONE else View.VISIBLE
+        val fenetre = dialog?.window ?: return
+        val controle = WindowInsetsControllerCompat(fenetre, fenetre.decorView)
+        if (actif) {
+            controle.systemBarsBehavior =
+                WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            controle.hide(WindowInsetsCompat.Type.systemBars())
+        } else {
+            controle.show(WindowInsetsCompat.Type.systemBars())
         }
     }
 
-    override fun onDestroyView() {
-        super.onDestroyView()
-        marque++
-        for (i in images.indices) {
-            images[i]?.recycle()
-            images[i] = null
+    /** Les vues du glissement : une rangée d'une ou deux pages. */
+    private inner class Pages : RecyclerView.Adapter<Pages.Tenue>() {
+
+        inner class Tenue(val rangee: LinearLayout, val pages: List<VuePage>) :
+            RecyclerView.ViewHolder(rangee) {
+            var marque = 0
+            val images = arrayOfNulls<Bitmap>(2)
+        }
+
+        override fun getItemCount(): Int = vues.size
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Tenue {
+            val ctx = parent.context
+            val pages = List(if (double) 2 else 1) {
+                VuePage(ctx).apply {
+                    setBackgroundColor(Matiere.couleur(Matiere.CREUX))
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.MATCH_PARENT, 1f
+                    )
+                }
+            }
+            val rangee = LinearLayout(ctx).apply {
+                orientation = LinearLayout.HORIZONTAL
+                layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT
+                )
+                pages.forEachIndexed { i, vue ->
+                    if (i > 0) addView(View(ctx).apply {
+                        layoutParams = LinearLayout.LayoutParams(Matiere.dp(ctx, 8f), 1)
+                    })
+                    addView(vue)
+                }
+            }
+            return Tenue(rangee, pages)
+        }
+
+        override fun onBindViewHolder(holder: Tenue, position: Int) {
+            val n = numero ?: return
+            val ctx = holder.rangee.context
+            val ouvertes = vues[position]
+            val cette = ++holder.marque
+            holder.pages.forEachIndexed { i, vue ->
+                val numeroPage = ouvertes.getOrNull(i)
+                if (numeroPage == null) {
+                    // La couverture, et la dernière page quand elle tombe
+                    // impaire : la seconde vue s'efface pour que la page seule
+                    // reste centrée.
+                    vue.visibility = View.GONE
+                    vue.poser(null)
+                    holder.images[i]?.recycle()
+                    holder.images[i] = null
+                    return@forEachIndexed
+                }
+                vue.visibility = View.VISIBLE
+                vue.cote = if (ouvertes.size > 1) (if (i == 0) -1 else 1) else 0
+                vue.poser(null)
+                val fichier = Magazine.fichierPage(ctx, n, numeroPage).path
+                Thread {
+                    val lue = try {
+                        BitmapFactory.decodeFile(fichier)
+                    } catch (e: OutOfMemoryError) {
+                        null
+                    }
+                    vue.post {
+                        if (!isAdded || cette != holder.marque) {
+                            lue?.recycle(); return@post
+                        }
+                        val ancienne = holder.images[i]
+                        holder.images[i] = lue
+                        vue.poser(lue)
+                        ancienne?.recycle()
+                    }
+                }.start()
+            }
+        }
+
+        override fun onViewRecycled(holder: Tenue) {
+            holder.marque++
+            holder.pages.forEach { it.poser(null) }
+            for (i in holder.images.indices) {
+                holder.images[i]?.recycle()
+                holder.images[i] = null
+            }
         }
     }
 
@@ -312,9 +462,26 @@ class LecteurMagazine : DialogFragment() {
          */
         var cote = 0
 
+        /** Ce que le pincement en cours a fait, pour reconnaître un refermement. */
+        private var pincement = 1f
+
         private val pince = ScaleGestureDetector(ctx, object :
             ScaleGestureDetector.SimpleOnScaleGestureListener() {
+            override fun onScaleBegin(d: ScaleGestureDetector): Boolean {
+                pincement = 1f
+                return true
+            }
+
             override fun onScale(d: ScaleGestureDetector): Boolean {
+                pincement *= d.scaleFactor
+                // Pincer une page déjà entière referme le plein écran, comme
+                // on referme une photo. Le seuil évite qu'un pincement hésitant
+                // fasse sortir sans qu'on l'ait voulu.
+                if (plein && echelle <= 1.02f && pincement < .8f) {
+                    pleinEcran(false)
+                    pincement = 1f
+                    return true
+                }
                 zoomer(d.scaleFactor, d.focusX, d.focusY)
                 return true
             }
@@ -347,7 +514,7 @@ class LecteurMagazine : DialogFragment() {
             reposer()
         }
 
-        /** Remet la page entière, centrée, au plus grand qui tienne. */
+        /** Remet la page entière, rangée contre la pliure, au plus grand. */
         fun reposer() {
             val b = drawable ?: return
             if (width == 0 || height == 0) { post { reposer() }; return }
@@ -381,7 +548,7 @@ class LecteurMagazine : DialogFragment() {
             borner()
         }
 
-        /** La page ne sort jamais de la vue, et se recentre si elle y tient. */
+        /** La page ne sort jamais de la vue, et se range si elle y tient. */
         private fun borner() {
             val b = drawable ?: return
             val r = RectF(0f, 0f, b.intrinsicWidth.toFloat(), b.intrinsicHeight.toFloat())
@@ -410,8 +577,10 @@ class LecteurMagazine : DialogFragment() {
         override fun onTouchEvent(event: MotionEvent): Boolean {
             pince.onTouchEvent(event)
             gestes.onTouchEvent(event)
-            // Tant qu'on est agrandi, le parent ne doit pas intercepter le
-            // glissé : sinon on fait défiler l'écran au lieu de promener la page.
+            // Tant qu'on est agrandi, le glissement des pages ne doit pas
+            // prendre le doigt : sinon on tourne la page au lieu de promener
+            // celle qu'on lit. C'est aussi la règle que ViewPager2 demande
+            // pour un enfant qu'on agrandit.
             parent?.requestDisallowInterceptTouchEvent(echelle > 1.01f)
             return true
         }

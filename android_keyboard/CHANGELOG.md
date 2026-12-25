@@ -5,6 +5,50 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.21.0] - 2026-12-25
+
+Les cinq autres jeux rejoignent *Fraz a twou* sur la table : tuiles en relief, perles de progression, bilan sur papier.
+
+### ✨ Ajouté
+
+- **Mots Mêlés** : le doigt passe un surligneur sur la grille, et chaque mot trouvé garde sa propre couleur, dans la grille comme dans la liste.
+- **Mots Mélangés** : les lettres sont des tuiles de bois à glisser ou à toucher, la première et la dernière sont déjà posées. Le mot se vérifie seul dès qu'il est complet ; s'il est faux, les lettres reviennent et l'on réessaie.
+- **Mo an Karénaj** : on écrit directement dans la grille, et les tuiles se retournent une à une. Une marque double la couleur, pour qui distingue mal le vert de l'orangé.
+- **Mokwaré** : un mot juste prend sa couleur et montre son sens. Une fois le mot entier écrit, les cases fausses se grisent.
+- **Mo an plas** : les mots se glissent jusqu'à leur place, qui s'éclaire sous le doigt. Toucher un mot, puis sa place, marche toujours.
+- **Le bilan de la partie** dans les six jeux : les mots rencontrés avec leur sens et les cartes neuves.
+
+### 🔧 Modifié
+
+- Les règles et les crédits sont derrière le bouton « ? », dans chaque jeu.
+- Commencer une nouvelle partie demande confirmation quand la partie est entamée. *Mo an plas* demande aussi avant de montrer la solution.
+- Un mot montré par le jeu (passé, donné par les indices ou par la solution) ne fait pas de carte.
+
+### 🐛 Corrigé
+
+- **Mots Mélangés** : après une première partie, changer de difficulté tirait encore les mots de la précédente.
+
+## [27.20.0] - 2026-12-25
+
+Le magazine prend sa place sur l'accueil, et le mot du jour en dit davantage.
+
+### ✨ Ajouté
+
+- **Le magazine en grand sur l'accueil** : la couverture du numéro du mois, son titre, son niveau et un bouton « Lire ». Une pastille « Nouveau » le signale tant que vous ne l'avez pas ouvert.
+- **Reprendre un numéro commencé** : l'accueil propose de rouvrir le numéro en cours à la page où vous l'aviez laissé, avec une barre qui dit où vous en êtes. La parution du mois reste annoncée dessous.
+- **La pochette du mot du jour se montre** : le sachet de madras est dessiné sur la carte, avec trois choses vraies sur le mot qu'il cache, sa rareté, sa longueur et si vous l'avez déjà écrit au clavier.
+- **Le mot du jour une fois ouvert** : sa phrase d'auteur quand le corpus en donne une, avec le crédit, sa rareté, la source de son sens et un mot voisin.
+
+## [27.19.0] - 2026-12-25
+
+Le magazine se tourne du doigt, et une page peut prendre tout l'écran.
+
+### ✨ Ajouté
+
+- **Tourner les pages d'un glissement** : dans le magazine, un doigt qui glisse vers la gauche ouvre la page suivante, vers la droite la précédente. Les deux boutons disent maintenant « Page précédente » et « Page suivante ».
+- **Une page ou deux, selon le sens de l'écran** : une tablette tenue droite montre une page en grand ; couchée, elle ouvre le magazine sur deux pages, comme un vrai numéro posé devant soi.
+- **La page en plein écran** : le bouton ⤢ en haut du lecteur efface tout le reste, jusqu'aux barres du téléphone. Un pincement, le geste qui referme une photo, et la lecture revient.
+
 ## [27.18.1] - 2026-12-25
 
 Sur une tablette, le magazine s'ouvre comme un vrai magazine.

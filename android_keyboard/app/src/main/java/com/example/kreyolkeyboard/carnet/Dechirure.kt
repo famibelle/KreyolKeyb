@@ -971,11 +971,11 @@ class Dechirure(
 
         // Le madras du sachet. Les cinq couleurs sont **relevées** sur l'image
         // de madras de la lettre de décembre 2026, pas choisies ici.
-        private const val MADRAS_SAFRAN = 0xFFE9940C.toInt()
-        private const val MADRAS_ROUGE = 0xFFCB1A31.toInt()
-        private const val MADRAS_OR = 0xFFE6B71A.toInt()
-        private const val MADRAS_ORANGE = 0xFFE56213.toInt()
-        private const val MADRAS_VERT = 0xFF52812C.toInt()
+        internal const val MADRAS_SAFRAN = 0xFFE9940C.toInt()
+        internal const val MADRAS_ROUGE = 0xFFCB1A31.toInt()
+        internal const val MADRAS_OR = 0xFFE6B71A.toInt()
+        internal const val MADRAS_ORANGE = 0xFFE56213.toInt()
+        internal const val MADRAS_VERT = 0xFF52812C.toInt()
 
         /**
          * La séquence de bandes du madras, largeur en dp : des bandes inégales
@@ -988,7 +988,7 @@ class Dechirure(
          * porte 12 %. La trame étant translucide, son vert vire vers la bande
          * qu'elle croise et compte peu : c'est la chaîne qui doit le porter.
          */
-        private val MADRAS = listOf(
+        internal val MADRAS = listOf(
             MADRAS_SAFRAN to 15f, MADRAS_ROUGE to 7.6f, MADRAS_SAFRAN to 5f,
             MADRAS_OR to 9.5f, MADRAS_VERT to 8.5f, MADRAS_SAFRAN to 4.8f,
             MADRAS_ORANGE to 8.6f, MADRAS_ROUGE to 3.8f, MADRAS_VERT to 5f,
@@ -996,7 +996,7 @@ class Dechirure(
         )
 
         /** Le décalage de la trame sur la chaîne, en bandes : sans lui, un damier. */
-        private const val DECALAGE_TRAME = 4
+        internal const val DECALAGE_TRAME = 4
 
         /** Le nom de la collection : ce que porte un sachet qui ne vient d'aucun jeu. */
         internal val TITRE_PAR_DEFAUT: String

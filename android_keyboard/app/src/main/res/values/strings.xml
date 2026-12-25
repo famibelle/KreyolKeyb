@@ -424,4 +424,9 @@
     <string name="bilan_precision">Précision</string>
     <string name="bilan_apres_essai">Après un essai</string>
     <string name="bilan_cartes_neuves">Cartes neuves</string>
+    <string name="bilan_points">Points</string>
+    <string name="bilan_indices">Indices</string>
+    <string name="bilan_mots_trouves">Mots trouvés</string>
+    <string name="bilan_mots_places">Mots placés</string>
+    <string name="bilan_reprises">Reprises</string>
 </resources>

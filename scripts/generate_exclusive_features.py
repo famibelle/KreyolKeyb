@@ -52,6 +52,125 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.21.0": [
+        {
+            "emoji": "\U0001F3B2",
+            "title": "Tous les jeux passent sur la table",
+            "description": (
+                "Après « Fraz a twou », les cinq autres jeux prennent des "
+                "tuiles en relief. Un surligneur suit votre doigt dans Mots "
+                "Mêlés, les lettres de Mots Mélangés se glissent à leur "
+                "place, les tuiles de Mo an Karénaj se retournent une à une. "
+                "Dans Mokwaré et Mo an plas, chaque mot trouvé prend sa "
+                "couleur et montre son sens. Une erreur se reprend "
+                "simplement, et un bilan réunit à la fin les mots de la "
+                "partie avec leur traduction."
+            ),
+            "image": "Screenshots/nouveaute_27.21.0_jeux_table.png",
+            "image_alt": (
+                "Trois jeux côte à côte. Mots Mêlés : « aséfyé » en jaune et "
+                "« diné » en rose, dans la grille comme dans la liste. Mots "
+                "Mélangés : la tuile « Ò » glisse vers sa place entre K et L. "
+                "Mo an Karénaj : « lanmè » trouvé au deuxième essai, en "
+                "tuiles vertes, après « lapli »."
+            ),
+            "images_suite": [
+                {
+                    "image": "Screenshots/nouveaute_27.21.0_jeux_grilles.png",
+                    "image_alt": (
+                        "À gauche, Mokwaré : « kimoun » en jaune et « koulè » "
+                        "en bleu, avec les touches du jeu en bas. À droite, "
+                        "Mo an plas : « bann » et « nouvèl » viennent d'être "
+                        "trouvés et montrent leur sens, « bande » et "
+                        "« nouvelle »."
+                    ),
+                },
+            ],
+        },
+    ],
+    "27.20.0": [
+        {
+            "emoji": "\U0001F4D6",
+            "title": "Le magazine vous attend sur l'accueil",
+            "description": (
+                "La couverture du numéro du mois s'affiche en grand dès "
+                "l'ouverture de l'application, avec son titre, son niveau et "
+                "un bouton « Lire ». Une pastille « Nouveau » le signale tant "
+                "que vous ne l'avez pas ouvert. Et si vous avez commencé un "
+                "numéro, la carte propose de le reprendre à la page où vous "
+                "en étiez."
+            ),
+            "image": "Screenshots/nouveaute_27.20.0_accueil_magazine.png",
+            "image_alt": (
+                "L'accueil de l'application : la carte « Le magazine » montre "
+                "la couverture de « La marchande de poisson », les pastilles "
+                "« A1 » et « Nouveau », la ligne « n° 5 · 18 pages · gratuit » "
+                "et un bouton vert « Lire »."
+            ),
+        },
+        {
+            "emoji": "\u2702\uFE0F",
+            "title": "La pochette du mot du jour se montre",
+            "description": (
+                "Le sachet de madras est dessiné sur la carte, et trois "
+                "choses vraies vous sont dites du mot qu'il cache : s'il est "
+                "courant ou rare, combien il a de lettres, et si vous l'avez "
+                "déjà écrit au clavier. Une fois la pochette déchirée, la "
+                "carte montre aussi la phrase d'auteur du mot, quand il en a "
+                "une, et un mot voisin."
+            ),
+            "image": "Screenshots/nouveaute_27.20.0_pochette_mot_du_jour.png",
+            "image_alt": (
+                "La carte « Mot du jour » de l'accueil : à gauche un sachet "
+                "de madras aux couleurs de la Guadeloupe portant l'étiquette "
+                "« Mot du jour », à droite « Votre mot du jour est dans sa "
+                "pochette », une ligne d'indice et un bouton vert "
+                "« Déchirer »."
+            ),
+        },
+    ],
+    "27.19.0": [
+        {
+            "emoji": "\U0001F446",
+            "title": "Le magazine se tourne du doigt",
+            "description": (
+                "Dans le lecteur, glissez le doigt vers la gauche pour la "
+                "page suivante, vers la droite pour revenir : le magazine se "
+                "feuillette comme sur papier. Les deux boutons du bas, eux, "
+                "disent maintenant « Page précédente » et « Page suivante ». "
+                "Et c'est la façon de tenir l'écran qui décide de ce qu'on "
+                "voit : une tablette tenue droite montre une page en grand, "
+                "couchée elle ouvre le numéro sur deux pages."
+            ),
+            "image": "Screenshots/nouveaute_27.19.0_magazine_pages.png",
+            "image_alt": (
+                "Une tablette couchée, le numéro A1 n° 4 « Le cacao » ouvert "
+                "aux pages 2 et 3 : à gauche l'édito « Sa ka santi bon ! » et "
+                "le sommaire, à droite « Sur la table de Man Titin ». En haut "
+                "« 2 et 3 / 18 », en bas deux grands boutons verts « Page "
+                "précédente » et « Page suivante »."
+            ),
+        },
+        {
+            "emoji": "\U0001F5BC",
+            "title": "Une page, et rien d'autre",
+            "description": (
+                "Le bouton ⤢ en haut du lecteur donne la page à l'écran "
+                "entier : plus de titre, plus de boutons, plus même les "
+                "barres du téléphone, seulement le magazine. Pour revenir, "
+                "pincez la page avec deux doigts, le geste qui referme une "
+                "photo. Le double toucher continue d'agrandir le texte, et "
+                "tout se fait au doigt, sans un réglage à chercher."
+            ),
+            "image": "Screenshots/nouveaute_27.19.0_magazine_plein_ecran.png",
+            "image_alt": (
+                "Une page du magazine seule à l'écran, sans titre ni boutons "
+                "ni barre d'état : l'édito « Sa ka santi bon ! », le sommaire "
+                "du numéro et les mentions légales, avec la femme au madras "
+                "dans la marge de gauche."
+            ),
+        },
+    ],
     "27.18.1": [
         {
             "emoji": "\U0001F4D6",
