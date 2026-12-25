@@ -217,7 +217,7 @@ Pages web lues par extraits de recherche, pas en entier.
 | 11 | Goût des fruits de mer hérité des Caraïbes, sauces, marchandes qui prolongent le travail des pêcheurs | « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 108 et 109 : faits redits, aucun passage repris |
 | 11 | Photos : « La Guadeloupe illustrée, 173. Marchandes de homards et de crabes » ; « Guadeloupe, Marchandes de roussins » | même livre, mêmes pages. Cartes postales de plus de cent ans, selon Medhi |
 | 11 | Le « homard » de la photo est une langouste | archimer.ifremer.fr, doc 4566 : aux Antilles, les langoustes sont appelées homards |
-| 11 | « Roussins » | **sens non trouvé** : la page le dit et pose la question aux lecteurs |
+| 11 | « Roussins » | un crustacé : **témoignage oral** transmis par Medhi le 25 décembre 2026. Aucune source écrite trouvée ; l'espèce exacte reste inconnue, et la page ne la donne pas |
 | 12 | Raisinier : résiste au sel et au vent, retient le sable, pieds mâles et femelles, fruits mûrs en été, crus ou en gelée | en.wikipedia.org, « Coccoloba uvifera » ; gardeningsolutions.ifas.ufl.edu ; societebotaniquedefrance.fr, Annales 2010 ; DEAL Guadeloupe, fiche 2.7 |
 | 12 | Mancenillier : sève brûlante, même portée par la pluie, anneau rouge sur le tronc | tameteo.com ; gralon.com ; lonelyplanet.fr, Guadeloupe, sécurité |
 | 13 | Tortue verte : plus de cent kilos, herbes et algues, retour à la plage natale tous les 2 à 5 ans, une centaine d'œufs | fisheries.noaa.gov, « Green Turtle » ; seamap.env.duke.edu |
