@@ -37,6 +37,9 @@ class AccueilOuvertTest {
 
     private val ctx: Context get() = RuntimeEnvironment.getApplication()
 
+    /** Le titre de la carte compacte quand le clavier n'est pas activé. */
+    private val A_ACTIVER = "Votre clavier kréyòl n'est pas encore activé"
+
     private fun ouvrir(dejaInstalle: Boolean, active: Boolean, choisi: Boolean): SettingsActivity {
         ctx.getSharedPreferences("kreyol_onboarding_prefs", Context.MODE_PRIVATE).edit().clear()
             .putBoolean("onboarding_completed", dejaInstalle)
@@ -73,7 +76,12 @@ class AccueilOuvertTest {
         }
         assertTrue("balayage, $etat", vues(racine).filterIsInstance<ViewPager2>().first().isUserInputEnabled)
         val t = textes(a)
-        for (attendu in listOf("mot du jour", "jouer", "réglages du clavier"))
+        // Les mêmes rubriques dans les quatre états (27.27.0) : rien n'attend
+        // plus le clavier, et la configuration est repliée sous une ligne.
+        for (attendu in listOf(
+            "mot du jour", "jouer", "le magazine", "réglages du clavier",
+            "configuration, correcteur, changer de clavier"
+        ))
             assertEquals("« $attendu » une fois, $etat", 1, t.count { it.equals(attendu, ignoreCase = true) })
         a.allerAOnglet(1)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))
@@ -94,8 +102,11 @@ class AccueilOuvertTest {
         val a = ouvrir(dejaInstalle = false, active = false, choisi = false)
         capturer(a, "1_premiere")
         val t = textes(a)
-        assertTrue("l'installation passe devant",
-            t.indexOf("Configuration rapide") in 0 until t.indexOfFirst { it.equals("mot du jour", true) })
+        // Depuis la 27.27.0 : une carte compacte dit ce qu'il reste à faire,
+        // et l'accueil entier la suit. La configuration détaillée est repliée.
+        assertTrue("la carte d'activation passe devant",
+            t.indexOf(A_ACTIVER) in 0 until t.indexOfFirst { it.equals("mot du jour", true) })
+        assertFalse("la configuration est repliée", "Configuration rapide" in t)
         verifier(a, "première ouverture")
     }
 
@@ -108,7 +119,7 @@ class AccueilOuvertTest {
             t.indexOf("Rechoisir le clavier kréyòl") in 0 until t.indexOfFirst { it.equals("mot du jour", true) })
         assertTrue("le nom tel qu'Android le montre",
             t.any { ctx.getString(R.string.keyboard_name) in it })
-        assertFalse("la configuration ne le redit pas", "Configuration rapide" in t)
+        assertFalse("la configuration est repliée", "Configuration rapide" in t)
         verifier(a, "autre clavier")
     }
 
@@ -116,8 +127,32 @@ class AccueilOuvertTest {
     fun clavierDesactive() {
         val a = ouvrir(dejaInstalle = true, active = false, choisi = false)
         capturer(a, "3_desactive")
-        assertTrue("Configuration rapide" in textes(a))
+        val t = textes(a)
+        assertTrue("la carte d'activation est là", A_ACTIVER in t)
+        assertFalse("la configuration est repliée", "Configuration rapide" in t)
         verifier(a, "désactivé")
+    }
+
+    /**
+     * La page entière, clavier pas activé : l'ordre de la maquette du
+     * propriétaire (27.27.0). Sur un écran haut, tout y tient d'un coup.
+     */
+    @Test
+    @Config(qualifiers = "fr-w411dp-h1800dp-xhdpi")
+    fun pageEntiereSansClavier() {
+        val a = ouvrir(dejaInstalle = false, active = false, choisi = false)
+        capturer(a, "5_entier")
+        val t = textes(a).map { it.lowercase() }
+        fun rang(texte: String) = t.indexOfFirst { it.contains(texte) }
+            .also { assertTrue("« $texte » est là", it >= 0) }
+        // Carnet vide sur un profil neuf : c'est sa carte qui tient la place
+        // des cartes à revoir.
+        val ordre = listOf(
+            A_ACTIVER.lowercase(), "mot du jour", "votre carnet est vide", "jouer",
+            "le magazine", "réglages du clavier", "installer le clavier",
+            "guide d'utilisation", "à propos"
+        ).map { rang(it) }
+        assertEquals("dans cet ordre", ordre.sorted(), ordre)
     }
 
     @Test

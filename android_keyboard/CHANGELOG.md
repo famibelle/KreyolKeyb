@@ -5,6 +5,17 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.27.0] - 2026-12-25
+
+L'application entière est ouverte, même quand le clavier n'est pas encore activé.
+
+### 🔧 Modifié
+
+- **Tout l'accueil, dès la première ouverture** : le mot du jour, les cartes à revoir, les sept jeux, le magazine, les réglages, le guide. Il fallait avant dérouler la page d'installation pour les atteindre.
+- **Une carte compacte dit où vous en êtes** : à activer, ou à rechoisir, avec son bouton et « Comment faire ? » qui déplie les explications, les jalons et le nom à chercher dans Android.
+- **La configuration détaillée est rangée** sous une ligne, « Installer le clavier, pas à pas », avec le clavier d'essai et le correcteur. Elle reste entière, elle n'est simplement plus devant le reste.
+- Le bandeau d'installation ancré en bas de l'écran disparaît : la carte du haut porte le même appel, sans couvrir la page.
+
 ## [27.26.0] - 2026-12-25
 
 Le mot du jour ouvre sa carte.

@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.26.0",
+  "latest_version": "27.27.0",
   "as_of": "2026-12-25",
   "features": [
+    {
+      "version": "27.27.0",
+      "emoji": "🔓",
+      "title": "Tout est ouvert, clavier activé ou non",
+      "description": "Le mot du jour, les cartes à revoir, les sept jeux, le magazine et le guide sont là dès la première ouverture, sans attendre que le clavier soit activé dans Android. Une carte compacte, en tête, dit ce qu'il reste à faire et porte son bouton ; « Comment faire ? » déplie le nom à chercher et les étapes. La configuration détaillée, le clavier d'essai et le correcteur sont rangés sous « Installer le clavier, pas à pas » : rien n'est retiré, rien ne passe plus devant.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.27.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.27.0_accueil_sans_clavier.png",
+      "image_alt": "L'accueil Dékolaj avec le clavier pas encore activé : en haut la carte « Votre clavier kréyòl n'est pas encore activé » et son bouton vert « Activer le clavier kréyòl », puis la date, le mot du jour dans son sachet madras, la carte du carnet vide, la rangée « JOUER » avec Mots Mêlés, Sonjé et Mots Mélangés, le magazine, les réglages du clavier, « Installer le clavier, pas à pas », le guide et À propos."
+    },
     {
       "version": "27.26.0",
       "emoji": "🖼️",
