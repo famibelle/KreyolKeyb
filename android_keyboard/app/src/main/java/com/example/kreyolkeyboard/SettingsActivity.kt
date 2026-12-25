@@ -2070,6 +2070,49 @@ class SettingsActivity : AppCompatActivity() {
             setOnClickListener { ouvrirJeux(nomJeu) }
         })
 
+        // 4. Le magazine. Il paraît chaque mois et l'application ne le disait
+        // nulle part : on ne le trouvait que par le site. La carte montre la
+        // couverture du dernier numéro, parce qu'une couverture dit ce qu'il y
+        // a dedans mieux qu'une ligne de texte. Rien n'est téléchargé et
+        // aucune permission réseau n'est demandée : voir [Magazine].
+        val couvertureMagazine = ImageView(this).apply {
+            background = Matiere.creux(this@SettingsActivity, 3f)
+            scaleType = ImageView.ScaleType.FIT_XY
+            layoutParams = LinearLayout.LayoutParams(enDp(34), enDp(48)).apply {
+                rightMargin = enDp(14)
+            }
+        }
+        val titreMagazine = texteAccueil("Lire le magazine", 18f, encre, gras = true)
+        val sousTitreMagazine = texteAccueil("Gratuit, un numéro par mois", 14f, gris)
+        colonne.addView(carteAccueil().apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            addView(couvertureMagazine)
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                addView(titreMagazine)
+                addView(sousTitreMagazine)
+            })
+            addView(texteAccueil("›", 26f, gris))
+            setOnClickListener { EcranMagazine().show(supportFragmentManager, "magazine") }
+        })
+
+        // La liste et la couverture se lisent dans les actifs : sur un fil,
+        // comme le mot du jour, pour ne pas figer l'onglet à chaque retour.
+        Thread {
+            val dernier = Magazine.numeros(this).firstOrNull()
+            val image = dernier?.let { Magazine.couverture(this, it) }
+            runOnUiThread {
+                if (isFinishing || isDestroyed || dernier == null) return@runOnUiThread
+                if (image != null) {
+                    couvertureMagazine.setImageBitmap(image)
+                    couvertureMagazine.background = null
+                }
+                sousTitreMagazine.text = "${dernier.titre} · ${dernier.sousTitre()}"
+            }
+        }.start()
+
         // La progression a quitté l'accueil en 27.6.0 : elle est le sujet
         // entier de « Kréyòl an mwen », et sa carte restait sur ses points de
         // suspension le temps que le fichier d'usage soit lu.
