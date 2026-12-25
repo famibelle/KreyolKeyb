@@ -5,6 +5,19 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.25.0] - 2026-12-25
+
+Les jeux se montrent sur l'accueil au lieu de s'y nommer.
+
+### ✨ Ajouté
+
+- **La bande des jeux sur l'accueil** : les sept vignettes peintes, à faire défiler du doigt, sous « Jouer » et à côté d'un lien vers les sept jeux. Une touche sur l'une d'elles ouvre le jeu.
+- **L'ordre suit ce que vous faites** : le jeu de votre étape du voyage vient en premier, puis celui auquel vous avez joué en dernier, puis les autres.
+
+### 🔧 Modifié
+
+- La carte « Rejouer à … », qui nommait le dernier jeu sous un emoji de manette, laisse la place à cette bande.
+
 ## [27.24.0] - 2026-12-25
 
 Les six jeux s'enchaînent en un voyage à travers la Guadeloupe.

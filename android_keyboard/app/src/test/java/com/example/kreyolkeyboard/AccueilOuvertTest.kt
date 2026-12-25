@@ -73,7 +73,7 @@ class AccueilOuvertTest {
         }
         assertTrue("balayage, $etat", vues(racine).filterIsInstance<ViewPager2>().first().isUserInputEnabled)
         val t = textes(a)
-        for (attendu in listOf("mot du jour", "choisir un jeu", "réglages du clavier"))
+        for (attendu in listOf("mot du jour", "jouer", "réglages du clavier"))
             assertEquals("« $attendu » une fois, $etat", 1, t.count { it.equals(attendu, ignoreCase = true) })
         a.allerAOnglet(1)
         shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1))

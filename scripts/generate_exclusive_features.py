@@ -52,6 +52,28 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.25.0": [
+        {
+            "emoji": "\U0001F3AF",
+            "title": "Les jeux se montrent sur l'accueil",
+            "description": (
+                "Sous « Jouer », les sept vignettes peintes défilent du "
+                "doigt : une image par jeu, qui dit ce qu'il demande, là où "
+                "l'accueil se contentait d'écrire le nom du dernier joué. "
+                "Une touche ouvre le jeu, et l'ordre suit ce que vous "
+                "faites : le jeu de votre étape du voyage d'abord, puis "
+                "celui auquel vous avez joué en dernier."
+            ),
+            "image": "Screenshots/nouveaute_27.25.0_bande_jeux.png",
+            "image_alt": (
+                "La bande « JOUER » de l'accueil : à droite le lien « les "
+                "sept jeux › », dessous trois vignettes peintes côte à côte, "
+                "Mots Mêlés et sa grille où se lit « kaz », Mo an Karénaj et "
+                "ses cases vertes et jaunes, Sonjé et ses cartes ; le nom de "
+                "chaque jeu est écrit en blanc sur une plaque de kraft."
+            ),
+        },
+    ],
     "27.24.0": [
         {
             "emoji": "\U0001F5FA\uFE0F",

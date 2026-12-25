@@ -2009,30 +2009,8 @@ class SettingsActivity : AppCompatActivity() {
         // 2. Les cartes à revoir, montrées plutôt qu'annoncées.
         colonne.addView(sectionARevoir())
 
-        // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
-        // d'une partie neuve.
-        val nomJeu = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
-        val emojiJeu = accueilPrefs().getString(PREF_DERNIER_JEU_EMOJI, null)
-        colonne.addView(carteAccueil().apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(texteAccueil(emojiJeu ?: "🎮", 30f, encre).apply {
-                setPadding(0, 0, enDp(14), 0)
-            })
-            addView(LinearLayout(this@SettingsActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                if (nomJeu != null) {
-                    addView(texteAccueil("Rejouer à $nomJeu", 18f, encre, gras = true))
-                    addView(texteAccueil("Votre dernier jeu", 14f, gris))
-                } else {
-                    addView(texteAccueil("Choisir un jeu", 18f, encre, gras = true))
-                    addView(texteAccueil("Six jeux pour apprendre les mots", 14f, gris))
-                }
-            })
-            addView(texteAccueil("›", 26f, gris))
-            setOnClickListener { ouvrirJeux(nomJeu) }
-        })
+        // 3. Les jeux, montrés plutôt que nommés : voir [bandeDesJeux].
+        colonne.addView(bandeDesJeux())
 
         // 4. Le magazine, en grand depuis la 27.20.0 : voir [carteMagazine].
         colonne.addView(carteMagazine())
@@ -2101,6 +2079,87 @@ class SettingsActivity : AppCompatActivity() {
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, enDp(1)
         ).apply { topMargin = enDp(hautMarge); bottomMargin = enDp(basMarge) }
+    }
+
+    /**
+     * La bande des jeux de l'accueil : les sept vignettes peintes, à faire
+     * défiler, celle du voyage en tête (portée de LuxKeyb, dont l'accueil
+     * ouvre sa rangée par le jeu du niveau en cours).
+     *
+     * Elle remplace la carte « Rejouer à … », qui disait le nom du dernier
+     * jeu sous un emoji de manette : un nom à lire là où le hub, lui, montre
+     * depuis la 27.9.0 des scènes peintes qui disent ce que chaque jeu
+     * demande. Ce sont les mêmes vignettes qu'ici, à l'échelle d'une bande.
+     *
+     * L'ordre n'est pas figé, c'est le propos : le jeu de l'étape du voyage
+     * vient d'abord, puis le dernier joué, puis l'ordre du hub. Rien ici ne
+     * lit un actif ni le fichier d'usage, seulement deux préférences : un
+     * onglet qui s'ouvre n'attend pas le disque.
+     */
+    private fun bandeDesJeux(): View {
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val bloc = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+        }
+
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(enDp(2), 0, enDp(2), enDp(8))
+            addView(
+                Matiere.surtitre(this@SettingsActivity, "Jouer"),
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            )
+            addView(texteAccueil("les sept jeux  ›", 14f, gris, gras = true).apply {
+                setOnClickListener { ouvrirJeux() }
+            })
+        })
+
+        // L'étape en cours du voyage, puis le dernier jeu joué, puis le hub.
+        val etape = com.example.kreyolkeyboard.voyage.Voyage.let {
+            it.etape(it.actuelle(this))?.jeu?.nom
+        }
+        val dernier = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
+        val tous = jeuxDeLaBande.map { it.first }
+        val ordre = (listOfNotNull(etape, dernier).filter { it in tous } + tous).distinct()
+
+        val rangee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(enDp(2), 0, enDp(2), enDp(4))
+        }
+        ordre.forEach { nom ->
+            val scene = VignetteJeu.scenePour(nom) ?: return@forEach
+            val couleur = jeuxDeLaBande.first { it.first == nom }.second
+            rangee.addView(
+                VignetteJeu(this, nom, scene, couleur).apply {
+                    setOnClickListener { ouvrirJeux(nom) }
+                },
+                LinearLayout.LayoutParams(enDp(128), LinearLayout.LayoutParams.WRAP_CONTENT)
+                    .apply { marginEnd = enDp(10) }
+            )
+        }
+        bloc.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(rangee)
+        })
+        return bloc
+    }
+
+    /**
+     * Les sept jeux de la bande, dans l'ordre du hub.
+     *
+     * Six d'entre eux donnent leur nom et leur couleur par [JeuCarte], qui
+     * est la source : seule la révision, qui n'est pas un jeu à cartes, est
+     * écrite ici, avec le violet de sa tuile. Le hub (`GamesFragment.jeux`)
+     * suit la même liste.
+     */
+    private val jeuxDeLaBande: List<Pair<String, Int>> by lazy {
+        listOf(JEU_SONJE to Color.parseColor("#5E35B1")) +
+            JeuCarte.JEUX.map { it.nom to it.couleur }
     }
 
     /**
@@ -2360,7 +2419,9 @@ class SettingsActivity : AppCompatActivity() {
                     addView(texteAccueil("📚  Votre carnet est vide", 20f, encre, gras = true))
                     addView(texteAccueil(
                         "Chaque mot trouvé dans un jeu devient une carte à revoir.", 14f, gris))
-                    addView(boutonAccueil("Jouer", violet, Color.WHITE) { ouvrirJeux() })
+                    addView(boutonAccueil("Gagner une première carte", violet, Color.WHITE) {
+                        ouvrirJeux()
+                    })
                 }
                 setOnClickListener { ouvrirJeux() }
             })
