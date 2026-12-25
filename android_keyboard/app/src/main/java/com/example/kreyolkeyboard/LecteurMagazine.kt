@@ -30,8 +30,16 @@ import androidx.fragment.app.DialogFragment
  * de signet. Qui cherche une page précise la tourne.
  *
  * Une page pèse environ 1 400 × 2 000 pixels, soit 11 Mo une fois décodée :
- * **une seule à la fois en mémoire**, l'ancienne recyclée, et le décodage sur
- * un fil. Trois pages gardées feraient 33 Mo pour avancer d'un doigt.
+ * **seules les pages affichées sont en mémoire**, les anciennes recyclées, et
+ * le décodage se fait sur un fil. Garder les pages voisines ferait 33 Mo pour
+ * avancer d'un doigt.
+ *
+ * **Une tablette couchée ouvre deux pages côte à côte**, comme la page à
+ * feuilleter du site au-delà de 900 px, et avec son pliage : la couverture
+ * seule, puis 2-3, 4-5, et la dernière seule si elle tombe impaire. Ce n'est
+ * pas de la place perdue reprise : la hauteur est ce qui limite la taille
+ * d'une page, donc la seconde tient dans le vide que laissait la première
+ * sans que rien rapetisse. Une page seule reste centrée, à la même taille.
  */
 class LecteurMagazine : DialogFragment() {
 
@@ -43,9 +51,19 @@ class LecteurMagazine : DialogFragment() {
     }
 
     private var numero: Magazine.Numero? = null
+
+    /** Vrai sur une tablette couchée : deux pages côte à côte. */
+    private var double = false
+
+    /** La première page de la double page ouverte ; ce qui survit à une rotation. */
     private var page = 1
-    private var image: Bitmap? = null
-    private lateinit var vuePage: VuePage
+
+    /** Les pages ouvertes, une ou deux par vue, dans l'ordre du numéro. */
+    private var vues: List<List<Int>> = emptyList()
+    private var v = 0
+
+    private val images = arrayOfNulls<Bitmap>(2)
+    private lateinit var vuesPage: List<VuePage>
     private lateinit var compteur: TextView
     private lateinit var avant: TextView
     private lateinit var apres: TextView
@@ -71,6 +89,8 @@ class LecteurMagazine : DialogFragment() {
         val ctx = requireContext()
         fun dp(v: Float) = Matiere.dp(ctx, v)
         val n = numero
+        double = DeuxColonnes.actives(ctx)
+        val marge = LargeurLecture.margeFenetre(ctx)
         val colonne = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setBackgroundColor(Matiere.couleur(Matiere.FOND))
@@ -103,7 +123,7 @@ class LecteurMagazine : DialogFragment() {
         colonne.addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(4f), dp(6f), dp(16f), dp(4f))
+            setPadding(dp(4f) + marge, dp(6f), dp(16f) + marge, dp(4f))
             addView(TextView(ctx).apply {
                 text = "‹"
                 textSize = 30f
@@ -125,19 +145,35 @@ class LecteurMagazine : DialogFragment() {
             addView(compteur)
         })
 
-        vuePage = VuePage(ctx).apply {
-            setBackgroundColor(Matiere.couleur(Matiere.CREUX))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-            ).apply { setMargins(dp(8f), 0, dp(8f), dp(8f)) }
+        vuesPage = List(if (double) 2 else 1) {
+            VuePage(ctx).apply {
+                setBackgroundColor(Matiere.couleur(Matiere.CREUX))
+                layoutParams = LinearLayout.LayoutParams(
+                    0, LinearLayout.LayoutParams.MATCH_PARENT, 1f
+                )
+            }
         }
-        colonne.addView(vuePage)
-
-        avant = bouton("‹ Avant") { allerA(page - 1) }
-        apres = bouton("Après ›") { allerA(page + 1) }
         colonne.addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
-            setPadding(dp(12f), 0, dp(12f), dp(14f))
+            setPadding(dp(8f), 0, dp(8f), dp(8f))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+            )
+            vuesPage.forEachIndexed { i, vue ->
+                if (i > 0) addView(View(ctx).apply {
+                    layoutParams = LinearLayout.LayoutParams(dp(8f), 1)
+                })
+                addView(vue)
+            }
+        })
+
+        avant = bouton("‹ Avant") { allerA(v - 1) }
+        apres = bouton("Après ›") { allerA(v + 1) }
+        colonne.addView(LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            // Les deux boutons tiennent dans la colonne de lecture : sur une
+            // tablette couchée ils faisaient chacun la moitié de l'écran.
+            setPadding(dp(12f) + marge, 0, dp(12f) + marge, dp(14f))
             addView(avant)
             addView(View(ctx).apply {
                 layoutParams = LinearLayout.LayoutParams(dp(10f), 1)
@@ -145,6 +181,7 @@ class LecteurMagazine : DialogFragment() {
             addView(apres)
         })
 
+        monter(n)
         montrer()
         return colonne
     }
@@ -165,10 +202,29 @@ class LecteurMagazine : DialogFragment() {
             setOnClickListener { action() }
         }
 
+    /**
+     * Le pliage du numéro : la couverture seule, puis les pages par deux, et
+     * la dernière seule quand elle tombe impaire. C'est celui de la page à
+     * feuilleter du site, à la ligne près, pour qu'un numéro s'ouvre au même
+     * endroit sur les deux. Sur un téléphone chaque vue n'a qu'une page.
+     */
+    private fun monter(n: Magazine.Numero) {
+        val l = ArrayList<List<Int>>()
+        var p = 1
+        while (p <= n.pages) {
+            val q = if (double && p > 1 && p < n.pages) listOf(p, p + 1) else listOf(p)
+            l.add(q)
+            p += q.size
+        }
+        vues = l
+        v = l.indexOfFirst { page in it }.coerceAtLeast(0)
+        page = l[v].first()
+    }
+
     private fun allerA(cible: Int) {
-        val n = numero ?: return
-        if (cible < 1 || cible > n.pages) return
-        page = cible
+        if (cible < 0 || cible >= vues.size) return
+        v = cible
+        page = vues[v].first()
         montrer()
     }
 
@@ -181,32 +237,51 @@ class LecteurMagazine : DialogFragment() {
     private fun montrer() {
         val n = numero ?: return
         val ctx = requireContext()
-        compteur.text = "$page / ${n.pages}"
-        avant.alpha = if (page > 1) 1f else .35f
-        apres.alpha = if (page < n.pages) 1f else .35f
+        val ouvertes = vues.getOrNull(v) ?: return
+        compteur.text = if (ouvertes.size > 1) {
+            "${ouvertes[0]} et ${ouvertes[1]} / ${n.pages}"
+        } else "${ouvertes[0]} / ${n.pages}"
+        avant.alpha = if (v > 0) 1f else .35f
+        apres.alpha = if (v < vues.size - 1) 1f else .35f
         val cette = ++marque
-        val fichier = Magazine.fichierPage(ctx, n, page).path
-        Thread {
-            val lue = try {
-                BitmapFactory.decodeFile(fichier)
-            } catch (e: OutOfMemoryError) {
-                null
+        vuesPage.forEachIndexed { i, vue ->
+            val numeroPage = ouvertes.getOrNull(i)
+            if (numeroPage == null) {
+                // La couverture, et la dernière page quand elle tombe impaire :
+                // la seconde vue s'efface pour que la page seule reste centrée.
+                vue.visibility = View.GONE
+                vue.poser(null)
+                images[i]?.recycle()
+                images[i] = null
+                return@forEachIndexed
             }
-            vuePage.post {
-                if (!isAdded || cette != marque) { lue?.recycle(); return@post }
-                val ancienne = image
-                image = lue
-                vuePage.poser(lue)
-                ancienne?.recycle()
-            }
-        }.start()
+            vue.visibility = View.VISIBLE
+            vue.cote = if (ouvertes.size > 1) (if (i == 0) -1 else 1) else 0
+            val fichier = Magazine.fichierPage(ctx, n, numeroPage).path
+            Thread {
+                val lue = try {
+                    BitmapFactory.decodeFile(fichier)
+                } catch (e: OutOfMemoryError) {
+                    null
+                }
+                vue.post {
+                    if (!isAdded || cette != marque) { lue?.recycle(); return@post }
+                    val ancienne = images[i]
+                    images[i] = lue
+                    vue.poser(lue)
+                    ancienne?.recycle()
+                }
+            }.start()
+        }
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
         marque++
-        image?.recycle()
-        image = null
+        for (i in images.indices) {
+            images[i]?.recycle()
+            images[i] = null
+        }
     }
 
     /**
@@ -226,6 +301,16 @@ class LecteurMagazine : DialogFragment() {
         private val base = Matrix()
         private var echelle = 1f
         private val maxi = 4f
+
+        /**
+         * Le bord contre lequel la page se range : -1 la page de gauche d'une
+         * double page, +1 celle de droite, 0 une page seule, qui se centre.
+         *
+         * Sans cela chaque page se centrait dans sa moitié d'écran et les deux
+         * s'écartaient d'un doigt de large : un magazine ouvert se tient par
+         * la pliure, pas par deux pages posées loin l'une de l'autre.
+         */
+        var cote = 0
 
         private val pince = ScaleGestureDetector(ctx, object :
             ScaleGestureDetector.SimpleOnScaleGestureListener() {
@@ -273,12 +358,19 @@ class LecteurMagazine : DialogFragment() {
             base.reset()
             base.setScale(k, k)
             base.postTranslate(
-                (width - b.intrinsicWidth * k) / 2f,
+                rangee(width - b.intrinsicWidth * k),
                 (height - b.intrinsicHeight * k) / 2f
             )
             m.set(base)
             echelle = 1f
             imageMatrix = m
+        }
+
+        /** Où poser une page plus étroite que sa vue, selon son [cote]. */
+        private fun rangee(reste: Float): Float = when (cote) {
+            -1 -> reste
+            1 -> 0f
+            else -> reste / 2f
         }
 
         private fun zoomer(facteur: Float, x: Float, y: Float) {
@@ -296,7 +388,10 @@ class LecteurMagazine : DialogFragment() {
             m.mapRect(r)
             var dx = 0f
             var dy = 0f
-            if (r.width() <= width) dx = (width - r.width()) / 2f - r.left
+            // Une page redevenue entière se range contre la pliure, comme au
+            // premier affichage : la recentrer dans sa moitié écarterait la
+            // double page après un retour au petit format.
+            if (r.width() <= width) dx = rangee(width - r.width()) - r.left
             else if (r.left > 0) dx = -r.left
             else if (r.right < width) dx = width - r.right
             if (r.height() <= height) dy = (height - r.height()) / 2f - r.top

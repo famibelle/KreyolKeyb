@@ -62,6 +62,19 @@ object LargeurLecture {
     fun largeur(context: Context): Int =
         largeurEcran(context) - 2 * marge(context)
 
+    /**
+     * La marge d'une fenêtre qui occupe l'écran entier **sans** le rail
+     * d'onglets : les deux écrans du magazine sont des `DialogFragment` posés
+     * par-dessus la coque, le rail est dessous et ne leur prend rien.
+     * [marge] leur enlèverait sa largeur deux fois.
+     */
+    fun margeFenetre(context: Context): Int {
+        if (!active(context)) return 0
+        val metriques = context.resources.displayMetrics
+        return ((metriques.widthPixels - MAX_DP * metriques.density) / 2)
+            .toInt().coerceAtLeast(0)
+    }
+
     /** Ajoute la marge de part et d'autre de [vue]. */
     fun borner(vue: View) {
         val marge = marge(vue.context)
