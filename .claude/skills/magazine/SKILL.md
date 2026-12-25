@@ -176,6 +176,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | S'appuyer sur le livre qu'il a donné pour « An tan lontan » | Scènes et explications tirées de ses pages, § 2 |
 | Une rubrique sur la vie d'autrefois dans chaque magazine | « An tan lontan », § 2 |
 | « Bon lanné » pour souhaiter la bonne année | Cette forme partout, pas « Bòn ané » |
+| Le mois de l'édition, bien visible | `parution()` de `commun.py` le calcule d'après le numéro (n° 1 : décembre 2026) et l'imprime sur la couverture et page 2. Dans `docs/magazine.html` et `docs/index.html`, l'écrire à la main, « avril 2027 » |
 | Une licence d'utilisation | Le texte de Médhi est dans `LICENCE` de `commun.py`, `LICENCE.md`, la page « Vos magazines », l'EPUB et les PDF. Ne pas le changer sans lui. `tag_assets.py` interdit la modification des PDF |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.

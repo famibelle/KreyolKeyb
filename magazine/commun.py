@@ -103,6 +103,14 @@ def issn():
     cle = -sum(int(x) * k for x, k in zip(c, range(8, 1, -1))) % 11
     assert c[7] == ('X' if cle == 10 else str(cle)), f'ISSN faux, clé attendue {cle} : {n}'
     return 'ISSN ' + n
+# ---------- le mois de parution : le n° 1 est celui de décembre 2026, puis un numéro par mois et par série ----------
+MOIS = 'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split()
+def parution(dossier=''):
+    """« avril 2027 » pour a1-n05. Vide pour un hors-série, qui écrit sa date lui-même. Sans argument : le numéro en cours de fabrication."""
+    m = re.fullmatch(r'(?:a1|a2|b1)-n(\d+)', dossier or Path(sys.argv[0]).resolve().parent.name)
+    if not m: return ''
+    k = 11 + int(m[1]) - 1
+    return f'{MOIS[k % 12]} {2026 + k // 12}'
 # ---------- la licence : le texte de Médhi, le même partout (le site le reprend en entier) ----------
 LICENCE = [("Licence d'utilisation", "Les magazines Klavyé Kréyòl (KreyolKeyb) demeurent la propriété de leur auteur, Médhi Famibelle. Le lecteur bénéficie d'une autorisation gratuite d'usage."),
            ('Permis', 'télécharger les PDF des numéros publiés sur le site officiel ; les imprimer pour sa consultation personnelle.'),
@@ -111,6 +119,7 @@ LICENCE = [("Licence d'utilisation", "Les magazines Klavyé Kréyòl (KreyolKeyb
 # ---------- les mentions légales, les mêmes dans les trois magazines ----------
 def mentions(y, h, sources, polices, x=12, w=186, classe='ours'):
     L = [('Éditeur', 'Potomitan™, Médhi Famibelle, Guadeloupe. contact@potomitan.io'),
+         *([('Parution', f'{parution()}, mensuel gratuit.')] if parution() else []),
          *([('ISSN', f'<span style="white-space:nowrap">{issn()[5:]}</span> (en ligne).')] if issn() else []),
          ('Sources', sources),
          ('Polices', f'{polices}, licence SIL OFL.'),

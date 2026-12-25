@@ -30,6 +30,8 @@ from pathlib import Path
 from PIL import Image
 
 RACINE = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(RACINE / 'magazine'))
+from commun import parution  # le mois du numéro, le même que sur la couverture
 FEUILLETER = RACINE / 'docs' / 'feuilleter.html'
 COUVERTURES = RACINE / 'docs' / 'magazine'
 ACTIFS = RACINE / 'android_keyboard' / 'app' / 'src' / 'main' / 'assets'
@@ -56,7 +58,7 @@ def numeros():
             'cle': cle,                       # l'ancre de feuilleter.html
             'niveau': NIVEAUX.get(serie, serie.upper()),
             'titre': titre.replace("\\'", "'"),
-            'numero': '' if serie == 'hs' else 'n° ' + str(int(rang)),
+            'numero': '' if serie == 'hs' else f'n° {int(rang)} · {parution(dossier)}',
             'pages': int(pages),
         })
     return sortie
