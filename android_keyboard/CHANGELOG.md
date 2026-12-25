@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.19.0] - 2026-12-25
+
+Le magazine se tourne du doigt, et une page peut prendre tout l'écran.
+
+### ✨ Ajouté
+
+- **Tourner les pages d'un glissement** : dans le magazine, un doigt qui glisse vers la gauche ouvre la page suivante, vers la droite la précédente. Les deux boutons disent maintenant « Page précédente » et « Page suivante ».
+- **Une page ou deux, selon le sens de l'écran** : une tablette tenue droite montre une page en grand ; couchée, elle ouvre le magazine sur deux pages, comme un vrai numéro posé devant soi.
+- **La page en plein écran** : le bouton ⤢ en haut du lecteur efface tout le reste, jusqu'aux barres du téléphone. Un pincement, le geste qui referme une photo, et la lecture revient.
+
 ## [27.18.1] - 2026-12-25
 
 Sur une tablette, le magazine s'ouvre comme un vrai magazine.

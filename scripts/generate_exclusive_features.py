@@ -52,6 +52,48 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.19.0": [
+        {
+            "emoji": "\U0001F446",
+            "title": "Le magazine se tourne du doigt",
+            "description": (
+                "Dans le lecteur, glissez le doigt vers la gauche pour la "
+                "page suivante, vers la droite pour revenir : le magazine se "
+                "feuillette comme sur papier. Les deux boutons du bas, eux, "
+                "disent maintenant « Page précédente » et « Page suivante ». "
+                "Et c'est la façon de tenir l'écran qui décide de ce qu'on "
+                "voit : une tablette tenue droite montre une page en grand, "
+                "couchée elle ouvre le numéro sur deux pages."
+            ),
+            "image": "Screenshots/nouveaute_27.19.0_magazine_pages.png",
+            "image_alt": (
+                "Une tablette couchée, le numéro A1 n° 4 « Le cacao » ouvert "
+                "aux pages 2 et 3 : à gauche l'édito « Sa ka santi bon ! » et "
+                "le sommaire, à droite « Sur la table de Man Titin ». En haut "
+                "« 2 et 3 / 18 », en bas deux grands boutons verts « Page "
+                "précédente » et « Page suivante »."
+            ),
+        },
+        {
+            "emoji": "\U0001F5BC",
+            "title": "Une page, et rien d'autre",
+            "description": (
+                "Le bouton ⤢ en haut du lecteur donne la page à l'écran "
+                "entier : plus de titre, plus de boutons, plus même les "
+                "barres du téléphone, seulement le magazine. Pour revenir, "
+                "pincez la page avec deux doigts, le geste qui referme une "
+                "photo. Le double toucher continue d'agrandir le texte, et "
+                "tout se fait au doigt, sans un réglage à chercher."
+            ),
+            "image": "Screenshots/nouveaute_27.19.0_magazine_plein_ecran.png",
+            "image_alt": (
+                "Une page du magazine seule à l'écran, sans titre ni boutons "
+                "ni barre d'état : l'édito « Sa ka santi bon ! », le sommaire "
+                "du numéro et les mentions légales, avec la femme au madras "
+                "dans la marge de gauche."
+            ),
+        },
+    ],
     "27.18.1": [
         {
             "emoji": "\U0001F4D6",
