@@ -237,6 +237,83 @@ class MagazineAssetTest {
     }
 
     /** L'écran lui-même, pour la relecture : il n'est gardé qu'avec `-Pplanche`. */
+    /**
+     * L'accueil « du jour », construit par réflexion comme dans [planche] :
+     * son mode dépend de l'état du clavier dans le système, que ce test n'a
+     * pas à simuler. Le contenu arrive de fils de fond (liste, couvertures,
+     * mot du jour), donc on attend qu'un texte apparaisse plutôt que de
+     * dormir un temps fixe.
+     */
+    private fun accueil(attendu: String): View {
+        val activite = Robolectric.buildActivity(SettingsActivity::class.java).setup().get()
+        val vue = SettingsActivity::class.java
+            .getDeclaredMethod("creerAccueilDuJour").apply { isAccessible = true }
+            .invoke(activite) as View
+        repeat(60) {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            if (texte(vue, attendu) != null) return vue
+            Thread.sleep(100)
+        }
+        return vue
+    }
+
+    @Test
+    fun laCarteDuMagazineMontreLeNumeroDuMois() {
+        val n = Magazine.numeros(ctx).first()
+        val vue = accueil(n.titre)
+        assertNotNull("le titre du numéro du mois manque", texte(vue, n.titre))
+        assertNotNull("le bouton Lire manque", texte(vue, "Lire"))
+        // La pastille « Nouveau » tant que le numéro n'a pas été ouvert.
+        assertNotNull("la pastille Nouveau manque", texte(vue, "Nouveau"))
+    }
+
+    @Test
+    fun laPastilleNouveauSEteintUneFoisLeNumeroOuvert() {
+        val n = Magazine.numeros(ctx).first()
+        Magazine.noterLecture(ctx, n, n.pages)
+        assertTrue(Magazine.estOuvert(ctx, n))
+        val vue = accueil(n.titre)
+        assertEquals("« Nouveau » survit à la lecture", null, texte(vue, "Nouveau"))
+    }
+
+    @Test
+    fun unNumeroCommenceSeReprend() {
+        // Un autre numéro que celui du mois, arrêté en cours de route : la
+        // carte doit proposer de le reprendre et dire où l'on en est.
+        val n = Magazine.numeros(ctx).drop(1).first()
+        Magazine.noterLecture(ctx, n, 7)
+        val lecture = Magazine.derniereLecture(ctx)
+        assertNotNull("la lecture n'est pas retenue", lecture)
+        assertEquals(7, lecture!!.page)
+        val vue = accueil("Reprendre")
+        assertNotNull("« Reprendre » manque", texte(vue, "Reprendre ${n.titre}"))
+        assertNotNull("la page manque", texte(vue, "Page 7 sur ${n.pages}"))
+        assertNotNull("le bouton Continuer manque", texte(vue, "Continuer"))
+    }
+
+    @Test
+    fun unNumeroFiniNeSeReprendPas() {
+        val n = Magazine.numeros(ctx).drop(1).first()
+        Magazine.noterLecture(ctx, n, n.pages)
+        assertEquals("un numéro lu jusqu'au bout se reprendrait", null, Magazine.derniereLecture(ctx))
+    }
+
+    /**
+     * La pochette scellée du mot du jour : le sachet de madras, l'indice et le
+     * bouton. Elle remplaçait un « ✂ À déchirer » sur une carte vide.
+     */
+    @Test
+    fun laPochetteDuMotDuJourSeMontre() {
+        val vue = accueil("Déchirer")
+        assertNotNull("le bouton Déchirer manque", texte(vue, "Déchirer"))
+        assertNotNull(
+            "le sachet de madras manque",
+            descendre(vue) { it is SachetMadras }
+        )
+        // L'indice dit trois choses vraies sans nommer le mot.
+        assertNotNull("l'indice manque", texte(vue, "lettres,"))
+    }
+
     @Test
     fun planche() {
         if (dossier == null) return
@@ -292,9 +369,13 @@ class MagazineAssetTest {
             Matiere.dp(ctx, 16f), Matiere.dp(ctx, 12f),
             Matiere.dp(ctx, 16f), Matiere.dp(ctx, 12f)
         )
+        // Hauteur libre, et non bornée à l'écran : l'accueil vit dans une
+        // colonne qui défile, et une mesure en AT_MOST écrase la dernière
+        // carte dans ce qui reste, ce qui montrerait un défaut qui n'existe
+        // pas (bouton sans texte, ligne rognée).
         accueil.measure(
             View.MeasureSpec.makeMeasureSpec(l, View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(h, View.MeasureSpec.AT_MOST)
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
         )
         accueil.layout(0, 0, l, accueil.measuredHeight)
         val a = Bitmap.createBitmap(l, accueil.measuredHeight, Bitmap.Config.ARGB_8888)

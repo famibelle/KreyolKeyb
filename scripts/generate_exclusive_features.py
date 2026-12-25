@@ -52,6 +52,47 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.20.0": [
+        {
+            "emoji": "\U0001F4D6",
+            "title": "Le magazine vous attend sur l'accueil",
+            "description": (
+                "La couverture du numéro du mois s'affiche en grand dès "
+                "l'ouverture de l'application, avec son titre, son niveau et "
+                "un bouton « Lire ». Une pastille « Nouveau » le signale tant "
+                "que vous ne l'avez pas ouvert. Et si vous avez commencé un "
+                "numéro, la carte propose de le reprendre à la page où vous "
+                "en étiez."
+            ),
+            "image": "Screenshots/nouveaute_27.20.0_accueil_magazine.png",
+            "image_alt": (
+                "L'accueil de l'application : la carte « Le magazine » montre "
+                "la couverture de « La marchande de poisson », les pastilles "
+                "« A1 » et « Nouveau », la ligne « n° 5 · 18 pages · gratuit » "
+                "et un bouton vert « Lire »."
+            ),
+        },
+        {
+            "emoji": "\u2702\uFE0F",
+            "title": "La pochette du mot du jour se montre",
+            "description": (
+                "Le sachet de madras est dessiné sur la carte, et trois "
+                "choses vraies vous sont dites du mot qu'il cache : s'il est "
+                "courant ou rare, combien il a de lettres, et si vous l'avez "
+                "déjà écrit au clavier. Une fois la pochette déchirée, la "
+                "carte montre aussi la phrase d'auteur du mot, quand il en a "
+                "une, et un mot voisin."
+            ),
+            "image": "Screenshots/nouveaute_27.20.0_pochette_mot_du_jour.png",
+            "image_alt": (
+                "La carte « Mot du jour » de l'accueil : à gauche un sachet "
+                "de madras aux couleurs de la Guadeloupe portant l'étiquette "
+                "« Mot du jour », à droite « Votre mot du jour est dans sa "
+                "pochette », une ligne d'indice et un bouton vert "
+                "« Déchirer »."
+            ),
+        },
+    ],
     "27.19.0": [
         {
             "emoji": "\U0001F446",
