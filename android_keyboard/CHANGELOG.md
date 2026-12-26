@@ -5,6 +5,16 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.28.0] - 2026-12-26
+
+Le voyage se fait à travers la forêt.
+
+### 🔧 Modifié
+
+- **Un sentier de terre à la place des pointillés** : la terre est chaude là où vous êtes passé, pâle et reprise par l'herbe là où vous n'avez pas encore marché, avec ses cailloux et la trace du milieu.
+- **La forêt autour du chemin**, vue d'en haut comme sur une carte : des houppiers en trois verts, serrés aux deux bords de l'écran, clairsemés dans les boucles, et des fougères au bord de la terre.
+- **Le nom de chaque lieu est posé sur une étiquette de papier**, comme les panneaux de région : il se lit maintenant que le chemin passe dessous.
+
 ## [27.27.0] - 2026-12-25
 
 L'application entière est ouverte, même quand le clavier n'est pas encore activé.

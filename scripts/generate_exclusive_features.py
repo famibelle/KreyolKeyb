@@ -52,6 +52,30 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.28.0": [
+        {
+            "emoji": "\U0001F6E4",
+            "title": "Le voyage passe par un sentier de forêt",
+            "description": (
+                "La route de Vwayaj n'est plus une ligne de pointillés : "
+                "c'est un sentier de terre battue qui monte à travers la "
+                "forêt, vue d'en haut comme sur une carte. La terre est "
+                "chaude là où vous êtes passé, pâle là où l'herbe l'a "
+                "reprise, bordée de fougères et de cailloux, et le nom de "
+                "chaque lieu est posé sur une étiquette de papier pour se "
+                "lire sur les feuilles."
+            ),
+            "image": "Screenshots/nouveaute_27.28.0_sentier_voyage.png",
+            "image_alt": (
+                "L'écran Vwayaj : un sentier de terre serpente du bas vers "
+                "le haut à travers une forêt vue d'en haut, houppiers verts "
+                "serrés sur les bords ; les jalons des étapes sont des "
+                "jetons ronds, cadenas pour celles qui attendent, numéro "
+                "vert pour celles qui sont franchies, et chaque nom de lieu "
+                "repose sur une petite étiquette de papier."
+            ),
+        },
+    ],
     "27.27.0": [
         {
             "emoji": "\U0001F513",

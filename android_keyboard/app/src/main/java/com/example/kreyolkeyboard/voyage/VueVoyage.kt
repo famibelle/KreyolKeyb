@@ -18,9 +18,15 @@ import kotlin.math.hypot
 import kotlin.math.sin
 
 /**
- * La route du voyage : une piste en pointillés qui monte, un jeton par étape,
- * le nom de son lieu dessous, et un panneau de bois à l'entrée de chaque
- * région.
+ * La route du voyage : un sentier de terre qui monte à travers la forêt, vue
+ * d'en haut, un jeton par étape, le nom de son lieu dessous, et un panneau de
+ * bois à l'entrée de chaque région.
+ *
+ * Le sentier a remplacé les pointillés (propriétaire, 2026-12-26 : « peux-tu
+ * faire en sorte que le chemin soit un sentier dans la forêt »). C'est une
+ * carte, donc la forêt se voit **d'en haut**, en houppiers ronds : la règle de
+ * la forêt peinte de l'intérieur vaut pour la fenêtre des cartes, qui regarde
+ * droit devant. Rien de pointu ni de conique, comme partout ailleurs.
  *
  * La première étape est en bas, comme une route qu'on remonte ; le fragment
  * fait défiler jusqu'à l'étape en cours. La vue ne lit **rien** dans les
@@ -54,6 +60,8 @@ class VueVoyage(context: Context) : View(context) {
     // première région : à 72 points, le panneau couvrait le nom du lieu.
     private val margeBas = 112f * d
     private val rayon = 23f * d
+    /** La largeur de la terre battue. */
+    private val sentier = 15f * d
 
     private val etapes = Voyage.ETAPES
 
@@ -74,8 +82,30 @@ class VueVoyage(context: Context) : View(context) {
     private val boisBord = Matiere.couleur(Matiere.BOIS_BORD)
     private val creux = Matiere.couleur(Matiere.CREUX)
 
+    /**
+     * La terre du sentier : chaude là où l'on est passé, pâlie et reprise par
+     * l'herbe là où l'on n'a pas encore marché.
+     */
+    private val terre = Color.parseColor("#C9A273")
+    private val terreBord = Color.parseColor("#A8824F")
+    private val terreClaire = Color.parseColor("#DCBE94")
+    private val terreEndormie = Color.parseColor("#D7CDBA")
+    private val terreEndormieBord = Color.parseColor("#BFB49E")
+
+    /** Trois verts de canopée, du plus clair (loin du sentier) au plus sombre. */
+    private val feuillages = intArrayOf(
+        Color.parseColor("#CBDDB4"), Color.parseColor("#AECB93"), Color.parseColor("#8FB375")
+    )
+    private val ombreFeuillage = Color.parseColor("#1A3F2E14")
+
     private val fond = Paint(Paint.ANTI_ALIAS_FLAG)
     private val point = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val voie = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeCap = Paint.Cap.ROUND
+        strokeJoin = Paint.Join.ROUND
+    }
+    private val bosquet = Paint(Paint.ANTI_ALIAS_FLAG)
     private val jeton = Paint(Paint.ANTI_ALIAS_FLAG)
     private val trait = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val texte = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -107,7 +137,8 @@ class VueVoyage(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
         dessinerRegions(canvas)
-        dessinerRoute(canvas, e)
+        dessinerForet(canvas)
+        dessinerSentier(canvas, e)
         etapes.indices.forEach { dessinerEtape(canvas, e, it) }
         dessinerPanneaux(canvas, e)
     }
@@ -125,30 +156,175 @@ class VueVoyage(context: Context) : View(context) {
         }
     }
 
-    /** Les pointillés d'une étape à la suivante, plus marqués là où l'on est passé. */
-    private fun dessinerRoute(canvas: Canvas, e: Etat) {
-        val chemin = Path()
-        val mesure = PathMeasure()
-        val pos = FloatArray(2)
+    /**
+     * Le sentier d'une étape à la suivante : une bande de terre battue, son
+     * bord d'ombre, et la trace claire du milieu, là où les pieds passent.
+     *
+     * Il est tracé morceau par morceau, comme les pointillés avant lui : un
+     * seul chemin pour les trente-deux étapes ne permettrait pas de changer de
+     * terre à l'endroit exact où le voyage s'arrête.
+     */
+    private fun dessinerSentier(canvas: Canvas, e: Etat) {
+        val vue = canvas.clipBounds
         for (i in 0 until etapes.size - 1) {
-            val x0 = centreX(i); val y0 = centreY(i)
-            val x1 = centreX(i + 1); val y1 = centreY(i + 1)
-            chemin.reset()
-            chemin.moveTo(x0, y0)
-            chemin.cubicTo(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2, x1, y1)
-            mesure.setPath(chemin, false)
-            point.color = if (e.mots[i] > 0) boisBord else creux
-            // La piste part et s'arrête sous le nom de chaque étape : les
-            // noms sont écrits sous les jetons, et des pointillés qui les
-            // traversent se lisent comme des lettres cassées.
-            var s = rayon + 26f * d
-            val fin = mesure.length - rayon - 26f * d
-            while (s < fin) {
-                mesure.getPosTan(s, pos, null)
-                canvas.drawCircle(pos[0], pos[1], 4f * d, point)
-                s += 14f * d
+            val y0 = centreY(i); val y1 = centreY(i + 1)
+            if (maxOf(y0, y1) < vue.top - pas || minOf(y0, y1) > vue.bottom + pas) continue
+            val chemin = tronçon(i)
+            val passe = e.mots[i] > 0
+            // L'ombre du sentier, du côté du bas : la terre est creusée.
+            voie.color = ombreFeuillage
+            voie.strokeWidth = sentier + 5f * d
+            canvas.save(); canvas.translate(0f, 2.5f * d)
+            canvas.drawPath(chemin, voie)
+            canvas.restore()
+            voie.color = if (passe) terreBord else terreEndormieBord
+            voie.strokeWidth = sentier + 3f * d
+            canvas.drawPath(chemin, voie)
+            voie.color = if (passe) terre else terreEndormie
+            voie.strokeWidth = sentier
+            canvas.drawPath(chemin, voie)
+            // La trace du milieu, interrompue : une terre battue n'est pas une
+            // route peinte. Elle ne paraît que là où l'on a déjà marché.
+            if (passe) {
+                voie.color = terreClaire
+                voie.strokeWidth = sentier * 0.34f
+                val mesure = PathMeasure(chemin, false)
+                val pos = FloatArray(2)
+                val tan = FloatArray(2)
+                var s = 10f * d
+                var k = 0
+                while (s < mesure.length - 10f * d) {
+                    val long = (16f + alea(i, 70 + k) * 18f) * d
+                    mesure.getPosTan(s, pos, tan)
+                    val x0 = pos[0]; val yA = pos[1]
+                    mesure.getPosTan(minOf(s + long, mesure.length), pos, tan)
+                    canvas.drawLine(x0, yA, pos[0], pos[1], voie)
+                    s += long + (12f + alea(i, 90 + k) * 10f) * d
+                    k++
+                }
+            }
+            // Des cailloux au bord, posés à droite ou à gauche selon le pas.
+            bosquet.color = if (passe) terreBord else terreEndormieBord
+            bosquet.alpha = 150
+            val mesure = PathMeasure(chemin, false)
+            val pos = FloatArray(2)
+            val tan = FloatArray(2)
+            for (k in 0 until 5) {
+                val s = mesure.length * (0.12f + 0.19f * k + alea(i, 40 + k) * 0.06f)
+                mesure.getPosTan(s, pos, tan)
+                val cote = if (alea(i, 50 + k) > 0.5f) 1f else -1f
+                val ecart = sentier * 0.5f + (2f + alea(i, 60 + k) * 4f) * d
+                canvas.drawCircle(
+                    pos[0] + tan[1] * ecart * cote, pos[1] - tan[0] * ecart * cote,
+                    (1.6f + alea(i, 80 + k) * 1.8f) * d, bosquet
+                )
+            }
+            bosquet.alpha = 255
+            // Les fougères du bord : la forêt vient jusqu'à la terre, sinon
+            // le sentier se lit comme une route posée sur une pelouse.
+            bosquet.color = feuillages[2]
+            for (k in 0 until 7) {
+                val s2 = mesure.length * (0.06f + 0.135f * k + alea(i, 160 + k) * 0.05f)
+                mesure.getPosTan(s2, pos, tan)
+                val cote = if (k % 2 == 0) 1f else -1f
+                val ecart = sentier * 0.5f + (5f + alea(i, 170 + k) * 5f) * d
+                val fx = pos[0] + tan[1] * ecart * cote
+                val fy = pos[1] - tan[0] * ecart * cote
+                val rf = (4f + alea(i, 180 + k) * 3.5f) * d
+                canvas.drawCircle(fx, fy, rf, bosquet)
+                canvas.drawCircle(fx + rf * 0.8f * cote, fy - rf * 0.5f, rf * 0.7f, bosquet)
+                canvas.drawCircle(fx - rf * 0.3f * cote, fy + rf * 0.8f, rf * 0.6f, bosquet)
             }
         }
+    }
+
+    /** La courbe d'une étape à la suivante, celle que suivait le pointillé. */
+    private fun tronçon(i: Int): Path {
+        val x0 = centreX(i); val y0 = centreY(i)
+        val x1 = centreX(i + 1); val y1 = centreY(i + 1)
+        return Path().apply {
+            moveTo(x0, y0)
+            cubicTo(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2, x1, y1)
+        }
+    }
+
+    /**
+     * La forêt autour du sentier : des houppiers ronds vus d'en haut, serrés
+     * aux deux bords de l'écran et clairsemés dans les boucles que laisse le
+     * chemin. Elle ne monte jamais jusqu'au sentier lui-même, sinon le nom des
+     * lieux se lirait sur des feuilles.
+     *
+     * Chaque touffe est tirée d'une empreinte du numéro de l'étape : elle est
+     * donc la même à chaque trame et à chaque ouverture, et rien n'est gardé
+     * en mémoire pour une route de plus de quatre mille points de haut. Hors
+     * de la fenêtre, rien n'est dessiné.
+     */
+    private fun dessinerForet(canvas: Canvas) {
+        val vue = canvas.clipBounds
+        for (i in etapes.indices) {
+            val y = centreY(i)
+            if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
+            val x = centreX(i)
+            for (k in 0 until 14) {
+                // Huit touffes serrées aux deux bords, en deux rangs qui se
+                // recouvrent pour que la forêt s'y ferme, six au large.
+                val bord = k < 8
+                val gauche = if (bord) k % 2 == 0 else x > width / 2f
+                val cx: Float
+                val r: Float
+                if (bord) {
+                    // Le rang du dehors déborde de l'écran : une forêt qui
+                    // s'arrête net sur une touffe entière se lit comme un
+                    // bosquet posé là.
+                    val dehors = k < 4
+                    val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
+                    else width * (0.09f + alea(i, k) * 0.07f)
+                    cx = if (gauche) marge else width - marge
+                    r = (if (dehors) 26f + alea(i, 30 + k) * 16f else 15f + alea(i, 30 + k) * 12f) * d
+                } else {
+                    // Du côté où le sentier s'éloigne du bord, il reste une
+                    // clairière : c'est là que la forêt revient vers le mot.
+                    val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
+                    cx = if (gauche) x - ecart else x + ecart
+                    r = (12f + alea(i, 30 + k) * 14f) * d
+                }
+                val cy = y - pas * (0.5f - alea(i, 10 + k))
+                if (cx < -width * 0.15f || cx > width * 1.15f) continue
+                touffe(canvas, cx, cy, r, i, k)
+            }
+        }
+    }
+
+    /** Un houppier : quelques disques en grappe, son ombre portée dessous. */
+    private fun touffe(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
+        bosquet.color = ombreFeuillage
+        canvas.drawCircle(cx + 1.5f * d, cy + 3f * d, r, bosquet)
+        val teinte = feuillages[((alea(i, 100 + k) * 3f).toInt()).coerceIn(0, 2)]
+        bosquet.color = teinte
+        // Un houppier n'est pas un rond : légèrement ovale, et chacun dans son
+        // sens, sinon la forêt se lit comme une rangée de pois.
+        val large = 1f + (alea(i, 190 + k) - 0.5f) * 0.5f
+        canvas.drawOval(cx - r * large, cy - r / large, cx + r * large, cy + r / large, bosquet)
+        for (j in 0 until 4) {
+            val a = (alea(i, 110 + k * 4 + j) * 6.2832f)
+            val d2 = r * (0.5f + alea(i, 130 + k * 4 + j) * 0.5f)
+            canvas.drawCircle(
+                cx + kotlin.math.cos(a) * d2, cy + kotlin.math.sin(a) * d2,
+                r * (0.45f + alea(i, 150 + k * 4 + j) * 0.3f), bosquet
+            )
+        }
+    }
+
+    /**
+     * Un nombre entre 0 et 1, toujours le même pour un couple ([i], [k]) : la
+     * forêt ne bouge pas d'une trame à l'autre, et aucun tirage n'est gardé.
+     */
+    private fun alea(i: Int, k: Int): Float {
+        var h = (i * 73856093) xor (k * 19349663)
+        h = h xor (h ushr 13)
+        h *= 1274126177
+        h = h xor (h ushr 16)
+        return (h and 0xFFFF) / 65535f
     }
 
     private fun dessinerEtape(canvas: Canvas, e: Etat, i: Int) {
@@ -205,7 +381,26 @@ class VueVoyage(context: Context) : View(context) {
         nom.typeface = if (ici) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         val large = width * 0.44f
         val coupe = TextUtils.ellipsize(etape.nom, nom, large, TextUtils.TruncateAt.END)
-        canvas.drawText(coupe, 0, coupe.length, x, y + r + 16f * d, nom)
+        val base = y + r + 16f * d
+        // Depuis que le chemin est un sentier dans la forêt, le nom tombe sur
+        // de la terre ou sur des feuilles : il lui faut son papier. Une
+        // étiquette posée sur la carte, comme le panneau des régions, et non
+        // un halo, qui laisserait le vert transparaître entre les lettres.
+        val l = nom.measureText(coupe, 0, coupe.length)
+        val boite = RectF(
+            x - l / 2 - 7f * d, base + nom.ascent() - 3f * d,
+            x + l / 2 + 7f * d, base + nom.descent() + 3f * d
+        )
+        jeton.color = ombreFeuillage
+        canvas.drawRoundRect(
+            RectF(boite.left, boite.top + 2f * d, boite.right, boite.bottom + 2f * d),
+            6f * d, 6f * d, jeton
+        )
+        jeton.color = Matiere.couleur(Matiere.PAPIER)
+        jeton.alpha = if (ouverte) 245 else 215
+        canvas.drawRoundRect(boite, 6f * d, 6f * d, jeton)
+        jeton.alpha = 255
+        canvas.drawText(coupe, 0, coupe.length, x, base, nom)
 
     }
 
