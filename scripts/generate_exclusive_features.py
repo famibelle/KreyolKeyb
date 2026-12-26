@@ -52,6 +52,20 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.32.0": [
+        {
+            "emoji": "\U0001F50D",
+            "title": "Six cartes dorment sur le chemin du voyage",
+            "description": (
+                "Une par région, posée quelque part le long du sentier, et "
+                "chacune montre le lieu où elle se cachait. Elles ne "
+                "remplacent aucune partie : les cartes se gagnent toujours "
+                "en jouant, et il n'y en a que six à trouver. Où ? C'est "
+                "tout l'intérêt. Si vous arpentez le chemin sans rien "
+                "voir, il finira par vous faire un signe."
+            ),
+        },
+    ],
     "27.31.0": [
         {
             "emoji": "\U0001F33F",

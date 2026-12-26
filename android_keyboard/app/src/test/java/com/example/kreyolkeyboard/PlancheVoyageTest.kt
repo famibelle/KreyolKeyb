@@ -88,13 +88,46 @@ class PlancheVoyageTest {
     fun laFauneNeMangePasLesTouchers() {
         val vue = ecran()
         val faune = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueFaune }
+            as? com.example.kreyolkeyboard.voyage.VueFaune
         assertNotNull("la vue des bêtes manque", faune)
+        assertEquals("ailleurs, elle laisse passer", false, toucher(faune!!, 50f, 50f))
+    }
+
+    /**
+     * Le tas de feuilles prend le toucher, et lui seul : à deux doigts de
+     * large à côté, le jalon dessous doit encore s'ouvrir.
+     */
+    @Test
+    fun seulLeTasDeFeuillesPrendLeToucher() {
+        val vue = ecran()
+        val faune = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueFaune }
+            as com.example.kreyolkeyboard.voyage.VueFaune
+        val numero = com.example.kreyolkeyboard.voyage.Secret.CACHES
+            .firstNotNullOf { cache ->
+                com.example.kreyolkeyboard.voyage.Voyage.ETAPES
+                    .firstOrNull { it.lieu == cache.lieu }?.numero
+            }
+        var leve = 0
+        faune.caches = setOf(numero)
+        faune.surTrouvaille = { leve++ }
+        val c = faune.positionTas(numero - 1)
+        assertEquals("sur le tas", true, toucher(faune, c[0], c[1]))
+        assertEquals("il appelle une fois", 1, leve)
+        val d = resources().displayMetrics.density
+        assertEquals("à côté, ça passe", false, toucher(faune, c[0] + 60f * d, c[1]))
+        assertEquals("et rien de plus n'est levé", 1, leve)
+    }
+
+    private fun resources() = RuntimeEnvironment.getApplication().resources
+
+    private fun toucher(vue: View, x: Float, y: Float): Boolean {
         val t = android.os.SystemClock.uptimeMillis()
         val appui = android.view.MotionEvent.obtain(
-            t, t, android.view.MotionEvent.ACTION_DOWN, 50f, 50f, 0
+            t, t, android.view.MotionEvent.ACTION_DOWN, x, y, 0
         )
-        assertEquals("elle laisse passer", false, faune!!.dispatchTouchEvent(appui))
+        val pris = vue.dispatchTouchEvent(appui)
         appui.recycle()
+        return pris
     }
 
     /**

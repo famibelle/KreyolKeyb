@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Path
 import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
 import kotlin.math.cos
 import kotlin.math.sin
@@ -62,6 +63,10 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     private val ride = Color.parseColor("#80FFFFFF")
     private val feuilleVerte = Color.parseColor("#8FB375")
     private val feuilleSeche = Color.parseColor("#C8A96B")
+    private val lueur = Color.parseColor("#FFF3C4")
+    private val feuilleMorte = Color.parseColor("#A9772F")
+    private val feuilleHaute = Color.parseColor("#C98A33")
+    private val nervure = Color.parseColor("#2F6A3B")
 
     private val battement = Runnable { invalidate(); programmer() }
 
@@ -69,6 +74,14 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         /** Le seuil des cartes du carnet, sans la pesanteur : voir `CarteOrnee`. */
         const val SEUIL_SECOUSSE = 12f
     }
+
+    /**
+     * Les étapes dont la carte cachée attend encore, et ce qu'on fait quand
+     * un doigt soulève le tas de feuilles. Voir [Secret].
+     */
+    var caches: Set<Int> = emptySet()
+    var insiste = false
+    var surTrouvaille: ((Int) -> Unit)? = null
 
     /** Quand le dernier coup a été donné, et sa force : toute la peur tient là. */
     private var instantSecousse = 0L
@@ -154,6 +167,24 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         desarmer()
     }
 
+    /**
+     * L'incrustation ne prend un toucher **que** sur un tas de feuilles : au
+     * moindre débordement, plus aucun jalon ne s'ouvrirait sous elle.
+     */
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked != MotionEvent.ACTION_DOWN) return false
+        val main = surTrouvaille ?: return false
+        for (numero in caches) {
+            val i = numero - 1
+            if (i < 0 || i >= etapes.size) continue
+            val c = positionTas(i)
+            if (kotlin.math.hypot(event.x - c[0], event.y - c[1]) > 24f * d) continue
+            main(numero)
+            return true
+        }
+        return false
+    }
+
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
         if (anime) { armer(); programmer() }
@@ -184,6 +215,7 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
                 4 -> rondsDeLaMare(canvas, i, t, f)
             }
             if (f > 0f) feuillesTombees(canvas, i, f)
+            if ((i + 1) in caches) tasDeFeuilles(canvas, i, t, f)
         }
     }
 
@@ -314,6 +346,72 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         }
         p.color = plume
         canvas.drawCircle(x + sens * 5.4f * d, y - 1.4f * d, 2f * d, p)
+    }
+
+    /**
+     * Le centre du tas de feuilles de l'étape : au bord du sentier, à
+     * mi-chemin entre deux jalons, du côté que l'empreinte décide.
+     *
+     * La même formule sert au dessin et au toucher : une cible dessinée d'un
+     * côté et touchée de l'autre est le défaut qu'on ne voit jamais sur une
+     * planche.
+     */
+    internal fun positionTas(i: Int): FloatArray {
+        val sur = route.pointSentier(i, 0.46f)
+        val cote = if (route.alea(i, 460) > 0.5f) 1f else -1f
+        // Assez loin du sentier pour que le tas se détache de la terre
+        // battue, qui est de la même famille de couleurs que les feuilles.
+        return floatArrayOf(sur[0] + cote * 36f * d, sur[1])
+    }
+
+    /**
+     * Un petit tas de feuilles mortes au bord du sentier, qui respire.
+     *
+     * C'est le seul endroit de la carte où quelque chose bouge sans être une
+     * bête : une feuille se soulève et retombe toutes les quelques secondes.
+     * Après trois visites sans rien trouver, il luit doucement ([Secret]) ;
+     * à la secousse, il s'ouvre un peu plus.
+     */
+    private fun tasDeFeuilles(canvas: Canvas, i: Int, t: Float, f: Float) {
+        val c = positionTas(i)
+        // Au repos la feuille du dessus respire ; quand le tas insiste, elle
+        // bat plus vite et monte plus haut. Sur du papier pâle, un
+        // mouvement se voit mieux qu'une lueur.
+        val cadence = if (insiste) 2.1f else 0.9f
+        val souffle = (sin(t * cadence + route.alea(i, 470) * 6f) * 0.5f + 0.5f)
+        p.style = Paint.Style.FILL
+        if (insiste) {
+            // Le filet, deuxième signe : un halo chaud, lent, jamais un
+            // clignotement.
+            p.color = lueur
+            p.alpha = (40 + 60 * souffle).toInt()
+            canvas.drawCircle(c[0], c[1], 24f * d, p)
+            p.alpha = 255
+        }
+        p.color = ombre
+        canvas.drawOval(c[0] - 16f * d, c[1] - 3f * d, c[0] + 16f * d, c[1] + 9f * d, p)
+        for (k in 0 until 7) {
+            val a = route.alea(i, 480 + k)
+            val b = route.alea(i, 490 + k)
+            // La feuille du dessus se soulève ; les autres tiennent le tas.
+            val leve = if (k == 6) (souffle * (if (insiste) 7f else 3.4f) + f * 9f) * d
+            else f * 1.6f * d * b
+            val x = c[0] + (a - 0.5f) * 24f * d
+            val y = c[1] + (b - 0.5f) * 10f * d - leve
+            val r = (4.6f + a * 2.8f) * d
+            p.color = when {
+                k == 6 -> feuilleHaute
+                b > 0.5f -> feuilleMorte
+                else -> feuilleSeche
+            }
+            canvas.save()
+            canvas.rotate(a * 360f + leve * 2.5f, x, y)
+            canvas.drawOval(x - r, y - r * 0.56f, x + r, y + r * 0.56f, p)
+            // La nervure dit « feuille » là où un ovale nu dit « caillou ».
+            p.color = nervure
+            canvas.drawRect(x - r * 0.8f, y - 0.5f * d, x + r * 0.8f, y + 0.5f * d, p)
+            canvas.restore()
+        }
     }
 
     /**

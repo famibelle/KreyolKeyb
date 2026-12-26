@@ -2102,6 +2102,7 @@ object Ornement {
         val dessus = when (jeu) {
             JeuCarte.CADEAU -> R.string.carte_recue_medaillon
             JeuCarte.SURPRISE -> R.string.carte_surprise_medaillon
+            JeuCarte.TROUVAILLE -> R.string.carte_trouvee_medaillon
             else -> R.string.carte_gagne_a_medaillon
         }
         texteSurArc(c, p, context.getString(dessus), cx, cy, R_EMAIL + 2.2f, true)
@@ -2332,6 +2333,20 @@ object Ornement {
                 }
                 etincelle(-1f, 1f, 6.6f)
                 etincelle(5f, -5.5f, 2.6f)
+            }
+            // Une feuille et sa nervure, tombée en biais : la carte était
+            // dessous. Un contour fermé, là où l'étincelle est galbée et
+            // l'étoile droite : les trois emblèmes se lisent à cette taille.
+            JeuCarte.TROUVAILLE -> {
+                p.strokeWidth = 1.2f
+                val f = Path().apply {
+                    moveTo(cx - 6f, cy + 6f)
+                    quadTo(cx - 5.5f, cy - 5f, cx + 6f, cy - 6f)
+                    quadTo(cx + 5f, cy + 5.5f, cx - 6f, cy + 6f)
+                    close()
+                }
+                c.drawPath(f, p)
+                trait(-6f, 6f, 5f, -5f)
             }
         }
         p.style = Paint.Style.FILL

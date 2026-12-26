@@ -361,7 +361,10 @@ object CarteCarnet {
         // reste à gagner, et la vue vide dit la même chose, pas autre chose.
         carte.posee(
             View(context).apply {
-                contentDescription = jeu?.let { context.getString(R.string.carte_gagne_a, it.libelle(context)) }
+                contentDescription = jeu?.let {
+                if (it == JeuCarte.TROUVAILLE) context.getString(R.string.carte_trouvee_voix)
+                else context.getString(R.string.carte_gagne_a, it.libelle(context))
+            }
                     ?: context.getString(R.string.carte_a_gagner_voix)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             },

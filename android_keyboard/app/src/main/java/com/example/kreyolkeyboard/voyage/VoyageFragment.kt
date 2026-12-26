@@ -109,7 +109,9 @@ class VoyageFragment : Fragment() {
         // Les bêtes vivent dans leur propre vue, posée sur la route : elle
         // seule se redessine vingt fois par seconde, et la route, qui porte
         // deux mille traits sur quatre mille points de haut, ne bouge pas.
-        faune = VueFaune(ctx, vue!!)
+        faune = VueFaune(ctx, vue!!).apply {
+            surTrouvaille = { numero -> soulever(numero) }
+        }
         // La route dans sa carte aux coins ronds : à fleur d'écran, le papier
         // des régions touchait l'en-tête et la fiche.
         defilement = ScrollView(ctx).apply {
@@ -332,6 +334,48 @@ class VoyageFragment : Fragment() {
         majTout()
         placerLeDefilement()
         faune?.demarrer()
+        val ctx = context ?: return
+        Secret.noterVisite(ctx)
+        majCaches(ctx)
+    }
+
+    /** Ce qui reste caché, et s'il est temps d'y mettre une lueur. */
+    private fun majCaches(ctx: android.content.Context) {
+        faune?.caches = Secret.aTrouver(ctx)
+        faune?.insiste = Secret.insiste(ctx)
+    }
+
+    /**
+     * Un doigt soulève le tas de feuilles : la carte qui dormait là entre au
+     * carnet, et la pochette s'ouvre comme à la fin d'une partie.
+     *
+     * Le carnet s'écrit sur un fil à lui, comme partout ailleurs : il lit les
+     * gloses et le dictionnaire des fréquences, qui n'ont rien à faire sur le
+     * fil de l'écran. Et la cache est notée **avant** l'ouverture, pour qu'un
+     * second doigt pendant la cérémonie ne redonne pas la même carte.
+     */
+    private fun soulever(numero: Int) {
+        val cache = Secret.pourEtape(numero) ?: return
+        val ctx = context?.applicationContext ?: return
+        if (Secret.trouvee(ctx, numero)) return
+        Secret.noterTrouvee(ctx, numero)
+        majCaches(ctx)
+        val principal = android.os.Handler(android.os.Looper.getMainLooper())
+        Thread {
+            val neuve = com.example.kreyolkeyboard.carnet.Carnet.ajouter(
+                ctx, cache.forme, com.example.kreyolkeyboard.carnet.JeuCarte.TROUVAILLE
+            )
+            principal.post {
+                if (!isAdded) return@post
+                com.example.kreyolkeyboard.carnet.Pochette.ouvrir(
+                    this, com.example.kreyolkeyboard.carnet.JeuCarte.TROUVAILLE,
+                    listOf(cache.forme),
+                    if (neuve) setOf(cache.forme) else emptySet(),
+                    delai = 0L,
+                    titre = getString(com.example.kreyolkeyboard.R.string.secret_pochette)
+                )
+            }
+        }.start()
     }
 
     /** Rien ne bat des ailes quand l'écran n'est plus là. */

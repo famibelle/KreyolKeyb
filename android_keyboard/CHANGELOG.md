@@ -5,6 +5,14 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.32.0] - 2026-12-26
+
+Le chemin du voyage garde quelque chose pour qui regarde bien.
+
+### ✨ Ajouté
+
+- **Six cartes dorment sur le sentier du voyage**, une par région, sous les feuilles au bord du chemin. Chacune montre le lieu où elle était cachée. Elles ne remplacent aucune partie : les cartes se gagnent toujours en jouant, et il n'y en aura jamais plus de six à trouver. Si le chemin se laisse arpenter sans que rien ne vienne, il finit par vous faire un signe.
+
 ## [27.31.0] - 2026-12-26
 
 La forêt du voyage répond au geste.

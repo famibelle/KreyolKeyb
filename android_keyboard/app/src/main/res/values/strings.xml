@@ -195,6 +195,9 @@
     <string name="carte_rang">%1$dᵉ</string>
     <string name="carte_recue_medaillon">REÇUE EN</string>
     <string name="carte_surprise_medaillon">GLISSÉE EN</string>
+    <string name="carte_trouvee_medaillon">TROUVÉE</string>
+    <string name="carte_trouvee_voix">trouvée en chemin, sur la carte du voyage</string>
+    <string name="secret_pochette">Trouvé en chemin</string>
     <string name="carte_saison">Saison : %1$s</string>
     <string name="carte_serie">n° %1$s</string>
     <plurals name="cartes">
