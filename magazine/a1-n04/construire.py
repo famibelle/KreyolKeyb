@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes
+import jeux; jeux.brancher()
 from kako import *
 from kako import _g
 from antan import photo
@@ -38,7 +39,7 @@ pages.append(couverture(('#4A2817', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur la table de Man Titin"), (4, 'Une scène, six répliques', 'Ça sent bon !'), (6, 'La règle du numéro', 'Un verbe seul commande'), (7, 'En cuisine', 'La recette, dans le bon ordre'), (8, 'Les quantités', 'Un peu, assez, trop'),
-       (9, 'Douze cartes à découper', "De l'arbre à la tasse"), (11, 'An tan lontan', 'La cueillette du cacao'), (12, 'La plante du mois', 'Kako, le cacaoyer'), (13, 'La bête du mois', "Gouti, l'agouti"),
+       (9, 'La grande image', 'La cour du cacao'), (11, 'An tan lontan', 'La cueillette du cacao'), (12, 'La plante du mois', 'Kako, le cacaoyer'), (13, 'La bête du mois', "Gouti, l'agouti"),
        (14, 'La lecture', "Le jardin d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Chokola, et la récolte'), (18, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Chokola', 'Kako', 'Gouti'): kr(w)
 pages.append('<div class="colonne">' + decor('recolte_cacao', 'width:100%;height:100%;display:block', '36% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Sa ka santi bon !")}</div><p class="gd">« Ça sent bon ! » Quelque part, un chocolat chauffe doucement. Ce mois-ci, nous remontons la piste : de la tasse à la casserole, de la casserole à l\'arbre. En chemin, vous apprendrez à demander, à refuser et à donner un ordre, avec le sourire.</p>')
@@ -113,23 +114,19 @@ pages.append(rub('Les quantités', 'Un peu, assez, trop', "Le petit mot passe de
  + boite(108, 136, 90, 62, f"<h2>On peut compter aussi</h2><p style='margin:0'>{KR('on tas kafé')}, une tasse de café<br>{KR('dé tas chokola')}, deux tasses de chocolat<br>{KR('twa kuiyè sik')}, trois cuillères de sucre</p><p style='margin:2mm 0 0'>Le nombre, la mesure, puis la chose.</p>", 'jaune')
  + boite(12, 208, 186, 73, '<h2><span class="cr">✎</span> Que dites-vous ? Écrivez la lettre</h2><div class="duo2 rep4"><div>' + ''.join(f'<p><i></i>{a}</p>' for a, _ in QS) + '</div><div>' + ''.join(f'<p style="min-height:9mm"><b>{"ABCD"[j]}</b>{KR(QS[k][1])}</p>' for j, k in enumerate(OQ)) + '</div></div>', 'exo'))
 
-# 9-10 douze cartes, sens au dos (colonnes retournées)
+# 9-10 la grande image, puis les réponses
 D_ = dict(kako=cabosse(44, ORANGE, -16, 0, 14) + cabosse(34, JAUNE, 26, 10, -22), chokola=tasse(-4, 50, 1.5), grenn=feves_seches(0, 40, 1.9), fle=fleur(0, 2, 5.6), fey=feuille(92, '#4F8A3A', 34, 26, -44) + feuille(74, '#6BA548', -30, -20, -32),
           pannye=panier(0, 46, 1.5, cabosse(17, ROUGE, -13, -32, 40) + cabosse(17, VERT, 14, -32, -46) + cabosse(17, JAUNE, 0, -34, 84)), let=pot_de_lait(-4, 48, 1.6), sik=sucre(0, 40, 1.7), kannel=cannelle(0, 26, 1.6), be=beurre(0, 30, 1.6), chodye=chodyere(0, 40, 1.4), gouti=gouti(-6, 46, 1.75))
 CARTES = [('kako', 'kako', 'le cacao', 'Koupé kako-la.'), ('chokola', 'chokola', 'le chocolat', 'On chokola cho, souplé !'), ('grenn', 'grenn', 'la graine', 'Sé grenn-la blan.'),
           ('fle', 'flè', 'la fleur', 'Gadé flè-la !'), ('fey', 'fèy', 'la feuille', 'Fèy-la vè.'), ('pannye', 'pannyé', 'le panier', 'Mété-y adan pannyé-la.'),
           ('let', 'lèt', 'le lait', 'Chofé lèt-la.'), ('sik', 'sik', 'le sucre', 'Tibwen sik, souplé.'), ('kannel', 'kannèl', 'la cannelle', 'Kannèl-la ka santi bon.'),
           ('be', 'bè', 'le beurre', 'On ti pen é bè.'), ('chodye', 'chodyè', 'la casserole', 'Chodyè-la cho !'), ('gouti', 'gouti', "l'agouti", 'Gouti-la ka kouri.')]
-LIEUX = ['mini_desirade', 'mini_marie_galante', 'mini_ravine_chaude', 'mini_pointe_chateaux']
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        c = f'<b>{f}</b><p>{kr(p)}</p>' if dos else f'<div class="mc">{decor(LIEUX[li], "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", D_[n], "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{kr(w)}</div><div class="mn">{kr(w + "-la")}</div>'
-        o += boite(x, y, 62, 64, c, 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes, de l\'arbre à la tasse</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = D_
+COUCHES9 = ['<path d="M0 118H186V182H0Z" fill="#B98A4E"/>' + pose('M-4 12C40 6 96 20 190 8V15C120 28 60 14-4 21Z', '#7A5638'), ('fey', 30, 48, 34, dict(ombre=False)), ('kako', 88, 56, 42, dict(ombre=False)), ('fle', 146, 44, 28, dict(ombre=False)),
+    coiffe(TITIN, 84, 140, 1.02), fond(128, '#C79A5C'), etagere(128), ('let', 20, 125, 27), ('sik', 52, 125, 19), ('chokola', 117, 125, 25), ('kannel', 146, 125, 12, dict(l=22)), ('be', 171, 125, 14, dict(l=22)), ('chodye', 34, 176, 27), ('pannye', 82, 176, 28), ('grenn', 122, 176, 15, dict(l=26)), ('gouti', 160, 176, 27)]
+pages.append(grande_image('La grande image : la cour du cacao', CARTES, D, 2, 'recolte_cacao', COUCHES9, pos='10% 0%', haut=70))
+pages.append(verifier(CARTES, D, 2, f"""L'un donne un ordre avec un mot de l'image : {KR('Ban-mwen lèt-la !')}. L'autre fait le geste."""))
 
 # 11 an tan lontan. Le fond vient du livre de Medhi, p. 44 et 45 (magazine/LIEUX.md) : les faits, redits avec nos mots.
 CHER = [("Un panier, au sol", 'on pannyé'), ("Un chapeau", 'on chapo'), ("Les fruits, en tas", 'kako'), ("Des arbres, derrière", 'pyébwa')]
@@ -207,6 +204,6 @@ pages.append(promo('a1-n04', 'recolte_cacao_haut', 'Un chocolat ?<br>Commandez-l
     f'<p>Man Titin vous reçoit. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre boisson.</li></ol>', 18, PHRASE,
     '<p><b>Le mois prochain :</b> la marchande de poisson</p><p>famibelle.github.io/KreyolKeyb</p>', pos='30% 100%'))
 
-SUITE = [('', ''), ('', ''), ('recolte_cacao', 'Nommer'), ('riviere_peres', 'Lire'), ('', 'Répondre'), ('sofaia', 'Comprendre'), ('mamelles', 'Cuisiner'), ('fontaine_marche', 'Doser'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('recolte_cacao', 'Nommer'), ('riviere_peres', 'Lire'), ('', 'Répondre'), ('sofaia', 'Comprendre'), ('mamelles', 'Cuisiner'), ('fontaine_marche', 'Doser'), ('', 'Chercher'), ('', 'Réviser'),
          ('recolte_cacao', 'Regarder'), ('traversee', 'Planter'), ('grand_etang', 'Observer'), ('recolte_cacao', 'Lire'), ('recolte_cacao', 'Écrire'), ('sofaia', 'Jouer'), ('recolte_cacao_rare', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 4', SUITE, numeros=range(1, 19))

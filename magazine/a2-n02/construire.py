@@ -11,6 +11,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes as A_, une
+import jeux; jeux.brancher()
 from une import colle
 pages = []
 A_.CSS += '.som{padding:.45mm 0}.som>b{height:9.4mm}.som>div{line-height:1.15}'      # douze articles au sommaire
@@ -47,7 +48,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Prendre rendez-vous', 'Au téléphone, avec le cabinet'), (4, 'Une scène, six répliques', 'Au cabinet'), (6, 'La règle du numéro', "J'ai mal : la personne, deux fois"), (7, 'Le corps', 'Où avez-vous mal ?'), (8, 'Donner un conseil', 'Il faut, il ne faut pas'),
-       (9, 'Douze cartes à découper', 'Le corps et la santé'), (11, 'En cas d\'urgence', "Vite, de l'aide !"), (12, 'Lecture', 'Ludo est malade'), (14, 'An tan lontan', 'Les bains de Dolé'), (16, 'La plante du mois', 'Gouyav, le goyavier'), (17, 'La bête du mois', 'Moustik, le moustique'),
+       (9, "Le jeu de l'oie", 'Sur pied'), (11, 'En cas d\'urgence', "Vite, de l'aide !"), (12, 'Lecture', 'Ludo est malade'), (14, 'An tan lontan', 'Les bains de Dolé'), (16, 'La plante du mois', 'Gouyav, le goyavier'), (17, 'La bête du mois', 'Moustik, le moustique'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pongnèt, et la cascade'), (20, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('ravine_chaude', 'width:100%;height:100%;display:block', '0% 100%') + svg('0 0 70 297', pp(DOK, 23, 293, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ki jan a-w ?")}</div><p class="gd">« Comment vas-tu ? » D\'habitude, on répond que tout va bien. Et les autres jours ? Ce mois-ci, Ludo a mal à la gorge. Il appelle, il consulte, il se repose. Vous apprendrez à dire ce qui ne va pas, et à aider quelqu\'un.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
@@ -129,18 +130,15 @@ pages.append(rub('Donner un conseil', 'Il faut, il ne faut pas', f'{KR("Fò")} p
  + boite(12, 178, 122, 102, '<h2><span class="cr">✎</span> À chacun son conseil</h2><div style="display:flex;gap:5mm"><div style="flex:1">' + ''.join(f'<p class="lig" style="margin:0 0 3mm;flex-wrap:nowrap"><span style="width:auto;flex:none">{i}. {KR(a)}<br><small>{b}</small></span> <i></i></p>' for i, (a, b, _, _) in enumerate(PB, 1)) + '</div><div style="flex:1">' + ''.join(f'<p style="margin:0 0 3mm"><b>{chr(97+k)}.</b> {KR(PB[i][2])}<br><small>{PB[i][3]}</small></p>' for k, i in enumerate(ORDP)) + '</div></div>', 'exo')
  + boite(140, 178, 58, 102, f"<h2><span class='cr'>✎</span> Et vous ?</h2><p>Un ami tousse. Donnez deux conseils.</p><p class='lig'>{KR('Fò ou')} <i></i></p><p class='lig'><i></i></p><p class='lig'>{KR('Pa')} <i></i></p><p class='lig'><i></i></p>", 'exo'))
 
-# 9-10 douze cartes
+# 9-10 le jeu de l'oie, puis les règles et les réponses
 CARTES = [('dent', 'dan', 'la dent', 'Dan-lasa ka fè mwen soufè.', '#EAF1F2'), ('main_', 'men', 'la main', 'Lavé men a-w !', '#A96C43'), ('pied', 'pyé', 'le pied', 'An blésé pyé an mwen.', '#8E5532'), ('coeur', 'kè', 'le cœur', 'An ni mal an kè an mwen.', '#C41627'), ('oreille', 'zòrèy', "l'oreille", 'Zòrèy a-y ka fè-y mal.', '#A96C43'), ('bouche', 'bouch', 'la bouche', 'Wouvè bouch a-w !', '#C2453E'),
           ('eau', 'dlo', "l'eau", 'Fò ou bwè dlo.', '#2E8FB3'), ('lunettes', 'linèt', 'les lunettes', 'An kasé linèt an mwen.', '#33475C'), ('hopital', 'lopital', "l'hôpital", 'Ola lopital-la yé ?', '#C41627'), ('calendrier', 'randévou', 'le rendez-vous', 'An ni on randévou dèmen.', '#0E5C73'), ('lettre', 'lòdonans', "l'ordonnance", 'Mi lòdonans a-w.', '#F2B632'), ('soup', 'soup', 'la soupe', 'Soup-la cho !', '#0E7C86')]
-PAYS = 'marie_galante ilet_gosier desirade ravine_chaude'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p, c) in enumerate(CARTES):
-        OBJETS[n] = c; col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{kr(p)}</p>' if dos else minicarte(i, n, kr(w), 'mini_' + PAYS[li], kr(w + '-la')), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+OBJETS.update((c[0], c[4]) for c in CARTES); D = {n: objet(n, '', 90) for n, *_ in CARTES}; CARTES = [c[:4] for c in CARTES]
+DEFIS = [('Dites où vous avez mal.', 'Gòj an mwen ka fè mwen mal.'), ('Demandez un rendez-vous.', 'Ès ou té ké pé ban-mwen on randévou ?'), ('Conseillez le repos à un ami.', 'Fò ou dòmi, ou las.'), ('Appelez les secours.', 'Kriyé on lanbilans !'), ("Demandez à quelqu'un où il a mal.", 'Ki koté ou ni mal ?'), ('Dites que vous avez mal à la tête.', 'An ni on maltèt.')]
+SURPRISES = [('Vous avez bien dormi.', 'Avancez de 2'), ("La salle d'attente est pleine.", 'Passez un tour'), ('Un bon bain chaud !', 'Avancez de 3'), ('Vous toussez encore.', 'Reculez de 2')]
+pages.append(oie("Le jeu de l'oie : sur pied !", CARTES, D, 'ravine_chaude', DEFIS, SURPRISES, 8, '40% 50%'))
+pages.append(regles(CARTES, D, DEFIS, "Avancez case par case, et répondez à voix haute."))
 
 # 11 l'urgence
 NUM = [('15', 'le Samu', 'Une urgence médicale'), ('112', 'partout en Europe', "Toute urgence"), ('114', 'par SMS', 'Pour les personnes sourdes ou malentendantes')]
@@ -244,7 +242,7 @@ pages.append(promo('a2-n02', 'ravine_chaude_haut', 'Ça ne va pas ?<br>Dites-le.
     f'<p>Nina prend de vos nouvelles. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre réponse.</li></ol>', 18, PHRASE,
     '<p><b>Le mois prochain :</b> le carnaval</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%').replace('@SAISIE@', kr('Awa, tèt an mwen ka') + ' <u>f</u>'))
 
-SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Appeler'), ('bains_jaunes', 'Lire'), ('', 'Répondre'), ('desirade', 'Comprendre'), ('grande_anse', 'Nommer'), ('ilet_gosier', 'Conseiller'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Appeler'), ('bains_jaunes', 'Lire'), ('', 'Répondre'), ('desirade', 'Comprendre'), ('grande_anse', 'Nommer'), ('ilet_gosier', 'Conseiller'), ('', 'Jouer'), ('', 'Réviser'),
          ('desirade', 'Agir'), ('grande_anse', 'Lire'), ('ravine_chaude', 'Écrire'), ('ravine_chaude', 'Regarder'), ('', 'Raconter'),
          ('traversee', 'Planter'), ('place_victoire', 'Observer'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 21))

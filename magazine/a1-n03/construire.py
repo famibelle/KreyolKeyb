@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes
+import jeux; jeux.brancher()
 from kannaval import masque, loup, chapeau, pantin, branche_roucou, cosse, cabri, ka
 from kannaval import ROUGE as R_, JAUNE as J_, BLEU as B_, VERT as V_, VIOLET as VI, BLANC as BL, ORANGE as OR, NOIR as N_
 from antan import photo
@@ -37,7 +38,7 @@ pages.append(couverture(('#7A1526', '#FFE9B0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Huit couleurs'), (4, 'Une scène, six répliques', 'Quel chapeau ?'), (6, 'La règle du numéro', 'La couleur passe derrière'), (7, 'Le corps', 'De la tête aux pieds'), (8, 'À vos crayons', 'Coloriez le costume'),
-       (9, 'Douze cartes à découper', 'Les habits et le visage'), (11, 'An tan lontan', 'La mascarade de Basse-Terre'), (12, 'La plante du mois', 'Woukou, le roucou'), (13, 'La bête du mois', 'Kabrit, le cabri'),
+       (9, 'La grande image', 'La loge du carnaval'), (11, 'An tan lontan', 'La mascarade de Basse-Terre'), (12, 'La plante du mois', 'Woukou, le roucou'), (13, 'La bête du mois', 'Kabrit, le cabri'),
        (14, 'La lecture', 'Le carnaval de Nina'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kannaval, à Basse-Terre'), (18, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kannaval'); kr('Woukou'); kr('Kabrit')
 def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
@@ -133,7 +134,7 @@ pages.append(rub('À vos crayons', 'Coloriez le costume', "Lisez chaque phrase, 
  + boite(122, 156, 76, 54, f"<h2>Le mot nouveau</h2><p style='margin:0'>{KR('figi')}, c'est le visage, la figure.</p><p style='margin:2mm 0 0'>Et {KR('tèt')} ? C'est la tête entière, avec les cheveux, {KR('chivé')}.</p>", 'jaune')
  + boite(12, 219, 186, 62, "<h2><span class=\"cr\">✎</span> Et votre costume à vous ?</h2><p>Imaginez-le, et décrivez-le. Une couleur par ligne, toujours derrière.</p>" + ''.join(f'<p class="lig" style="margin-bottom:2mm">{KR(a)} <i></i></p>' for a in ('An ni on chapo', 'An ni on', 'Soulyé an mwen')), 'exo'))
 
-# 9-10 douze cartes, sens au dos (colonnes retournées)
+# 9-10 la grande image, puis les réponses
 def g_(d, k=1.0, x=0, y=0): return f'<g transform="translate({x} {y}) scale({k})">{d}</g>'
 D_ = dict(
     chapo=g_(chapeau(R_), 2.7, -1, 160), pantalon=pose('M-28-46H28L34 48H8L0-16L-8 48H-34Z', B_) + pose('M-28-46H28L28.8-34H-28.8Z', '#8A5230') + fil('M0-34V-16', '#123F63', 1.4) + pose('M-5-44H5V-36H-5Z', J_),
@@ -146,17 +147,12 @@ CARTES = [('chapo', 'chapo', 'le chapeau', 'On chapo wouj, souplé.'), ('wob', '
           ('pantalon', 'pantalon', 'le pantalon', 'Ki pri a pantalon-lasa ?'), ('soulye', 'soulyé', 'la chaussure', 'Ola soulyé an mwen ?'), ('linet', 'linèt', 'les lunettes', 'An ni on linèt nwè.'),
           ('kolye', 'kolyé', 'le collier', 'Mi on bèl kolyé !'), ('zye', 'zyé', "l'œil, les yeux", 'Zyé a-w bèl.'), ('bouch', 'bouch', 'la bouche', 'Bouch a-y wouj.'),
           ('men', 'men', 'la main', 'Ban-mwen men a-w.'), ('tanbou', 'tanbou', 'le ka', 'An enmé tanbou.'), ('kabrit', 'kabrit', 'le cabri', 'Kabrit-la nwè é blan.')]
-LIEUX = ['mini_mascarade', 'mini_place_victoire', 'mini_ravine_chaude', 'mini_desirade']
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        dessin = D_.get(n) or piece(ICO[n][0], 0, 2, 90, ICO[n][1])
-        c = f'<b>{f}</b><p>{kr(p)}</p>' if dos else f'<div class="mc">{decor(LIEUX[li], "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", dessin, "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{kr(w)}</div><div class="mn">{kr(w + "-la")}</div>'
-        o += boite(x, y, 62, 64, c, 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes pour le carnaval</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = {n: D_.get(n) or piece(ICO[n][0], 0, 2, 90, ICO[n][1]) for n, *_ in CARTES}
+COUCHES9 = ['<path d="M0 104H186V182H0Z" fill="#C98F45"/><path d="M0 104H186V108H0Z" fill="#8A5A34"/><path d="M-2 12Q93 24 188 12" fill="none" stroke="#FFF6E0" stroke-width="1.2"/>', ('chapo', 24, 44, 28, dict(ombre=False, l=34)), ('wob', 66, 58, 42, dict(ombre=False)), ('chimiz', 116, 54, 36, dict(ombre=False)), ('pantalon', 160, 56, 42, dict(ombre=False)),
+    pp(NINA, 93, 146, 1.5, geste='salut'), fond(134, '#B07A3E'), etagere(134), ('linet', 20, 131, 14, dict(l=28)), pose('M133 131C133 119 145 119 146 104H158C159 119 171 119 171 131Z', '#4A2A3A'), ('kolye', 152, 126, 21, dict(ombre=False, dx=30)), ('soulye', 40, 176, 21), ('tanbou', 96, 177, 28), ('kabrit', 150, 177, 30)]
+pages.append(grande_image('La grande image : la loge du carnaval', CARTES, D, 9, 'mascarade', COUCHES9, points={'zye': (128, 80, 101, 89), 'bouch': (128, 104, 103, 99), 'men': (30, 98, 40, 104)}, pos='30% 0%', haut=76))
+pages.append(verifier(CARTES, D, 9, f"""L'un nomme un vêtement et une couleur : {KR('chapo wouj')}. L'autre le cherche autour de lui, ou dans la page."""))
 
 # 11 an tan lontan. Le fond vient du livre de Medhi, p. 140 et 141 (magazine/LIEUX.md) : les faits, redits avec nos mots.
 CHER = [('Un ka, tout à gauche', 'on tanbou'), ("Un chapeau d'homme, au milieu", 'on chapo'), ('Une robe blanche', 'on wòb blan')]
@@ -236,6 +232,6 @@ pages.append(promo('a1-n03', 'mascarade_haut', 'Votre costume ?<br>Écrivez-le.'
     f'<p>Man Titin prépare votre costume. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre couleur.</li></ol>', 17, PHRASE,
     '<p><b>Le mois prochain :</b> le cacao</p><p>famibelle.github.io/KreyolKeyb</p>', pos='30% 100%'))
 
-SUITE = [('', ''), ('', ''), ('mascarade', 'Nommer'), ('rue_schoelcher', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('place_victoire', 'Montrer'), ('fontaine_marche', 'Colorier'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('mascarade', 'Nommer'), ('rue_schoelcher', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('place_victoire', 'Montrer'), ('fontaine_marche', 'Colorier'), ('', 'Chercher'), ('', 'Réviser'),
          ('mascarade', 'Regarder'), ('mamelles', 'Planter'), ('desirade', 'Observer'), ('mascarade', 'Lire'), ('mascarade', 'Écrire'), ('tambours', 'Jouer'), ('mascarade', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 3', SUITE, numeros=range(1, 19))

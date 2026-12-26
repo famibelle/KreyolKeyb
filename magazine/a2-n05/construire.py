@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes as A_
+import jeux; jeux.brancher()
 from lapech import *
 from lapech import _g
 from pwason import balans, nas, ton, dorad, vagues
@@ -40,7 +41,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Au téléphone', 'Se donner rendez-vous'), (4, 'Une scène, six répliques', 'Sur la plage, avant le jour'), (6, 'La règle du numéro', 'Déjà, ou pas encore ?'), (7, 'Dire où on en est', 'Six heures du matin'), (8, 'La pêche en six gestes', 'Un coup de senne'),
-       (9, 'Douze cartes à découper', 'De la nuit au retour'), (11, 'Raconter une matinée', 'À vous de raconter'), (12, 'Lecture', 'Le cadeau de la mer'), (14, 'An tan lontan', 'Les pêcheurs de Pointe-Noire'), (16, 'La plante du mois', "Gonmyé, l'arbre à canots"), (17, 'La bête du mois', 'Pélikan, le grand gosier'),
+       (9, "Le jeu de l'oie", 'De la nuit au retour'), (11, 'Raconter une matinée', 'À vous de raconter'), (12, 'Lecture', 'Le cadeau de la mer'), (14, 'An tan lontan', 'Les pêcheurs de Pointe-Noire'), (16, 'La plante du mois', "Gonmyé, l'arbre à canots"), (17, 'La bête du mois', 'Pélikan, le grand gosier'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Kado, à Pointe-Noire'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('Gonmyé', 'Pélikan', 'Kado'): kr(w)
 pages.append('<div class="colonne">' + decor('depart_peche_rare', 'width:100%;height:100%;display:block', '22% 100%') + svg('0 0 70 297', coiffe(ALBE, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Ou ja lévé ?")}</div><p class="gd">« Tu es déjà levé ? » Il fait encore nuit, le café fume, et le canot attend sur les galets. Ce mois-ci, vous partez avec les pêcheurs. Et vous apprenez à dire ce qui est déjà fait, et ce qui ne l\'est pas encore.</p>')
@@ -118,22 +119,18 @@ pages.append(rub('La pêche en six gestes', 'Un coup de senne', "Un long filet, 
  + boite(12, 190, 108, 91, '<h2><span class="cr">✎</span> Dans quel ordre ? De 1 à 4</h2><div class="rep4">' + ''.join(f'<p><i></i><span>{a}</span></p>' for a, _ in MEL) + f'</div><p class="lig" style="margin:3mm 0 0"><span style="width:auto">Et à midi ? {KR("Yo ka")}</span> <i></i></p>', 'exo')
  + boite(126, 190, 72, 91, f"<h2>La senne</h2><p>C'est un grand filet que l'on déploie devant la plage. Les canots l'emportent au large, puis deux équipes le tirent depuis le bord.</p><p>Elle prend des poissons qui voyagent en bancs.</p><p style='margin:0'>Aujourd'hui, il faut une autorisation pour pêcher ainsi.</p>", 'jaune', 'font-size:13pt;line-height:1.28'))
 
-# 9-10 douze cartes
+# 9-10 le jeu de l'oie, puis les règles et les réponses
 D_ = dict(lalin=lalin(0, -4, 1.5), soley=soley(0, -4, 1.4), kafe=tasse(0, 34, 1.5), chapo=chapo(0, 26, 1.5), kannot=kannot(0, 22, 1.5), senn=sen(0, 38, 1.7, 4), kod=kod(-3, 28, 1.7), lank=lank(0, 40, 1.6), nas=nas(0, 36, 1.8), pelikan=pelikan(0, 46, 1.4), gonmye=gonmye(0, 48, 1.05), kado=kado(0, 40, 1.6))
 CARTES = [('lalin', 'lalin', 'la lune', 'Lalin-la bèl oswa-la.'), ('soley', 'solèy', 'le soleil', 'Solèy-la ja lévé.'), ('kafe', 'kafé', 'le café', 'An pòkò bwè kafé-la.'),
           ('chapo', 'chapo', 'le chapeau', 'Mété chapo a-w !'), ('kannot', 'kannòt', 'le canot', 'Kannòt-la ja an dlo.'), ('senn', 'senn', 'la senne, le grand filet', 'Senn-la pòkò plen.'),
           ('kod', 'kòd', 'la corde', 'Halé kòd-la !'), ('lank', 'lank', "l'ancre", 'Lank-la lou.'), ('nas', 'nas', 'la nasse, le casier', 'Nas-la ja an dlo.'),
           ('pelikan', 'pélikan', 'le pélican', 'Pélikan-la ka plonjé.'), ('gonmye', 'gonmyé', 'le gommier', 'Gonmyé-la gran.'), ('kado', 'kado', 'le cadeau', 'Mi on kado ba-w.')]
-LIEUX = ['mini_grande_anse', 'mini_depart_peche', 'mini_les_saintes', 'mini_ilet_gosier']
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        c = f'<b>{f}</b><p>{kr(p)}</p>' if dos else f'<div class="mc">{decor(LIEUX[li], "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", D_[n], "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{kr(w)}</div><div class="mn">{kr(w + "-la")}</div>'
-        o += boite(x, y, 62, 64, c, 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes, de la nuit au retour</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = D_
+DEFIS = [("Dites que le soleil n'est pas encore levé.", 'Solèy-la pòkò lévé !'), ('Demandez où est Ludo.', 'Ola Ludo ?'), ("Demandez s'ils sont prêts.", 'Zòt ja paré ?'), ('Dites que vous avez déjà bu votre café.', 'An ja bwè kafé an mwen.'), ("Faites pousser le canot à l'eau.", 'Pousé kannòt-la an dlo.'), ('Dites que le filet est plein.', 'Gadé : senn-la plen !')]
+SURPRISES = [('Le vent est bon.', 'Avancez de 2'), ('Le canot est trop lourd.', 'Passez un tour'), ('Les pélicans vous guident.', 'Avancez de 3'), ("La corde s'emmêle.", 'Reculez de 2')]
+pages.append(oie("Le jeu de l'oie : de la nuit au retour", CARTES, D, 'depart_peche', DEFIS, SURPRISES, 15, '30% 50%'))
+pages.append(regles(CARTES, D, DEFIS, "Avancez case par case, et répondez à voix haute."))
 
 # 11 raconter une matinée
 JI = [('Douvanjou', 'Douvanjou, an lévé.', "À l'aube, je me suis levée."), ('Aprésa', 'Aprésa, an bwè on kafé.', "Ensuite, j'ai bu un café."), ('A sètè', 'A sètè, an ay travay.', 'À sept heures, je suis allée travailler.'), ('A midi', 'A midi, an manjé èvè zanmi an mwen.', "À midi, j'ai mangé avec mes amis.")]
@@ -229,6 +226,6 @@ pages.append(promo('a2-n05', 'depart_peche_haut_rare', 'Trop tard, Ludo !<br>Éc
     f'<p>Ludo s\'est réveillé en retard. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec {KR("pòkò")}.</li></ol>', 14, PHRASE,
     '<p><b>Le mois prochain :</b> la case d\'autrefois</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
-SUITE = [('', ''), ('', ''), ('grande_anse_nuit', 'Inviter'), ('les_saintes_rare', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('depart_peche', 'Situer'), ('grande_anse', 'Pêcher'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('grande_anse_nuit', 'Inviter'), ('les_saintes_rare', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('depart_peche', 'Situer'), ('grande_anse', 'Pêcher'), ('', 'Jouer'), ('', 'Réviser'),
          ('les_saintes', 'Raconter'), ('ilet_gosier', 'Lire'), ('ilet_gosier', 'Écrire'), ('depart_peche', 'Regarder'), ('', 'Répondre'), ('sofaia', 'Planter'), ('ilet_gosier', 'Observer'), ('desirade', 'Jouer'), ('depart_peche_rare', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 5', SUITE, 'a2', range(1, 21))

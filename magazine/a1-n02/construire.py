@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes
+import jeux; jeux.brancher()
 from personnages import madras
 pages = []
 adultes.CSS += '''
@@ -47,7 +48,7 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Mettre la table'), (4, 'Une scène, six répliques', 'Au restaurant'), (6, 'La règle du numéro', 'Un seul mot pour dire non'), (7, "J'ai faim, j'ai soif", 'Dire comment on va, sans verbe'), (8, "La carte et l'addition", 'Compter de vingt à soixante'),
-       (9, 'Douze cartes à découper', 'Tout ce qui va sur la table'), (11, 'An tan lontan', 'La vie des marchandes'), (12, 'La plante du mois', 'Mannyòk, le manioc'), (13, 'La bête du mois', 'Krab, le crabe de terre'),
+       (9, 'La grande image', 'La cuisine'), (11, 'An tan lontan', 'La vie des marchandes'), (12, 'La plante du mois', 'Mannyòk, le manioc'), (13, 'La bête du mois', 'Krab, le crabe de terre'),
        (14, 'La lecture', 'Dimanche chez Man Titin'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kilibibi, et la Datcha'), (18, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kilibibi')
 pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', pp(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("An fen !")}</div><p class="gd">« J\'ai faim ! » Deux mots, et toute la famille vous entend. Ce mois-ci, nous passons à table : au restaurant, chez Man Titin, et au marché d\'autrefois. Vous apprendrez aussi à dire non, ce qui sert quand le piment arrive. Deux rubriques commencent : la plante, et la bête.</p>')
@@ -130,20 +131,17 @@ pages.append(rub('Les nombres', "La carte et l'addition", f"Au numéro 1, vous c
  + boite(122, 162, 76, 46, f"<h2>Le truc</h2><p style='margin:0'>{KR('Trant, karant, senkant, swasant')} : cela rime comme en français. Dites-les vite, trois fois de suite.</p>", 'clair')
  + boite(12, 218, 186, 63, "<h2><span class=\"cr\">✎</span> Faites l'addition, et écrivez le total en lettres</h2>" + ''.join(f'<p class="lig" style="margin-bottom:2.4mm"><span style="width:104mm">{i}. {KR(k)}</span><i></i>{KR("éwo")}</p>' for i, (_, k) in enumerate(ADD, 1)), 'exo'))
 
-# 9-10 douze cartes, sens au dos (colonnes retournées)
+# 9-10 la grande image, puis les réponses
 CARTES = [('piman', 'piman', 'le piment', 'An pa enmé piman.'), ('sitwon', 'sitwon', 'le citron', 'Mi on bèl sitwon !'), ('tomate', 'tomat', 'la tomate', 'An té ké vlé on salad tomat.'),
           ('oignon', 'zongnon', "l'oignon", 'Ban-mwen dé zongnon, souplé.'), ('fouyapen', 'fouyapen', 'le fruit à pain', 'Nou ka manjé fouyapen.'), ('banane', 'bannann', 'la banane', 'I enmé bannann.'),
           ('ze', 'zé', "l'œuf", 'An ni sis zé.'), ('soup', 'soup', 'la soupe', 'Soup-la cho !'), ('verre', 'vè', 'le verre', 'On vè dlo, souplé.'),
           ('couteau', 'koutou', 'le couteau', 'Ola koutou-la ?'), ('kuiye', 'kuiyè', 'la cuillère', 'An pa ni kuiyè.'), ('kannari', 'kannari', 'la marmite', 'Soup-la adan kannari-la.')]
-LIEUX = 'desirade marie_galante pointe_chateaux les_saintes'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        OBJETS[n] = CO[n]; col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{kr(p)}</p>' if dos else minicarte(i, n, kr(w), 'mini_' + LIEUX[li], kr(w + '-la')), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes pour la table</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = {n: couche(n, 0, 0, 90) if n in ('kuiye', 'couteau') else piece(n, 0, 2, 90, CO[n]) for n, *_ in CARTES}
+COUCHES9 = ['<path d="M0 0H186V5H0ZM0 0H7V182H0ZM179 0H186V182H179Z" fill="#8A5A34"/><path d="M0 104H186V182H0Z" fill="#E9D3A2"/>', etagere(48, 5), ('verre', 28, 45, 22), ('oignon', 58, 45, 19), ('ze', 88, 45, 16), ('sitwon', 118, 45, 14), ('piman', 152, 45, 23, dict(l=26)),
+    pp(NINA, 48, 128, 1.02) + pp(LUDO, 136, 128, 1.02, inv=True), fond(118, '#C99A5E'), etagere(118), ('kannari', 92, 115, 32), ('fouyapen', 20, 115, 26), ('banane', 166, 115, 24, dict(l=24)), etagere(168), ('soup', 34, 165, 26), ('kuiye', 82, 165, 12, dict(l=36)), ('couteau', 126, 165, 13, dict(l=34)), ('tomate', 164, 165, 23)]
+pages.append(grande_image('La grande image : la cuisine', CARTES, D, 4, 'les_saintes', COUCHES9, pos='30% 0%', haut=66))
+pages.append(verifier(CARTES, D, 4, "L'un dit un numéro, de un à douze. L'autre dit le mot sans regarder la page 9, puis en fait une phrase."))
 
 # 11 an tan lontan : la rubrique de chaque numéro qui explique la vie d'autrefois. Le fond vient du livre de Medhi, p. 78 et 94 à 113 (magazine/LIEUX.md) : les faits, redits et redessinés.
 from antan import photo, marchande, raies, pois, tray, caisse_de_lait, sorbetiere, dame_jeanne
@@ -226,7 +224,7 @@ pages.append(rub('La carte du numéro', 'Kilibibi, à la Datcha', h=106, pos='0%
  + boite(140, 141, 58, 68, '<h2>Le phare de l\'îlet</h2>' + reperes_lieu([('1973', 'Il devient automatique.'), ('1989', 'Cyclone Hugo : plus de gardien.'), ('1991', 'Il reçoit des panneaux solaires.')], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, f"""<h2>À retenir</h2><p style='margin:0'>{KR('Ban-mwen kilibibi, souplé.')}<br>Donnez-moi du kilibibi, s'il vous plaît.</p><p style='margin:1.6mm 0 0'>{KR('Sa bon toubonman !')}<br>C'est vraiment bon !</p>""", 'jaune', 'font-size:11.8pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mokwaré</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
- + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Retournez une carte de la page 9. Dites vite {KR('An enmé…')} ou {KR('An pa enmé…')}, et le mot. Qui hésite perd la carte.</p>", 'jaune'))
+ + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>L'un montre un objet de la page 9. L'autre dit vite {KR('An enmé…')} ou {KR('An pa enmé…')}, et le mot. Qui hésite a perdu.</p>", 'jaune'))
 
 # 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An fen ! An té ké vlé pwason.'; assert PHRASE == PAN[4][2]
@@ -235,6 +233,6 @@ pages.append(promo('a1-n02', 'les_saintes_haut', 'À table, le téléphone ?<br>
     f'<p>Man Titin prépare le repas. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 16, PHRASE,
     '<p><b>Le mois prochain :</b> le carnaval !</p><p>famibelle.github.io/KreyolKeyb</p>', pos='50% 100%'))
 
-SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Commander'), ('traversee', 'Comprendre'), ('petite_terre', 'Parler'), ('marie_galante', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Commander'), ('traversee', 'Comprendre'), ('petite_terre', 'Parler'), ('marie_galante', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
          ('marche_trois_rivieres', 'Vendre'), ('mamelles', 'Planter'), ('grand_cul_de_sac', 'Observer'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 2', SUITE, numeros=range(1, 19))

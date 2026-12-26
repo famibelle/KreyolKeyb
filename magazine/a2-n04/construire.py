@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes as A_
+import jeux; jeux.brancher()
 from mannyok import *
 from mannyok import _g
 from kako import sucre, tasse, panier
@@ -41,7 +42,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Au téléphone', 'Demander comment on fait'), (4, 'Une scène, six répliques', 'Une matinée chez Man Titin'), (6, 'La règle du numéro', 'Il faut, il ne faut pas'), (7, 'Dire « le » et « les »', 'Le petit mot qui remplace'), (8, 'La recette en six gestes', 'De la racine à la cassave'),
-       (9, 'Douze cartes à découper', 'Du jardin à la cassave'), (11, 'Donner une recette', 'À vous de cuisiner'), (12, 'Lecture', 'Qui a pris les feuilles ?'), (14, 'An tan lontan', 'La farine de manioc'), (16, 'La plante du mois', 'Fwomajé, le fromager'), (17, 'La bête du mois', 'Foumi, la fourmi-manioc'),
+       (9, "Le jeu de l'oie", 'Du jardin à la cassave'), (11, 'Donner une recette', 'À vous de cuisiner'), (12, 'Lecture', 'Qui a pris les feuilles ?'), (14, 'An tan lontan', 'La farine de manioc'), (16, 'La plante du mois', 'Fwomajé, le fromager'), (17, 'La bête du mois', 'Foumi, la fourmi-manioc'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Wouplanté, au marché'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('Fwomajé', 'Foumi', 'Wouplanté'): kr(w)
 pages.append('<div class="colonne">' + decor('case_paille', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Annou fè kasav !")}</div><p class="gd">« Faisons des cassaves ! » Une racine rude, un feu, une galette dorée : ce mois-ci, vous suivez une recette, puis vous donnez la vôtre. Et vous apprenez à dire ce qu\'il faut faire, et ce qu\'il ne faut surtout pas faire.</p>')
@@ -118,22 +119,18 @@ pages.append(rub('La recette en six gestes', 'De la racine à la cassave', "Comm
  + boite(12, 190, 108, 91, '<h2><span class="cr">✎</span> Dans quel ordre ? De 1 à 4</h2><div class="rep4">' + ''.join(f'<p><i></i><span>{a}</span></p>' for a, _ in MEL) + f'</div><p class="lig" style="margin:3mm 0 0"><span style="width:auto">Et ensuite ? {KR("Fò ou")}</span> <i></i></p>', 'exo')
  + boite(126, 190, 72, 91, f"<h2>Pourquoi tant de gestes ?</h2><p>Le manioc amer contient de quoi former un poison, le cyanure. Râper, presser puis chauffer longuement le chasse.</p><p>C'est un savoir des premiers habitants, Arawaks et Kalinagos.</p><p style='margin:0'>À Capesterre-Belle-Eau, une kassaverie travaille encore au feu de bois. Allez-y le matin.</p>", 'jaune', 'font-size:13pt;line-height:1.28'))
 
-# 9-10 douze cartes
+# 9-10 le jeu de l'oie, puis les règles et les réponses
 D_ = dict(mannyok=plant(0, 48, .92), rasin=racine(-14, -30, 1.15, 12) + racine(14, -34, 1.2, -10, True), farin=tas_farin(0, 20, 1.5), kasav=galette(0, 0, 44), koko=koko(0, 34, 1.7), konfiti=konfiti(0, 46, 1.75), kouto=kouto(-7, 0, 1.15, -18), wou=wou(-8, 0, 1.12, 14), sak=sak(0, 46, 1.7), foumi=foumi(0, 26, 1.7), fwomaje=fwomaje(0, 46, .95), te=tik(0, 34, 1.2))
 CARTES = [('mannyok', 'mannyòk', 'le manioc', 'Annou planté mannyòk.'), ('rasin', 'rasin', 'la racine', 'Fò ou kalé rasin-la.'), ('farin', 'farin', 'la farine', 'Farin-la blan.'),
           ('kasav', 'kasav', 'la cassave', 'Kasav-la won.'), ('koko', 'koko', 'la noix de coco', 'Mété koko adan-y.'), ('konfiti', 'konfiti', 'la confiture', 'An enmé konfiti gouyav.'),
           ('kouto', 'kouto', 'le couteau', 'Lavé kouto-la, souplé.'), ('wou', 'wou', 'la houe', 'Pran wou-la, annou ay !'), ('sak', 'sak', 'le sac', 'Sak-la lou toubonman.'),
           ('foumi', 'foumi', 'la fourmi', 'Foumi-la ka chayé on fèy.'), ('fwomaje', 'fwomajé', 'le fromager', 'Fwomajé-la gran.'), ('te', 'tè', 'la terre', 'Mété tij-la an tè.')]
-LIEUX = ['mini_case_paille', 'mini_desirade', 'mini_marie_galante', 'mini_ravine_chaude']
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        c = f'<b>{f}</b><p>{kr(p)}</p>' if dos else f'<div class="mc">{decor(LIEUX[li], "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", D_[n], "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{kr(w)}</div><div class="mn">{kr(w + "-la")}</div>'
-        o += boite(x, y, 62, 64, c, 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes, du jardin à la cassave</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = D_
+DEFIS = [('Proposez de faire de la cassave.', 'Annou fè kasav !'), ("Dites qu'il faut se lever tôt.", 'Fò ou lévé bonnè !'), ('Interdisez de boire le jus.', 'Fo pa ou bwè jus-la.'), ('Demandez comment on fait.', 'Kijan ou ka fè kasav ?'), ('Donnez la première étape.', 'Raché mannyòk-la.'), ("Dites qu'elle est belle, et chaude.", 'I bèl, é i cho !')]
+SURPRISES = [('La pluie arrose le jardin.', 'Avancez de 2'), ('La racine résiste.', 'Passez un tour'), ('On vous aide à râper.', 'Avancez de 3'), ('Les fourmis passent.', 'Reculez de 2')]
+pages.append(oie("Le jeu de l'oie : du jardin à la cassave", CARTES, D, 'case_paille', DEFIS, SURPRISES, 6, '20% 50%'))
+pages.append(regles(CARTES, D, DEFIS, "Avancez case par case, et répondez à voix haute."))
 
 # 11 donner une recette
 JI = [('Prèmyé biten', 'Prèmyé biten, lavé sitwon-la.', "D'abord, lave le citron."), ('Épi', 'Épi koupé-y, é pijé-y.', 'Puis coupe-le et presse-le.'), ('Aprésa', 'Aprésa, mété dlo é sik.', "Ensuite, mets de l'eau et du sucre."), ('Pou fini', 'Pou fini, touné-y byen.', 'Pour finir, mélange bien.')]
@@ -226,6 +223,6 @@ pages.append(promo('a2-n04', 'case_paille_haut', 'La liste des courses ?<br>En k
     f'<p>Nina demande ce qu\'il faut acheter. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre liste.</li></ol>', 12, PHRASE,
     '<p><b>Le mois prochain :</b> départ pour la pêche</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
-SUITE = [('', ''), ('', ''), ('case_paille', 'Demander'), ('case_paille', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('case_paille', 'Remplacer'), ('riviere_peres', 'Cuisiner'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('case_paille', 'Demander'), ('case_paille', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('case_paille', 'Remplacer'), ('riviere_peres', 'Cuisiner'), ('', 'Jouer'), ('', 'Réviser'),
          ('fontaine_marche', 'Expliquer'), ('case_paille', 'Lire'), ('traversee_tres_rare', 'Écrire'), ('case_paille', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('traversee', 'Observer'), ('sofaia', 'Jouer'), ('marche_trois_rivieres_tres_rare', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 4', SUITE, 'a2', range(1, 21))

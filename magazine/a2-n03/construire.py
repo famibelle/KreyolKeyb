@@ -11,6 +11,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes as A_
+import jeux; jeux.brancher()
 from kannaval import loup, chapeau, pantin, ka, calebassier, calebasse, kwi, chacha, coquille
 from kannaval import ROUGE as R_, JAUNE as J_, BLEU as B_, VERT as V_, VIOLET as VI, BLANC as BL, ORANGE as OR
 from personnages import pose, plat, fil, madras
@@ -37,7 +38,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'En direct', 'Trouver quelqu\'un dans la foule'), (4, 'Une scène, six répliques', 'Tu as vu le défilé ?'), (6, 'La règle du numéro', 'Le passé, sans rien ajouter'), (7, 'À vous de raconter', 'Du direct au souvenir'), (8, 'Décrire quelqu\'un', 'Qui est qui ?'),
-       (9, 'Douze cartes à découper', 'Dans le défilé'), (11, 'Faire raconter', 'Cinq questions'), (12, 'Lecture', 'Vaval est parti'), (14, 'An tan lontan', 'La rue des masques'), (16, 'La plante du mois', 'Kalbas, la calebasse'), (17, 'La bête du mois', 'Lanbi, le lambi'),
+       (9, "Le jeu de l'oie", 'Suivez le défilé'), (11, 'Faire raconter', 'Cinq questions'), (12, 'Lecture', 'Vaval est parti'), (14, 'An tan lontan', 'La rue des masques'), (16, 'La plante du mois', 'Kalbas, la calebasse'), (17, 'La bête du mois', 'Lanbi, le lambi'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bèlté, rue Schœlcher'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('Kalbas', 'Lanbi', 'Bèlté'): kr(w)
 pages.append('<div class="colonne">' + decor('rue_schoelcher', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(LUDO, 34, 293, 1.05, LU, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Ou vwè sa ?")}</div><p class="gd">« Tu as vu ça ? » Le défilé passe, et l\'on voudrait tout garder. Ce mois-ci, vous le suivez en direct, puis vous le racontez le lendemain. Bonne nouvelle : pour parler d\'hier, il suffit souvent d\'enlever un mot.</p>')
@@ -115,7 +116,7 @@ pages.append(rub("Décrire quelqu'un", 'Qui est qui ?', "Cinq amis dans le défi
  + boite(134, 172, 64, 52, f"<h2>Celui qui, celle qui</h2><p>{KR('moun-la ki ni on mas')}<br>la personne qui a un masque</p><p style='margin:0'>{KR('Ki')} relie les deux idées, comme « qui ».</p>", 'jaune')
  + boite(134, 233, 64, 48, f"<h2><span class='cr'>✎</span> À vous</h2><p>Décrivez quelqu'un que vous voyez.</p><p class='lig'>{KR('I ni')} <i></i></p><p class='lig'><i></i></p>", 'exo'))
 
-# 9-10 douze cartes
+# 9-10 le jeu de l'oie, puis les règles et les réponses
 def g_(d, k=1.0, x=0, y=0): return f'<g transform="translate({x} {y}) scale({k})">{d}</g>'
 def etoile(r, r2, n=5): return 'M' + 'L'.join(f'{(r if i % 2 == 0 else r2)*math.sin(math.pi*i/n):.1f} {-(r if i % 2 == 0 else r2)*math.cos(math.pi*i/n):.1f}' for i in range(2*n)) + 'Z'
 D_ = dict(mas=loup(0, 2, 1.25, J_, bord='#8A5A10', w=1.4), bwabwa=pantin(0, 2, .6, {}),
@@ -130,17 +131,12 @@ CARTES = [('mas', 'mas', 'le masque', 'I pa tiré mas a-y.'), ('bwabwa', 'bwabwa
           ('kwi', 'kwi', 'le coui, le bol', 'Ni dlo adan kwi-la.'), ('foto', 'foto', 'la photo', 'An pran on foto.'), ('mizik', 'mizik', 'la musique', 'Nou té enmé mizik-la.'),
           ('dife', 'difé', 'le feu', 'Yo mété difé an pay-la.'), ('lannuit', 'lannuit', 'la nuit', 'Nou dansé tout lannuit !'), ('zetwal', 'zétwal', "l'étoile", 'An vwè on zétwal.')]
 ICO = dict(foto=('photo', '#3E4A72'), mizik=('note', '#C41627'))
-LIEUX = ['mini_mascarade', 'mini_les_saintes', 'mini_marie_galante', 'les_saintes_nuit']
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        dessin = D_.get(n) or piece(ICO[n][0], 0, 2, 90, ICO[n][1])
-        c = f'<b>{f}</b><p>{kr(p)}</p>' if dos else f'<div class="mc">{decor(LIEUX[li], "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", dessin, "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{kr(w)}</div><div class="mn">{kr(w + "-la")}</div>'
-        o += boite(x, y, 62, 64, c, 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes dans le défilé</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = {n: D_.get(n) or piece(ICO[n][0], 0, 2, 90, ICO[n][1]) for n, *_ in CARTES}
+DEFIS = [('Demandez qui a chanté.', 'Kimoun ki chanté ?'), ('Dites que vous avez pris une photo.', 'An pran on foto.'), ("Décrivez un costume d'hier.", 'I té ni on bèl chapo.'), ('Demandez quand Vaval est passé.', 'Kitan Vaval pasé ?'), ('Dites où vous étiez.', 'Douvan légliz-la.'), ("Dites que vous n'avez pas vu Ludo.", 'An pa vwè Ludo.')]
+SURPRISES = [('Le groupe avance.', 'Avancez de 2'), ('Votre masque tombe.', 'Passez un tour'), ('Vaval arrive !', 'Avancez de 3'), ('Vous perdez vos amis.', 'Reculez de 2')]
+pages.append(oie("Le jeu de l'oie : suivez le défilé", CARTES, D, 'mascarade', DEFIS, SURPRISES, 12, '50% 50%'))
+pages.append(regles(CARTES, D, DEFIS, "Avancez case par case, et répondez à voix haute."))
 
 # 11 cinq questions
 QW = [('Kimoun', 'qui', 'Kimoun ou vwè ?', 'Qui as-tu vu ?'), ('Ka', 'que, quoi', 'Ka ou fè ?', "Qu'as-tu fait ?"), ('Ola', 'où', 'Ola ou té yé ?', 'Où étais-tu ?'), ('Kitan', 'quand', 'Kitan ou rantré ?', 'Quand es-tu rentré ?'), ('Poukwa', 'pourquoi', 'Poukwa ou pati ?', 'Pourquoi es-tu parti ?')]
@@ -233,6 +229,6 @@ pages.append(promo('a2-n03', 'rue_schoelcher_haut_rare', 'Alors, ce défilé ?<b
     f'<p>Albè a tout manqué. Racontez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre souvenir.</li></ol>', 17, PHRASE,
     '<p><b>Le mois prochain :</b> le manioc et la cassave</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
-SUITE = [('', ''), ('', ''), ('mascarade', 'Trouver'), ('place_victoire', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('mascarade_rare', 'Raconter'), ('rue_schoelcher', 'Décrire'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('mascarade', 'Trouver'), ('place_victoire', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('mascarade_rare', 'Raconter'), ('rue_schoelcher', 'Décrire'), ('', 'Jouer'), ('', 'Réviser'),
          ('fontaine_marche', 'Demander'), ('mascarade_rare', 'Lire'), ('les_saintes_nuit', 'Écrire'), ('rue_schoelcher', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('petite_terre', 'Observer'), ('tambours', 'Jouer'), ('rue_schoelcher_rare', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 3', SUITE, 'a2', range(1, 21))

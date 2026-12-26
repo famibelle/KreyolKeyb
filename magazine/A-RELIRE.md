@@ -39,7 +39,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Wi, souplé. Ki pri a zannanna-la ?
 - [ ] Pri a-y sé twa éwo. Mèsi, ovwa !
 - [ ] on kristofin
-- [ ] zannanna-la
 
 **Page 7**
 
@@ -63,24 +62,19 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pri a kafé-la sé dé éwo.
 - [ ] Pri a zannanna-la sé twa éwo.
 - [ ] Pri a bokit-la sé sis éwo.
-- [ ] bokit-la
-- [ ] kafé-la
-
-**Page 9**
-
-- [ ] tanbou-la
 
 **Page 10**
 
 - [ ] Nou ka achté pwason.
-- [ ] Mi on bèl zannanna !
-- [ ] An enmé sòwbé koko.
-- [ ] Nou ka manjé krab.
-- [ ] An té ké vlé on bokit mori.
-- [ ] An ka bwè on kafé.
-- [ ] Ban mwen dlo, souplé.
+- [ ] Ki pri a koko-la ?
 - [ ] Ou vlé pen ?
+- [ ] Ban mwen dlo, souplé.
 - [ ] I ka jwé tanbou.
+- [ ] An enmé sòwbé koko.
+- [ ] An té ké vlé on bokit mori.
+- [ ] Nou ka manjé krab.
+- [ ] An ka bwè on kafé.
+- [ ] Mi on bèl zannanna !
 - [ ] An ka bwè
 
 **Page 11**
@@ -188,39 +182,27 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] kat bokit mori é twa ji fré
 - [ ] twa pwason èvè diri é on salad tomat
 
-**Page 9**
-
-- [ ] piman-la
-- [ ] sitwon-la
-- [ ] tomat-la
-- [ ] zongnon-la
-- [ ] fouyapen-la
-- [ ] bannann-la
-- [ ] koutou-la
-- [ ] kuiyè-la
-- [ ] kannari-la
-
 **Page 10**
 
 - [ ] An pa enmé piman
-- [ ] An pa enmé piman.
-- [ ] Mi on bèl sitwon !
-- [ ] An té ké vlé on salad tomat.
-- [ ] Ban-mwen dé zongnon, souplé.
-- [ ] Nou ka manjé fouyapen.
 - [ ] I enmé bannann.
-- [ ] An ni sis zé.
-- [ ] On vè dlo, souplé.
 - [ ] Ola koutou-la ?
-- [ ] An pa ni kuiyè.
+- [ ] Mi on bèl sitwon !
 - [ ] Soup-la adan kannari-la.
+- [ ] An pa ni kuiyè.
+- [ ] Nou ka manjé fouyapen.
+- [ ] On vè dlo, souplé.
+- [ ] An té ké vlé on salad tomat.
+- [ ] An ni sis zé.
+- [ ] Ban-mwen dé zongnon, souplé.
+- [ ] An pa enmé piman.
 
 **Page 11**
 
 - [ ] machann fwi
 - [ ] machann lèt
 
-**Page 12**
+**Page 14**
 
 - [ ] Jòdila sé dimanch. Man Titin ka kuit manjé.
 - [ ] A midi, Albè ka rivé èvè on zannanna. « Bonjou Titin ! An fen ! »
@@ -230,14 +212,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
 - [ ] Dimanch a Man Titin
 
-**Page 13**
+**Page 15**
 
 - [ ] An enmé manjé
 - [ ] Bonmaten, an ka bwè
 - [ ] Dimanch, nou ka manjé
 - [ ] A midi, an ka manjé
 
-**Page 14**
+**Page 16**
 
 - [ ] An pa enmé kafé.
 - [ ] Ou pa fen ?
@@ -251,11 +233,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Man Titin cho
 - [ ] Yo kontan
 
-**Page 15**
+**Page 17**
 
 - [ ] Ban-mwen kilibibi, souplé.
 
-**Page 16**
+**Page 18**
 
 - [ ] Ka ou vlé manjé ?
 
@@ -282,6 +264,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Mi on bèl chapo wouj !
 - [ ] on chapo wouj
 - [ ] On bèl chapo wouj !
+- [ ] chapo wouj
 - [ ] On chapo wouj, souplé.
 
 **Page 5**
@@ -295,9 +278,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Wi, ou bèl toubonman !
 - [ ] On chapo jòn, souplé.
 - [ ] Dis éwo.
-- [ ] chapo-la
-- [ ] wòb-la
-- [ ] tanbou-la
 - [ ] on wòb blan
 
 **Page 6**
@@ -315,28 +295,19 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Soulyé-la wouj.
 - [ ] An ni on chapo
 - [ ] Soulyé an mwen
-- [ ] chimiz-la
-
-**Page 9**
-
-- [ ] linèt-la
-- [ ] kolyé-la
-- [ ] zyé-la
-- [ ] bouch-la
-- [ ] kabrit-la
 
 **Page 10**
 
-- [ ] I ni on wòb blé.
-- [ ] Chimiz-la jòn.
 - [ ] Ola soulyé an mwen ?
-- [ ] An ni on linèt nwè.
 - [ ] Mi on bèl kolyé !
 - [ ] Zyé a-w bèl.
+- [ ] Chimiz-la jòn.
 - [ ] Bouch a-y wouj.
 - [ ] Ban-mwen men a-w.
-- [ ] An enmé tanbou.
+- [ ] I ni on wòb blé.
 - [ ] Kabrit-la nwè é blan.
+- [ ] An enmé tanbou.
+- [ ] An ni on linèt nwè.
 
 **Page 11**
 
@@ -388,7 +359,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 3**
 
 - [ ] Ban-mwen sik-la.
-- [ ] sik-la
 
 **Page 4**
 
@@ -399,7 +369,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ka an ka fè ?
 - [ ] Touné dousman !
 - [ ] Touné dousman.
-- [ ] kako-la
 
 **Page 5**
 
@@ -434,7 +403,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Aprésa, mété kako-la.
 - [ ] Prèmyé biten, chofé lèt-la.
 - [ ] Touné dousman, é tann.
-- [ ] chokola-la
 
 **Page 8**
 
@@ -450,27 +418,19 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Tibwen lèt, souplé.
 - [ ] Ankò, souplé !
 
-**Page 9**
-
-- [ ] grenn-la
-- [ ] fèy-la
-- [ ] kannèl-la
-- [ ] bè-la
-- [ ] chodyè-la
-- [ ] gouti-la
-
 **Page 10**
 
-- [ ] On chokola cho, souplé !
+- [ ] Ban-mwen lèt-la !
+- [ ] Gouti-la ka kouri.
+- [ ] Chodyè-la cho !
+- [ ] Tibwen sik, souplé.
 - [ ] Sé grenn-la blan.
 - [ ] Gadé flè-la !
-- [ ] Fèy-la vè.
-- [ ] Mété-y adan pannyé-la.
-- [ ] Tibwen sik, souplé.
 - [ ] Kannèl-la ka santi bon.
+- [ ] Mété-y adan pannyé-la.
+- [ ] Fèy-la vè.
 - [ ] On ti pen é bè.
-- [ ] Chodyè-la cho !
-- [ ] Gouti-la ka kouri.
+- [ ] On chokola cho, souplé !
 
 **Page 13**
 
@@ -559,31 +519,22 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Konmen tòti ?
 - [ ] Man Titin ni swasanndis lanné.
 
-**Page 9**
-
-- [ ] lanbi-la
-- [ ] chatou-la
-- [ ] chadwon-la
-- [ ] kannòt-la
-- [ ] nas-la
-- [ ] balans-la
-- [ ] sitwon-la
-- [ ] rézen-la
-
 **Page 10**
 
-- [ ] Pwason-lasa fré.
-- [ ] An vlé dé krab.
-- [ ] Mi on bèl lanbi !
-- [ ] Chatou-la ni uit pat.
-- [ ] Pa touché chadwon-la !
-- [ ] Tòti-la ka najé.
-- [ ] Kannòt-la asi dlo-la.
+- [ ] krab-lasa
+- [ ] An vlé krab-lasa, souplé.
 - [ ] Nas-la plen !
-- [ ] Mété-y asi balans-la.
-- [ ] Lanmè-la bèl jòdila.
+- [ ] Pa touché chadwon-la !
+- [ ] An vlé dé krab.
+- [ ] Tòti-la ka najé.
 - [ ] Tibwen sitwon, souplé.
+- [ ] Lanmè-la bèl jòdila.
+- [ ] Kannòt-la asi dlo-la.
+- [ ] Chatou-la ni uit pat.
+- [ ] Mété-y asi balans-la.
 - [ ] Rézen-la dou.
+- [ ] Pwason-lasa fré.
+- [ ] Mi on bèl lanbi !
 
 **Page 12**
 
@@ -610,7 +561,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 16**
 
-- [ ] krab-lasa
 - [ ] balans-lasa
 - [ ] sé lanbi-lasa
 - [ ] sé machann-lasa
@@ -731,13 +681,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Bokit-la
 - [ ] agoulou-la.
 
-**Page 9**
-
-- [ ] lapli-la
-- [ ] téléfòn-la
-- [ ] wòb-la
-- [ ] kabann-la
-
 **Page 10**
 
 - [ ] An fè on bèl foto.
@@ -827,8 +770,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Zyé a-w ka fè-w mal ?
 - [ ] Bra an nou ka fè nou mal.
 - [ ] Do a-yo ka fè yo mal.
-- [ ] bwa denn
-- [ ] Fò ou dòmi, ou las.
 - [ ] Pa bwè dlo-la, i pa bon.
 - [ ] Pa kouri, ou ni lafyèv !
 - [ ] Fò ou bwè dlo, ka fè cho.
@@ -888,15 +829,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pwan chapo a-w !
 - [ ] Pa manjé sik !
 
-**Page 9**
-
-- [ ] zòrèy-la
-- [ ] bouch-la
-- [ ] linèt-la
-- [ ] lopital-la
-- [ ] randévou-la
-- [ ] lòdonans-la
-
 **Page 10**
 
 - [ ] Dan-lasa ka fè mwen soufè.
@@ -908,6 +840,8 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ni on randévou dèmen.
 - [ ] Mi lòdonans a-w.
 - [ ] Soup-la cho !
+- [ ] Fò ou dòmi, ou las.
+- [ ] dòmi, ou las.
 
 **Page 11**
 
@@ -961,15 +895,18 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Moun ka bengné èvè chapo.
 - [ ] Dlo-la cho.
 
-**Page 17**
+**Page 16**
+
+- [ ] bwa denn
+
+**Page 19**
 
 - [ ] Pongnèt an mwen ka fè mwen mal.
-- [ ] dòmi, ou las.
 - [ ] bwè dlo-la, i pa bon.
 - [ ] kouri, ou ni lafyèv !
 - [ ] bwè dlo, ka fè cho.
 
-**Page 18**
+**Page 20**
 
 - [ ] Bonjou Ludo ! Ki jan a-w ?
 - [ ] Awa, tèt an mwen ka fè mwen mal.
@@ -985,10 +922,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Poukwa ou pa dansé ? An té las.
 - [ ] Ka ou manjé ? On bokit.
 - [ ] Ola Vaval té yé ? Douvan nou.
-
-**Page 2**
-
-- [ ] kalbas-la
 
 **Page 3**
 
@@ -1057,17 +990,10 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Sé misyé-la ki ni on mas jòn.
 - [ ] moun-la ki ni on mas
 
-**Page 9**
-
-- [ ] mas-la
-- [ ] bwabwa-la
-- [ ] plim-la
-- [ ] lanbi-la
-- [ ] zétwal-la
-
 **Page 10**
 
 - [ ] An pran on foto.
+- [ ] I té ni on bèl chapo.
 - [ ] Bwabwa-la ka dansé !
 - [ ] Dyab-la pasé douvan nou.
 - [ ] I té ni on bèl plim vè.
@@ -1092,7 +1018,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 12**
 
-- [ ] I té ni on bèl chapo.
 - [ ] Vaval pati
 - [ ] Yè oswa, nou ay gadé Vaval. Nina té la, Ludo té la osi. Tout moun té an nwè é an blan.
 - [ ] Vaval té gran, i té gwo, é i té ni on bèl chapo jòn. I pa té ka palé !
@@ -1156,7 +1081,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pòté koko é sik. An ja ni mannyòk-la.
 - [ ] A sizè. Fò ou lévé bonnè !
 - [ ] Kijan ou ka di sa ?
-- [ ] mannyòk-la
+- [ ] Fò ou lévé bonnè !
 
 **Page 4**
 
@@ -1180,7 +1105,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] I bèl é i cho.
 - [ ] Chofé-y byen.
 - [ ] Chofé-y.
-- [ ] kasav-la
+- [ ] I bèl, é i cho !
 
 **Page 6**
 
@@ -1205,7 +1130,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] gadé-mwen
 - [ ] an ka gadé-w
 - [ ] gadé-nou
-- [ ] farin-la
 
 **Page 8**
 
@@ -1218,13 +1142,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Fò ou kalé rasin-la.
 - [ ] Fò ou raché mannyòk-la.
 - [ ] Fò ou pijé-y byen.
-
-**Page 9**
-
-- [ ] konfiti-la
-- [ ] wou-la
-- [ ] sak-la
-- [ ] fwomajé-la
 
 **Page 10**
 
@@ -1333,7 +1250,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pwason-la, li, ja lévé !
 - [ ] Dakò ! An ka pòté kafé-la.
 - [ ] A katrè-d-maten.
-- [ ] kafé-la
+- [ ] Solèy-la pòkò lévé !
 
 **Page 4**
 
@@ -1341,6 +1258,8 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Wi ! É an ja bwè kafé an mwen.
 - [ ] Ola Ludo ? I pòkò la ?
 - [ ] Awa ! I pòkò rivé.
+- [ ] Ola Ludo ?
+- [ ] An ja bwè kafé an mwen.
 
 **Page 5**
 
@@ -1357,7 +1276,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pa pé, lanmè-la kalm.
 - [ ] pousé kannòt-la.
 - [ ] Pousé kannòt-la.
-- [ ] kannòt-la
 - [ ] Solèy-la ja lévé.
 
 **Page 6**
@@ -1387,16 +1305,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Halé kòd-la ansanm.
 - [ ] Gadé : senn-la plen !
 - [ ] Halé kòd-la !
-
-**Page 9**
-
-- [ ] lalin-la
-- [ ] chapo-la
-- [ ] lank-la
-- [ ] nas-la
-- [ ] pélikan-la
-- [ ] gonmyé-la
-- [ ] kado-la
 
 **Page 10**
 
@@ -1789,18 +1697,18 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Tren-la ka rivé an lizin-la.
 - [ ] Dapré mwen, travay-lasa té
 
-**Page 16**
+**Page 18**
 
 - [ ] sé la ki ni bon fréchè
 - [ ] bò on rivyè
 - [ ] onpil kalité pwa
 - [ ] asi on mòn ou byen adan on fon
 
-**Page 17**
+**Page 19**
 
 - [ ] Ou ka vann pen !
 
-**Page 18**
+**Page 20**
 
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.

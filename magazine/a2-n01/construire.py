@@ -12,6 +12,7 @@ sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
 import adultes as A_; A_.CSS += '.som{padding:.45mm 0}.som>b{height:9.4mm}.som>div{line-height:1.15}'      # douze articles au sommaire
+import jeux; jeux.brancher()
 SUJETS.update({'Ou vlé vin ?': ('telephone', '#C41627', 23), 'Demander son chemin': ('repere', '#C41627', 24), 'Trois petits mots pour le temps': ('calendrier', '#C41627', 23), 'Hier, demain, tous les jours': ('crayon', '#E8A02E', 25), 'Plus grand, moins cher': ('bokit', '#D9A45A', 29),
                'Kijan tan-la ké yé ?': ('soleil', '#F2A81D', 26), 'Onze mots du numéro': ('crayon', '#E8A02E', 25)})
 def ex(p, gras, fr, cls):
@@ -20,12 +21,12 @@ def ex(p, gras, fr, cls):
     return f'<div class="ex {cls}"><p>{p}</p><span>{fr}</span></div>'
 
 # 1 couverture
-pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Cap sur Marie-Galante', ['Raconter hier, prévoir demain', 'Demander son chemin', 'Douze cartes à découper'], 'marie_galante_haut', 88,
+pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le magazine pour avancer en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Cap sur Marie-Galante', ['Raconter hier, prévoir demain', 'Demander son chemin', "Un jeu de l'oie en kréyòl"], 'marie_galante_haut', 88,
     pp(NINA, 57, 298, 1.25, geste='salut') + pp(LUDO, 112, 298, 1.25, inv=True)).replace('height:297mm;object-fit:cover">', 'height:209mm;object-fit:cover;object-position:100% 100%">', 1))
 
 # 2 édito et sommaire
 SOM = [(3, 'Une invitation', 'Proposer, accepter, refuser'), (4, 'Une scène, six répliques', 'Demander son chemin'), (6, 'La règle du numéro', 'Trois petits mots pour le temps'), (7, 'À vous de raconter', "Hier, demain, tous les jours"), (8, 'Comparer', 'Plus grand, moins cher'),
-       (9, 'Douze cartes à découper', 'Le vocabulaire du voyage'), (11, 'La météo', 'Soleil, pluie et vent'), (12, 'Lecture', 'Un week-end sur l\'île'), (14, 'An tan lontan', 'Quand le bateau arrivait'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Papiyon, et le moulin'), (18, 'Notre application', 'Le défi du mois')]
+       (9, "Le jeu de l'oie", 'Cap sur Marie-Galante'), (11, 'La météo', 'Soleil, pluie et vent'), (12, 'Lecture', 'Un week-end sur l\'île'), (14, 'An tan lontan', 'Quand le bateau arrivait'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Papiyon, et le moulin'), (18, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('marie_galante', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', pp(LUDO, 23, 293, 1.05, inv=True, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous savez faire le marché et dire l\'heure. Mais le lundi, on vous demande : « Et ce week-end ? » Ce numéro vous donne de quoi répondre. Nina et Ludo prennent le bateau pour Marie-Galante. Partez avec eux.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 108, "<h2>Vous saurez</h2><ul><li>inviter quelqu'un, et répondre</li><li>demander votre chemin</li><li>raconter ce que vous avez fait</li><li>dire ce que vous ferez</li><li>comparer deux choses</li><li>parler du temps qu'il fait</li></ul>", 'clair')
@@ -102,18 +103,15 @@ pages.append(rub('Comparer', 'Plus grand, moins cher', f'Deux recettes : {KR("pl
  + boite(88, 206, 110, 75, '<h2><span class="cr">✎</span> Complétez</h2>' + ''.join(f'<p class="lig"><b class="kr">{"Lapwent, ka fè" if a == "Ka fè" else a}</b> <i></i> <b class="kr">{c}.</b> <small>({b.split()[1]})</small></p>' for a, b, c in CP) + f'<p style="margin:0"><small>« Meilleur » se dit {KR("pli bon")}, mais aussi {KR("pli méyè")}.</small></p>', 'exo'))
 kr('Lapwent, ka fè pli cho pasé Bastè')
 
-# 9-10 douze cartes
+# 9-10 le jeu de l'oie, puis les règles et les réponses
 CARTES = [('bateau', 'bato', 'le bateau', 'Nou ké pwan bato-la.', '#C41627'), ('pluie', 'lapli', 'la pluie', 'Lapli ka tonbé.', '#2E6F9E'), ('arbre', 'pyébwa', "l'arbre", 'Sé pyébwa-la ho.', '#2E7D3A'), ('chaussure', 'soulyé', 'la chaussure', 'Ki pri a soulyé-la ?', '#7A4A2C'), ('photo', 'foto', 'la photo', 'An fè on bèl foto.', '#3E4A72'), ('telephone', 'téléfòn', 'le téléphone', 'Ola téléfòn an mwen yé ?', '#33475C'),
           ('cle', 'klé', 'la clé', 'An pèd klé a loto-la.', '#D09A1E'), ('voiture', 'loto', 'la voiture', 'Loto an mwen anpann.', '#C41627'), ('eglise', 'légliz', "l'église", 'Ola légliz-la yé ?', '#E9C48A'), ('livre', 'liv', 'le livre', 'An ka li on liv.', '#C9853A'), ('robe', 'wòb', 'la robe', 'Mi on bèl wòb !', '#E0662E'), ('lit', 'kabann', 'le lit', 'An ka dòmi an kabann an mwen.', '#4E8FA8')]
-PAYS = 'marie_galante les_saintes desirade pointe_chateaux'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p, c) in enumerate(CARTES):
-        OBJETS[n] = c; col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{kr(p)}</p>' if dos else minicarte(i, n, kr(w), 'mini_' + PAYS[li], kr(w + '-la') if w != 'lapli' else kr('lapli-la')), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+OBJETS.update((c[0], c[4]) for c in CARTES); D = {n: objet(n, '', 90) for n, *_ in CARTES}; CARTES = [c[:4] for c in CARTES]
+DEFIS = [('Invitez un ami à la mer.', 'Ou vlé vin bengné èvè nou dèmen ?'), ('Refusez poliment.', 'Èskizé-mwen, an pé pa.'), ("Demandez où est l'église.", 'Èskizé-mwen, ola légliz-la yé, souplé ?'), ('Dites que nous prendrons le bateau demain.', 'Dèmen, nou ké pwan bato-la.'), ('Comparez deux plats.', 'Bokit pli bon pasé agoulou.'), ('Indiquez : tout droit, puis à gauche.', 'Ay tou dwèt. Pwan prèmyé lari asi men gòch.')]
+SURPRISES = [('La mer est calme.', 'Avancez de 2'), ('Vous ratez le bateau.', 'Passez un tour'), ('Vous trouvez un raccourci.', 'Avancez de 3'), ('Il pleut à verse.', 'Reculez de 2')]
+pages.append(oie("Le jeu de l'oie : cap sur Marie-Galante", CARTES, D, 'marie_galante', DEFIS, SURPRISES, 3, '20% 50%'))
+pages.append(regles(CARTES, D, DEFIS, "Avancez case par case, et répondez à voix haute."))
 
 # 11 la météo
 def ic(k, t='22mm'):
@@ -190,6 +188,6 @@ pages.append(promo('a2-n01', 'marie_galante_haut', 'Vous savez le dire ?<br>Écr
     f'<p>Nina vous invite. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre réponse.</li></ol>', 27, PHRASE,
     '<p><b>Le mois prochain :</b> chez le médecin</p><p>famibelle.github.io/KreyolKeyb</p>', pos='100% 100%').replace('@SAISIE@', kr('Wi, an dakò ! Ki lè bato-la ka') + ' <u>pat</u>'))
 
-SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Inviter'), ('les_saintes', 'Lire'), ('', "S'orienter"), ('pointe_chateaux', 'Comprendre'), ('desirade', 'Écrire'), ('place_victoire', 'Comparer'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Inviter'), ('les_saintes', 'Lire'), ('', "S'orienter"), ('pointe_chateaux', 'Comprendre'), ('desirade', 'Écrire'), ('place_victoire', 'Comparer'), ('', 'Jouer'), ('', 'Réviser'),
          ('grande_anse', 'Parler'), ('marie_galante', 'Lire'), ('les_saintes', 'Écrire'), ('les_saintes', 'Regarder'), ('', 'Raconter'), ('grande_vigie', 'Jouer'), ('marie_galante', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 1', SUITE, 'a2', range(1, 19))

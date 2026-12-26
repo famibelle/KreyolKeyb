@@ -12,6 +12,7 @@ ICI = Path(__file__).resolve().parent
 sys.path.insert(0, str(ICI.parent))
 from adultes import *
 import adultes
+import jeux; jeux.brancher()
 from pwason import *
 from kako import panier, chodyere, _g
 from antan import photo
@@ -40,7 +41,7 @@ pages.append(couverture(('#12566B', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur l'étal, ce matin"), (4, 'Une scène, six répliques', 'Il est à combien ?'), (6, 'La règle du numéro', 'Celui-ci, et pas un autre'), (7, 'Peser', 'À la balance'), (8, 'Les nombres', 'De soixante à cent'),
-       (9, 'Douze cartes à découper', 'La mer, du filet au plat'), (11, 'An tan lontan', 'La mer à vendre'), (12, 'La plante du mois', 'Le raisinier du bord de mer'), (13, 'La bête du mois', 'Tòti, la tortue'),
+       (9, 'La grande image', "L'étal au bord de l'eau"), (11, 'An tan lontan', 'La mer à vendre'), (12, 'La plante du mois', 'Le raisinier du bord de mer'), (13, 'La bête du mois', 'Tòti, la tortue'),
        (14, 'La lecture', "Au retour d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Karant, à la Pointe des Châteaux'), (18, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Tòti', 'Karant'): kr(w)
 pages.append('<div class="colonne">' + decor('depart_peche', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ka ou vlé ?")}</div><p class="gd">« Que veux-tu ? » Il est tôt, les canots rentrent, et l\'étal brille. Il faut choisir vite, montrer du doigt, faire peser, payer. Ce mois-ci, vous achetez votre poisson en kréyòl, du premier bonjour jusqu\'au court-bouillon.</p>')
@@ -121,23 +122,19 @@ pages.append(rub('Les nombres', 'De soixante à cent', f"Au numéro 2, vous comp
  + boite(108, 250, 90, 31, f"<h2>À voix haute</h2><p style='margin:0'>{KR('Man Titin ni swasanndis lanné.')}<br>Man Titin a soixante-dix ans. Et vous ?</p>", 'jaune', 'font-size:12.6pt;line-height:1.25'))
 for *_, a in MER: kr(a)
 
-# 9-10 douze cartes, sens au dos (colonnes retournées)
+# 9-10 la grande image, puis les réponses
 D_ = dict(pwason=vivanno(0, 0, 1.75), krab=krab(0, 8, 1.75), lanbi=lanbi(0, 4, 1.75), chatou=chatou(0, 4, 1.9), chadwon=chadwon(0, 0, 2.3), toti=tortue(0, 4, 1.5), kannot=kannot(0, 24, 1.5), nas=nas(0, 40, 1.8), balans=balans(0, 52, 1.9, vivanno(1, -5, .42)),
           lanme='<clipPath id="rlanme"><circle r="50"/></clipPath><circle r="50" fill="#BFE4EA"/><g clip-path="url(#rlanme)">' + vagues(k=1.7, y=8) + '<path d="M-60 40H60V60H-60Z" fill="#E3CF9E"/></g>', sitwon=decoupe('sitwon', 0, 0, 92, '#A9C23F', leger=True), rezen=grappe(24, -44, 2.6) + feuille_ronde(-26, 4, 3))
 CARTES = [('pwason', 'pwason', 'le poisson', 'Pwason-lasa fré.'), ('krab', 'krab', 'le crabe', 'An vlé dé krab.'), ('lanbi', 'lanbi', 'le lambi', 'Mi on bèl lanbi !'),
           ('chatou', 'chatou', 'le poulpe', 'Chatou-la ni uit pat.'), ('chadwon', 'chadwon', "l'oursin", 'Pa touché chadwon-la !'), ('toti', 'tòti', 'la tortue', 'Tòti-la ka najé.'),
           ('kannot', 'kannòt', 'le canot', 'Kannòt-la asi dlo-la.'), ('nas', 'nas', 'la nasse, le casier', 'Nas-la plen !'), ('balans', 'balans', 'la balance', 'Mété-y asi balans-la.'),
           ('lanme', 'lanmè', 'la mer', 'Lanmè-la bèl jòdila.'), ('sitwon', 'sitwon', 'le citron', 'Tibwen sitwon, souplé.'), ('rezen', 'rézen', 'le raisin', 'Rézen-la dou.')]
-LIEUX = ['mini_les_saintes', 'mini_petite_terre', 'mini_depart_peche', 'mini_grande_anse']
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p) in enumerate(CARTES):
-        col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        c = f'<b>{f}</b><p>{kr(p)}</p>' if dos else f'<div class="mc">{decor(LIEUX[li], "width:100%;height:100%;display:block")}{svg("-75 -64 150 128", D_[n], "position:absolute;left:0;right:0;bottom:1mm;margin:auto;height:34mm;width:40mm")}</div><div class="mp">{kr(w)}</div><div class="mn">{kr(w + "-la")}</div>'
-        o += boite(x, y, 62, 64, c, 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes, la mer du filet au plat</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+D = D_
+COUCHES9 = ['<path d="M0 60Q50 57 93 60T186 59V112H0Z" fill="#2E8FB3"/><path d="M0 76Q50 73 93 76T186 75V112H0Z" fill="#3FA6C0"/><path d="M0 104Q50 99 100 104T186 102V182H0Z" fill="#E3CF9E"/>', ('kannot', 46, 80, 26, dict(l=52, ombre=False)), ('toti', 150, 98, 24, dict(ombre=False)), ('rezen', 156, 50, 40, dict(ombre=False, dx=22, dy=30)),
+    coiffe(TITIN, 93, 140, 1.0), fond(128, '#2E7D94'), etagere(128), ('pwason', 22, 125, 24, dict(l=32)), ('chatou', 58, 125, 22), ('lanbi', 128, 125, 21), ('chadwon', 164, 125, 23), ('balans', 30, 177, 34), ('krab', 82, 177, 22), ('sitwon', 118, 177, 14), ('nas', 156, 177, 27)]
+pages.append(grande_image("La grande image : l'étal au bord de l'eau", CARTES, D, 5, 'les_saintes', COUCHES9, points={'lanme': (112, 88, 112, 88)}, pos='35% 0%', haut=60))
+pages.append(verifier(CARTES, D, 5, f"""L'un montre une bête de l'image. L'autre la commande : {KR('An vlé krab-lasa, souplé.')}"""))
 
 # 11 an tan lontan. Le fond vient du livre de Medhi, p. 108 et 109 (magazine/LIEUX.md) : les faits, redits avec nos mots.
 CHER = [("Un large chapeau", 'on chapo'), ("Des bêtes à pinces", 'krab'), ("Deux marmites", 'dé chodyè'), ("Une main tendue", 'on lanmen')]
@@ -217,6 +214,6 @@ pages.append(promo('a1-n05', 'depart_peche_haut_peu_commun', 'Un kilo ?<br>Écri
     f'<p>Man Titin tient l\'étal. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre poisson.</li></ol>', 18, PHRASE,
     '<p><b>Le mois prochain :</b> le ka parle</p><p>famibelle.github.io/KreyolKeyb</p>', pos='30% 100%'))
 
-SUITE = [('', ''), ('', ''), ('les_saintes', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('fontaine_marche', 'Peser'), ('ilet_gosier', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('les_saintes', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('fontaine_marche', 'Peser'), ('ilet_gosier', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
          ('depart_peche', 'Regarder'), ('grande_anse', 'Planter'), ('petite_terre', 'Observer'), ('petite_terre', 'Lire'), ('depart_peche', 'Écrire'), ('desirade', 'Jouer'), ('pointe_chateaux_rare', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 5', SUITE, numeros=range(1, 19))

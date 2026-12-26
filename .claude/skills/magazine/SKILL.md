@@ -40,7 +40,7 @@ Pour un changement de style, montrer une seule page avant de la décliner dans l
 | 4 et 5 | Une scène en six cases | Une scène en six cases | Pour ou contre, répondre |
 | 6 | **La règle du numéro** | idem | idem |
 | 7 et 8 | Verbes, compter | Raconter, comparer | Relier, demander poliment |
-| 9 et 10 | Douze cartes à découper, puis leur dos | idem | Le bon ton, puis la lecture |
+| 9 et 10 | La grande image, puis les réponses | Le jeu de l'oie, puis les règles et les réponses | Le bon ton, puis la lecture |
 | 11 à 13 | L'heure, lecture, questions | Météo, lecture, questions | Questions, orthographe, écrire |
 | 14 | Mots croisés et solutions | idem | idem |
 | 15 | **La carte du numéro et son lieu** | idem | idem |
@@ -53,7 +53,7 @@ La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jou
 - **Une seule règle de langue** par numéro, avec un moyen de la retenir.
 - **Tout exercice a sa solution**, page 14 ou au bas de la page. La refaire soi-même.
 - **Le lecteur est vouvoyé.** Les personnages, entre eux, peuvent se tutoyer.
-- Les cartes à découper s'impriment recto verso : le dos (page 10) est en miroir, colonne par colonne.
+- **Rien à découper.** Les pages 9 et 10 viennent de `jeux.py` : `grande_image()` et `verifier()` (A1), `oie()` et `regles()` (A2). La page 10 est au verso de la 9 : chacune se lit seule. Regarder les numéros de la grande image en gros plan : aucun ne cache un visage ni un autre numéro, et chacun touche son objet.
 
 ## 3. Le kréyòl : ne rien inventer
 
@@ -178,6 +178,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | « Bon lanné » pour souhaiter la bonne année | Cette forme partout, pas « Bòn ané » |
 | Le mois de l'édition, bien visible | `parution()` de `commun.py` le calcule d'après le numéro (n° 1 : décembre 2026) et l'imprime sur la couverture et page 2. Dans `docs/magazine.html` et `docs/index.html`, l'écrire à la main, « avril 2027 » |
 | Une licence d'utilisation | Le texte de Médhi est dans `LICENCE` de `commun.py`, `LICENCE.md`, la page « Vos magazines », l'EPUB et les PDF. Ne pas le changer sans lui. `tag_assets.py` interdit la modification des PDF |
+| Moins de découpage en A1 et A2, « ça va un peu trop loin » | La grande image (A1), le jeu de l'oie (A2) ; pas de cartes à découper |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 
@@ -187,6 +188,7 @@ Une nouvelle décision s'ajoute à ce tableau, le jour même.
 |---|---|
 | `commun.py` | Carte du numéro, légendes, mentions légales, codes à scanner |
 | `adultes.py` | `kr()`, `cite()`, bulles, cases, mots croisés, `promo()`, `ecrire()`, styles |
+| `jeux.py`, `boites.json` | La grande image et le jeu de l'oie ; la taille des dessins, mesurée toute seule |
 | `une.py`, `personnages.py`, `silhouettes.py` | Couverture et papier découpé, personnages, formes |
 | `chercher.py`, `a_relire.py`, `fabriquer.py` | Trouver la matière, lister les phrases à relire, fabriquer et contrôler |
 | `dessiner.sh`, `decors.py`, `clavier.js` | Lieux et cartes, recadrage, mesure du défi |

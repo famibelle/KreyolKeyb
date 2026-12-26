@@ -13,6 +13,7 @@ sys.path.insert(0, str(ICI.parent))
 from adultes import *
 pages = []
 import adultes as A_; A_.CSS += '.som{padding:.45mm 0}.som>b{height:9.4mm}.som>div{line-height:1.15}'      # douze articles au sommaire
+import jeux; jeux.brancher()
 SUJETS.update({'Six mots de politesse': ('cafe', '#C41627', 25), 'Au marché': ('mango', '#E8A02E', 27), 'Le petit mot passe derrière': ('kaz', '#F2D27A', 27), 'Quatre verbes, une seule forme': '', 'Compter et payer': ('ananas', '#E08A1E', 28), 'Ki lè i yé ?': ('horloge', '#C41627', 21), 'Onze mots du numéro': ('crayon', '#E8A02E', 25)})
 
 # 1 couverture
@@ -23,12 +24,12 @@ def etal(y, k=1.0):
     fruits = [('koko', 24, 34, '#6A4225'), ('ananas', 47, 52, '#E08A1E'), ('mango', 77, 34, '#E8A02E'), ('mango', 101, 30, '#D9782B'), ('banane', 134, 40, '#F2B632'), ('ananas', 164, 48, '#E08A1E'), ('koko', 189, 32, '#6A4225')]
     bas = dict(ananas=.53, koko=.46, mango=.44, banane=.4)
     return planche + ''.join(sol(x, y + 1.5, t * .34, 2) + decoupe(n, x, y + 1.5 - t * bas[n], t, c) for n, x, t, c in fruits)
-pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Un samedi au marché', ['Acheter et compter', 'Le petit mot qui passe derrière', 'Douze cartes à découper'], 'place_victoire_haut', 70,
+pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le magazine pour débuter en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Un samedi au marché', ['Acheter et compter', 'Le petit mot qui passe derrière', 'Douze mots dans une image'], 'place_victoire_haut', 70,
     perso('titin', 110, 226, 1.62, geste='salut') + etal(262)))
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Se saluer, se présenter'), (4, 'Une scène, six répliques', 'Au marché'), (6, 'La règle du numéro', 'Le petit mot passe derrière'), (7, 'Quatre verbes, une seule forme', 'Avoir, vouloir, habiter, acheter'), (8, 'Les nombres', 'Compter et payer'),
-       (9, 'Douze cartes à découper', 'Pour réviser partout'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Nina'), (14, 'An tan lontan', 'Le marché de Pointe-à-Pitre'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Soup, et la place de la Victoire'), (18, 'Notre application', 'Le défi du mois')]
+       (9, 'La grande image', 'Le marché'), (11, "L'heure et les jours", 'Prendre rendez-vous'), (12, 'Votre première lecture', 'Le samedi de Nina'), (14, 'An tan lontan', 'Le marché de Pointe-à-Pitre'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Soup, et la place de la Victoire'), (18, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('grande_anse', 'width:100%;height:100%;display:block', '52% 100%') + svg('0 0 70 297', pp(NINA, 47, 277, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">Vous vivez en Guadeloupe, votre famille en vient, ou vous y avez laissé un morceau de cœur. Vous comprenez trois mots, et vous aimeriez en dire plus. Ce magazine part de là : un samedi ordinaire, et les phrases qui vont avec.</p>')
  + boite(76, 70, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>saluer et vous présenter</li><li>faire vos courses et payer</li><li>compter jusqu'à vingt</li><li>demander l'heure</li><li>lire une petite histoire entière</li></ul>", 'clair')
@@ -103,20 +104,17 @@ pages.append(rub('Les nombres', 'Compter et payer', f'À la fin de la deuxième 
  + boite(84, 224, 66, 57, '<h2><span class="cr">✎</span> En lettres</h2><div class="reg" style="column-gap:4mm">' + ''.join(f'<p class="lig"><b>{n}</b> <i></i></p>' for n in ECR) + '</div>', 'exo')
  + boite(156, 224, 42, 57, f"<h2>Un, une</h2><p style='margin:0'>Pour compter : {KR('yonn')}. Devant un mot : {KR('on')}. {KR('On mango')}, une mangue.</p>", 'jaune'))
 
-# 9-10 douze cartes, sens au dos (colonnes retournées)
+# 9-10 la grande image, puis les réponses
 CARTES = [('mango', 'mango', 'la mangue', 'An té ké vlé dé mango.', '#E8A02E'), ('ananas', 'zannanna', "l'ananas", 'Mi on bèl zannanna !', '#E08A1E'), ('koko', 'koko', 'le coco', 'An enmé sòwbé koko.', '#6A4225'),
           ('poisson', 'pwason', 'le poisson', 'Nou ka achté pwason.', '#E0662E'), ('krab', 'krab', 'le crabe', 'Nou ka manjé krab.', '#3D7FB5'), ('bokit', 'bokit', 'le bokit', 'An té ké vlé on bokit mori.', '#D9A45A'),
           ('cafe', 'kafé', 'le café', 'An ka bwè on kafé.', '#7A4A2C'), ('eau', 'dlo', "l'eau", 'Ban mwen dlo, souplé.', '#2E8FB3'), ('pain', 'pen', 'le pain', 'Ou vlé pen ?', '#C9853A'),
           ('kaz', 'kaz', 'la maison', 'Rété adan kaz-la.', '#F2D27A'), ('tanbou', 'tanbou', 'le ka', 'I ka jwé tanbou.', '#C41627'), ('soleil', 'solèy', 'le soleil', 'Solèy-la ka kouché.', '#F2A81D')]
-LIEUX = 'les_saintes ilet_gosier place_victoire grande_anse'.split()
-def grille(dos):
-    o = ''
-    for i, (n, w, f, p, c) in enumerate(CARTES):
-        OBJETS[n] = c; col, li = i % 3, i // 3; x = 12 + (2 - col if dos else col) * 62; y = 24 + li * 64
-        o += boite(x, y, 62, 64, f'<b>{f}</b><p>{kr(p)}</p>' if dos else minicarte(i, n, kr(w), 'mini_' + LIEUX[li], kr(w + '-la')), 'fc' + (' dos' if dos else ' rec'))
-    return o
-pages.append('<div class="rub seul">À découper : douze cartes</div>' + grille(False))
-pages.append('<div class="rub seul">Au dos : le sens, et une phrase à dire</div>' + grille(True))
+from jeux import *
+OBJETS.update((c[0], c[4]) for c in CARTES); D = {n: objet(n, '', 90) for n, *_ in CARTES}; CARTES = [c[:4] for c in CARTES]
+COUCHES9 = ['<path d="M-2 96Q60 88 110 94T188 92V182H-2Z" fill="#C9A66B"/>', ('kaz', 30, 104, 40), pp(TITIN, 94, 140, 1.15), fond(128, '#D9B77E'),
+    etagere(128), ('ananas', 22, 125, 36), ('mango', 56, 125, 19), ('koko', 130, 125, 20), ('poisson', 162, 125, 20, dict(l=32)), etagere(170), ('krab', 18, 167, 24, dict(l=25)), ('bokit', 48, 167, 20, dict(l=24)), ('pain', 82, 167, 16, dict(l=34)), ('cafe', 114, 167, 23), ('eau', 140, 167, 22), ('tanbou', 168, 167, 28)]
+pages.append(grande_image('La grande image : le marché', CARTES, D, 7, 'marie_galante', COUCHES9, points={'soleil': (62, 14, 46, 18)}, pos='12% 0%', haut=62))
+pages.append(verifier(CARTES, D, 7, f"""L'un montre un objet de la page 9, l'autre dit le mot. Puis on ajoute le prix : {KR('Ki pri a koko-la ?')}"""))
 
 # 11 l'heure
 def horloge(h, mn=0):
@@ -181,7 +179,7 @@ pages.append(rub('La carte du numéro', 'Soup, et la Victoire', h=106, pos='0% 6
  + boite(140, 141, 58, 68, '<h2>Trois dates</h2>' + reperes_lieu([('1794', 'La victoire qui donne son nom à la place.'), ('1931', 'Naissance de Marcel Lollia, dit Vélo.'), ('2004', 'Sa statue est inaugurée.')], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, f"""<h2>À retenir</h2><p style='margin:0'>{KR('An té ké vlé on bon soup.')}<br>Je voudrais une bonne soupe.</p><p style='margin:1.6mm 0 0'>{KR('Nou ka kontré Lapwent.')}<br>On se retrouve à Pointe-à-Pitre.</p>""", 'jaune', 'font-size:11.8pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
- + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Partagez les cartes des pages 9 et 10. Chacun en retourne une et lit son mot. Le plus long l'emporte.</p>", 'jaune'))
+ + boite(12, 265, 186, 16, "<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Chacun choisit un mot de la page 9, sans le dire. À trois, dites-les ensemble. Le plus long l'emporte.</p>", 'jaune'))
 
 # 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An té ké vlé dé mango, souplé'; assert PHRASE in PAN[2][1]
@@ -190,6 +188,6 @@ pages.append(promo('a1-n01', 'place_victoire_haut', 'Vous le parlez un peu ?<br>
     f'<p>Commandez vos mangues par message :</p><p>{KR(PHRASE + ".")}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 18, PHRASE,
     '<p><b>Le mois prochain :</b> à table !</p><p>famibelle.github.io/KreyolKeyb</p>', pos='70% 100%'))
 
-SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Parler'), ('place_victoire', 'Lire'), ('', 'Commander'), ('les_saintes', 'Comprendre'), ('bouillante', 'Compléter'), ('soufriere', 'Compter'), ('', 'Découper'), ('', 'Réviser'),
+SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Parler'), ('place_victoire', 'Lire'), ('', 'Commander'), ('les_saintes', 'Comprendre'), ('bouillante', 'Compléter'), ('soufriere', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
          ('grande_anse', 'Parler'), ('place_victoire', 'Lire'), ('fort_delgres', 'Écrire'), ('rue_schoelcher', 'Regarder'), ('', 'Compléter'), ('memorial_acte', 'Jouer'), ('place_victoire', 'Découvrir'), ('', '')]
 ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 1', SUITE, numeros=range(1, 19))
