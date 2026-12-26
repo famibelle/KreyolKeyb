@@ -18,13 +18,15 @@ import com.example.kreyolkeyboard.SettingsActivity
 import com.example.kreyolkeyboard.VignetteJeu
 
 /**
- * « Vwayaj » : le voyage à travers la Guadeloupe, ouvert depuis sa bannière,
- * dans le cadre des jeux.
+ * « Vwayaj » : le voyage à travers la Guadeloupe, page de l'onglet « Kréyòl an
+ * mwen » depuis la 27.35.0.
  *
  * En haut les étapes franchies, au milieu la route qui défile, en bas la
  * fiche de l'étape choisie et « Jouer ». « Jouer » ouvre le jeu de l'étape à
- * sa difficulté ; au retour, le hub rouvre le voyage, qui montre ce que la
- * partie a donné.
+ * sa difficulté, dans l'onglet Jé ; au retour, l'onglet rouvre sur le voyage,
+ * qui montre ce que la partie a donné.
+ *
+ * Il n'a plus de chevron de sortie : il est la page, il n'y a rien à fermer.
  */
 class VoyageFragment : Fragment() {
 
@@ -68,16 +70,7 @@ class VoyageFragment : Fragment() {
         colonne.addView(LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(8f), dp(10f), dp(16f), dp(8f))
-            addView(TextView(ctx).apply {
-                text = "‹"
-                textSize = 26f
-                gravity = Gravity.CENTER
-                setTextColor(Matiere.couleur(Matiere.ENCRE))
-                contentDescription = "Retour aux jeux"
-                layoutParams = LinearLayout.LayoutParams(dp(44f), dp(44f))
-                setOnClickListener { fermer() }
-            })
+            setPadding(dp(16f), dp(10f), dp(16f), dp(8f))
             addView(LinearLayout(ctx).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -317,16 +310,19 @@ class VoyageFragment : Fragment() {
         }
     }
 
+    /**
+     * L'étape part dans l'onglet Jé, qui consomme la demande à sa reprise et
+     * ouvre le jeu à la difficulté de l'étape. La barre de retour du jeu
+     * ramène ici, et le gain s'y lit (voir `GamesFragment.fermerLeJeu`).
+     */
     private fun jouer() {
         val ctx = context ?: return
         val etape = Voyage.etape(selection) ?: return
         if (!Voyage.ouverte(ctx, etape.numero)) return
         Voyage.lancer(ctx, etape.numero)
-        (parentFragment as? SettingsActivity.GamesFragment)?.jouerDepuisLeVoyage(etape.jeu.nom)
-    }
-
-    private fun fermer() {
-        (parentFragment as? SettingsActivity.GamesFragment)?.fermerLeJeu()
+        val activite = activity as? SettingsActivity ?: return
+        activite.jeuDemande = etape.jeu.nom
+        activite.allerAOnglet(SettingsActivity.TAB_JEUX)
     }
 
     override fun onResume() {

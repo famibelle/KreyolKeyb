@@ -5,6 +5,14 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.35.0] - 2026-12-26
+
+« Kréyòl an mwen » ouvre maintenant sur votre voyage à travers la Guadeloupe.
+
+### 🔧 Modifié
+
+- **Le voyage est la page de « Kréyòl an mwen »** : l'onglet s'ouvre sur la carte, à l'étape où vous en êtes, au lieu de la montrer en vignette cinq écrans plus bas. Un bandeau la surmonte, qui garde votre niveau, le chemin jusqu'au palier suivant et vos mots découverts ; touchez-le et la page de chiffres s'ouvre en entier, avec le mot du jour, vos mots et vos titres. Le bandeau « Vwayaj » de l'onglet Jé mène désormais à cet onglet, et une partie lancée depuis une étape y revient pour vous dire ce qu'elle a donné.
+
 ## [27.34.0] - 2026-12-26
 
 Neuf lieux du voyage se reconnaissent maintenant au premier coup d'œil.

@@ -52,6 +52,31 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.35.0": [
+        {
+            "emoji": "\U0001F5FA\uFE0F",
+            "title": "« Kr\u00e9y\u00f2l an mwen » ouvre sur votre voyage",
+            "description": (
+                "L'onglet montrait votre niveau, le mot du jour et vos mots, "
+                "et le voyage y \u00e9tait une vignette, cinq \u00e9crans plus "
+                "bas. Il ouvre maintenant sur la carte elle-m\u00eame, \u00e0 "
+                "l'\u00e9tape o\u00f9 vous en \u00eates, avec le jeu qui vous y "
+                "attend. Un bandeau la surmonte, qui garde votre niveau, le "
+                "chemin jusqu'au palier suivant et vos mots d\u00e9couverts : "
+                "touchez-le et la page de chiffres s'ouvre en entier, avec le "
+                "mot du jour, vos mots et vos titres. O\u00f9 le trouver : la "
+                "quatri\u00e8me destination, en bas de l'\u00e9cran."
+            ),
+            "image": "Screenshots/nouveaute_27.35.0_kreyol_an_mwen.png",
+            "image_alt": (
+                "L'onglet Kr\u00e9y\u00f2l an mwen : le titre, un bandeau vert "
+                "sarcelle qui dit le niveau Pipirit et « Encore 79 mots avant "
+                "Ti moun », puis la carte du voyage avec la Place de la "
+                "Victoire, le M\u00e9morial ACTe et Morne-\u00e0-l'Eau, et la "
+                "fiche de l'\u00e9tape avec son bouton Jouer."
+            ),
+        },
+    ],
     "27.34.0": [
         {
             "emoji": "\U0001F5FF",

@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.34.0",
+  "latest_version": "27.35.0",
   "as_of": "2026-12-26",
   "features": [
+    {
+      "version": "27.35.0",
+      "emoji": "🗺️",
+      "title": "« Kréyòl an mwen » ouvre sur votre voyage",
+      "description": "L'onglet montrait votre niveau, le mot du jour et vos mots, et le voyage y était une vignette, cinq écrans plus bas. Il ouvre maintenant sur la carte elle-même, à l'étape où vous en êtes, avec le jeu qui vous y attend. Un bandeau la surmonte, qui garde votre niveau, le chemin jusqu'au palier suivant et vos mots découverts : touchez-le et la page de chiffres s'ouvre en entier, avec le mot du jour, vos mots et vos titres. Où le trouver : la quatrième destination, en bas de l'écran.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.35.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.35.0_kreyol_an_mwen.png",
+      "image_alt": "L'onglet Kréyòl an mwen : le titre, un bandeau vert sarcelle qui dit le niveau Pipirit et « Encore 79 mots avant Ti moun », puis la carte du voyage avec la Place de la Victoire, le Mémorial ACTe et Morne-à-l'Eau, et la fiche de l'étape avec son bouton Jouer."
+    },
     {
       "version": "27.34.0",
       "emoji": "🗿",
