@@ -28,7 +28,7 @@ RELEASE_URL = "https://github.com/famibelle/KreyolKeyb/releases/tag/v{version}"
 
 # Les versions qui n'ont pas eu leur propre sortie sur GitHub, et celle qui les
 # a emportées : sans cela le lien de leur annonce mène à une page absente.
-SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0"}
+SORTIE_AVEC = {"27.10.0": "27.11.0", "27.16.0": "27.17.0", "27.22.0": "27.23.0"}
 
 # Les tables de gloses, dans l'ordre où l'application joint leurs crédits :
 # Chalviraj en tête, par contribution. Leur ligne d'attribution est lue dans
@@ -52,6 +52,338 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.35.0": [
+        {
+            "emoji": "\U0001F5FA\uFE0F",
+            "title": "« Kr\u00e9y\u00f2l an mwen » ouvre sur votre voyage",
+            "description": (
+                "L'onglet montrait votre niveau, le mot du jour et vos mots, "
+                "et le voyage y \u00e9tait une vignette, cinq \u00e9crans plus "
+                "bas. Il ouvre maintenant sur la carte elle-m\u00eame, \u00e0 "
+                "l'\u00e9tape o\u00f9 vous en \u00eates, avec le jeu qui vous y "
+                "attend. Un bandeau la surmonte, qui garde votre niveau, le "
+                "chemin jusqu'au palier suivant et vos mots d\u00e9couverts : "
+                "touchez-le et la page de chiffres s'ouvre en entier, avec le "
+                "mot du jour, vos mots et vos titres. O\u00f9 le trouver : la "
+                "quatri\u00e8me destination, en bas de l'\u00e9cran."
+            ),
+            "image": "Screenshots/nouveaute_27.35.0_kreyol_an_mwen.png",
+            "image_alt": (
+                "L'onglet Kr\u00e9y\u00f2l an mwen : le titre, un bandeau vert "
+                "sarcelle qui dit le niveau Pipirit et « Encore 79 mots avant "
+                "Ti moun », puis la carte du voyage avec la Place de la "
+                "Victoire, le M\u00e9morial ACTe et Morne-\u00e0-l'Eau, et la "
+                "fiche de l'\u00e9tape avec son bouton Jouer."
+            ),
+        },
+    ],
+    "27.34.0": [
+        {
+            "emoji": "\U0001F5FF",
+            "title": "Neuf lieux se reconnaissent sur la carte",
+            "description": (
+                "La carte du voyage porte maintenant le signe de ses lieux : "
+                "le M\u00e9morial ACTe et sa r\u00e9sille, la croix de la "
+                "Pointe des Ch\u00e2teaux sur son rocher, le Grand \u00c9tang "
+                "dans sa cuvette, la chute du Carbet, les deux Mamelles, le "
+                "crat\u00e8re fumant de la Soufri\u00e8re, le moulin de "
+                "Marie-Galante, le trou de la Gueule Grand Gouffre et le "
+                "phare de la D\u00e9sirade. Un petit signe \u00e0 c\u00f4t\u00e9 "
+                "de son jalon : le paysage, lui, reste \u00e0 voir dans la "
+                "fen\u00eatre des cartes du carnet."
+            ),
+            "image": "Screenshots/nouveaute_27.34.0_voyage_planche.gif",
+            "image_alt": (
+                "La carte du voyage parcourue de bout en bout, de la ville "
+                "basse \u00e0 la mer : la plaine \u00e0 cannes, les mornes "
+                "secs, les plages, la mangrove, la for\u00eat, la montagne "
+                "et les \u00eeles."
+            ),
+            "images_suite": [
+                {
+                    "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
+                    "image_alt": (
+                        "La carte du voyage entre les \u00eeles : le moulin de "
+                        "Marie-Galante, le trou de la Gueule Grand Gouffre et "
+                        "le phare de la D\u00e9sirade, chacun pos\u00e9 sur son "
+                        "\u00eele."
+                    ),
+                },
+            ],
+        },
+        {
+            "emoji": "\U0001F33F",
+            "title": "La for\u00eat du voyage ferme son couvert",
+            "description": (
+                "Vue d'en haut, la for\u00eat tropicale est dense et ne laisse "
+                "presque aucune clairi\u00e8re : la canop\u00e9e se referme d'un "
+                "bord \u00e0 l'autre de la carte. Le sentier y creuse la seule "
+                "trou\u00e9e, avec la rivi\u00e8re et la mare, par o\u00f9 le jour "
+                "entre."
+            ),
+            "image": "Screenshots/nouveaute_27.34.0_foret_fermee.png",
+            "image_alt": (
+                "La carte du voyage en for\u00eat : la canop\u00e9e ferm\u00e9e, le "
+                "sentier qui la traverse, une rivi\u00e8re et une mare."
+            ),
+        },
+    ],
+    "27.33.0": [
+        {
+            "emoji": "\U0001F5FA",
+            "title": "Le voyage traverse huit pays",
+            "description": (
+                "La carte du voyage n'est plus une seule forêt : on passe "
+                "la ville basse et sa baie, la plaine à cannes et son "
+                "cimetière en damier, les mornes secs, les plages, la "
+                "mangrove, la forêt, la montagne et ses eaux chaudes, puis "
+                "la mer et les îles. Le chemin change avec le pays, ponton "
+                "de planches, trace de pas dans le sable, chemin de pierres "
+                "ou sillage d'écume, et les bêtes suivent : frégates au "
+                "large, aigrette sur la mangrove, colibri sous la forêt."
+            ),
+            "image": "Screenshots/nouveaute_27.33.0_zones_voyage.png",
+            "image_alt": (
+                "La carte du voyage à la traversée de la mangrove : l'eau, "
+                "les palétuviers et le ponton de planches."
+            ),
+        },
+    ],
+    "27.32.0": [
+        {
+            "emoji": "\U0001F50D",
+            "title": "Six cartes dorment sur le chemin du voyage",
+            "description": (
+                "Une par région, posée quelque part le long du sentier, et "
+                "chacune montre le lieu où elle se cachait. Elles ne "
+                "remplacent aucune partie : les cartes se gagnent toujours "
+                "en jouant, et il n'y en a que six à trouver. Où ? C'est "
+                "tout l'intérêt. Si vous arpentez le chemin sans rien "
+                "voir, il finira par vous faire un signe."
+            ),
+        },
+    ],
+    "27.31.0": [
+        {
+            "emoji": "\U0001F33F",
+            "title": "Secouez le téléphone, la forêt s'éveille",
+            "description": (
+                "Sur la carte du voyage, un coup sec fait détaler l'agouti "
+                "vers le couvert, lève le garde-bœufs qui bat plus vite, "
+                "chasse le colibri de son balisier le temps qu'il revienne, "
+                "ouvre un grand rond sur chaque mare et décroche des "
+                "feuilles de la canopée, qui tombent sur le sentier. Tout se "
+                "repose en trois secondes. C'est le geste des cartes du "
+                "carnet, au même seuil."
+            ),
+        },
+    ],
+    "27.30.0": [
+        {
+            "emoji": "\U0001F426",
+            "title": "Des eaux et des bêtes dans la forêt du voyage",
+            "description": (
+                "La carte de Vwayaj a maintenant ses rivières et ses mares, "
+                "sous la canopée, et le sentier franchit l'eau sur un petit "
+                "pont de planches. Quatre bêtes de la forêt guadeloupéenne y "
+                "vivent, chacune à sa manière : le colibri butine d'un "
+                "balisier à l'autre et fait du sur-place, l'agouti traverse "
+                "le sentier et disparaît sous le couvert, le garde-bœufs "
+                "passe au-dessus de l'eau à coups d'ailes lents, et les "
+                "ronds s'ouvrent sur la mare."
+            ),
+            "image": "Screenshots/nouveaute_27.30.0_eaux_et_betes.png",
+            "image_alt": (
+                "L'écran Vwayaj : le sentier de terre monte à travers une "
+                "forêt vue d'en haut, traverse une rivière bleue sur un pont "
+                "de planches, longe une mare ronde cerclée de sable où "
+                "s'ouvrent des rides, et un colibri vert butine un balisier "
+                "rouge au bord du chemin."
+            ),
+        },
+    ],
+    "27.29.0": [
+        {
+            "emoji": "\U0001F3C5",
+            "title": "La carte du jour dit ce qu'il lui manque",
+            "description": (
+                "Sur la carte du mot du jour, la monture dorée du médaillon "
+                "restait creuse : la carte n'est pas encore à vous, donc "
+                "aucun jeu ne pouvait y être nommé. Elle porte maintenant la "
+                "pochette du jour et la mention « carte à gagner », dans un "
+                "émail de papier qui ne la fait jamais passer pour une carte "
+                "gagnée. Les lecteurs d'écran l'annoncent de la même façon."
+            ),
+            "image": "Screenshots/nouveaute_27.29.0_medaillon_a_gagner.png",
+            "image_alt": (
+                "La carte du mot « dlo » en aperçu : son cadre d'argent, sa "
+                "fenêtre de paysage, le mot gravé sur la plaque, et au bas "
+                "du panneau le médaillon rond qui porte un petit sachet et "
+                "la légende « CARTE » au-dessus, « À GAGNER » au-dessous."
+            ),
+        },
+    ],
+    "27.28.0": [
+        {
+            "emoji": "\U0001F6E4",
+            "title": "Le voyage passe par un sentier de forêt",
+            "description": (
+                "La route de Vwayaj n'est plus une ligne de pointillés : "
+                "c'est un sentier de terre battue qui monte à travers la "
+                "forêt, vue d'en haut comme sur une carte. La terre est "
+                "chaude là où vous êtes passé, pâle là où l'herbe l'a "
+                "reprise, bordée de fougères et de cailloux, et le nom de "
+                "chaque lieu est posé sur une étiquette de papier pour se "
+                "lire sur les feuilles."
+            ),
+            "image": "Screenshots/nouveaute_27.28.0_sentier_voyage.png",
+            "image_alt": (
+                "L'écran Vwayaj : un sentier de terre serpente du bas vers "
+                "le haut à travers une forêt vue d'en haut, houppiers verts "
+                "serrés sur les bords ; les jalons des étapes sont des "
+                "jetons ronds, cadenas pour celles qui attendent, numéro "
+                "vert pour celles qui sont franchies, et chaque nom de lieu "
+                "repose sur une petite étiquette de papier."
+            ),
+        },
+    ],
+    "27.27.0": [
+        {
+            "emoji": "\U0001F513",
+            "title": "Tout est ouvert, clavier activé ou non",
+            "description": (
+                "Le mot du jour, les cartes à revoir, les sept jeux, le "
+                "magazine et le guide sont là dès la première ouverture, sans "
+                "attendre que le clavier soit activé dans Android. Une carte "
+                "compacte, en tête, dit ce qu'il reste à faire et porte son "
+                "bouton ; « Comment faire ? » déplie le nom à chercher et les "
+                "étapes. La configuration détaillée, le clavier d'essai et le "
+                "correcteur sont rangés sous « Installer le clavier, pas à "
+                "pas » : rien n'est retiré, rien ne passe plus devant."
+            ),
+            "image": "Screenshots/nouveaute_27.27.0_accueil_sans_clavier.png",
+            "image_alt": (
+                "L'accueil Dékolaj avec le clavier pas encore activé : en "
+                "haut la carte « Votre clavier kréyòl n'est pas encore "
+                "activé » et son bouton vert « Activer le clavier kréyòl », "
+                "puis la date, le mot du jour dans son sachet madras, la "
+                "carte du carnet vide, la rangée « JOUER » avec Mots Mêlés, "
+                "Sonjé et Mots Mélangés, le magazine, les réglages du "
+                "clavier, « Installer le clavier, pas à pas », le guide et "
+                "À propos."
+            ),
+        },
+    ],
+    "27.26.0": [
+        {
+            "emoji": "\U0001F5BC\uFE0F",
+            "title": "Le mot du jour ouvre sa carte",
+            "description": (
+                "Une fois la pochette déchirée, toucher le mot du jour ouvre "
+                "sa carte en grand, à retourner du doigt et à incliner comme "
+                "celles du carnet, au lieu d'ouvrir la fiche du dictionnaire. "
+                "Cette fiche reste à un geste, par « Voir toute la fiche » au "
+                "dos de la carte. Tant que le mot n'a pas été gagné dans un "
+                "jeu, sa carte se présente comme telle : sans numéro, sans "
+                "date et sans partage."
+            ),
+            "image": "Screenshots/nouveaute_27.26.0_carte_du_jour.png",
+            "image_alt": (
+                "La carte du mot « kriminèl », très rare, ouverte en grand "
+                "par-dessus l'accueil : son cadre doré, un sous-bois de nuit "
+                "sous la pluie dans sa fenêtre, le mot gravé sur la plaque, "
+                "« criminel(le) » dans le panneau avec le crédit Chalviraj, "
+                "et en dessous le lien « Ouvrir la carte »."
+            ),
+        },
+    ],
+    "27.25.0": [
+        {
+            "emoji": "\U0001F3AF",
+            "title": "Les jeux se montrent sur l'accueil",
+            "description": (
+                "Sous « Jouer », les sept vignettes peintes défilent du "
+                "doigt : une image par jeu, qui dit ce qu'il demande, là où "
+                "l'accueil se contentait d'écrire le nom du dernier joué. "
+                "Une touche ouvre le jeu, et l'ordre suit ce que vous "
+                "faites : le jeu de votre étape du voyage d'abord, puis "
+                "celui auquel vous avez joué en dernier."
+            ),
+            "image": "Screenshots/nouveaute_27.25.0_bande_jeux.png",
+            "image_alt": (
+                "La bande « JOUER » de l'accueil : à droite le lien « les "
+                "sept jeux › », dessous trois vignettes peintes côte à côte, "
+                "Mots Mêlés et sa grille où se lit « kaz », Mo an Karénaj et "
+                "ses cases vertes et jaunes, Sonjé et ses cartes ; le nom de "
+                "chaque jeu est écrit en blanc sur une plaque de kraft."
+            ),
+        },
+    ],
+    "27.24.0": [
+        {
+            "emoji": "\U0001F5FA\uFE0F",
+            "title": "Vwayaj : les six jeux en un voyage",
+            "description": (
+                "Trente-deux étapes vous emmènent de la Place de la Victoire "
+                "aux Saintes, une par lieu de vos cartes, en six régions. "
+                "Chaque étape est une partie d'un des six jeux : la franchir "
+                "ouvre la suivante, et le plus grand nombre de mots que vous "
+                "y avez gagnés reste inscrit sur son jeton. Hors du voyage, "
+                "tous les jeux restent ouverts, à toutes leurs difficultés."
+            ),
+            "image": "Screenshots/nouveaute_27.24.0_voyage.png",
+            "image_alt": (
+                "L'écran « Vwayaj » : une route en pointillés monte de jalon "
+                "en jalon, l'étape 1 « Place de la Victoire » est entourée de "
+                "vert, les suivantes portent un cadenas (Mémorial ACTe, "
+                "Morne-à-l'Eau, Fort Delgrès, Matouba), un panneau de bois "
+                "annonce « Les lieux de mémoire · 0 / 6 », et en bas la fiche "
+                "de l'étape propose « Jouer » à Mots Mêlés."
+            ),
+        },
+    ],
+    "27.23.0": [
+        {
+            "emoji": "\U0001F513",
+            "title": "Tout est ouvert, même sans le clavier",
+            "description": (
+                "Les jeux, les cartes, le dictionnaire et le mot du jour vous "
+                "attendent dès la première ouverture, avant même d'avoir "
+                "installé le clavier. Et si vous passez à un autre clavier, "
+                "l'accueil garde tout : une seule carte, en haut, propose de "
+                "revenir au kréyòl."
+            ),
+            "image": "Screenshots/nouveaute_27.23.0_accueil_ouvert.png",
+            "image_alt": (
+                "Deux accueils côte à côte, avec les quatre onglets Dékolaj, "
+                "Jé, Dictionnaire et Kréyòl an mwen. À gauche, la première "
+                "ouverture : l'installation, puis « Pas besoin d'attendre le "
+                "clavier ». À droite, un autre clavier est choisi : la carte "
+                "« Votre clavier kréyòl dort », puis la pochette du mot du "
+                "jour et le carnet."
+            ),
+        },
+    ],
+    "27.22.0": [
+        {
+            "emoji": "\U0001F3B4",
+            "title": "La pochette devient un vrai sachet de cartes",
+            "description": (
+                "Une fente pour le suspendre, le nom en grand, trois cartes "
+                "en éventail devant la pointe des Châteaux, et une pastille "
+                "qui compte ce qu'il contient : le sachet que vous déchirez "
+                "après une partie change d'allure, et garde son madras. "
+                "Penchez le téléphone, la lumière glisse dessus. Un petit "
+                "dessin dans le coin rappelle le jeu qui vous l'a donné."
+            ),
+            "image": "Screenshots/nouveaute_27.22.0_sachet_madras.png",
+            "image_alt": (
+                "Deux sachets de madras fermés, « Mot du jour » avec une "
+                "carte et « Sanblé » avec trois, puis un sachet ouvert : la "
+                "bande de métal s'envole et une carte bleue en sort."
+            ),
+        },
+    ],
     "27.21.0": [
         {
             "emoji": "\U0001F3B2",

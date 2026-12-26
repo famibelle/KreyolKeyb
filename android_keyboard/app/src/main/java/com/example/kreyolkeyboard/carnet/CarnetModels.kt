@@ -62,7 +62,21 @@ enum class JeuCarte(
      * `id` neuf, comme [NWEL], parce que les cartes stockent ces identifiants.
      * L'indigo n'est porté par aucun des six jeux ni par le carnet.
      */
-    SURPRISE("sp", "Surprise", "🌟", 0xFF303F9F.toInt());
+    SURPRISE("sp", "Surprise", "🌟", 0xFF303F9F.toInt()),
+
+    /**
+     * Pas un jeu : une des six cartes cachées sous les feuilles au bord du
+     * sentier du voyage. Voir [com.example.kreyolkeyboard.voyage.Secret].
+     *
+     * Elle a sa provenance à elle pour la raison de [SURPRISE] : la fiche
+     * d'un jeu compte les mots qu'il fait gagner, et celui-ci ne vient
+     * d'aucun jeu. Sans elle, `CarteMot.origine` retomberait sur Mokwaré et
+     * le médaillon annoncerait un jeu qui n'a rien donné. Ajoutée en fin
+     * d'énumération avec un `id` neuf, comme [NWEL] et [SURPRISE], parce que
+     * les cartes gagnées stockent ces identifiants. Le brun d'écorce n'est
+     * porté par aucune autre provenance.
+     */
+    TROUVAILLE("tv", "En chemin", "🍃", 0xFF7A5C2E.toInt());
 
     /** Le nom affiché : celui du jeu, ou de la provenance qui n'en est pas un. */
     @Suppress("UNUSED_PARAMETER")
@@ -72,9 +86,19 @@ enum class JeuCarte(
         private val PAR_ID = values().associateBy { it.id }
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
-        /** Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux part d'ici. */
-        val JEUX: List<JeuCarte> =
-            values().filter { it != ACCUEIL && it != CADEAU && it != NWEL && it != SURPRISE }
+        /**
+         * Les six vrais jeux, dans l'ordre du hub : tout compteur de jeux
+         * part d'ici.
+         *
+         * La liste est **nommée**, et non filtrée par exclusions. Chaque
+         * provenance qui n'est pas un jeu (bienvenue, cadeau, Chanté Nwèl,
+         * surprise, trouvaille) devait sinon être retirée à la main, et la
+         * sixième à ne pas l'être a fait compter sept jeux à la série et au
+         * carnet.
+         */
+        val JEUX: List<JeuCarte> = listOf(
+            MOTS_MELES, MOTS_MELANGES, MO_AN_KARENAJ, FRAZ_A_TWOU, MOKWARE, MO_AN_PLAS
+        )
     }
 }
 

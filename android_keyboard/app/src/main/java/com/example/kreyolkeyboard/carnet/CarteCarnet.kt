@@ -305,8 +305,11 @@ object CarteCarnet {
             .demanderLieu(cote / Ornement.LARGEUR, pret)
     }
 
-    fun complete(context: Context, c: ContenuCarte): View {
-        val jeu = c.carte.origine
+    fun complete(context: Context, c: ContenuCarte, apercu: Boolean = false): View {
+        // En aperçu, la carte n'a pas été gagnée : pas de médaillon de jeu
+        // ([CarteMot.origine] en inventerait un, faute de jeu dans la carte)
+        // et pas de numéro de série. Voir [LecteurCartes].
+        val jeu = if (apercu) null else c.carte.origine
         val metal = Ornement.metal(c.rarete)
         val souvenir = Souvenir.de(c.carte.premiereFois)
         val carte = CarteOrnee(
@@ -354,9 +357,15 @@ object CarteCarnet {
         // La provenance n'est pas une vue : c'est le médaillon, tracé par la
         // carte elle-même à partir du jeu. Une vue vide le double pour les
         // lecteurs d'écran, qui ne lisent pas une légende dessinée.
+        // En aperçu le médaillon ne nomme aucun jeu : il dit que la carte
+        // reste à gagner, et la vue vide dit la même chose, pas autre chose.
         carte.posee(
             View(context).apply {
-                contentDescription = context.getString(R.string.carte_gagne_a, jeu.libelle(context))
+                contentDescription = jeu?.let {
+                if (it == JeuCarte.TROUVAILLE) context.getString(R.string.carte_trouvee_voix)
+                else context.getString(R.string.carte_gagne_a, it.libelle(context))
+            }
+                    ?: context.getString(R.string.carte_a_gagner_voix)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             },
             Ornement.PROVENANCE
@@ -402,7 +411,7 @@ object CarteCarnet {
             R.string.carte_serie,
             "%03d".format(Locale.ROOT, c.carte.numero)
         )
-        carte.posee(
+        if (!apercu) carte.posee(
             ligne(context, serie, taille = 7.5f, couleur = metal.trait, gras = true, ou = Gravity.START),
             Ornement.serieG(c.rarete)
         )

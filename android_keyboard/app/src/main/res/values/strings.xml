@@ -30,6 +30,10 @@
     <!-- Sous la carte ouverte : d'où elle vient et depuis quand. Voir
          CarteCarnet.provenance. Pas de tournure « carte en papier » comme chez
          LuxKeyb : le jeu de cartes imprimé est à eux. -->
+    <plurals name="sachet_cartes">
+        <item quantity="one">carte</item>
+        <item quantity="other">cartes</item>
+    </plurals>
     <plurals name="dechirer_cartes">
         <item quantity="one">%d carte</item>
         <item quantity="other">%d cartes</item>
@@ -76,6 +80,13 @@
     <string name="dos_case_acquise">Carte acquise</string>
     <string name="dos_prochaine_aujourdhui">Prochaine révision : aujourd\'hui</string>
     <string name="dos_prochaine_demain">Prochaine révision : demain</string>
+    <!-- La légende en arc du médaillon d'une carte qu'on n'a pas encore gagnée. -->
+    <string name="carte_a_gagner_medaillon_haut">CARTE</string>
+    <string name="carte_a_gagner_medaillon_bas">À GAGNER</string>
+    <!-- Lue par les lecteurs d'écran à la place du médaillon dessiné. -->
+    <string name="carte_a_gagner_voix">Carte à gagner dans un jeu.</string>
+    <string name="dos_apercu_titre">CETTE CARTE RESTE À GAGNER</string>
+    <string name="dos_apercu_texte">Trouvez ce mot dans un jeu et la carte entre dans votre carnet, avec sa date et son numéro.</string>
     <string name="dos_rarete_0">On le lit tous les jours.</string>
     <string name="dos_rarete_1">On le lit souvent.</string>
     <string name="dos_rarete_2">On le lit de temps en temps.</string>
@@ -184,6 +195,9 @@
     <string name="carte_rang">%1$dᵉ</string>
     <string name="carte_recue_medaillon">REÇUE EN</string>
     <string name="carte_surprise_medaillon">GLISSÉE EN</string>
+    <string name="carte_trouvee_medaillon">TROUVÉE</string>
+    <string name="carte_trouvee_voix">trouvée en chemin, sur la carte du voyage</string>
+    <string name="secret_pochette">Trouvé en chemin</string>
     <string name="carte_saison">Saison : %1$s</string>
     <string name="carte_serie">n° %1$s</string>
     <plurals name="cartes">

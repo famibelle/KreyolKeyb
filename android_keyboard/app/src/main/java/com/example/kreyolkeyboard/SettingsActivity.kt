@@ -151,15 +151,9 @@ class SettingsActivity : AppCompatActivity() {
     /**
      * Le bandeau, séparé de la barre des onglets depuis la 27.5.0 : celle-ci
      * est passée en bas de l'écran sur téléphone, le bandeau reste en haut.
-     * Les deux se cachent ensemble tant que le clavier n'a pas été activé.
+     * Les deux ne s'effacent que le temps d'une partie ([pleinEcranJeu]).
      */
     private lateinit var enTete: LinearLayout
-
-    /**
-     * La coque est masquée parce que le clavier n'est pas encore installé :
-     * sortir d'une partie ne doit pas la faire réapparaître.
-     */
-    private var coqueMasqueeParInstallation = false
 
     /**
      * Étape dépliée dans la carte « Configuration rapide » : null laisse
@@ -238,6 +232,9 @@ class SettingsActivity : AppCompatActivity() {
         /** Partage de l'activation à proposer à la prochaine ouverture. */
         private const val PREF_PARTAGE_EN_ATTENTE = "partage_activation_en_attente"
         const val TAB_JEUX = 1
+        /** Les deux états de [carteEtapeClavier] : le clavier n'est pas autorisé, ou pas choisi. */
+        private const val A_ACTIVER = 1
+        private const val A_CHOISIR = 2
         /** Le chapitre des trois gestes du clavier, dans la visite de l'application. */
         private const val VISITE_GESTES = "gestes"
         const val TAB_DICO = 2
@@ -251,6 +248,8 @@ class SettingsActivity : AppCompatActivity() {
         private const val PREF_DERNIER_JEU_EMOJI = "dernier_jeu_emoji"
         /** Nom de la révision dans GamesFragment.jeux : « Réviser maintenant » l'ouvre. */
         private const val JEU_SONJE = "Sonjé"
+
+        /** Le voyage : pas un jeu, l'ordre proposé entre eux. */
 
         /** Code de la demande de permission POST_NOTIFICATIONS (pastille de niveau). */
         private const val REQUEST_NOTIFICATIONS = 4201
@@ -302,20 +301,21 @@ class SettingsActivity : AppCompatActivity() {
             "« Mots Mélangés », dans l'onglet « Jé », vous donne 10 mots à remettre dans l'ordre contre la montre, avec un bouton « Indice » quand vous bloquez.",
             "Appuyez longuement sur un emoji représentant une personne pour choisir sa couleur de peau.",
             "La suggestion respecte votre casse : commencez le mot par une majuscule, elle arrive avec.",
-            "L'onglet « Kréyòl an mwen » vous dit quelle part du dictionnaire kréyòl vous avez déjà employée.",
+            "Dans « Kréyòl an mwen », touchez le bandeau de votre niveau : il ouvre vos chiffres, dont la part du dictionnaire kréyòl que vous avez déjà employée.",
+            "L'onglet « Kréyòl an mwen » s'ouvre sur votre voyage : la carte dit l'étape où vous en êtes et le jeu qui vous y attend.",
             "Les digraphes du kréyòl sont en appui long : « ch » sous le c, « dj » sous le d, « tj » sous le t, « ng » et « ny » sous le n.",
             "Le clavier fonctionne entièrement hors ligne : rien de ce que vous tapez ne quitte votre téléphone.",
             "« Mots Mêlés » : selon la difficulté choisie, les mots se cachent aussi en diagonale et à l'envers.",
             "Pour reprendre un mot déjà écrit, replacez simplement le curseur dedans : les suggestions repartent de ce mot.",
-            "Un « Mot du jour » vous attend chaque jour en haut de l'onglet « Kréyòl an mwen ».",
+            "Un « Mot du jour » vous attend chaque jour en haut de l'onglet Dékolaj : touchez-le, sa carte s'ouvre.",
             "Les mots kréyòl passent en premier dans les suggestions. Le français prend le relais à partir de 3 lettres si aucun mot créole ne correspond.",
             "La touche Entrée s'adapte au champ où vous écrivez : « Rechercher », « Envoyer », ou simplement un retour à la ligne.",
-            "Le classement de vos mots les plus utilisés se trouve dans l'onglet « Kréyòl an mwen ».",
+            "Le classement de vos mots les plus utilisés est dans « Kréyòl an mwen », derrière le bandeau de votre niveau.",
             "Le retour arrière efface un emoji en entier, couleur de peau comprise : plus de caractère cassé à la place.",
             "Sept niveaux jalonnent votre parcours, de Pipirit à Potomitan. Un huitième existe : à vous de le découvrir.",
             "Les suggestions s'appuient sur les textes de Sylviane Telchid, Sonny Rupaire, Max Rippon et d'autres voix du kréyòl, à retrouver dans « À propos », en bas de l'onglet Dékolaj.",
             "La première lettre de chaque phrase prend automatiquement la majuscule, comme sur un clavier classique.",
-            "Depuis « Kréyòl an mwen », partagez votre carte de niveau avec votre famille et vos amis.",
+            "Depuis « Kréyòl an mwen », touchez votre niveau : vous pourrez partager votre carte de niveau avec votre famille et vos amis.",
             "Le correcteur se choisit dans les réglages Android sous « Clavier », et non sous « Langues ». Le bouton de l'étape 4 vous y mène directement.",
             "Après une mise à jour de l'application, le correcteur peut rester muet jusqu'au redémarrage du téléphone : cela vient d'Android, pas du clavier.",
             "Le guide, en bas de l'onglet Dékolaj, reprend toutes les étapes en images, suivies des questions fréquentes.",
@@ -485,6 +485,8 @@ class SettingsActivity : AppCompatActivity() {
         maybeOfferUpdate()
 
         onBackPressedDispatcher.addCallback(this, retourVisite)
+        // La carte du mot du jour se repose au retour, comme celles du carnet.
+        onBackPressedDispatcher.addCallback(this, retourCarteDuJour)
         // Une tablette tournée pendant la visite la reprend à la même étape.
         savedInstanceState?.getInt("visiteEtape", -1)?.takeIf { it >= 0 }?.let { etape ->
             window.decorView.post { lancerVisite(etape) }
@@ -719,19 +721,12 @@ class SettingsActivity : AppCompatActivity() {
         requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), REQUEST_NOTIFICATIONS)
     }
 
-    // Mode « première ouverture » : tant que le clavier n'a jamais été activé,
-    // la barre d'onglets et le swipe sont masqués pour concentrer sur la
-    // configuration. Le flag ne se pose qu'une fois : un utilisateur configuré
-    // qui désélectionne plus tard le clavier garde l'accès à tout.
-    //
-    // Le mode restreint s'arrêtait auparavant à la configuration *complète* —
-    // clavier activé **et** sélectionné comme clavier courant. C'était trop
-    // tard : quelqu'un qui a activé le clavier puis essayé un autre, ou qu'une
-    // mise à jour système a désélectionné, se retrouvait renvoyé dans le
-    // tunnel, sans jeux ni statistiques, alors qu'il connaît déjà
-    // l'application. Or ces onglets ne dépendent que des actifs livrés et
-    // marchent sans clavier installé. La barre revient donc dès l'activation,
-    // et ne repart plus.
+    // Jusqu'à la 27.22.0, la barre d'onglets et le balayage restaient masqués
+    // tant que le clavier n'avait jamais été activé. Le propriétaire a relevé
+    // le 2026-12-25 que cela désactivait « plein de fonctions » : les jeux, le
+    // carnet et le dictionnaire ne lisent que les actifs livrés et marchent
+    // sans clavier. Tout est donc ouvert dès la première seconde, et
+    // l'installation garde la tête de Dékolaj au lieu de fermer le reste.
     private fun onboardingPrefs() =
         getSharedPreferences("kreyol_onboarding_prefs", Context.MODE_PRIVATE)
 
@@ -755,56 +750,7 @@ class SettingsActivity : AppCompatActivity() {
             onboardingPrefs().edit().putBoolean("onboarding_completed", true).apply()
             return
         }
-        if (!aDejaActiveLeClavier()) {
-            tabBar.visibility = View.GONE
-            enTete.visibility = View.GONE
-            coqueMasqueeParInstallation = true
-            viewPager.isUserInputEnabled = false
-        }
         majBandeauInstallation()
-    }
-
-    /**
-     * Le clavier a-t-il déjà été activé, maintenant ou par le passé ?
-     *
-     * `funnel_keyboard_enabled` est horodaté une seule fois, au premier passage
-     * à l'état activé : il survit donc à une désactivation, à une mise à jour
-     * système qui désélectionne le clavier, ou au détour par un autre clavier.
-     */
-    private fun aDejaActiveLeClavier(): Boolean =
-        isKeyboardEnabled() || onboardingPrefs().contains("funnel_keyboard_enabled")
-
-    /**
-     * Rend la navigation dès l'activation, sans attendre la sélection.
-     *
-     * [onOnboardingCompleted] ne se déclenche qu'à la configuration complète ;
-     * sans ce complément, quelqu'un qui active le clavier puis referme le
-     * sélecteur système resterait enfermé jusqu'à sa prochaine ouverture de
-     * l'application, alors que la condition d'accès est déjà remplie.
-     */
-    fun revelerNavigationSiClavierActive() {
-        majBandeauInstallation()
-        if (tabBar.visibility == View.VISIBLE) return
-        if (!aDejaActiveLeClavier()) return
-        revelerCoque()
-        viewPager.isUserInputEnabled = true
-    }
-
-    /**
-     * Fait apparaître le bandeau et la barre des destinations en fondu.
-     *
-     * Les deux étaient une seule vue jusqu'à la 27.5.0 ; depuis qu'ils sont
-     * séparés, ils doivent se révéler ensemble, sans quoi l'écran
-     * d'installation garderait un bandeau sans barre.
-     */
-    private fun revelerCoque() {
-        coqueMasqueeParInstallation = false
-        listOf(enTete, tabBar).forEach { vue ->
-            if (vue.visibility == View.VISIBLE) return@forEach
-            vue.visibility = View.VISIBLE
-            vue.alpha = 0f
-            vue.animate().alpha(1f).setDuration(400).start()
-        }
     }
 
     /**
@@ -819,9 +765,6 @@ class SettingsActivity : AppCompatActivity() {
      */
     internal fun pleinEcranJeu(actif: Boolean) {
         if (!::enTete.isInitialized) return
-        // Tant que le clavier n'est pas actif, la coque est déjà masquée :
-        // ne pas la faire réapparaître en sortant d'une partie.
-        if (!actif && coqueMasqueeParInstallation) return
         val visible = if (actif) View.GONE else View.VISIBLE
         enTete.visibility = visible
         tabBar.visibility = visible
@@ -831,36 +774,28 @@ class SettingsActivity : AppCompatActivity() {
      * Le bandeau d'installation ne paraît que sur Dékolaj, et seulement tant
      * que le clavier n'a jamais été configuré.
      *
-     * Il était posé une fois pour toutes, ce qui suffisait quand Dékolaj
-     * était le seul onglet atteignable avant configuration. Maintenant que les
-     * trois le sont, il se superposerait au bas de la grille des Mots Mêlés et
-     * de la liste des statistiques — un rappel permanent qui mangerait le
-     * contenu qu'il est censé faire découvrir.
+     * Ailleurs, il se superposerait au bas de la grille des Mots Mêlés et de
+     * la liste des statistiques : un rappel permanent qui mangerait le contenu
+     * qu'on est venu voir.
      */
-    private fun majBandeauInstallation() {
+    fun majBandeauInstallation() {
         if (!::bottomInstallBanner.isInitialized) return
-        // Une fois le clavier activé, l'étape 2 s'ouvre d'elle-même (sélecteur
-        // ouvert au retour des réglages) et sa carte porte son propre bouton :
-        // le bandeau ne ferait que doubler l'appel, par-dessus le clavier d'essai.
-        val aConfigurer = !onboardingPrefs().getBoolean("onboarding_completed", false) &&
-            !isKeyboardEnabled()
-        if (aConfigurer && currentTab == 0) {
-            bottomInstallBanner.alpha = 1f
-            bottomInstallBanner.visibility = View.VISIBLE
-        } else {
-            bottomInstallBanner.visibility = View.GONE
-        }
+        // Plus jamais visible depuis la 27.27.0 : la carte d'état du clavier
+        // ([carteEtapeClavier]) est en tête de l'accueil, avec le même appel
+        // et le même bouton, dans le même état. Le bandeau le redisait par
+        // dessus le bas de la page, qui porte maintenant le mot du jour, les
+        // cartes à revoir et les jeux. La vue reste en place : la retirer
+        // toucherait la mise en page de l'activité, et elle ne coûte rien.
+        bottomInstallBanner.visibility = View.GONE
     }
 
     // Appelé par l'onboarding quand la configuration vient d'aboutir :
-    // pose le flag et révèle la navigation avec un léger fondu
+    // pose le flag et retire le bandeau d'installation
     fun onOnboardingCompleted() {
         val prefs = onboardingPrefs()
         if (!prefs.getBoolean("onboarding_completed", false)) {
             prefs.edit().putBoolean("onboarding_completed", true).apply()
         }
-        viewPager.isUserInputEnabled = true
-        revelerCoque()
         if (bottomInstallBanner.visibility == View.VISIBLE) {
             bottomInstallBanner.animate().alpha(0f).setDuration(300)
                 .withEndAction { bottomInstallBanner.visibility = View.GONE }
@@ -1569,43 +1504,45 @@ class SettingsActivity : AppCompatActivity() {
         // revenir. Une fois l'autre clavier actif, il n'y a plus rien à
         // chercher dans le clavier, et le seul chemin de retour passe par
         // l'application ou par la petite icône de la barre de navigation. La
-        // carte est donc placée en tête, avant même la configuration rapide.
-        val clavierEndormi = hasCompletedBefore && isEnabled && !isSelected
-        if (clavierEndormi) {
-            mainLayout.addView(creerClavierEndormi())
+        // carte est donc placée en tête, et le reste de l'accueil la suit.
+        // L'état du clavier tient en une carte, en tête, et **l'accueil est
+        // le même dans les trois cas** (27.27.0, demandé par le propriétaire
+        // sur la maquette de LuxKeyb). La 27.23.0 avait déjà ouvert les jeux,
+        // les cartes et le dictionnaire sans le clavier, mais tant qu'il
+        // n'était pas activé la page d'installation passait devant : carte
+        // « Configuration rapide » dépliée, clavier d'essai, correcteur, et
+        // le mot du jour arrivait trois écrans plus bas. Tout cela descend
+        // sous « Clavier installé », où le volet le garde entier.
+        val clavierEndormi = isEnabled && !isSelected
+        if (!isEnabled) {
+            mainLayout.addView(carteEtapeClavier(A_ACTIVER))
+            mainLayout.addView(createSpacing(16))
+        } else if (clavierEndormi) {
+            mainLayout.addView(carteEtapeClavier(A_CHOISIR))
             mainLayout.addView(createSpacing(16))
         }
 
-        // Accueil du jour (22.5.0, repris de LuxKeyb 29.4.0). Une fois le
-        // clavier installé et l'installation déjà menée à terme une fois,
-        // l'onglet ne s'ouvre plus sur la configuration, faite pour de bon, mais
-        // sur ce qui fait revenir : les cartes à revoir, le mot du jour, le
-        // dernier jeu, la progression. Tout ce qui concerne la configuration
-        // passe dans un volet replié, sous une seule ligne. Tant que le clavier
-        // n'est pas actif, rien ne change.
-        val modeDuJour = AccueilDuJour.mode(hasCompletedBefore, isEnabled, isSelected) == ModeAccueil.DU_JOUR
-        val cible: LinearLayout = if (!modeDuJour) mainLayout else LinearLayout(this).apply {
+        val cible: LinearLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             visibility = View.GONE
             setPadding(0, enDp(12), 0, 0)
         }
-        if (modeDuJour) {
-            mainLayout.addView(creerAccueilDuJour())
-            // Le correcteur était rangé dans le volet replié ci-dessous, que
-            // personne ne rouvre une fois le clavier installé : un utilisateur
-            // configuré ne le découvrait jamais. Android interdit de le choisir
-            // à sa place, donc on le lui propose ici, jusqu'à ce qu'il le fasse
-            // ou qu'il dise « plus tard ».
-            if (!isSpellCheckerSelected() &&
-                !onboardingPrefs().getBoolean(PREF_CORRECTEUR_ACCUEIL_MASQUE, false)) {
-                mainLayout.addView(carteCorrecteurAccueil())
-            }
-            mainLayout.addView(createSpacing(8))
-            mainLayout.addView(ligneReglagesClavier())
-            mainLayout.addView(ligneConfiguration(cible))
-            mainLayout.addView(cible)
-            mainLayout.addView(createSpacing(16))
+        mainLayout.addView(creerAccueilDuJour())
+        // Le correcteur était rangé dans le volet replié ci-dessous, que
+        // personne ne rouvre une fois le clavier installé : un utilisateur
+        // configuré ne le découvrait jamais. Android interdit de le choisir
+        // à sa place, donc on le lui propose ici, jusqu'à ce qu'il le fasse
+        // ou qu'il dise « plus tard ». Pas avant que le clavier soit prêt :
+        // il y a déjà une chose à faire en tête de page.
+        if (isEnabled && isSelected && !isSpellCheckerSelected() &&
+            !onboardingPrefs().getBoolean(PREF_CORRECTEUR_ACCUEIL_MASQUE, false)) {
+            mainLayout.addView(carteCorrecteurAccueil())
         }
+        mainLayout.addView(createSpacing(8))
+        mainLayout.addView(ligneReglagesClavier())
+        mainLayout.addView(ligneConfiguration(cible, isEnabled && isSelected))
+        mainLayout.addView(cible)
+        mainLayout.addView(createSpacing(16))
 
         // Bandeau de réussite : le clavier est utilisable dès qu'il est
         // activé et sélectionné, avant même que l'utilisateur ait écrit quoi
@@ -1614,7 +1551,6 @@ class SettingsActivity : AppCompatActivity() {
         if (isEnabled && isSelected) {
             cible.addView(createReadyBanner(aEcritUnMot()))
             cible.addView(createSpacing(12))
-            if (!modeDuJour) cible.addView(ligneReglagesClavier())
         }
 
         // Carte de configuration, isolée dans son propre conteneur : déplier
@@ -1630,8 +1566,7 @@ class SettingsActivity : AppCompatActivity() {
         }
         remplirCarteConfig(conteneurConfig, isEnabled, isSelected, hasCompletedBefore, showIncompleteNudge)
         // Clavier endormi : la carte de configuration redirait avec un anneau
-        // 1/3 ce que la page vient de dire. Il n'y a qu'une chose à faire, et
-        // l'écran tient alors en une hauteur, sans défilement.
+        // 1/3 ce que la carte du haut vient de dire.
         if (!clavierEndormi) {
             cible.addView(conteneurConfig)
             cible.addView(createSpacing(24))
@@ -1646,7 +1581,7 @@ class SettingsActivity : AppCompatActivity() {
         // sous la carte de configuration, où il reste la première chose que
         // l'on rencontre en descendant. Inutile pour un utilisateur qui
         // revient après une désélection : il connaît déjà.
-        if ((!isEnabled || !isSelected) && !hasCompletedBefore) {
+        if (!isEnabled || !isSelected) {
             cible.addView(createDemoKeyboardCard())
             cible.addView(createSpacing(24))
         }
@@ -1859,8 +1794,8 @@ class SettingsActivity : AppCompatActivity() {
                 allerAOnglet(TAB_STATS)
             }
 
-            // L'accueil du jour a sa propre carte de progression
-            if (!modeDuJour) mainLayout.addView(statsLinkCard)
+            // L'accueil du jour mène déjà à la progression, et il est là dans
+            // tous les cas depuis la 27.27.0 : cette carte ferait doublon.
         }
 
         // Guide et À Propos ont quitté la barre d'onglets : ce sont des pages
@@ -1973,7 +1908,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
     /**
-     * L'accueil d'un utilisateur installé.
+     * L'accueil du jour, montré à tous, clavier installé ou non.
      *
      * Jusqu'à la 27.5.0 il portait quatre cartes, les cartes à revoir en
      * tête sur un aplat violet, puis le mot du jour, le dernier jeu et la
@@ -2016,6 +1951,8 @@ class SettingsActivity : AppCompatActivity() {
         // promettrait la fiche d'un mot qu'on ne connaît pas encore.
         // Bleu assombri en 27.6.0 : sur le papier, le #1976D2 d'avant tombait
         // à 4,34:1, sous le seuil d'un texte de 14 sp. Celui-ci fait 5,42:1.
+        // Le libellé est écrit à l'ouverture : la carte si elle se dessine,
+        // le Dictionnaire sinon. Voir [devoilerLeMotDuJour].
         val tvVersDico = texteAccueil("Voir dans le dictionnaire ›", 14f, Color.parseColor("#1565C0")).apply {
             setPadding(0, enDp(8), 0, 0)
             visibility = View.GONE
@@ -2066,30 +2003,8 @@ class SettingsActivity : AppCompatActivity() {
         // 2. Les cartes à revoir, montrées plutôt qu'annoncées.
         colonne.addView(sectionARevoir())
 
-        // 3. Le dernier jeu. « Rejouer » et non « Reprendre » : le jeu repart
-        // d'une partie neuve.
-        val nomJeu = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
-        val emojiJeu = accueilPrefs().getString(PREF_DERNIER_JEU_EMOJI, null)
-        colonne.addView(carteAccueil().apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            addView(texteAccueil(emojiJeu ?: "🎮", 30f, encre).apply {
-                setPadding(0, 0, enDp(14), 0)
-            })
-            addView(LinearLayout(this@SettingsActivity).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                if (nomJeu != null) {
-                    addView(texteAccueil("Rejouer à $nomJeu", 18f, encre, gras = true))
-                    addView(texteAccueil("Votre dernier jeu", 14f, gris))
-                } else {
-                    addView(texteAccueil("Choisir un jeu", 18f, encre, gras = true))
-                    addView(texteAccueil("Six jeux pour apprendre les mots", 14f, gris))
-                }
-            })
-            addView(texteAccueil("›", 26f, gris))
-            setOnClickListener { ouvrirJeux(nomJeu) }
-        })
+        // 3. Les jeux, montrés plutôt que nommés : voir [bandeDesJeux].
+        colonne.addView(bandeDesJeux())
 
         // 4. Le magazine, en grand depuis la 27.20.0 : voir [carteMagazine].
         colonne.addView(carteMagazine())
@@ -2158,6 +2073,87 @@ class SettingsActivity : AppCompatActivity() {
         layoutParams = LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, enDp(1)
         ).apply { topMargin = enDp(hautMarge); bottomMargin = enDp(basMarge) }
+    }
+
+    /**
+     * La bande des jeux de l'accueil : les sept vignettes peintes, à faire
+     * défiler, celle du voyage en tête (portée de LuxKeyb, dont l'accueil
+     * ouvre sa rangée par le jeu du niveau en cours).
+     *
+     * Elle remplace la carte « Rejouer à … », qui disait le nom du dernier
+     * jeu sous un emoji de manette : un nom à lire là où le hub, lui, montre
+     * depuis la 27.9.0 des scènes peintes qui disent ce que chaque jeu
+     * demande. Ce sont les mêmes vignettes qu'ici, à l'échelle d'une bande.
+     *
+     * L'ordre n'est pas figé, c'est le propos : le jeu de l'étape du voyage
+     * vient d'abord, puis le dernier joué, puis l'ordre du hub. Rien ici ne
+     * lit un actif ni le fichier d'usage, seulement deux préférences : un
+     * onglet qui s'ouvre n'attend pas le disque.
+     */
+    private fun bandeDesJeux(): View {
+        val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        val bloc = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { bottomMargin = enDp(12) }
+        }
+
+        bloc.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(enDp(2), 0, enDp(2), enDp(8))
+            addView(
+                Matiere.surtitre(this@SettingsActivity, "Jouer"),
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            )
+            addView(texteAccueil("les sept jeux  ›", 14f, gris, gras = true).apply {
+                setOnClickListener { ouvrirJeux() }
+            })
+        })
+
+        // L'étape en cours du voyage, puis le dernier jeu joué, puis le hub.
+        val etape = com.example.kreyolkeyboard.voyage.Voyage.let {
+            it.etape(it.actuelle(this))?.jeu?.nom
+        }
+        val dernier = accueilPrefs().getString(PREF_DERNIER_JEU_NOM, null)
+        val tous = jeuxDeLaBande.map { it.first }
+        val ordre = (listOfNotNull(etape, dernier).filter { it in tous } + tous).distinct()
+
+        val rangee = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(enDp(2), 0, enDp(2), enDp(4))
+        }
+        ordre.forEach { nom ->
+            val scene = VignetteJeu.scenePour(nom) ?: return@forEach
+            val couleur = jeuxDeLaBande.first { it.first == nom }.second
+            rangee.addView(
+                VignetteJeu(this, nom, scene, couleur).apply {
+                    setOnClickListener { ouvrirJeux(nom) }
+                },
+                LinearLayout.LayoutParams(enDp(128), LinearLayout.LayoutParams.WRAP_CONTENT)
+                    .apply { marginEnd = enDp(10) }
+            )
+        }
+        bloc.addView(HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(rangee)
+        })
+        return bloc
+    }
+
+    /**
+     * Les sept jeux de la bande, dans l'ordre du hub.
+     *
+     * Six d'entre eux donnent leur nom et leur couleur par [JeuCarte], qui
+     * est la source : seule la révision, qui n'est pas un jeu à cartes, est
+     * écrite ici, avec le violet de sa tuile. Le hub (`GamesFragment.jeux`)
+     * suit la même liste.
+     */
+    private val jeuxDeLaBande: List<Pair<String, Int>> by lazy {
+        listOf(JEU_SONJE to Color.parseColor("#5E35B1")) +
+            JeuCarte.JEUX.map { it.nom to it.couleur }
     }
 
     /**
@@ -2417,7 +2413,9 @@ class SettingsActivity : AppCompatActivity() {
                     addView(texteAccueil("📚  Votre carnet est vide", 20f, encre, gras = true))
                     addView(texteAccueil(
                         "Chaque mot trouvé dans un jeu devient une carte à revoir.", 14f, gris))
-                    addView(boutonAccueil("Jouer", violet, Color.WHITE) { ouvrirJeux() })
+                    addView(boutonAccueil("Gagner une première carte", violet, Color.WHITE) {
+                        ouvrirJeux()
+                    })
                 }
                 setOnClickListener { ouvrirJeux() }
             })
@@ -2632,16 +2630,30 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-    private fun ligneConfiguration(volet: LinearLayout): LinearLayout {
+    /**
+     * La ligne qui replie toute la configuration.
+     *
+     * [pret] dit si le clavier est activé **et** choisi : la coche et le mot
+     * « installé » ne s'affichent que là. Avant la 27.27.0 cette ligne
+     * n'existait que dans cet état ; elle porte maintenant la configuration
+     * dans les trois, et annoncer « Clavier installé » à quelqu'un qui ne l'a
+     * pas encore activé contredirait la carte juste au-dessus.
+     */
+    private fun ligneConfiguration(volet: LinearLayout, pret: Boolean): LinearLayout {
         val fleche = texteAccueil("›", 22f, Color.parseColor("#6B6B6B"))
         return carteAccueil(Color.WHITE).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            addView(texteAccueil("✅", 20f, Color.BLACK).apply { setPadding(0, 0, enDp(12), 0) })
+            addView(texteAccueil(if (pret) "✅" else "⌨️", 20f, Color.BLACK).apply {
+                setPadding(0, 0, enDp(12), 0)
+            })
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
-                addView(texteAccueil("Clavier installé", 16f, Color.parseColor("#1C1C1C"), gras = true))
+                addView(texteAccueil(
+                    if (pret) "Clavier installé" else "Installer le clavier, pas à pas",
+                    16f, Color.parseColor("#1C1C1C"), gras = true
+                ))
                 addView(texteAccueil("Configuration, correcteur, changer de clavier", 13f,
                     Color.parseColor("#6B6B6B")))
             })
@@ -4293,7 +4305,7 @@ class SettingsActivity : AppCompatActivity() {
         addGuideSection(
             mainLayout, "#F0F8E8", "🏆 Progression",
             "Chaque mot que vous tapez fait progresser votre maîtrise du kréyòl, visible dans l'onglet " +
-                    "« Kréyòl an mwen ». Sept niveaux culturels jalonnent le parcours : Pipirit, Ti moun, " +
+                    "« Kréyòl an mwen », en haut de votre voyage. Sept niveaux culturels jalonnent le parcours : Pipirit, Ti moun, " +
                     "Débrouya, An mitan, Kompè Lapen, Kompè Zamba, Potomitan. Un huitième existe, " +
                     "à vous de le trouver."
         )
@@ -4711,15 +4723,34 @@ class SettingsActivity : AppCompatActivity() {
      * fois qu'un autre clavier est actif, le seul chemin de retour passe par
      * cette page, et l'observation de terrain est que personne n'en revient
      * tout seul. Elle portait une carte orange, trois paragraphes et un bouton
-     * bleu. Le titre dit maintenant l'état, trois jalons disent où l'on en
-     * est, une note de papier montre le nom à chercher dans la liste
-     * d'Android, et un seul bouton agit.
+     * bleu. Une carte dit maintenant l'état, le nom à chercher, et porte le
+     * bouton ; les trois jalons et la note de papier qui montre la ligne
+     * d'Android se déplient sous « Comment faire ? » (27.23.0), pour que
+     * l'accueil du jour reste à l'écran.
      *
      * **La ligne dessinée ne porte ni bouton radio ni coche** : la liste
      * d'Android n'a pas la même forme d'un téléphone à l'autre. Ce qui ne
      * change pas, c'est le nom à chercher.
      */
-    private fun creerClavierEndormi(): LinearLayout {
+    /**
+     * La carte d'état du clavier, compacte, en tête de l'accueil (27.27.0,
+     * demandée par le propriétaire sur la maquette de LuxKeyb).
+     *
+     * Une seule carte pour les deux étapes qui restent à faire, parce que
+     * c'est le même geste à chaque fois : lire l'état, toucher un bouton,
+     * reconnaître le nom du clavier dans l'écran d'Android.
+     *
+     * - [A_ACTIVER] : le clavier n'est pas encore autorisé dans Android ;
+     * - [A_CHOISIR] : il l'est, mais un autre clavier s'ouvre quand on écrit.
+     *
+     * Ce qu'elle **ne fait pas** : remplacer la configuration détaillée, qui
+     * reste entière sous « Clavier installé », et retarder l'accueil, qui la
+     * suit dans les deux cas. Jusqu'à la 27.26.0 la page d'activation passait
+     * devant tout le reste (carte « Configuration rapide », clavier d'essai,
+     * correcteur) et il fallait la dérouler pour atteindre le mot du jour,
+     * les jeux ou le magazine.
+     */
+    private fun carteEtapeClavier(etape: Int): LinearLayout {
         val encre = Matiere.couleur(Matiere.ENCRE)
         val gris = Matiere.couleur(Matiere.ENCRE_ATTENUEE)
         val vert = "#27864D"
@@ -4731,16 +4762,61 @@ class SettingsActivity : AppCompatActivity() {
             )
         }
 
-        colonne.addView(texteAccueil("Votre clavier kréyòl dort", 24f, encre, gras = true))
-        colonne.addView(texteAccueil(
-            "Il est toujours installé. C'est un autre clavier qui s'ouvre " +
-                "quand vous écrivez : il suffit de rechoisir le nôtre.",
-            16f, gris
-        ).apply { setPadding(0, 0, 0, enDp(12)) })
+        // Le mode d'emploi, replié : depuis la 27.23.0 l'accueil suit cette
+        // carte, et la page entière d'avant le repoussait hors de l'écran.
+        val aide = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            visibility = View.GONE
+        }
+        val aActiver = etape == A_ACTIVER
+        colonne.addView(Matiere.carte(this).apply {
+            addView(texteAccueil(
+                if (aActiver) "Votre clavier kréyòl n'est pas encore activé"
+                else "Votre clavier kréyòl dort",
+                20f, encre, gras = true
+            ))
+            addView(texteAccueil(
+                if (aActiver)
+                    "Android demande d'abord de l'autoriser, comme pour tout " +
+                        "clavier. Vos autres claviers restent installés."
+                else
+                    "Un autre clavier s'ouvre quand vous écrivez. Dans la liste, " +
+                        "touchez « ${getString(R.string.keyboard_name)} ».",
+                16f, gris
+            ).apply { setPadding(0, enDp(4), 0, enDp(8)) })
+            addView(Button(this@SettingsActivity).apply {
+                text = if (aActiver) "Activer le clavier kréyòl" else "Rechoisir le clavier kréyòl"
+                textSize = 18f
+                isAllCaps = false
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                background = Matiere.pilule(this@SettingsActivity, vert, 28f)
+                stateListAnimator = null
+                minHeight = enDp(56)
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                setOnClickListener {
+                    if (aActiver) openKeyboardSettings() else openInputMethodPicker()
+                }
+            })
+            addView(texteAccueil("Comment faire ?", 16f, Color.parseColor("#1565C0")).apply {
+                gravity = Gravity.CENTER
+                minHeight = enDp(48)
+                isClickable = true
+                isFocusable = true
+                setOnClickListener {
+                    val ouvrir = aide.visibility != View.VISIBLE
+                    aide.visibility = if (ouvrir) View.VISIBLE else View.GONE
+                    text = if (ouvrir) "Refermer l'aide" else "Comment faire ?"
+                }
+            })
+        })
+        colonne.addView(aide)
 
         // Les trois jalons de l'activation. Le point plein marque celui qui
         // reste à faire : on voit d'un coup d'œil où l'on en est.
-        colonne.addView(LinearLayout(this).apply {
+        aide.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, 0, 0, enDp(16))
@@ -4771,15 +4847,24 @@ class SettingsActivity : AppCompatActivity() {
                     ).apply { marginEnd = enDp(18) }
                 )
             }
-            jalon("Installé", 0)
-            jalon("À rechoisir", 1)
+            if (aActiver) {
+                jalon("À activer", 1)
+                jalon("Puis à choisir", 2)
+            } else {
+                jalon("Installé", 0)
+                jalon("À rechoisir", 1)
+            }
             jalon("Correcteur", 2)
         })
 
         // La note de papier : la ligne à toucher, dessinée comme Android la
         // montrera. C'est la seule chose à retenir.
-        colonne.addView(Matiere.carte(this).apply {
-            addView(texteAccueil("Dans la liste qui s'ouvre, touchez :", 16f, encre))
+        aide.addView(Matiere.carte(this).apply {
+            addView(texteAccueil(
+                if (aActiver) "Dans l'écran qui s'ouvre, activez :"
+                else "Dans la liste qui s'ouvre, touchez :",
+                16f, encre
+            ))
             addView(LinearLayout(this@SettingsActivity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
@@ -4798,30 +4883,20 @@ class SettingsActivity : AppCompatActivity() {
                         marginEnd = enDp(12)
                     }
                 })
-                addView(texteAccueil("Klavyé Kréyòl Karukera", 16f, encre))
+                addView(texteAccueil(getString(R.string.keyboard_name), 16f, encre))
             })
             addView(texteAccueil(
-                "Le nom peut être présenté différemment selon le téléphone. " +
-                    "C'est le nom qui compte.", 14f, gris
+                if (aActiver)
+                    "Android affiche ensuite un avertissement : il est le même " +
+                        "pour tous les claviers, quel qu'en soit l'auteur."
+                else
+                    "Le nom peut être présenté différemment selon le téléphone. " +
+                        "C'est le nom qui compte.",
+                14f, gris
             ))
         })
 
-        // Le seul bouton de l'écran.
-        colonne.addView(Button(this).apply {
-            text = "Rechoisir le clavier kréyòl"
-            textSize = 18f
-            isAllCaps = false
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(Color.WHITE)
-            background = Matiere.pilule(this@SettingsActivity, vert, 28f)
-            stateListAnimator = null
-            minHeight = enDp(56)
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = enDp(6) }
-            setOnClickListener { openInputMethodPicker() }
-        })
-        colonne.addView(texteAccueil(
+        if (!aActiver) aide.addView(texteAccueil(
             "Sans passer par ici : touchez la petite icône de clavier en bas " +
                 "de l'écran pendant que vous écrivez. Le même choix s'ouvre.",
             14f, gris
@@ -4832,11 +4907,11 @@ class SettingsActivity : AppCompatActivity() {
 
         // Le clavier lui-même, endormi : la disposition par défaut en gris,
         // sous la page. Il est là, il attend.
-        colonne.addView(texteAccueil("Il attend", 14f, gris).apply {
+        aide.addView(texteAccueil(if (aActiver) "Le voici" else "Il attend", 14f, gris).apply {
             gravity = Gravity.CENTER_HORIZONTAL
             setPadding(0, 0, 0, enDp(10))
         })
-        colonne.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
+        aide.addView(ClavierEndormi(this), LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ))
         return colonne
@@ -4919,6 +4994,119 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
     
+    /**
+     * Le bandeau de « Kréyòl an mwen » : le titre, le niveau, la barre jusqu'au
+     * palier suivant et les mots découverts, au-dessus de la carte du voyage
+     * (27.35.0).
+     *
+     * Il est ce qui reste de la page de chiffres sur un onglet qui ouvre
+     * maintenant sur le voyage, et il la rouvre entière d'une touche. Il ne
+     * peut pas disparaître : la notification de niveau et la pastille de
+     * l'icône visent précisément cet onglet ([LevelUpNotifier]), et sans lui
+     * elles mèneraient à une carte qui ne dit pas le niveau.
+     *
+     * Les chiffres se lisent dans le fichier d'usage : ils arrivent en fond,
+     * comme ceux de l'accueil, pour que la carte défile dès la première image.
+     */
+    fun bandeauNiveau(): View {
+        val colonne = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(enDp(16), enDp(8), enDp(16), enDp(8))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            )
+        }
+        colonne.addView(TextView(this).apply {
+            text = "Kréyòl an mwen"
+            textSize = 24f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Matiere.couleur(Matiere.ENCRE))
+        })
+
+        val emoji = TextView(this).apply {
+            textSize = 24f
+            setPadding(0, 0, enDp(10), 0)
+        }
+        val nom = TextView(this).apply {
+            text = "Votre niveau"
+            textSize = 17f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(Color.WHITE)
+        }
+        val reste = TextView(this).apply {
+            textSize = 13f
+            setTextColor(0xFFDDEEEE.toInt())
+        }
+        val texte = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            layoutParams = LinearLayout.LayoutParams(
+                0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+            )
+            addView(nom)
+            addView(reste)
+        }
+        val ligne = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            background = GradientDrawable().apply {
+                cornerRadius = enDp(16).toFloat()
+                setColor(Color.parseColor(SARCELLE))
+            }
+            setPadding(enDp(14), enDp(11), enDp(14), enDp(11))
+            layoutParams = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { topMargin = enDp(8) }
+            isClickable = true
+            isFocusable = true
+            contentDescription = "Mes chiffres"
+            setOnClickListener { ouvrirLesChiffres() }
+            addView(emoji)
+            addView(texte)
+            addView(TextView(this@SettingsActivity).apply {
+                text = "›"
+                textSize = 22f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Color.WHITE)
+                setPadding(enDp(10), 0, 0, 0)
+            })
+        }
+        colonne.addView(ligne)
+
+        Thread {
+            val stats = loadVocabularyStats()
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                val parts = getCurrentLevel(stats.wordsDiscovered).split(" ")
+                emoji.text = parts[0]
+                nom.text = if (parts.size > 1) parts.drop(1).joinToString(" ") else ""
+                val pluriel = if (stats.wordsDiscovered > 1) "s" else ""
+                reste.text = phraseProgression(stats.wordsDiscovered) +
+                    "  ·  ${nombre(stats.wordsDiscovered)} mot$pluriel découvert$pluriel"
+                creerBarreNiveau(stats.wordsDiscovered)?.let { barre ->
+                    texte.addView(FrameLayout(this).apply { addView(barre) })
+                }
+                // L'utilisateur voit enfin sa progression : la pastille de
+                // l'onglet et la notification ont rempli leur office.
+                if (hasPendingLevelBadge()) {
+                    gamificationPrefs().edit()
+                        .putBoolean(PREF_LEVEL_BADGE_PENDING, false).apply()
+                    if (::tabBar.isInitialized) tabBar.post { updateTabBar() }
+                }
+                LevelUpNotifier.clear(this)
+                maybeCelebrateLevelUp(stats.wordsDiscovered, parts[0], nom.text.toString())
+            }
+        }.start()
+        return colonne
+    }
+
+    /** La page de chiffres entière, en plein écran, depuis le bandeau. */
+    internal fun ouvrirLesChiffres() {
+        SheetFragment.pour(SheetFragment.PAGE_CHIFFRES)
+            .show(supportFragmentManager, "chiffres")
+    }
+
     fun createStatsContent(): LinearLayout {
         Log.d("SettingsActivity", "Création du contenu des statistiques")
         val mainLayout = LinearLayout(this).apply {
@@ -6058,12 +6246,10 @@ class SettingsActivity : AppCompatActivity() {
             rootView?.removeAllViews()
             rootView?.addView(activity.createOnboardingContent())
             if (lastKnownEnabled && lastKnownSelected) {
-                // Configuration aboutie : révéler la navigation (idempotent)
+                // Configuration aboutie (idempotent)
                 activity.onOnboardingCompleted()
             } else {
-                // Activé mais pas encore sélectionné : la navigation revient
-                // quand même, elle ne dépend que de l'activation.
-                activity.revelerNavigationSiClavierActive()
+                activity.majBandeauInstallation()
             }
             Log.d("SettingsActivity", "🔄 Contenu de l'onboarding rafraîchi (enabled=$lastKnownEnabled, selected=$lastKnownSelected, spellChecker=$lastKnownSpellCheckerOn)")
         }
@@ -6141,70 +6327,108 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     // Fragment pour les statistiques
+    /**
+     * « Kréyòl an mwen » : le bandeau du niveau, puis le voyage en pleine page
+     * (27.35.0, demandé par le propriétaire).
+     *
+     * L'onglet enchaînait le niveau, le mot du jour et vos mots, et le voyage
+     * y était une bande, cinq écrans plus bas. L'onglet répond à « où j'en suis
+     * dans mon kréyòl », et la carte y répond mieux qu'un pourcentage : elle
+     * prend la page et s'ouvre à l'étape où l'on en est.
+     *
+     * Rien n'est perdu : [bandeauNiveau] garde le niveau, la barre jusqu'au
+     * palier suivant et les mots découverts, et rouvre la page de chiffres
+     * entière d'une touche.
+     *
+     * Le voyage n'a qu'une seule maison, celle-ci : la bannière du hub ne fait
+     * que renvoyer à cet onglet, et il n'est plus un « ouvrable » du cadre des
+     * jeux. Deux exemplaires vivants casseraient le retour et la rotation.
+     *
+     * Le tirer-pour-rafraîchir est parti avec les chiffres : au-dessus d'une
+     * carte qu'on fait défiler il prenait le geste, et il rechargeait
+     * l'activité entière.
+     */
     class StatsFragment : Fragment() {
-        private var scrollView: ScrollView? = null
+        private var bandeau: LinearLayout? = null
 
         override fun onCreateView(
             inflater: android.view.LayoutInflater,
             container: android.view.ViewGroup?,
             savedInstanceState: android.os.Bundle?
         ): View {
-            Log.d("SettingsActivity", "Création de la vue StatsFragment")
             val activity = requireActivity() as SettingsActivity
 
-            // Créer le SwipeRefreshLayout pour le Pull-to-Refresh
-            val swipeRefreshLayout = androidx.swiperefreshlayout.widget.SwipeRefreshLayout(activity).apply {
-                setColorSchemeColors(
-                    Color.parseColor("#0080FF"), // Bleu principal
-                    Color.parseColor("#4CAF50"), // Vert
-                    Color.parseColor("#FF9800")  // Orange
+            val colonne = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.MATCH_PARENT
                 )
-                setProgressBackgroundColorSchemeColor(Color.WHITE)
-
-                // Configurer l'action de rafraîchissement
-                setOnRefreshListener {
-                    Log.d("SettingsActivity", "🔄 Pull-to-Refresh déclenché")
-
-                    // Afficher un message
-                    Toast.makeText(activity, "Actualisation des statistiques...", Toast.LENGTH_SHORT).show()
-
-                    // Attendre un peu puis recréer l'activité
-                    android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
-                        Log.d("SettingsActivity", "🔄 Rechargement de l'activité après pull-to-refresh")
-                        activity.recreate() // Redémarre complètement l'activité
-                    }, 500) // Attendre 500ms
-                }
             }
 
-            val scrollView = ScrollView(activity).apply {
-                setBackgroundColor(Color.WHITE)
-                isFillViewport = true
+            bandeau = LinearLayout(activity).apply {
+                orientation = LinearLayout.VERTICAL
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+                addView(activity.bandeauNiveau())
             }
-            this.scrollView = scrollView
-            val statsContent = activity.createStatsContent()
-            scrollView.addView(statsContent)
+            colonne.addView(bandeau)
 
-            // Ajouter le ScrollView dans le SwipeRefreshLayout
-            swipeRefreshLayout.addView(scrollView)
-            
-            Log.d("SettingsActivity", "StatsFragment créé avec Pull-to-Refresh")
-            return swipeRefreshLayout
+            val cadre = FrameLayout(activity).apply {
+                id = R.id.conteneur_voyage
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                )
+            }
+            colonne.addView(cadre)
+            // Après une rotation, le système a restauré le voyage dans son
+            // cadre, avec son étape : on ne le remplace pas.
+            if (childFragmentManager.findFragmentById(R.id.conteneur_voyage) == null) {
+                childFragmentManager.beginTransaction()
+                    .add(
+                        R.id.conteneur_voyage,
+                        com.example.kreyolkeyboard.voyage.VoyageFragment()
+                    )
+                    .commit()
+            }
+            return colonne
         }
 
+        /** Les mots découverts montent dès qu'on tape : le bandeau se refait. */
         override fun onResume() {
             super.onResume()
-            // Recharge les stats à chaque retour au premier plan (ex. après une session de
-            // frappe) : sans ce rafraîchissement, l'onglet réaffiche les chiffres capturés à
-            // sa création jusqu'à un pull-to-refresh manuel ou un redémarrage de l'activité.
-            val activity = requireActivity() as? SettingsActivity ?: return
-            val container = scrollView ?: return
-            container.removeAllViews()
-            container.addView(activity.createStatsContent())
+            val activity = activity as? SettingsActivity ?: return
+            val hote = bandeau ?: return
+            hote.removeAllViews()
+            hote.addView(activity.bandeauNiveau())
         }
 
         override fun onDestroyView() {
             super.onDestroyView()
-            scrollView = null
+            bandeau = null
+        }
+    }
+
+    /**
+     * La page de chiffres entière, ouverte en plein écran par le bandeau de
+     * « Kréyòl an mwen » : le niveau, le mot du jour, vos mots et vos titres,
+     * tels que [createStatsContent] les écrit depuis la 27.7.0.
+     */
+    class ChiffresFragment : Fragment() {
+        override fun onCreateView(
+            inflater: android.view.LayoutInflater,
+            container: android.view.ViewGroup?,
+            savedInstanceState: android.os.Bundle?
+        ): View {
+            val activity = requireActivity() as SettingsActivity
+            return ScrollView(activity).apply {
+                setBackgroundColor(Matiere.couleur(Matiere.FOND))
+                isFillViewport = true
+                addView(activity.createStatsContent())
+            }
         }
     }
     
@@ -6318,7 +6542,7 @@ class SettingsActivity : AppCompatActivity() {
         zoneExtras.visibility = View.GONE
         zoneScellee.removeAllViews()
         zoneScellee.addView(SachetMadras(this).apply {
-            layoutParams = LinearLayout.LayoutParams(enDp(100), enDp(130)).apply {
+            layoutParams = LinearLayout.LayoutParams(enDp(100), enDp(142)).apply {
                 rightMargin = enDp(16)
             }
         })
@@ -6349,7 +6573,7 @@ class SettingsActivity : AppCompatActivity() {
         val racine = findViewById<ViewGroup>(android.R.id.content) ?: return
         com.example.kreyolkeyboard.carnet.Dechirure.poser(
             racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), vu.rarete,
-            MotDuJour.TITRE_POCHETTE
+            MotDuJour.TITRE_POCHETTE, picto = SachetMadras.PICTO
         ) {
             MotDuJour.marquerOuverte(this, vu.mot)
             // La vignette lit les gloses, les exemples et le paysage :
@@ -6404,10 +6628,65 @@ class SettingsActivity : AppCompatActivity() {
         // Une carte sans glose ne se dessine pas : le carnet lui-même les
         // refuse ([Carnet.ajouter]), et une vignette vide ne dirait rien.
         if (contenu.glose.isEmpty()) null
-        else com.example.kreyolkeyboard.carnet.CarteCarnet.vignette(this, contenu, enDp(168))
+        else {
+            // Gardé pour le toucher : la carte s'ouvre en grand sans relire
+            // les gloses, les exemples ni le carnet. Voir [ouvrirLaCarteDuJour].
+            carteDuJour = contenu to (possedee != null)
+            com.example.kreyolkeyboard.carnet.CarteCarnet.vignette(this, contenu, enDp(168))
+        }
     } catch (e: Exception) {
         Log.e("SettingsActivity", "Vignette du mot du jour impossible", e)
         null
+    }
+
+    /**
+     * La carte du mot du jour, prête à être ouverte, et si elle est déjà au
+     * carnet. Remplie par [vignetteDuMotDuJour], sur le fil de fond.
+     */
+    @Volatile
+    private var carteDuJour: Pair<com.example.kreyolkeyboard.carnet.ContenuCarte, Boolean>? = null
+
+    /** Le lecteur de cartes ouvert depuis l'accueil, s'il y en a un. */
+    private var lecteurDuJour: com.example.kreyolkeyboard.carnet.LecteurCartes? = null
+
+    private val retourCarteDuJour = object : androidx.activity.OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() { lecteurDuJour?.fermer() }
+    }
+
+    /**
+     * Toucher le mot du jour ouvre **sa carte**, en grand, comme le carnet
+     * l'ouvrirait (27.26.0, demandé par le propriétaire). Elle menait à la
+     * fiche du Dictionnaire ; cette fiche reste à un geste, par « Voir toute
+     * la fiche » au dos de la carte.
+     *
+     * Deux cas, celui de la vignette qui est déjà à l'écran :
+     *
+     * - le mot **est au carnet** : c'est sa vraie carte, avec sa date, son
+     *   numéro et sa révision ;
+     * - il **n'y est pas** : la même carte en aperçu, sans provenance, sans
+     *   numéro et sans partage, et son dos dit qu'elle reste à gagner. Le
+     *   mot du jour n'entre pas au carnet, voir [vignetteDuMotDuJour].
+     */
+    private fun ouvrirLaCarteDuJour() {
+        if (lecteurDuJour?.ouvert == true) return
+        val (contenu, possedee) = carteDuJour ?: return
+        val hote = findViewById<android.widget.FrameLayout>(android.R.id.content) ?: return
+        lecteurDuJour = com.example.kreyolkeyboard.carnet.LecteurCartes(
+            hote, listOf(contenu), 0,
+            surFermeture = {
+                lecteurDuJour = null
+                retourCarteDuJour.isEnabled = false
+            },
+            surFicheComplete = { c ->
+                lecteurDuJour?.fermer()
+                rechercheDemandee = c.carte.forme
+                allerAOnglet(TAB_DICO)
+            },
+            apercu = !possedee
+        ).also {
+            retourCarteDuJour.isEnabled = true
+            it.ouvrir()
+        }
     }
 
     /**
@@ -6483,10 +6762,19 @@ class SettingsActivity : AppCompatActivity() {
             })
         }
         zoneExtras.visibility = View.VISIBLE
-        carte.contentDescription = null
+        // Un mot sans carte dessinable (pas de glose) garde l'ancien chemin :
+        // sa fiche du Dictionnaire.
+        val saCarte = vignette != null && carteDuJour != null
+        tvVersDico.text = if (saCarte) "Ouvrir la carte ›" else "Voir dans le dictionnaire ›"
+        carte.contentDescription =
+            if (saCarte) "Mot du jour, $mot. Ouvrir la carte."
+            else "Mot du jour, $mot. Voir dans le dictionnaire."
         carte.setOnClickListener {
-            rechercheDemandee = mot
-            allerAOnglet(TAB_DICO)
+            if (saCarte) ouvrirLaCarteDuJour()
+            else {
+                rechercheDemandee = mot
+                allerAOnglet(TAB_DICO)
+            }
         }
     }
 
@@ -7041,6 +7329,9 @@ class SettingsActivity : AppCompatActivity() {
         /** La pochette, une fois la grille complète. */
         private fun ouvrirPochette() {
             val grille = currentPuzzle
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(it, JeuCarte.MOTS_MELES, null, gagnes.size)
+            }
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -7672,6 +7963,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun endGame() {
             val manche = gameWords
             memoire.finie = true
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MOTS_MELANGES, null, gagnes.size
+                )
+            }
             // La table garde le dernier mot jusqu'à la prochaine partie.
             memoire.currentWordIndex = gameWords.size - 1
             actions.visibility = View.GONE
@@ -8292,6 +8588,11 @@ class SettingsActivity : AppCompatActivity() {
             (context?.getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager)
                 ?.hideSoftInputFromWindow(editGuess.windowToken, 0)
             memoire.neuve = gagnee && Carnet.ajouter(requireContext(), mot, JeuCarte.MO_AN_KARENAJ)
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MO_AN_KARENAJ, null, if (gagnee) 1 else 0
+                )
+            }
 
             enleverPochette()
             Pochette.ouvrir(
@@ -8451,6 +8752,10 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Une étape du voyage s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.voyage.Voyage
+                .palierDemande(requireContext(), JeuCarte.FRAZ_A_TWOU)
+                ?.let { difficulty = ClozeDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
             val dp = { v: Float -> TableDeJeu.dp(activity, v) }
 
@@ -8921,6 +9226,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun endRound() {
             val manche = round
             memoire.finie = true
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.FRAZ_A_TWOU, difficulty.level, gagnes.size
+                )
+            }
             btnSuite.visibility = View.GONE
             enleverPochette()
             Pochette.ouvrir(
@@ -9146,6 +9456,10 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Une étape du voyage s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.voyage.Voyage
+                .palierDemande(requireContext(), JeuCarte.MOKWARE)
+                ?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             val colonne = LinearLayout(activity).apply {
@@ -9740,6 +10054,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun ouvrirPochette() {
             val partie = session ?: return
             val grille = partie.grid
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MOKWARE, difficulte.level, resolus.size
+                )
+            }
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -9923,6 +10242,8 @@ class SettingsActivity : AppCompatActivity() {
         private var grilleChoix: View? = null
 
         private var tvCarnetTotal: TextView? = null
+        private var tvVoyageProgres: TextView? = null
+        private var tvBarreRetour: TextView? = null
         private var tvCarnetRevision: TextView? = null
         private var tvCarnetDetail: TextView? = null
 
@@ -9958,6 +10279,16 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🔡", "Mo an plas", "Casez les mots donnés dans la grille vide",
                 "#00796B") { ChasseCroiseFragment() }
         )
+
+        /**
+         * Tout ce qui s'ouvre dans le cadre : les sept jeux.
+         *
+         * Le voyage s'y ouvrait aussi, par sa bannière. Depuis la 27.35.0 il
+         * est la page de « Kréyòl an mwen » et n'a plus qu'une maison : la
+         * bannière n'est qu'un renvoi vers cet onglet, et les parties qu'une
+         * étape lance reviennent là-bas ([fermerLeJeu]).
+         */
+        private val ouvrables: List<Jeu> get() = jeux
 
         override fun onCreateView(
             inflater: LayoutInflater,
@@ -10000,9 +10331,18 @@ class SettingsActivity : AppCompatActivity() {
             rootView = colonne
             // Après une rotation, on rouvre le jeu qui était ouvert, et le
             // même : le système l'a restauré dans son cadre, avec sa partie.
-            activity.jeuOuvert.takeIf { it in jeux.indices }?.let { i ->
+            val ouvrable = ouvrables
+            val ouvert = activity.jeuOuvert.takeIf { it in ouvrable.indices }
+            ouvert?.let { i ->
                 val restaure = childFragmentManager.findFragmentById(R.id.conteneur_jeu)
-                if (restaure != null) ouvrirLeJeu(jeux[i], restaure) else ouvrirLeJeu(jeux[i])
+                if (restaure != null) ouvrirLeJeu(ouvrable[i], restaure) else ouvrirLeJeu(ouvrable[i])
+            }
+            // Rien d'ouvert ni demandé : aucune étape du voyage n'est en
+            // cours, et la prochaine partie jouée librement ne compte pour
+            // aucune. La demande vient du voyage, qui a déjà lancé son étape :
+            // l'effacer ici ferait jouer l'étape pour rien.
+            if (ouvert == null && activity.jeuDemande == null) {
+                com.example.kreyolkeyboard.voyage.Voyage.quitter(activity)
             }
             return colonne
         }
@@ -10040,12 +10380,13 @@ class SettingsActivity : AppCompatActivity() {
                     LinearLayout.LayoutParams.MATCH_PARENT,
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
-                addView(TextView(activity).apply {
+                tvBarreRetour = TextView(activity).apply {
                     text = "‹  Tous les jeux"
                     textSize = 16f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(Color.parseColor("#1976D2"))
-                })
+                }
+                addView(tvBarreRetour)
                 setOnClickListener { fermerLeJeu() }
             }
 
@@ -10082,6 +10423,7 @@ class SettingsActivity : AppCompatActivity() {
             // **derrière** lui. Ici, l'onglet est le contenu de l'activité et
             // la pochette d'une case s'ouvre comme celle d'une partie.
             banniereNwel(activity)?.let { colonne.addView(it) }
+            colonne.addView(banniereVoyage(activity))
 
             // Deux cartes par ligne : une carte pleine largeur pour chacun
             // aurait poussé les derniers jeux hors de l'écran, là où on ne les
@@ -10307,16 +10649,104 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        /**
+         * La bannière du voyage, sous celle du carnet.
+         *
+         * Comme elle, elle ne lit que des préférences : les étapes franchies
+         * et le lieu où l'on en est. Rien ici ne touche aux actifs, un onglet
+         * qui s'ouvre n'a pas à attendre le disque.
+         */
+        private fun banniereVoyage(activity: SettingsActivity): View {
+            val d = resources.displayMetrics.density
+            fun dp(v: Float) = (v * d).toInt()
+            val accent = Color.parseColor("#27864D")
+            return LinearLayout(activity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(16f), dp(14f), dp(16f), dp(14f))
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT,
+                    LinearLayout.LayoutParams.WRAP_CONTENT
+                ).apply { bottomMargin = dp(18f) }
+                background = GradientDrawable().apply {
+                    cornerRadius = 16f * d
+                    setColor(accent)
+                }
+                addView(TextView(activity).apply {
+                    text = "🗺️"
+                    textSize = 30f
+                    setPadding(0, 0, dp(14f), 0)
+                })
+                addView(LinearLayout(activity).apply {
+                    orientation = LinearLayout.VERTICAL
+                    layoutParams = LinearLayout.LayoutParams(
+                        0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
+                    )
+                    addView(TextView(activity).apply {
+                        text = "Vwayaj"
+                        textSize = 18f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                    })
+                    tvVoyageProgres = TextView(activity).apply {
+                        textSize = 13f
+                        setTypeface(null, Typeface.BOLD)
+                        setTextColor(Color.WHITE)
+                    }
+                    addView(tvVoyageProgres)
+                    addView(TextView(activity).apply {
+                        text = "Les six jeux, étape par étape, de lieu en lieu."
+                        textSize = 13f
+                        setTextColor(0xFFC9E7D4.toInt())
+                        setPadding(0, dp(2f), 0, 0)
+                    })
+                })
+                addView(TextView(activity).apply {
+                    text = "Ouvrir  ›"
+                    textSize = 14f
+                    setTypeface(null, Typeface.BOLD)
+                    setTextColor(accent)
+                    setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
+                    background = GradientDrawable().apply {
+                        cornerRadius = 20f * d
+                        setColor(Color.WHITE)
+                    }
+                })
+                isClickable = true
+                // Le voyage vit dans « Kréyòl an mwen » : la bannière y mène.
+                setOnClickListener {
+                    (activity as? SettingsActivity)?.allerAOnglet(TAB_STATS)
+                }
+                majBanniereVoyage()
+            }
+        }
+
+        private fun majBanniereVoyage() {
+            val ctx = context ?: return
+            val v = com.example.kreyolkeyboard.voyage.Voyage
+            val etape = v.etape(v.actuelle(ctx))
+            tvVoyageProgres?.text =
+                "Étape ${etape?.numero ?: 1} sur ${v.taille}" +
+                    (etape?.let { "  ·  ${it.nom}" } ?: "")
+        }
+
         override fun onResume() {
             super.onResume()
             majBanniereCarnet()
+            majBanniereVoyage()
             // Un jeu demandé depuis l'accueil (« Rejouer », « Réviser maintenant »)
             val activite = activity as? SettingsActivity ?: return
+            // Aucune partie en cours et aucune demandée : si une étape du
+            // voyage traînait, elle ne doit pas s'emparer de la prochaine
+            // partie jouée librement depuis le hub.
+            if (activite.jeuDemande == null && activite.jeuOuvert == -1) {
+                com.example.kreyolkeyboard.voyage.Voyage.quitter(activite)
+            }
             activite.jeuDemande?.let { nom ->
                 val revision = activite.revisionDemandee
                 activite.jeuDemande = null
                 activite.revisionDemandee = false
-                jeux.firstOrNull { it.nom == nom }?.let { jeu ->
+                ouvrables.firstOrNull { it.nom == nom }?.let { jeu ->
                     if (revision && nom == JEU_SONJE) ouvrirLeJeu(jeu, BoiteFragment.pourRevision())
                     else ouvrirLeJeu(jeu)
                 }
@@ -10451,10 +10881,18 @@ class SettingsActivity : AppCompatActivity() {
 
         private fun ouvrirLeJeu(jeu: Jeu, fragment: Fragment = jeu.fabrique()) {
             val conteneur = conteneurJeu ?: return
-            // Sonjé a sa propre carte sur l'accueil : seul un jeu devient
-            // « votre dernier jeu »
-            if (jeu.nom != JEU_SONJE) (activity as? SettingsActivity)?.retenirDernierJeu(jeu.emoji, jeu.nom)
-            (activity as? SettingsActivity)?.jeuOuvert = jeux.indexOf(jeu)
+            // Sonjé a sa propre carte sur l'accueil, et le voyage n'est pas
+            // une partie à reprendre : seul un jeu devient « votre dernier
+            // jeu »
+            if (jeu.nom != JEU_SONJE) {
+                (activity as? SettingsActivity)?.retenirDernierJeu(jeu.emoji, jeu.nom)
+            }
+            (activity as? SettingsActivity)?.jeuOuvert = ouvrables.indexOf(jeu)
+            // Un jeu lancé depuis le voyage y ramène, et la barre le dit.
+            val depuisLeVoyage =
+                com.example.kreyolkeyboard.voyage.Voyage.enCours(requireContext()) != null
+            tvBarreRetour?.text =
+                if (depuisLeVoyage) "‹  Retour au voyage" else "‹  Tous les jeux"
             if (!fragment.isAdded) {
                 childFragmentManager.beginTransaction().apply {
                     // Un seul jeu à la fois dans le cadre.
@@ -10471,9 +10909,28 @@ class SettingsActivity : AppCompatActivity() {
             retourAuChoix.isEnabled = true
         }
 
-        private fun fermerLeJeu() {
+        /**
+         * Public, et non `private` : le voyage ferme son propre écran par le
+         * chevron de son en-tête.
+         */
+        fun fermerLeJeu() {
             val conteneur = conteneurJeu ?: return
+            // La fin d'une étape ramène au voyage, qui montre ce qu'elle a
+            // donné, plutôt qu'au choix des jeux. Depuis la 27.35.0 le voyage
+            // est dans « Kréyòl an mwen » : on y retourne une fois le cadre
+            // rangé, pour que son fragment reprenne et lise le gain.
+            val ctx = context
+            val etapeEnCours = ctx != null &&
+                com.example.kreyolkeyboard.voyage.Voyage.enCours(ctx) != null
+            if (ctx != null && etapeEnCours) {
+                com.example.kreyolkeyboard.voyage.Voyage.quitter(ctx)
+            }
             (activity as? SettingsActivity)?.jeuOuvert = -1
+            // Le hub redevient visible sans repasser par onResume : les deux
+            // bannières se remettraient à jour au prochain onglet, trop tard
+            // pour la partie qu'on vient de finir.
+            majBanniereCarnet()
+            majBanniereVoyage()
             childFragmentManager.findFragmentById(conteneur.id)?.let {
                 childFragmentManager.beginTransaction().remove(it).commit()
             }
@@ -10482,6 +10939,7 @@ class SettingsActivity : AppCompatActivity() {
             grilleChoix?.visibility = View.VISIBLE
             (activity as? SettingsActivity)?.pleinEcranJeu(false)
             retourAuChoix.isEnabled = false
+            if (etapeEnCours) (activity as? SettingsActivity)?.allerAOnglet(TAB_STATS)
         }
 
         override fun onDestroyView() {
@@ -10490,6 +10948,8 @@ class SettingsActivity : AppCompatActivity() {
             conteneurJeu = null
             barreRetour = null
             grilleChoix = null
+            tvVoyageProgres = null
+            tvBarreRetour = null
         }
     }
 
@@ -10591,6 +11051,10 @@ class SettingsActivity : AppCompatActivity() {
             container: ViewGroup?,
             savedInstanceState: Bundle?
         ): View {
+            // Une étape du voyage s'ouvre à sa difficulté.
+            if (savedInstanceState == null) com.example.kreyolkeyboard.voyage.Voyage
+                .palierDemande(requireContext(), JeuCarte.MO_AN_PLAS)
+                ?.let { difficulte = CrosswordDifficulty.fromLevel(it) }
             val activity = requireActivity() as SettingsActivity
 
             val colonne = LinearLayout(activity).apply {
@@ -11164,6 +11628,11 @@ class SettingsActivity : AppCompatActivity() {
         private fun ouvrirPochette() {
             val partie = session ?: return
             val grille = partie.grid
+            context?.let {
+                com.example.kreyolkeyboard.voyage.Voyage.surPartieFinie(
+                    it, JeuCarte.MO_AN_PLAS, difficulte.level, resolus.size
+                )
+            }
             enleverPochette()
             Pochette.ouvrir(
                 fragment = this,
@@ -12838,6 +13307,7 @@ class SettingsActivity : AppCompatActivity() {
             private const val ARG_PAGE = "page"
             const val PAGE_GUIDE = "guide"
             const val PAGE_A_PROPOS = "a_propos"
+            const val PAGE_CHIFFRES = "chiffres"
 
             fun pour(page: String) = SheetFragment().apply {
                 arguments = Bundle().apply { putString(ARG_PAGE, page) }
@@ -12871,7 +13341,11 @@ class SettingsActivity : AppCompatActivity() {
                 setBackgroundColor(Matiere.couleur(Matiere.FOND))
                 setPadding(enDp(16), enDp(10), enDp(12), enDp(10))
                 addView(TextView(activity).apply {
-                    text = if (page == PAGE_GUIDE) "📖  Guide" else "ℹ️  À propos"
+                    text = when (page) {
+                        PAGE_GUIDE -> "📖  Guide"
+                        PAGE_CHIFFRES -> "📊  Mes chiffres"
+                        else -> "ℹ️  À propos"
+                    }
                     textSize = 20f
                     setTypeface(null, Typeface.BOLD)
                     setTextColor(Matiere.couleur(Matiere.ENCRE))
@@ -12916,7 +13390,11 @@ class SettingsActivity : AppCompatActivity() {
                 childFragmentManager.beginTransaction()
                     .replace(
                         hote.id,
-                        if (page == PAGE_GUIDE) GuideFragment() else AboutFragment()
+                        when (page) {
+                            PAGE_GUIDE -> GuideFragment()
+                            PAGE_CHIFFRES -> ChiffresFragment()
+                            else -> AboutFragment()
+                        }
                     )
                     .commit()
             }

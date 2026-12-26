@@ -58,8 +58,8 @@ android {
         minSdk = 24
         targetSdk = 36
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
-        versionCode = 272100
-        versionName "27.21.0"
+        versionCode = 273500
+        versionName "27.35.0"
         
         // Améliorer la compatibilité Samsung ULTRA
         multiDexEnabled true
@@ -129,6 +129,11 @@ android {
         // ./gradlew :app:testDebugUnitTest --tests '*PlancheFenetres*' -Pplanche=<dossier> [-PplancheLieux=GRANDE_ANSE,DATCHA] [-PplancheBetes] [-PplancheTrames=<n>] [-PplancheCartes] [-PplancheDos]
         unitTests.includeAndroidResources = true
         unitTests.all {
+            // Robolectric dessine ici sur un vrai canevas : les planches du
+            // carnet et du voyage allouent des bitmaps plein écran. Le tas de
+            // 512 Mo par défaut de Gradle finissait en OutOfMemoryError dans
+            // la suite entière, sur un test qui passe quand on le lance seul.
+            maxHeapSize = '2g'
             if (project.hasProperty('planche')) systemProperty 'planche', project.property('planche')
             if (project.hasProperty('plancheLieux')) systemProperty 'planche.lieux', project.property('plancheLieux')
             if (project.hasProperty('plancheCartes')) systemProperty 'planche.cartes', 'oui'

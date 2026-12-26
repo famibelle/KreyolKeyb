@@ -5,6 +5,145 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.35.0] - 2026-12-26
+
+« Kréyòl an mwen » ouvre maintenant sur votre voyage à travers la Guadeloupe.
+
+### 🔧 Modifié
+
+- **Le voyage est la page de « Kréyòl an mwen »** : l'onglet s'ouvre sur la carte, à l'étape où vous en êtes, au lieu de la montrer en vignette cinq écrans plus bas. Un bandeau la surmonte, qui garde votre niveau, le chemin jusqu'au palier suivant et vos mots découverts ; touchez-le et la page de chiffres s'ouvre en entier, avec le mot du jour, vos mots et vos titres. Le bandeau « Vwayaj » de l'onglet Jé mène désormais à cet onglet, et une partie lancée depuis une étape y revient pour vous dire ce qu'elle a donné.
+
+## [27.34.0] - 2026-12-26
+
+Neuf lieux du voyage se reconnaissent maintenant au premier coup d'œil.
+
+### ✨ Ajouté
+
+- **Les repères de lieu sur la carte du voyage** : le Mémorial ACTe et sa résille, la croix de la Pointe des Châteaux sur son rocher, le Grand Étang dans sa cuvette, la chute du Carbet, les deux Mamelles, le cratère fumant de la Soufrière, le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade. Un petit signe peint à côté de son jalon, qui dit le lieu sans rien raconter : le paysage, lui, reste à voir dans la fenêtre des cartes du carnet.
+
+### 🔧 Modifié
+
+- **La forêt du voyage ferme son couvert** : vue d'en haut, la forêt tropicale est dense et ne laisse presque aucune clairière. Le sentier y creuse la seule trouée, avec la rivière et la mare, par où le jour entre.
+
+## [27.33.0] - 2026-12-26
+
+Le voyage traverse maintenant huit pays, et non plus une seule forêt.
+
+### ✨ Ajouté
+
+- **La carte du voyage est découpée en huit terrains** : la ville basse et sa baie, la plaine à cannes et son cimetière en damier, les mornes secs, les plages, la mangrove, la forêt, la montagne et ses eaux chaudes, puis la mer et les îles. Le chemin change avec le pays : ponton de planches sur l'eau, trace de pas dans le sable, piste à ornières sur le morne, chemin de pierres à marches en montagne, sillage d'écume entre les îles. Et les bêtes suivent : les frégates au large, l'aigrette sur la mangrove, le colibri et l'agouti sous la forêt.
+
+## [27.32.0] - 2026-12-26
+
+Le chemin du voyage garde quelque chose pour qui regarde bien.
+
+### ✨ Ajouté
+
+- **Six cartes dorment sur le sentier du voyage**, une par région, sous les feuilles au bord du chemin. Chacune montre le lieu où elle était cachée. Elles ne remplacent aucune partie : les cartes se gagnent toujours en jouant, et il n'y en aura jamais plus de six à trouver. Si le chemin se laisse arpenter sans que rien ne vienne, il finit par vous faire un signe.
+
+## [27.31.0] - 2026-12-26
+
+La forêt du voyage répond au geste.
+
+### ✨ Ajouté
+
+- **Secouez le téléphone sur la carte du voyage** : l'agouti détale vers le couvert, le garde-bœufs s'arrache et bat plus vite, le colibri lâche son balisier et revient, un grand rond part sur chaque mare, et des feuilles tombent de la canopée sur le sentier. Tout se repose en trois secondes. C'est le même geste que sur une carte du carnet.
+
+## [27.30.0] - 2026-12-26
+
+La forêt du voyage a ses eaux et ses bêtes.
+
+### ✨ Ajouté
+
+- **Des rivières et des mares** dans la forêt de la carte, sous la canopée, avec leur berge de sable et le courant qui file. Le sentier franchit chaque rivière sur un petit pont de planches.
+- **Quatre bêtes de la forêt guadeloupéenne, qui bougent** : le colibri qui butine d'un balisier à l'autre, l'agouti qui traverse le sentier et disparaît sous le couvert, le garde-bœufs qui passe au-dessus de l'eau, et les ronds qui s'ouvrent sur une mare. Chacune se déplace à la manière de son espèce.
+
+## [27.29.0] - 2026-12-26
+
+La carte du mot du jour dit ce qu'il lui manque.
+
+### 🔧 Modifié
+
+- **Le médaillon d'une carte qui reste à gagner** : là où la monture dorée restait creuse, elle porte maintenant la pochette du mot du jour et la mention « carte à gagner ». Aucun jeu n'y est nommé, puisque aucun ne vous l'a donnée.
+- Les lecteurs d'écran l'annoncent comme la carte le montre.
+
+## [27.28.0] - 2026-12-26
+
+Le voyage se fait à travers la forêt.
+
+### 🔧 Modifié
+
+- **Un sentier de terre à la place des pointillés** : la terre est chaude là où vous êtes passé, pâle et reprise par l'herbe là où vous n'avez pas encore marché, avec ses cailloux et la trace du milieu.
+- **La forêt autour du chemin**, vue d'en haut comme sur une carte : des houppiers en trois verts, serrés aux deux bords de l'écran, clairsemés dans les boucles, et des fougères au bord de la terre.
+- **Le nom de chaque lieu est posé sur une étiquette de papier**, comme les panneaux de région : il se lit maintenant que le chemin passe dessous.
+
+## [27.27.0] - 2026-12-25
+
+L'application entière est ouverte, même quand le clavier n'est pas encore activé.
+
+### 🔧 Modifié
+
+- **Tout l'accueil, dès la première ouverture** : le mot du jour, les cartes à revoir, les sept jeux, le magazine, les réglages, le guide. Il fallait avant dérouler la page d'installation pour les atteindre.
+- **Une carte compacte dit où vous en êtes** : à activer, ou à rechoisir, avec son bouton et « Comment faire ? » qui déplie les explications, les jalons et le nom à chercher dans Android.
+- **La configuration détaillée est rangée** sous une ligne, « Installer le clavier, pas à pas », avec le clavier d'essai et le correcteur. Elle reste entière, elle n'est simplement plus devant le reste.
+- Le bandeau d'installation ancré en bas de l'écran disparaît : la carte du haut porte le même appel, sans couvrir la page.
+
+## [27.26.0] - 2026-12-25
+
+Le mot du jour ouvre sa carte.
+
+### 🔧 Modifié
+
+- **Toucher le mot du jour ouvre sa carte**, en grand, à retourner et à incliner, là où il ouvrait la fiche du Dictionnaire. Cette fiche reste à un geste : « Voir toute la fiche », au dos de la carte.
+- **Une carte qu'on n'a pas encore gagnée se présente comme telle** : ni numéro, ni date, ni jeu d'origine, ni partage, et son dos dit comment la gagner.
+
+## [27.25.0] - 2026-12-25
+
+Les jeux se montrent sur l'accueil au lieu de s'y nommer.
+
+### ✨ Ajouté
+
+- **La bande des jeux sur l'accueil** : les sept vignettes peintes, à faire défiler du doigt, sous « Jouer » et à côté d'un lien vers les sept jeux. Une touche sur l'une d'elles ouvre le jeu.
+- **L'ordre suit ce que vous faites** : le jeu de votre étape du voyage vient en premier, puis celui auquel vous avez joué en dernier, puis les autres.
+
+### 🔧 Modifié
+
+- La carte « Rejouer à … », qui nommait le dernier jeu sous un emoji de manette, laisse la place à cette bande.
+
+## [27.24.0] - 2026-12-25
+
+Les six jeux s'enchaînent en un voyage à travers la Guadeloupe.
+
+### ✨ Ajouté
+
+- **Vwayaj, votre voyage** : trente-deux étapes, une par lieu de vos cartes, en six régions, de la Place de la Victoire aux Saintes. Chaque étape est une partie d'un des six jeux ; la franchir ouvre la suivante. Hors du voyage, tous les jeux restent ouverts, à toutes leurs difficultés.
+- **Une étape garde ses mots** : le plus grand nombre de mots gagnés en une partie reste inscrit sur son jeton, et l'étape se rejoue autant de fois qu'on veut.
+- **Le voyage dans « Kréyòl an mwen »** : une bande montre où vous en êtes, la région que vous traversez, et reprend le voyage d'une touche.
+
+## [27.23.0] - 2026-12-25
+
+Toute l'application s'ouvre sans attendre le clavier.
+
+### 🔧 Modifié
+
+- **Les quatre onglets dès la première ouverture** : les jeux, les cartes, le dictionnaire et « Kréyòl an mwen » restaient cachés tant que le clavier n'avait pas été activé, alors qu'ils n'en ont pas besoin.
+- **L'accueil reste entier avec un autre clavier** : le mot du jour, les cartes à revoir, le dernier jeu et le magazine disparaissaient dès qu'on passait à un autre clavier.
+- **« Votre clavier kréyòl dort » tient en une carte** : le bouton pour le rechoisir est en haut de l'accueil, et le mode d'emploi se déplie si besoin.
+
+## [27.22.0] - 2026-12-25
+
+La pochette devient un vrai sachet de cartes à collectionner, toujours en madras.
+
+### ✨ Ajouté
+
+- **Un sachet à suspendre** : une soudure de métal avec sa fente, le nom en grand, trois cartes en éventail devant la pointe des Châteaux et sa croix, et une pastille qui compte les cartes.
+- **Une lumière qui suit la main** : le reflet glisse sur le sachet quand on penche le téléphone, et le film se creuse sous le doigt.
+- **D'où vient la pochette** : un petit dessin dans le coin rappelle le jeu qui l'a donnée.
+
+### 🔧 Modifié
+
+- **Le même sachet sur l'accueil** : la carte du mot du jour montre en petit la pochette qu'on va déchirer.
+
 ## [27.21.0] - 2026-12-25
 
 Les cinq autres jeux rejoignent *Fraz a twou* sur la table : tuiles en relief, perles de progression, bilan sur papier.
