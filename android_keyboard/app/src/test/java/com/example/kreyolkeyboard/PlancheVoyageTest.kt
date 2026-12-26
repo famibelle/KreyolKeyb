@@ -158,6 +158,41 @@ class PlancheVoyageTest {
         assertEquals("et tout se repose", 0f, faune.peur())
     }
 
+    /**
+     * Les huit terrains : chaque étape en a un, et aucun n'est resté
+     * inutilisé.
+     *
+     * Le second point est celui qui compte : un terrain écrit mais jamais
+     * attribué serait du code mort peint pour rien, et une étape oubliée
+     * retomberait en forêt sans que rien ne le dise.
+     */
+    @Test
+    fun lesHuitTerrainsServentEtChaqueEtapeALeSien() {
+        val route = com.example.kreyolkeyboard.voyage.VueVoyage(
+            RuntimeEnvironment.getApplication()
+        )
+        val vus = com.example.kreyolkeyboard.voyage.Voyage.ETAPES
+            .map { route.terrain(it.numero - 1) }
+        assertEquals("une étape sans terrain", 32, vus.size)
+        assertEquals(
+            "un terrain n'est attribué à aucune étape",
+            com.example.kreyolkeyboard.voyage.VueVoyage.Terrain.values().size,
+            vus.toSet().size
+        )
+        // Les terrains d'eau sont des suites, jamais des étapes isolées : un
+        // ponton d'un seul tronçon n'aurait ni départ ni arrivée.
+        for (eau in listOf(
+            com.example.kreyolkeyboard.voyage.VueVoyage.Terrain.MANGROVE,
+            com.example.kreyolkeyboard.voyage.VueVoyage.Terrain.MER
+        )) {
+            val index = vus.withIndex().filter { it.value == eau }.map { it.index }
+            assertEquals(
+                "$eau n'est pas d'un seul tenant",
+                index.last() - index.first() + 1, index.size
+            )
+        }
+    }
+
     @Test
     fun planche() {
         if (dossier == null) return

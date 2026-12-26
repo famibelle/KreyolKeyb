@@ -52,6 +52,27 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.33.0": [
+        {
+            "emoji": "\U0001F5FA",
+            "title": "Le voyage traverse huit pays",
+            "description": (
+                "La carte du voyage n'est plus une seule forêt : on passe "
+                "la ville basse et sa baie, la plaine à cannes et son "
+                "cimetière en damier, les mornes secs, les plages, la "
+                "mangrove, la forêt, la montagne et ses eaux chaudes, puis "
+                "la mer et les îles. Le chemin change avec le pays, ponton "
+                "de planches, trace de pas dans le sable, chemin de pierres "
+                "ou sillage d'écume, et les bêtes suivent : frégates au "
+                "large, aigrette sur la mangrove, colibri sous la forêt."
+            ),
+            "image": "Screenshots/nouveaute_27.33.0_zones_voyage.png",
+            "image_alt": (
+                "La carte du voyage à la traversée de la mangrove : l'eau, "
+                "les palétuviers et le ponton de planches."
+            ),
+        },
+    ],
     "27.32.0": [
         {
             "emoji": "\U0001F50D",

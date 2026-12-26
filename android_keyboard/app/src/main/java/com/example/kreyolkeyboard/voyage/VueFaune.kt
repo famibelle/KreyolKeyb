@@ -67,6 +67,7 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     private val feuilleMorte = Color.parseColor("#A9772F")
     private val feuilleHaute = Color.parseColor("#C98A33")
     private val nervure = Color.parseColor("#2F6A3B")
+    private val fregateEncre = Color.parseColor("#3A4A52")
 
     private val battement = Runnable { invalidate(); programmer() }
 
@@ -208,13 +209,29 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         for (i in etapes.indices) {
             val y = route.centreY(i)
             if (y < haut || y > bas) continue
-            when (route.espece(i)) {
-                0, 1 -> colibri(canvas, i, t, f)
-                2 -> agouti(canvas, i, t, f)
-                3 -> if (i % 5 == 3 || i % 4 == 1) gardeBoeufs(canvas, i, t, f)
-                4 -> rondsDeLaMare(canvas, i, t, f)
+            // Chaque bête chez elle : le colibri visite les balisiers de la
+            // forêt, l'agouti court sous le couvert, et sur l'eau de la
+            // mangrove il n'y a que l'aigrette et les rides.
+            when (route.terrain(i)) {
+                // Au large, la frégate : elle tourne sur les thermiques en
+                // dérivant, plane, et ne donne que de loin en loin deux
+                // battements lents. C'est sa manière de voler, et la seule.
+                VueVoyage.Terrain.MER, VueVoyage.Terrain.PLAGE -> fregate(canvas, i, t, f)
+                VueVoyage.Terrain.MANGROVE -> when (route.espece(i)) {
+                    0, 1, 2 -> gardeBoeufs(canvas, i, t, f)
+                    else -> ridesDuLagon(canvas, i, t, f)
+                }
+                else -> when (route.espece(i)) {
+                    0, 1 -> colibri(canvas, i, t, f)
+                    2 -> agouti(canvas, i, t, f)
+                    3 -> if (i % 5 == 3 || i % 4 == 1) gardeBoeufs(canvas, i, t, f)
+                    4 -> rondsDeLaMare(canvas, i, t, f)
+                }
             }
-            if (f > 0f) feuillesTombees(canvas, i, f)
+            // Rien ne tombe d'une canopée qu'il n'y a pas.
+            if (f > 0f && route.terrain(i) != VueVoyage.Terrain.MANGROVE) {
+                feuillesTombees(canvas, i, f)
+            }
             if ((i + 1) in caches) tasDeFeuilles(canvas, i, t, f)
         }
     }
@@ -349,6 +366,61 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     }
 
     /**
+     * Une frégate au large : un V arrondi qui dérive et tourne lentement.
+     *
+     * Elle ne bat des ailes que deux fois de temps en temps, et plane le
+     * reste du temps ; à la secousse, elle prend de la hauteur et s'éloigne.
+     */
+    private fun fregate(canvas: Canvas, i: Int, t: Float, f: Float) {
+        // Une par étape : à deux, le ciel se remplissait de V.
+        for (k in 0 until 1) {
+            val lent = t * 0.07f + route.alea(i, 860 + k)
+            val a = lent * 6.2832f
+            val rx = width * 0.3f
+            val cx = width * (0.2f + route.alea(i, 870 + k) * 0.6f) + cos(a) * rx * 0.5f
+            val cy = route.centreY(i) - route.pas * (0.2f + route.alea(i, 880 + k) * 0.6f) +
+                sin(a) * 18f * d - f * 30f * d
+            // Deux battements lents, puis le plané : le cycle est long.
+            val phase = ((t * 0.5f + route.alea(i, 890 + k) * 3f) % 6f)
+            val bat = if (phase < 1.2f) sin(phase * 5.2f) * 0.33f else 0f
+            val env = (9f + route.alea(i, 895 + k) * 4f) * d
+            p.style = Paint.Style.FILL
+            p.color = fregateEncre
+            p.alpha = 180
+            val aile = Path().apply {
+                moveTo(cx, cy)
+                quadTo(cx - env * 0.6f, cy - env * (0.5f + bat), cx - env, cy - env * (0.1f - bat))
+                quadTo(cx - env * 0.55f, cy - env * (0.12f + bat * 0.6f), cx, cy + env * 0.14f)
+                quadTo(cx + env * 0.55f, cy - env * (0.12f + bat * 0.6f), cx + env, cy - env * (0.1f - bat))
+                quadTo(cx + env * 0.6f, cy - env * (0.5f + bat), cx, cy)
+                close()
+            }
+            canvas.drawPath(aile, p)
+            p.alpha = 255
+        }
+    }
+
+    /**
+     * Les rides du lagon : de longs traits qui glissent et s'effacent, là où
+     * la mangrove n'a ni mare ni rivière.
+     */
+    private fun ridesDuLagon(canvas: Canvas, i: Int, t: Float, f: Float) {
+        p.style = Paint.Style.STROKE
+        p.color = ride
+        for (k in 0 until 4) {
+            val u = ((t * 0.12f + route.alea(i, 820 + k)) % 1f)
+            val x = width * route.alea(i, 830 + k) + u * 26f * d
+            val y = route.centreY(i) - route.pas * route.alea(i, 840 + k)
+            p.strokeWidth = (1.4f + f * 1.6f) * d
+            p.alpha = ((1f - kotlin.math.abs(u - 0.5f) * 2f) * 150).toInt().coerceIn(0, 255)
+            val l = (12f + route.alea(i, 850 + k) * 18f) * d
+            canvas.drawLine(x - l, y, x + l, y + 1.5f * d, p)
+        }
+        p.alpha = 255
+        p.style = Paint.Style.FILL
+    }
+
+    /**
      * Le centre du tas de feuilles de l'étape : au bord du sentier, à
      * mi-chemin entre deux jalons, du côté que l'empreinte décide.
      *
@@ -359,9 +431,21 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     internal fun positionTas(i: Int): FloatArray {
         val sur = route.pointSentier(i, 0.46f)
         val cote = if (route.alea(i, 460) > 0.5f) 1f else -1f
+        // En mer il n'y a pas de bord de sentier : le tas est posé sur le
+        // sable de l'île du jalon, et non flottant sur l'eau.
+        if (route.terrain(i) == VueVoyage.Terrain.MER) {
+            val r = route.rayonIle(i)
+            return floatArrayOf(
+                route.centreX(i) + cote * r * 0.62f,
+                route.centreY(i) + r * 0.5f
+            )
+        }
         // Assez loin du sentier pour que le tas se détache de la terre
         // battue, qui est de la même famille de couleurs que les feuilles.
-        return floatArrayOf(sur[0] + cote * 36f * d, sur[1])
+        // Sur l'eau, il n'y a pas de bord : les feuilles sont tombées sur
+        // les planches du ponton.
+        val ecart = if (route.terrain(i) == VueVoyage.Terrain.MANGROVE) 13f else 36f
+        return floatArrayOf(sur[0] + cote * ecart * d, sur[1])
     }
 
     /**

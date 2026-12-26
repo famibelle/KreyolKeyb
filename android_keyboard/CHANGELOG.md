@@ -5,6 +5,14 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.33.0] - 2026-12-26
+
+Le voyage traverse maintenant huit pays, et non plus une seule forêt.
+
+### ✨ Ajouté
+
+- **La carte du voyage est découpée en huit terrains** : la ville basse et sa baie, la plaine à cannes et son cimetière en damier, les mornes secs, les plages, la mangrove, la forêt, la montagne et ses eaux chaudes, puis la mer et les îles. Le chemin change avec le pays : ponton de planches sur l'eau, trace de pas dans le sable, piste à ornières sur le morne, chemin de pierres à marches en montagne, sillage d'écume entre les îles. Et les bêtes suivent : les frégates au large, l'aigrette sur la mangrove, le colibri et l'agouti sous la forêt.
+
 ## [27.32.0] - 2026-12-26
 
 Le chemin du voyage garde quelque chose pour qui regarde bien.
