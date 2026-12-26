@@ -5,6 +5,14 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.31.0] - 2026-12-26
+
+La forêt du voyage répond au geste.
+
+### ✨ Ajouté
+
+- **Secouez le téléphone sur la carte du voyage** : l'agouti détale vers le couvert, le garde-bœufs s'arrache et bat plus vite, le colibri lâche son balisier et revient, un grand rond part sur chaque mare, et des feuilles tombent de la canopée sur le sentier. Tout se repose en trois secondes. C'est le même geste que sur une carte du carnet.
+
 ## [27.30.0] - 2026-12-26
 
 La forêt du voyage a ses eaux et ses bêtes.

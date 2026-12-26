@@ -97,6 +97,34 @@ class PlancheVoyageTest {
         appui.recycle()
     }
 
+    /**
+     * La secousse réveille la forêt, puis tout se repose : l'image change au
+     * coup, et redevient celle du repos trois secondes après.
+     *
+     * Comparer les pixels est ici le seul contrôle honnête : ce qui bouge
+     * n'est pas une vue, c'est un dessin.
+     */
+    @Test
+    fun laSecousseReveilleLaForetPuisToutSeRepose() {
+        val vue = ecran()
+        val faune = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueFaune }
+            as com.example.kreyolkeyboard.voyage.VueFaune
+        fun image(): Bitmap {
+            org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
+            val b = Bitmap.createBitmap(vue.width, vue.height, Bitmap.Config.ARGB_8888)
+            vue.draw(Canvas(b))
+            return b
+        }
+        val repos = image()
+        faune.secouer(1f)
+        assertEquals("la forêt bouge au coup", false, repos.sameAs(image()))
+        assertEquals("la peur est entière", true, faune.peur() > 0.9f)
+        // Elle retombe seule : les bêtes reprennent leur train, qui n'est pas
+        // celui d'avant le coup, puisque leur horloge a tourné.
+        org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofMillis(3200))
+        assertEquals("et tout se repose", 0f, faune.peur())
+    }
+
     @Test
     fun planche() {
         if (dossier == null) return

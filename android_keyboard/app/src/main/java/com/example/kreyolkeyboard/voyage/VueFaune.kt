@@ -30,6 +30,14 @@ import kotlin.math.sin
  * bouge comme la sienne : le colibri est le seul à faire du sur-place, le
  * garde-bœufs bat des ailes sans planer, l'agouti traverse et disparaît sous
  * le couvert. Pas de chauve-souris, pas d'oiseau qui plane sans raison.
+ *
+ * **La secousse** est celle des cartes du carnet, au mot près : la même
+ * accélération linéaire, sans la pesanteur, le même seuil et le même repos de
+ * cent vingt millisecondes entre deux coups ([CarteOrnee]). Un coup sec fait
+ * détaler l'agouti, lève le garde-bœufs, chasse le colibri de son balisier,
+ * ouvre un grand rond sur chaque mare et décroche des feuilles de la canopée.
+ * Tout retombe en trois secondes, et rien n'est gardé : la peur est une
+ * date, et chaque bête lit l'heure.
  */
 class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
 
@@ -52,33 +60,109 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     private val pelageClair = Color.parseColor("#A9825A")
     private val ombre = Color.parseColor("#22000000")
     private val ride = Color.parseColor("#80FFFFFF")
+    private val feuilleVerte = Color.parseColor("#8FB375")
+    private val feuilleSeche = Color.parseColor("#C8A96B")
 
     private val battement = Runnable { invalidate(); programmer() }
+
+    private companion object {
+        /** Le seuil des cartes du carnet, sans la pesanteur : voir `CarteOrnee`. */
+        const val SEUIL_SECOUSSE = 12f
+    }
+
+    /** Quand le dernier coup a été donné, et sa force : toute la peur tient là. */
+    private var instantSecousse = 0L
+    private var forceSecousse = 0f
+    private var capteurs: android.hardware.SensorManager? = null
+
+    /**
+     * Le geste des cartes, repris tel quel : l'accélération **linéaire**,
+     * sans la pesanteur, qu'un téléphone posé ne donne jamais.
+     */
+    private val ecoute = object : android.hardware.SensorEventListener {
+        override fun onSensorChanged(e: android.hardware.SensorEvent) {
+            val v = e.values
+            val m = kotlin.math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2])
+            if (m < SEUIL_SECOUSSE) return
+            secouer(((m - SEUIL_SECOUSSE) / 20f).coerceIn(0.3f, 1f))
+        }
+
+        override fun onAccuracyChanged(capteur: android.hardware.Sensor?, precision: Int) = Unit
+    }
+
+    /**
+     * Un coup, de 0,3 à 1 : la forêt s'affole. Le repos de cent vingt
+     * millisecondes est celui des cartes, pour qu'une secousse un peu longue
+     * ne compte pas dix fois.
+     */
+    internal fun secouer(force: Float) {
+        val maintenant = SystemClock.uptimeMillis()
+        if (maintenant - instantSecousse < 120L) return
+        instantSecousse = maintenant
+        forceSecousse = force.coerceIn(0f, 1f)
+        invalidate()
+    }
+
+    /**
+     * Ce qu'il reste de la peur, de 1 au coup à 0 trois secondes après.
+     * Elle décroît vite au début, comme une bête qui part puis se calme.
+     */
+    internal fun peur(): Float {
+        if (instantSecousse == 0L) return 0f
+        val age = (SystemClock.uptimeMillis() - instantSecousse) / 3000f
+        if (age >= 1f) return 0f
+        val reste = 1f - age
+        return reste * reste * forceSecousse
+    }
+
+    private fun armer() {
+        if (capteurs != null) return
+        if (com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(context)) return
+        val m = context.getSystemService(Context.SENSOR_SERVICE)
+            as? android.hardware.SensorManager ?: return
+        val capteur = m.getDefaultSensor(android.hardware.Sensor.TYPE_LINEAR_ACCELERATION) ?: return
+        m.registerListener(ecoute, capteur, android.hardware.SensorManager.SENSOR_DELAY_GAME)
+        capteurs = m
+    }
+
+    private fun desarmer() {
+        capteurs?.unregisterListener(ecoute)
+        capteurs = null
+    }
 
     /** Vingt images par seconde : des bêtes lentes, et trois fois moins de travail. */
     private fun programmer() {
         if (anime) postOnAnimationDelayed(battement, 50L)
     }
 
+    /**
+     * Met la forêt en marche. Si le téléphone a coupé les animations, les
+     * bêtes restent où elles sont : elles se dessinent, elles ne bougent pas,
+     * et aucun capteur n'est armé.
+     */
     fun demarrer() {
         if (anime) return
+        if (com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(context)) return
         anime = true
+        armer()
         programmer()
     }
 
     fun arreter() {
         anime = false
         removeCallbacks(battement)
+        desarmer()
     }
 
     override fun onAttachedToWindow() {
         super.onAttachedToWindow()
-        if (anime) programmer()
+        if (anime) { armer(); programmer() }
     }
 
     override fun onDetachedFromWindow() {
         super.onDetachedFromWindow()
         removeCallbacks(battement)
+        desarmer()
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
@@ -87,17 +171,19 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         val t = (SystemClock.uptimeMillis() - depart) / 1000f
+        val f = peur()
         val haut = fenetre - route.pas
         val bas = fenetre + (if (hauteurFenetre > 0) hauteurFenetre else height) + route.pas
         for (i in etapes.indices) {
             val y = route.centreY(i)
             if (y < haut || y > bas) continue
             when (route.espece(i)) {
-                0, 1 -> colibri(canvas, i, t)
-                2 -> agouti(canvas, i, t)
-                3 -> if (i % 5 == 3 || i % 4 == 1) gardeBoeufs(canvas, i, t)
-                4 -> rondsDeLaMare(canvas, i, t)
+                0, 1 -> colibri(canvas, i, t, f)
+                2 -> agouti(canvas, i, t, f)
+                3 -> if (i % 5 == 3 || i % 4 == 1) gardeBoeufs(canvas, i, t, f)
+                4 -> rondsDeLaMare(canvas, i, t, f)
             }
+            if (f > 0f) feuillesTombees(canvas, i, f)
         }
     }
 
@@ -107,7 +193,7 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
      * battue, elles sont un voile : à soixante battements la seconde, aucun
      * écran ne les montrerait autrement.
      */
-    private fun colibri(canvas: Canvas, i: Int, t: Float) {
+    private fun colibri(canvas: Canvas, i: Int, t: Float, f: Float) {
         // Trois balisiers, peints par la route, visités à tour de rôle en six
         // secondes ; l'oiseau tient en l'air juste au-dessus de la fleur.
         val cycle = 6f
@@ -121,8 +207,13 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         val lisse = av * av * (3f - 2f * av)
         // Il se tient au-dessus de la fleur, et non dessus : c'est ce qui
         // donne au bec de quoi plonger dedans.
-        val cx = a[0] + (b[0] - a[0]) * lisse + sin(t * 9f) * 0.8f * d
-        val cy = a[1] + (b[1] - a[1]) * lisse + cos(t * 11f) * 0.8f * d - 7f * d
+        // Au coup sec il lâche sa fleur et file vers le couvert, puis
+        // revient : il ne disparaît pas, c'est le seul oiseau qui sache
+        // reculer et tenir en l'air.
+        val fuite = f * 70f * d
+        val ecartX = if (a[0] > width / 2f) fuite else -fuite
+        val cx = a[0] + (b[0] - a[0]) * lisse + sin(t * 9f) * 0.8f * d + ecartX
+        val cy = a[1] + (b[1] - a[1]) * lisse + cos(t * 11f) * 0.8f * d - 7f * d - fuite * 0.35f
 
         p.style = Paint.Style.FILL
         p.color = ombre
@@ -149,11 +240,13 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
      * L'agouti : il sort du couvert, traverse le sentier à petits bonds et
      * rentre de l'autre côté. Dix secondes de forêt pour quatre de traversée.
      */
-    private fun agouti(canvas: Canvas, i: Int, t: Float) {
+    private fun agouti(canvas: Canvas, i: Int, t: Float, f: Float) {
         val cycle = 14f
         val u = ((t + route.alea(i, 330) * cycle) % cycle)
         if (u > 5f) return
-        val av = u / 5f
+        // Secoué, il court : la traversée se fait au double, et la peur le
+        // pousse d'un coup vers le couvert.
+        val av = (u / 5f + f * 0.5f).coerceAtMost(1f)
         // Perpendiculairement au sentier, et sur le sentier : une bête qui
         // traverse coupe le chemin, elle ne le longe pas.
         val s = route.pointSentier(i, 0.3f + route.alea(i, 331) * 0.4f)
@@ -184,17 +277,19 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
      * coups d'ailes lents et continus. Il ne plane pas : seule la frégate le
      * fait, et elle est de la mer.
      */
-    private fun gardeBoeufs(canvas: Canvas, i: Int, t: Float) {
+    private fun gardeBoeufs(canvas: Canvas, i: Int, t: Float, f: Float) {
         val cycle = 16f
         val u = ((t + route.alea(i, 340) * cycle) % cycle) / cycle
         if (u > 0.62f) return
-        val av = u / 0.62f
+        // Levé par la secousse : il accélère et prend de la hauteur, sans
+        // jamais planer, comme bat l'aigrette.
+        val av = (u / 0.62f + f * 0.35f).coerceAtMost(1f)
         val sens = if (route.alea(i, 341) > 0.5f) 1f else -1f
         val x = if (sens > 0) -20f * d + (width + 40f * d) * av
         else width + 20f * d - (width + 40f * d) * av
         val y = route.centreY(i) - route.pas * (0.35f + route.alea(i, 342) * 0.25f) +
             sin(av * 3.2f) * 9f * d
-        val battue = sin(t * 4.4f + route.alea(i, 343) * 6f)
+        val battue = sin(t * (4.4f + f * 5f) + route.alea(i, 343) * 6f)
 
         p.style = Paint.Style.FILL
         p.color = ombre
@@ -221,11 +316,51 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         canvas.drawCircle(x + sens * 5.4f * d, y - 1.4f * d, 2f * d, p)
     }
 
+    /**
+     * Les feuilles décrochées par la secousse : elles tombent de la canopée
+     * sur le sentier, en tournant un peu, et se posent.
+     *
+     * Rien n'est gardé d'une image à l'autre : leur départ, leur dérive et
+     * leur vitesse viennent de l'empreinte de l'étape, et leur chute se lit
+     * dans ce qu'il reste de la peur.
+     */
+    private fun feuillesTombees(canvas: Canvas, i: Int, f: Float) {
+        val avance = 1f - kotlin.math.sqrt(f)
+        p.style = Paint.Style.FILL
+        for (k in 0 until 5) {
+            val depart = route.alea(i, 370 + k) * 0.3f
+            if (avance < depart) continue
+            val u = ((avance - depart) / (1f - depart)).coerceIn(0f, 1f)
+            val x = route.centreX(i) + (route.alea(i, 380 + k) - 0.5f) * width * 0.6f +
+                sin(u * 6f + k) * 7f * d
+            val y0 = route.centreY(i) - route.pas * (0.1f + route.alea(i, 390 + k) * 0.7f)
+            val y = y0 + u * 46f * d
+            val r = (2.6f + route.alea(i, 400 + k) * 1.8f) * d
+            p.color = if (route.alea(i, 410 + k) > 0.5f) feuilleSeche else feuilleVerte
+            p.alpha = ((1f - u) * 220).toInt().coerceIn(0, 255)
+            canvas.save()
+            canvas.rotate(u * 260f + k * 40f, x, y)
+            canvas.drawOval(x - r, y - r * 0.55f, x + r, y + r * 0.55f, p)
+            canvas.restore()
+        }
+        p.alpha = 255
+    }
+
     /** Les ronds d'une mare : une goutte, trois anneaux qui s'ouvrent et s'effacent. */
-    private fun rondsDeLaMare(canvas: Canvas, i: Int, t: Float) {
+    private fun rondsDeLaMare(canvas: Canvas, i: Int, t: Float, f: Float) {
         val m = route.centreMare(i) ?: return
         val cycle = 5f
         p.style = Paint.Style.STROKE
+        // La secousse remue toute la mare : un anneau large part du bord et
+        // se referme, par-dessus les ronds du repos.
+        if (f > 0f) {
+            val r = m[2] * (0.25f + 0.8f * (1f - f))
+            p.strokeWidth = 2.4f * f * d
+            p.color = ride
+            p.alpha = (200 * f).toInt()
+            canvas.drawOval(m[0] - r, m[1] - r * 0.7f, m[0] + r, m[1] + r * 0.7f, p)
+            p.alpha = 255
+        }
         for (k in 0 until 3) {
             val u = ((t + route.alea(i, 350 + k) * cycle + k * 1.4f) % cycle) / cycle
             val r = m[2] * (0.1f + 0.75f * u)
