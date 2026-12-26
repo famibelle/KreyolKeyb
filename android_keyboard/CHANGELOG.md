@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.30.0] - 2026-12-26
+
+La forêt du voyage a ses eaux et ses bêtes.
+
+### ✨ Ajouté
+
+- **Des rivières et des mares** dans la forêt de la carte, sous la canopée, avec leur berge de sable et le courant qui file. Le sentier franchit chaque rivière sur un petit pont de planches.
+- **Quatre bêtes de la forêt guadeloupéenne, qui bougent** : le colibri qui butine d'un balisier à l'autre, l'agouti qui traverse le sentier et disparaît sous le couvert, le garde-bœufs qui passe au-dessus de l'eau, et les ronds qui s'ouvrent sur une mare. Chacune se déplace à la manière de son espèce.
+
 ## [27.29.0] - 2026-12-26
 
 La carte du mot du jour dit ce qu'il lui manque.

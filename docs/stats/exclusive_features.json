@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.29.0",
+  "latest_version": "27.30.0",
   "as_of": "2026-12-26",
   "features": [
+    {
+      "version": "27.30.0",
+      "emoji": "🐦",
+      "title": "Des eaux et des bêtes dans la forêt du voyage",
+      "description": "La carte de Vwayaj a maintenant ses rivières et ses mares, sous la canopée, et le sentier franchit l'eau sur un petit pont de planches. Quatre bêtes de la forêt guadeloupéenne y vivent, chacune à sa manière : le colibri butine d'un balisier à l'autre et fait du sur-place, l'agouti traverse le sentier et disparaît sous le couvert, le garde-bœufs passe au-dessus de l'eau à coups d'ailes lents, et les ronds s'ouvrent sur la mare.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.30.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.30.0_eaux_et_betes.png",
+      "image_alt": "L'écran Vwayaj : le sentier de terre monte à travers une forêt vue d'en haut, traverse une rivière bleue sur un pont de planches, longe une mare ronde cerclée de sable où s'ouvrent des rides, et un colibri vert butine un balisier rouge au bord du chemin."
+    },
     {
       "version": "27.29.0",
       "emoji": "🏅",

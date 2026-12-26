@@ -54,7 +54,8 @@ class VueVoyage(context: Context) : View(context) {
 
     private val d = resources.displayMetrics.density
     private val sp = resources.displayMetrics.scaledDensity
-    private val pas = 124f * d
+    /** Lue par [VueFaune], qui place ses bêtes sur les mêmes jalons. */
+    internal val pas = 124f * d
     private val margeHaut = 76f * d
     // De quoi loger, sous la première étape, son nom puis le panneau de la
     // première région : à 72 points, le panneau couvrait le nom du lieu.
@@ -92,11 +93,22 @@ class VueVoyage(context: Context) : View(context) {
     private val terreEndormie = Color.parseColor("#D7CDBA")
     private val terreEndormieBord = Color.parseColor("#BFB49E")
 
+    /**
+     * L'eau douce de la forêt : une rivière plus claire au milieu, où le
+     * courant file, et sa berge de sable. Ce n'est pas le lagon des cartes :
+     * une eau de rivière descend de la montagne et porte du limon.
+     */
+    private val eau = Color.parseColor("#9BC6CB")
+    private val eauClaire = Color.parseColor("#BFDFE1")
+    private val eauProfonde = Color.parseColor("#7FAEB6")
+    private val berge = Color.parseColor("#DCCFB4")
+
     /** Trois verts de canopée, du plus clair (loin du sentier) au plus sombre. */
     private val feuillages = intArrayOf(
         Color.parseColor("#CBDDB4"), Color.parseColor("#AECB93"), Color.parseColor("#8FB375")
     )
     private val ombreFeuillage = Color.parseColor("#1A3F2E14")
+    private val fleurBalisier = Color.parseColor("#C0392B")
 
     private val fond = Paint(Paint.ANTI_ALIAS_FLAG)
     private val point = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -137,6 +149,7 @@ class VueVoyage(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
         dessinerRegions(canvas)
+        dessinerEaux(canvas)
         dessinerForet(canvas)
         dessinerSentier(canvas, e)
         etapes.indices.forEach { dessinerEtape(canvas, e, it) }
@@ -220,6 +233,10 @@ class VueVoyage(context: Context) : View(context) {
                 )
             }
             bosquet.alpha = 255
+            // Le petit pont, là où le sentier franchit une rivière : des
+            // planches en travers et deux longerons. Sans lui, le sentier
+            // plongeait dans l'eau et en ressortait.
+            if (i % 5 == 3) pont(canvas, i, chemin, passe)
             // Les fougères du bord : la forêt vient jusqu'à la terre, sinon
             // le sentier se lit comme une route posée sur une pelouse.
             bosquet.color = feuillages[2]
@@ -238,6 +255,51 @@ class VueVoyage(context: Context) : View(context) {
         }
     }
 
+    /**
+     * Le pont de planches du franchissement : il est posé là où le sentier
+     * coupe la rivière, cherché en parcourant le tronçon jusqu'au point le
+     * plus proche du fil de l'eau.
+     */
+    private fun pont(canvas: Canvas, i: Int, chemin: Path, passe: Boolean) {
+        val mRiv = PathMeasure(cheminRiviere(i), false)
+        val mSent = PathMeasure(chemin, false)
+        val a = FloatArray(2)
+        val b = FloatArray(2)
+        val tan = FloatArray(2)
+        var meilleur = -1f
+        var ecartMin = Float.MAX_VALUE
+        var s = 0f
+        while (s <= mSent.length) {
+            mSent.getPosTan(s, a, null)
+            var t = 0f
+            while (t <= mRiv.length) {
+                mRiv.getPosTan(t, b, null)
+                val e = hypot(a[0] - b[0], a[1] - b[1])
+                if (e < ecartMin) { ecartMin = e; meilleur = s }
+                t += 12f * d
+            }
+            s += 6f * d
+        }
+        if (meilleur < 0f || ecartMin > 14f * d) return
+        mSent.getPosTan(meilleur, a, tan)
+        canvas.save()
+        canvas.translate(a[0], a[1])
+        canvas.rotate(Math.toDegrees(kotlin.math.atan2(tan[1], tan[0]).toDouble()).toFloat())
+        val demi = sentier * 0.62f
+        jeton.color = ombreFeuillage
+        canvas.drawRect(-17f * d, -demi - 1f * d, 17f * d, demi + 4f * d, jeton)
+        jeton.color = if (passe) bois else Color.parseColor("#D9CDB4")
+        var px = -16f * d
+        while (px < 16f * d) {
+            canvas.drawRect(px, -demi, px + 4.2f * d, demi, jeton)
+            px += 6.2f * d
+        }
+        jeton.color = boisBord
+        canvas.drawRect(-16.5f * d, -demi - 1.6f * d, 16.5f * d, -demi + 0.8f * d, jeton)
+        canvas.drawRect(-16.5f * d, demi - 0.8f * d, 16.5f * d, demi + 1.6f * d, jeton)
+        canvas.restore()
+    }
+
     /** La courbe d'une étape à la suivante, celle que suivait le pointillé. */
     private fun tronçon(i: Int): Path {
         val x0 = centreX(i); val y0 = centreY(i)
@@ -246,6 +308,114 @@ class VueVoyage(context: Context) : View(context) {
             moveTo(x0, y0)
             cubicTo(x0, (y0 + y1) / 2, x1, (y0 + y1) / 2, x1, y1)
         }
+    }
+
+    /**
+     * Les eaux de la forêt : une rivière tous les cinq jalons, une mare tous
+     * les quatre, posées comme les touffes, par empreinte de l'étape.
+     *
+     * Elles passent **sous** la forêt : une rivière dont les berges
+     * disparaissent sous les arbres se lit comme un cours d'eau dans le
+     * sous-bois, là où une rivière posée par-dessus ferait un ruban peint sur
+     * les feuilles. Le sentier, lui, passe par-dessus : il la franchit sur un
+     * petit pont de planches, dessiné avec lui.
+     */
+    private fun dessinerEaux(canvas: Canvas) {
+        val vue = canvas.clipBounds
+        for (i in etapes.indices) {
+            val y = centreY(i)
+            if (y < vue.top - pas * 1.5f || y > vue.bottom + pas * 1.5f) continue
+            if (i % 5 == 3) riviere(canvas, i)
+            if (i % 4 == 1) mare(canvas, i)
+        }
+    }
+
+    /** Le fil d'une rivière, d'un bord à l'autre, à mi-chemin de deux étapes. */
+    private fun cheminRiviere(i: Int): Path {
+        val y = centreY(i) - pas * (0.42f + alea(i, 200) * 0.16f)
+        val a = pas * 0.16f
+        return Path().apply {
+            moveTo(-20f * d, y + a * (alea(i, 201) - 0.5f))
+            cubicTo(
+                width * 0.3f, y - a, width * 0.45f, y + a,
+                width * 0.62f, y + a * (alea(i, 202) - 0.5f)
+            )
+            quadTo(width * 0.85f, y - a * 0.8f, width + 20f * d, y + a * (alea(i, 203) - 0.5f))
+        }
+    }
+
+    private fun riviere(canvas: Canvas, i: Int) {
+        val chemin = cheminRiviere(i)
+        val large = (16f + alea(i, 204) * 8f) * d
+        voie.color = berge
+        voie.strokeWidth = large + 7f * d
+        canvas.drawPath(chemin, voie)
+        voie.color = eauProfonde
+        voie.strokeWidth = large
+        canvas.drawPath(chemin, voie)
+        voie.color = eau
+        voie.strokeWidth = large - 3f * d
+        canvas.drawPath(chemin, voie)
+        // Le fil du courant, par morceaux : une eau vive n'est pas un ruban.
+        voie.color = eauClaire
+        voie.strokeWidth = large * 0.2f
+        val mesure = PathMeasure(chemin, false)
+        val pos = FloatArray(2)
+        var s = 0f
+        var k = 0
+        while (s < mesure.length) {
+            val long = (20f + alea(i, 210 + k) * 26f) * d
+            mesure.getPosTan(s, pos, null)
+            val x0 = pos[0]; val y0 = pos[1]
+            mesure.getPosTan(minOf(s + long, mesure.length), pos, null)
+            canvas.drawLine(x0, y0 + (alea(i, 220 + k) - 0.5f) * large * 0.3f, pos[0], pos[1], voie)
+            s += long + (14f + alea(i, 230 + k) * 16f) * d
+            k++
+        }
+    }
+
+    /**
+     * Le centre et le rayon de la mare de l'étape [i], ou `null` s'il n'y en
+     * a pas : [VueFaune] y pose ses ronds, et doit les poser au même endroit.
+     */
+    internal fun centreMare(i: Int): FloatArray? {
+        if (i % 4 != 1) return null
+        val x = centreX(i)
+        val cx = if (x > width / 2f) x - width * (0.24f + alea(i, 240) * 0.1f)
+        else x + width * (0.24f + alea(i, 240) * 0.1f)
+        val r = (24f + alea(i, 242) * 16f) * d
+        if (cx < r || cx > width - r) return null
+        return floatArrayOf(cx, centreY(i) - pas * (0.2f + alea(i, 241) * 0.3f), r)
+    }
+
+    /** Une mare, du côté que le sentier laisse libre. */
+    private fun mare(canvas: Canvas, i: Int) {
+        val m = centreMare(i) ?: return
+        val cx = m[0]; val cy = m[1]; val r = m[2]
+        val contour = Path()
+        // Une mare n'est pas un disque : quatre ovales qui se chevauchent.
+        for (k in 0 until 4) {
+            val a = k / 4f * 6.2832f
+            val rk = r * (0.62f + alea(i, 250 + k) * 0.3f)
+            val dx = kotlin.math.cos(a) * r * 0.32f
+            val dy = kotlin.math.sin(a) * r * 0.22f
+            contour.addOval(cx + dx - rk, cy + dy - rk * 0.72f, cx + dx + rk, cy + dy + rk * 0.72f, Path.Direction.CW)
+        }
+        bosquet.color = berge
+        canvas.save()
+        canvas.scale(1.14f, 1.14f, cx, cy)
+        canvas.drawPath(contour, bosquet)
+        canvas.restore()
+        bosquet.color = eauProfonde
+        canvas.drawPath(contour, bosquet)
+        bosquet.color = eau
+        canvas.save()
+        canvas.scale(0.88f, 0.86f, cx, cy)
+        canvas.drawPath(contour, bosquet)
+        canvas.restore()
+        // Les rides ne sont pas peintes ici : [VueFaune] les ouvre une à une
+        // par-dessus, et deux rides immobiles sous des ronds qui s'ouvrent
+        // faisaient une eau à deux vitesses.
     }
 
     /**
@@ -290,9 +460,28 @@ class VueVoyage(context: Context) : View(context) {
                 }
                 val cy = y - pas * (0.5f - alea(i, 10 + k))
                 if (cx < -width * 0.15f || cx > width * 1.15f) continue
+                // Rien ne pousse dans l'eau : la mare garde sa clairière, et
+                // les ronds de [VueFaune] ne se dessinent plus sur des
+                // feuilles qui les recouvraient.
+                if (dansUneMare(cx, cy, r)) continue
                 touffe(canvas, cx, cy, r, i, k)
             }
+            // Les balisiers, là où un colibri vient butiner.
+            if (espece(i) <= 1) for (k in 0 until 3) {
+                val f = posteColibri(i, k)
+                balisier(canvas, f[0], f[1], i, k)
+            }
         }
+    }
+
+    /** La touffe tomberait-elle dans une mare voisine ? */
+    private fun dansUneMare(cx: Float, cy: Float, r: Float): Boolean {
+        for (j in etapes.indices) {
+            val m = centreMare(j) ?: continue
+            if (kotlin.math.abs(m[1] - cy) > pas * 1.2f) continue
+            if (hypot(m[0] - cx, m[1] - cy) < m[2] * 1.15f + r * 0.55f) return true
+        }
+        return false
     }
 
     /** Un houppier : quelques disques en grappe, son ombre portée dessous. */
@@ -316,10 +505,61 @@ class VueVoyage(context: Context) : View(context) {
     }
 
     /**
+     * L'espèce qui vit à l'étape [i] : 0 et 1 le colibri, 2 l'agouti, 3 le
+     * garde-bœufs au-dessus de l'eau, 4 les ronds de la mare, 5 rien.
+     *
+     * La route et [VueFaune] la lisent toutes deux : l'une peint les
+     * balisiers du colibri, l'autre l'oiseau qui les visite, et une fleur
+     * sans visiteur ou un visiteur sans fleur se verrait tout de suite.
+     */
+    internal fun espece(i: Int): Int = (alea(i, 300) * 6f).toInt().coerceIn(0, 5)
+
+    /** Les trois fleurs que visite le colibri de l'étape [i]. */
+    internal fun posteColibri(i: Int, k: Int): FloatArray {
+        val x = centreX(i)
+        val cote = if (x > width / 2f) -1f else 1f
+        val base = x + cote * width * (0.2f + alea(i, 301) * 0.14f)
+        val y0 = centreY(i) - pas * (0.25f + alea(i, 302) * 0.3f)
+        return floatArrayOf(
+            base + (alea(i, 310 + k) - 0.5f) * 44f * d,
+            y0 + (alea(i, 320 + k) - 0.5f) * 40f * d
+        )
+    }
+
+    /** Un point du sentier entre l'étape [i] et la suivante, et sa direction. */
+    internal fun pointSentier(i: Int, u: Float): FloatArray {
+        val mesure = PathMeasure(tronçon(i), false)
+        val pos = FloatArray(2)
+        val tan = FloatArray(2)
+        mesure.getPosTan(mesure.length * u, pos, tan)
+        return floatArrayOf(pos[0], pos[1], tan[0], tan[1])
+    }
+
+    /**
+     * Les balisiers du colibri : il en est le pollinisateur, et c'est pour
+     * cela qu'on en peint partout où il passe, comme dans la fenêtre des
+     * cartes. Une fleur en peigne, rouge, posée sur le sous-bois.
+     */
+    private fun balisier(canvas: Canvas, x: Float, y: Float, i: Int, k: Int) {
+        bosquet.color = feuillages[2]
+        canvas.drawOval(x - 5f * d, y - 3f * d, x + 5f * d, y + 3f * d, bosquet)
+        bosquet.color = fleurBalisier
+        val sens = if (alea(i, 360 + k) > 0.5f) 1f else -1f
+        for (j in 0 until 3) {
+            val bx = x + sens * (j - 1) * 2.6f * d
+            val by = y - j * 2.2f * d
+            canvas.drawRoundRect(
+                bx - 2.4f * d, by - 1.3f * d, bx + 2.4f * d, by + 1.3f * d,
+                1.2f * d, 1.2f * d, bosquet
+            )
+        }
+    }
+
+    /**
      * Un nombre entre 0 et 1, toujours le même pour un couple ([i], [k]) : la
      * forêt ne bouge pas d'une trame à l'autre, et aucun tirage n'est gardé.
      */
-    private fun alea(i: Int, k: Int): Float {
+    internal fun alea(i: Int, k: Int): Float {
         var h = (i * 73856093) xor (k * 19349663)
         h = h xor (h ushr 13)
         h *= 1274126177

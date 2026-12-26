@@ -7,6 +7,7 @@ import android.view.View
 import android.widget.TextView
 import com.example.kreyolkeyboard.voyage.Voyage
 import com.example.kreyolkeyboard.voyage.VoyageFragment
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
@@ -77,6 +78,23 @@ class PlancheVoyageTest {
         val bouton = texte(fragment.requireView(), "Franchissez l'étape 8")
         assertNotNull("une étape fermée devrait le dire", bouton)
         assertTrue("le bouton d'une étape fermée devrait être éteint", bouton?.isEnabled == false)
+    }
+
+    /**
+     * La vue des bêtes est posée sur la route : elle ne doit rien prendre du
+     * doigt, ou plus aucun jalon ne s'ouvrirait.
+     */
+    @Test
+    fun laFauneNeMangePasLesTouchers() {
+        val vue = ecran()
+        val faune = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueFaune }
+        assertNotNull("la vue des bêtes manque", faune)
+        val t = android.os.SystemClock.uptimeMillis()
+        val appui = android.view.MotionEvent.obtain(
+            t, t, android.view.MotionEvent.ACTION_DOWN, 50f, 50f, 0
+        )
+        assertEquals("elle laisse passer", false, faune!!.dispatchTouchEvent(appui))
+        appui.recycle()
     }
 
     @Test

@@ -30,6 +30,7 @@ class VoyageFragment : Fragment() {
 
     private var vue: VueVoyage? = null
     private var defilement: ScrollView? = null
+    private var faune: VueFaune? = null
     private var tvTotal: TextView? = null
     private var tvLieu: TextView? = null
     private var tvOu: TextView? = null
@@ -105,6 +106,10 @@ class VoyageFragment : Fragment() {
         })
 
         vue = VueVoyage(ctx).apply { surEtape = { numero -> choisir(numero) } }
+        // Les bêtes vivent dans leur propre vue, posée sur la route : elle
+        // seule se redessine vingt fois par seconde, et la route, qui porte
+        // deux mille traits sur quatre mille points de haut, ne bouge pas.
+        faune = VueFaune(ctx, vue!!)
         // La route dans sa carte aux coins ronds : à fleur d'écran, le papier
         // des régions touchait l'en-tête et la fiche.
         defilement = ScrollView(ctx).apply {
@@ -117,7 +122,20 @@ class VoyageFragment : Fragment() {
                 cornerRadius = 16f * d
                 setColor(Matiere.couleur(Matiere.PAPIER))
             }
-            addView(vue)
+            addView(android.widget.FrameLayout(ctx).apply {
+                layoutParams = android.widget.FrameLayout.LayoutParams(
+                    android.widget.FrameLayout.LayoutParams.MATCH_PARENT,
+                    android.widget.FrameLayout.LayoutParams.WRAP_CONTENT
+                )
+                addView(vue)
+                addView(faune)
+            })
+            // La vue des bêtes ne dessine que ce qui est dans la fenêtre : il
+            // lui faut donc savoir où l'on en est du défilement.
+            setOnScrollChangeListener { _, _, y, _, _ ->
+                faune?.fenetre = y
+                faune?.hauteurFenetre = height
+            }
         }
         colonne.addView(defilement)
 
@@ -313,6 +331,13 @@ class VoyageFragment : Fragment() {
         super.onResume()
         majTout()
         placerLeDefilement()
+        faune?.demarrer()
+    }
+
+    /** Rien ne bat des ailes quand l'écran n'est plus là. */
+    override fun onPause() {
+        super.onPause()
+        faune?.arreter()
     }
 
     /**
@@ -326,6 +351,8 @@ class VoyageFragment : Fragment() {
         val fenetre = defilement ?: return
         if (fenetre.height > 0) {
             vue?.let { fenetre.scrollTo(0, it.defilementVers(selection, fenetre.height)) }
+            faune?.fenetre = fenetre.scrollY
+            faune?.hauteurFenetre = fenetre.height
             return
         }
         fenetre.viewTreeObserver.addOnGlobalLayoutListener(
@@ -334,6 +361,8 @@ class VoyageFragment : Fragment() {
                     if (fenetre.height == 0) return
                     fenetre.viewTreeObserver.removeOnGlobalLayoutListener(this)
                     vue?.let { fenetre.scrollTo(0, it.defilementVers(selection, fenetre.height)) }
+                    faune?.fenetre = fenetre.scrollY
+                    faune?.hauteurFenetre = fenetre.height
                 }
             }
         )
