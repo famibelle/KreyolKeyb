@@ -1,8 +1,28 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.33.0",
+  "latest_version": "27.34.0",
   "as_of": "2026-12-26",
   "features": [
+    {
+      "version": "27.34.0",
+      "emoji": "🗿",
+      "title": "Neuf lieux se reconnaissent sur la carte",
+      "description": "La carte du voyage porte maintenant le signe de ses lieux : le Mémorial ACTe et sa résille, la croix de la Pointe des Châteaux sur son rocher, le Grand Étang dans sa cuvette, la chute du Carbet, les deux Mamelles, le cratère fumant de la Soufrière, le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade. Un petit signe à côté de son jalon : le paysage, lui, reste à voir dans la fenêtre des cartes du carnet.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.34.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
+      "image_alt": "La carte du voyage entre les îles : le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade, chacun posé sur son île."
+    },
+    {
+      "version": "27.34.0",
+      "emoji": "🌿",
+      "title": "La forêt du voyage ferme son couvert",
+      "description": "Vue d'en haut, la forêt tropicale est dense et ne laisse presque aucune clairière : la canopée se referme d'un bord à l'autre de la carte. Le sentier y creuse la seule trouée, avec la rivière et la mare, par où le jour entre.",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.34.0",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.34.0_foret_fermee.png",
+      "image_alt": "La carte du voyage en forêt : la canopée fermée, le sentier qui la traverse, une rivière et une mare."
+    },
     {
       "version": "27.33.0",
       "emoji": "🗺",

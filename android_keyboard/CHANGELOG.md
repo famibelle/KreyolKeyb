@@ -5,6 +5,18 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.34.0] - 2026-12-26
+
+Neuf lieux du voyage se reconnaissent maintenant au premier coup d'œil.
+
+### ✨ Ajouté
+
+- **Les repères de lieu sur la carte du voyage** : le Mémorial ACTe et sa résille, la croix de la Pointe des Châteaux sur son rocher, le Grand Étang dans sa cuvette, la chute du Carbet, les deux Mamelles, le cratère fumant de la Soufrière, le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade. Un petit signe peint à côté de son jalon, qui dit le lieu sans rien raconter : le paysage, lui, reste à voir dans la fenêtre des cartes du carnet.
+
+### 🔧 Modifié
+
+- **La forêt du voyage ferme son couvert** : vue d'en haut, la forêt tropicale est dense et ne laisse presque aucune clairière. Le sentier y creuse la seule trouée, avec la rivière et la mare, par où le jour entre.
+
 ## [27.33.0] - 2026-12-26
 
 Le voyage traverse maintenant huit pays, et non plus une seule forêt.

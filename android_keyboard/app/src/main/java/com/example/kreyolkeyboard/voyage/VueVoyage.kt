@@ -153,6 +153,10 @@ class VueVoyage(context: Context) : View(context) {
     private val tombe = Color.parseColor("#F4F1E8")
     private val damier = Color.parseColor("#3B3B3B")
     private val flamboyant = Color.parseColor("#C0392B")
+    private val granitNoir = Color.parseColor("#3A3A38")
+    private val resille = Color.parseColor("#AAF2EFE6")
+    private val falaise = Color.parseColor("#5A5753")
+    private val soufre = Color.parseColor("#6B6354")
 
     /** Trois verts de canopée, du plus clair (loin du sentier) au plus sombre. */
     private val feuillages = intArrayOf(
@@ -220,11 +224,13 @@ class VueVoyage(context: Context) : View(context) {
 
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
+        profils.clear()
         dessinerRegions(canvas)
         dessinerSols(canvas)
         dessinerEaux(canvas)
         dessinerForet(canvas)
         dessinerSentier(canvas, e)
+        dessinerReperes(canvas)
         etapes.indices.forEach { dessinerEtape(canvas, e, it) }
         dessinerPanneaux(canvas, e)
     }
@@ -333,6 +339,216 @@ class VueVoyage(context: Context) : View(context) {
                 canvas.drawCircle(fx - rf * 0.3f * cote, fy + rf * 0.8f, rf * 0.6f, bosquet)
             }
         }
+    }
+
+    // ---------------------------------------------------- les repères de lieu
+
+    /**
+     * Le signe d'un lieu, peint à côté de son jalon.
+     *
+     * **La carte reste une carte** : le repère fait quelques millimètres et
+     * se lit comme un signe, jamais comme une miniature du paysage que
+     * montre la fenêtre des cartes du carnet. Sinon les deux se
+     * concurrencent, et la fenêtre perd ce qui fait son effet, qui est
+     * d'être la seule à montrer le lieu pour de vrai.
+     *
+     * Neuf lieux en portent un, ceux qui se reconnaissent d'en haut à une
+     * forme et à une seule. Le damier de Morne-à-l'Eau en est le dixième,
+     * déjà peint : il fait à lui seul l'identité de sa zone.
+     */
+    private fun dessinerReperes(canvas: Canvas) {
+        val vue = canvas.clipBounds
+        for (i in etapes.indices) {
+            val y = centreY(i)
+            if (y < vue.top - pas || y > vue.bottom + pas) continue
+            val cote = if (centreX(i) > width / 2f) -1f else 1f
+            val x = centreX(i) + cote * (if (terrain(i) == Terrain.MER) 48f else 56f) * d
+            if (x < 24f * d || x > width - 24f * d) continue
+            when (i + 1) {
+                2 -> repereMemorial(canvas, x, y)
+                9 -> repereCroix(canvas, x, y)
+                19 -> repereEtang(canvas, x, y, i)
+                24 -> repereChute(canvas, x, y)
+                26 -> repereMamelles(canvas, x, y)
+                27 -> repereSoufriere(canvas, x, y)
+                29 -> repereMoulin(canvas, x, y)
+                30 -> repereGouffre(canvas, x, y)
+                31 -> rephare(canvas, x, y)
+            }
+        }
+    }
+
+    /** De quel côté le repère d'une étape se pose, 0 si elle n'en a pas. */
+    private fun aUnRepere(i: Int): Float = when (i + 1) {
+        2, 9, 19, 24, 26, 27, 29, 30, 31 ->
+            if (centreX(i) > width / 2f) -1f else 1f
+        else -> 0f
+    }
+
+    /** L'ombre commune à tous les repères : ils sont posés sur la carte. */
+    private fun ombreRepere(canvas: Canvas, x: Float, y: Float, r: Float) {
+        jeton.color = ombreFeuillage
+        canvas.drawOval(x - r, y - r * 0.4f + 3f * d, x + r, y + r * 0.5f + 3f * d, jeton)
+    }
+
+    /** Le Mémorial ACTe : le volume sombre et sa résille de rubans clairs. */
+    private fun repereMemorial(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 17f * d)
+        jeton.color = granitNoir
+        canvas.drawRoundRect(x - 17f * d, y - 10f * d, x + 17f * d, y + 10f * d, 4f * d, 4f * d, jeton)
+        // La résille : des rubans larges et espacés. Serrés, le bâtiment
+        // devenait une bande de roulement.
+        voie.color = resille
+        voie.strokeWidth = 2.2f * d
+        for (k in 0 until 3) {
+            val dx = -14f * d + k * 12f * d
+            canvas.drawLine(x + dx, y + 9f * d, x + dx + 14f * d, y - 9f * d, voie)
+            canvas.drawLine(x + dx, y - 9f * d, x + dx + 14f * d, y + 9f * d, voie)
+        }
+    }
+
+    /** La croix de la Pointe des Châteaux, sur son rocher. */
+    private fun repereCroix(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 12f * d)
+        jeton.color = calcaireOmbre
+        val roche = Path().apply {
+            moveTo(x - 12f * d, y + 7f * d)
+            lineTo(x - 5f * d, y - 3f * d)
+            lineTo(x + 4f * d, y - 1f * d)
+            lineTo(x + 12f * d, y + 7f * d)
+            close()
+        }
+        canvas.drawPath(roche, jeton)
+        voie.color = granitNoir
+        voie.strokeWidth = 2.4f * d
+        canvas.drawLine(x, y - 16f * d, x, y - 1f * d, voie)
+        canvas.drawLine(x - 4.5f * d, y - 12f * d, x + 4.5f * d, y - 12f * d, voie)
+    }
+
+    /** Le Grand Étang : le lac dans sa cuvette, vu d'en haut. */
+    private fun repereEtang(canvas: Canvas, x: Float, y: Float, i: Int) {
+        ombreRepere(canvas, x, y, 25f * d)
+        jeton.color = feuillages[2]
+        canvas.drawOval(x - 25f * d, y - 17f * d, x + 25f * d, y + 17f * d, jeton)
+        jeton.color = berge
+        canvas.drawOval(x - 21f * d, y - 14f * d, x + 21f * d, y + 14f * d, jeton)
+        jeton.color = eauProfonde
+        canvas.drawOval(x - 18f * d, y - 12f * d, x + 18f * d, y + 12f * d, jeton)
+        jeton.color = eau
+        canvas.drawOval(x - 14f * d, y - 8.5f * d, x + 15f * d, y + 9f * d, jeton)
+        // Les deux langues de marais de la rive droite, en touffes rondes.
+        jeton.color = feuillages[1]
+        for (k in 0 until 4) {
+            canvas.drawCircle(x + (9f + k * 4f) * d, y + (3f - k * 3f) * d, 3.2f * d, jeton)
+        }
+    }
+
+    /** Les chutes du Carbet : le rideau blanc sur la face noire. */
+    private fun repereChute(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 14f * d)
+        jeton.color = falaise
+        canvas.drawRoundRect(x - 14f * d, y - 14f * d, x + 14f * d, y + 6f * d, 3f * d, 3f * d, jeton)
+        jeton.color = ecume
+        val rideau = Path().apply {
+            moveTo(x - 4.5f * d, y - 13f * d)
+            lineTo(x + 4.5f * d, y - 13f * d)
+            lineTo(x + 7f * d, y + 5f * d)
+            lineTo(x - 7f * d, y + 5f * d)
+            close()
+        }
+        canvas.drawPath(rideau, jeton)
+        // L'écume du pied, en bande bosselée : en perles, elle fait un collier.
+        canvas.drawOval(x - 11f * d, y + 2f * d, x + 11f * d, y + 10f * d, jeton)
+        jeton.color = eauClaire
+        canvas.drawOval(x - 7f * d, y + 4f * d, x + 7f * d, y + 8.5f * d, jeton)
+    }
+
+    /** Les Mamelles : deux mornes ronds côte à côte, en courbes. */
+    private fun repereMamelles(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 20f * d)
+        voie.strokeWidth = 1.8f * d
+        for (cote in floatArrayOf(-1f, 1f)) {
+            val cx = x + cote * 10f * d
+            jeton.color = brousseHaute
+            canvas.drawCircle(cx, y, 10f * d, jeton)
+            voie.color = courbeNiveau
+            canvas.drawCircle(cx, y, 6.5f * d, voie)
+            canvas.drawCircle(cx, y, 3f * d, voie)
+        }
+    }
+
+    /** La Soufrière : la couronne du dôme et sa fumerolle. */
+    private fun repereSoufriere(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 18f * d)
+        jeton.color = roche
+        canvas.drawCircle(x, y, 21f * d, jeton)
+        jeton.color = rocheClaire
+        canvas.drawCircle(x, y, 15f * d, jeton)
+        // Le cratère : une bouche sombre, pas un œil. Un disque noir au
+        // milieu d'un cercle gris se lisait comme une cible.
+        jeton.color = soufre
+        canvas.drawOval(x - 7f * d, y - 4.5f * d, x + 7f * d, y + 4.5f * d, jeton)
+        voie.color = courbeNiveau
+        voie.strokeWidth = 1.6f * d
+        canvas.drawCircle(x, y, 18f * d, voie)
+        fond.color = vapeur
+        for (k in 0 until 4) {
+            fond.alpha = 190 - k * 38
+            val r = (8f + k * 6f) * d
+            canvas.drawOval(x - r, y - 12f * d - k * 9f * d - r * 0.45f,
+                x + r, y - 12f * d - k * 9f * d + r * 0.45f, fond)
+        }
+        fond.alpha = 255
+    }
+
+    /** Le moulin de Marie-Galante : la tour et ses quatre ailes, vues d'en haut. */
+    private fun repereMoulin(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 15f * d)
+        voie.color = boisBord
+        voie.strokeWidth = 2.6f * d
+        for (k in 0 until 4) {
+            val a = k * 1.5708f + 0.4f
+            canvas.drawLine(x, y, x + cos(a) * 15f * d, y + sin(a) * 15f * d, voie)
+        }
+        jeton.color = calcaireOmbre
+        canvas.drawCircle(x, y, 7.5f * d, jeton)
+        jeton.color = calcaire
+        canvas.drawCircle(x, y, 5f * d, jeton)
+    }
+
+    /** La Gueule Grand Gouffre : le trou dans le plateau, au ras de la falaise. */
+    private fun repereGouffre(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 15f * d)
+        jeton.color = calcaire
+        canvas.drawOval(x - 15f * d, y - 10f * d, x + 15f * d, y + 10f * d, jeton)
+        jeton.color = calcaireOmbre
+        canvas.drawOval(x - 11f * d, y - 7f * d, x + 11f * d, y + 7f * d, jeton)
+        jeton.color = granitNoir
+        canvas.drawOval(x - 8.5f * d, y - 5f * d, x + 8.5f * d, y + 5f * d, jeton)
+        // L'eau, au fond du trou, par où la mer entre.
+        jeton.color = mer
+        canvas.drawOval(x - 5f * d, y + 0.5f * d, x + 6f * d, y + 4.5f * d, jeton)
+    }
+
+    /** Le phare de la Désirade : la tour blanche et son faisceau. */
+    private fun rephare(canvas: Canvas, x: Float, y: Float) {
+        ombreRepere(canvas, x, y, 11f * d)
+        jeton.color = vapeur
+        jeton.alpha = 130
+        val faisceau = Path().apply {
+            moveTo(x, y - 6f * d)
+            lineTo(x + 26f * d, y - 16f * d)
+            lineTo(x + 26f * d, y + 4f * d)
+            close()
+        }
+        canvas.drawPath(faisceau, jeton)
+        jeton.alpha = 255
+        jeton.color = calcaire
+        canvas.drawRect(x - 4.5f * d, y - 10f * d, x + 4.5f * d, y + 8f * d, jeton)
+        jeton.color = toitRouge
+        canvas.drawRect(x - 5.5f * d, y - 14f * d, x + 5.5f * d, y - 10f * d, jeton)
+        jeton.color = calcaireOmbre
+        canvas.drawRect(x - 7f * d, y + 8f * d, x + 7f * d, y + 11f * d, jeton)
     }
 
     // ------------------------------------------------ la ville et la plaine
@@ -645,7 +861,13 @@ class VueVoyage(context: Context) : View(context) {
 
     private fun couvertMer(canvas: Canvas, i: Int) {
         // L'île du jalon, sous le jeton : sable, verdure et son ourlet d'écume.
-        ile(canvas, centreX(i), centreY(i), rayonIle(i), i, 0)
+        // Celle qui porte un repère s'allonge vers lui : posé sur l'eau, le
+        // moulin ou le phare flottait.
+        val r = aUnRepere(i)
+        ile(
+            canvas, centreX(i) + r * 20f * d, centreY(i), rayonIle(i), i, 0,
+            if (r == 0f) 1f else 1.5f
+        )
         // Deux îlets au plus, et petits : à quatre, la mer n'était plus une
         // traversée mais un semis de taches.
         for (p in ilets(i)) ile(canvas, p[0], p[1], p[2], i, p[3].toInt())
@@ -696,8 +918,9 @@ class VueVoyage(context: Context) : View(context) {
     }
 
     /** Une île vue d'en haut : l'ourlet d'écume, le sable, la verdure. */
-    private fun ile(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int) {
-        val large = 1f + (alea(i, 1250 + k) - 0.5f) * 0.6f
+    private fun ile(canvas: Canvas, cx: Float, cy: Float, r: Float, i: Int, k: Int,
+                    etire: Float = 1f) {
+        val large = (1f + (alea(i, 1250 + k) - 0.5f) * 0.6f) * etire
         jeton.color = ecume
         canvas.drawOval(cx - r * large - 3f * d, cy - r / large - 3f * d,
             cx + r * large + 3f * d, cy + r / large + 3f * d, jeton)
@@ -1465,37 +1688,51 @@ class VueVoyage(context: Context) : View(context) {
             if (terrain(i) == Terrain.MORNE_SEC) { couvertMorneSec(canvas, i); continue }
             if (terrain(i) == Terrain.VILLE) { couvertVille(canvas, i); continue }
             if (terrain(i) == Terrain.PLAINE) { couvertPlaine(canvas, i); continue }
-            val x = centreX(i)
-            for (k in 0 until 14) {
-                // Huit touffes serrées aux deux bords, en deux rangs qui se
-                // recouvrent pour que la forêt s'y ferme, six au large.
-                val bord = k < 8
-                val gauche = if (bord) k % 2 == 0 else x > width / 2f
-                val cx: Float
-                val r: Float
-                if (bord) {
-                    // Le rang du dehors déborde de l'écran : une forêt qui
-                    // s'arrête net sur une touffe entière se lit comme un
-                    // bosquet posé là.
-                    val dehors = k < 4
-                    val marge = if (dehors) width * (-0.04f + alea(i, k) * 0.06f)
-                    else width * (0.09f + alea(i, k) * 0.07f)
-                    cx = if (gauche) marge else width - marge
-                    r = (if (dehors) 26f + alea(i, 30 + k) * 16f else 15f + alea(i, 30 + k) * 12f) * d
-                } else {
-                    // Du côté où le sentier s'éloigne du bord, il reste une
-                    // clairière : c'est là que la forêt revient vers le mot.
-                    val ecart = width * (0.22f + alea(i, 20 + k) * 0.16f)
-                    cx = if (gauche) x - ecart else x + ecart
-                    r = (12f + alea(i, 30 + k) * 14f) * d
+            // **La forêt tropicale ferme le couvert** (propriétaire,
+            // 2026-12-26 : « extrêmement dense et touffu, vu de la canopée on
+            // ne voit quasiment aucune zone de clairière »). Les houppiers
+            // sont semés sur une grille serrée qui couvre toute la bande, et
+            // non plus en touffes de bord laissant voir le papier entre
+            // elles. Le sentier est peint par-dessus : c'est lui qui ouvre la
+            // seule trouée, comme une trace coupée dans le couvert.
+            val hautBande = centreY(i) - pas
+            val basBande = centreY(i) + if (i == 0) pas else 0f
+            val maille = 26f * d
+            var ligne = 0
+            var cy = hautBande - maille
+            while (cy < basBande + maille) {
+                // Un rang sur deux décalé d'une demi-maille : alignés, les
+                // houppiers se lisent comme un verger.
+                val decal = if (ligne % 2 == 0) 0f else maille * 0.5f
+                var colonne = 0
+                var cx = -maille + decal
+                while (cx < width + maille) {
+                    val k = ligne * 23 + colonne
+                    val px = cx + (alea(i, 300 + k % 97) - 0.5f) * maille * 0.8f
+                    val py = cy + (alea(i, 400 + k % 89) - 0.5f) * maille * 0.8f
+                    // Les houppiers débordent largement de leur maille, donc
+                    // le couvert se referme sur lui-même.
+                    val r = (19f + alea(i, 500 + k % 83) * 13f) * d
+                    cx += maille
+                    colonne++
+                    if (py < hautBande - maille || py > basBande + maille) continue
+                    // Rien ne pousse dans l'eau : la mare et la rivière gardent
+                    // leur trouée, car c'est par là que le jour entre.
+                    if (dansUneMare(px, py, r)) continue
+                    if (surUneRiviere(px, py, r)) continue
+                    touffe(canvas, px, py, r, i, k % 61)
                 }
-                val cy = y - pas * (0.5f - alea(i, 10 + k))
-                if (cx < -width * 0.15f || cx > width * 1.15f) continue
-                // Rien ne pousse dans l'eau : la mare garde sa clairière, et
-                // les ronds de [VueFaune] ne se dessinent plus sur des
-                // feuilles qui les recouvraient.
-                if (dansUneMare(cx, cy, r)) continue
-                touffe(canvas, cx, cy, r, i, k)
+                cy += maille * 0.8f
+                ligne++
+            }
+            // Quelques géants émergents, plus larges et plus sombres : une
+            // canopée d'un seul calibre se lit comme une éponge.
+            for (k in 0 until 5) {
+                val px = width * (-0.05f + alea(i, 600 + k) * 1.1f)
+                val py = hautBande + (basBande - hautBande) * alea(i, 610 + k)
+                val r = (34f + alea(i, 620 + k) * 12f) * d
+                if (dansUneMare(px, py, r) || surUneRiviere(px, py, r)) continue
+                touffe(canvas, px, py, r, i, 70 + k)
             }
             // Les balisiers, là où un colibri vient butiner.
             if (espece(i) <= 1) for (k in 0 until 3) {
@@ -1504,6 +1741,45 @@ class VueVoyage(context: Context) : View(context) {
             }
         }
     }
+
+    /**
+     * La touffe tomberait-elle sur une rivière voisine ?
+     *
+     * Une rivière ouvre le couvert pour de bon : c'est par là que le jour
+     * entre dans la forêt. Sous une canopée fermée, un cours d'eau peint
+     * dessous ne se verrait simplement plus.
+     */
+    private fun surUneRiviere(cx: Float, cy: Float, r: Float): Boolean {
+        for (j in etapes.indices) {
+            if (j % 5 != 3) continue
+            if (terrain(j) != Terrain.FORET && terrain(j) != Terrain.MONTAGNE) continue
+            val profil = profilRiviere(j)
+            val k = ((cx / width) * (PROFIL - 1)).toInt().coerceIn(0, PROFIL - 1)
+            if (kotlin.math.abs(profil[k] - cy) < 14f * d + r * 0.45f) return true
+        }
+        return false
+    }
+
+    /**
+     * La hauteur de la rivière d'une étape, échantillonnée en travers de
+     * l'écran.
+     *
+     * Mesurer le vrai chemin pour chaque houppier coûterait une mesure de
+     * courbe par touffe ; trente-trois points suffisent à dire où l'eau
+     * passe. Le tableau se refait à chaque trame, la vue ne se redessinant
+     * qu'au défilement.
+     */
+    private fun profilRiviere(j: Int): FloatArray = profils.getOrPut(j) {
+        val mesure = PathMeasure(cheminRiviere(j), false)
+        val pos = FloatArray(2)
+        FloatArray(PROFIL) { k ->
+            mesure.getPosTan(mesure.length * k / (PROFIL - 1f), pos, null)
+            pos[1]
+        }
+    }
+
+    private val profils = HashMap<Int, FloatArray>()
+    private val PROFIL = 33
 
     /** La touffe tomberait-elle dans une mare voisine ? */
     private fun dansUneMare(cx: Float, cy: Float, r: Float): Boolean {

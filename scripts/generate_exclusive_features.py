@@ -52,6 +52,45 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.34.0": [
+        {
+            "emoji": "\U0001F5FF",
+            "title": "Neuf lieux se reconnaissent sur la carte",
+            "description": (
+                "La carte du voyage porte maintenant le signe de ses lieux : "
+                "le M\u00e9morial ACTe et sa r\u00e9sille, la croix de la "
+                "Pointe des Ch\u00e2teaux sur son rocher, le Grand \u00c9tang "
+                "dans sa cuvette, la chute du Carbet, les deux Mamelles, le "
+                "crat\u00e8re fumant de la Soufri\u00e8re, le moulin de "
+                "Marie-Galante, le trou de la Gueule Grand Gouffre et le "
+                "phare de la D\u00e9sirade. Un petit signe \u00e0 c\u00f4t\u00e9 "
+                "de son jalon : le paysage, lui, reste \u00e0 voir dans la "
+                "fen\u00eatre des cartes du carnet."
+            ),
+            "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
+            "image_alt": (
+                "La carte du voyage entre les \u00eeles : le moulin de "
+                "Marie-Galante, le trou de la Gueule Grand Gouffre et le "
+                "phare de la D\u00e9sirade, chacun pos\u00e9 sur son \u00eele."
+            ),
+        },
+        {
+            "emoji": "\U0001F33F",
+            "title": "La for\u00eat du voyage ferme son couvert",
+            "description": (
+                "Vue d'en haut, la for\u00eat tropicale est dense et ne laisse "
+                "presque aucune clairi\u00e8re : la canop\u00e9e se referme d'un "
+                "bord \u00e0 l'autre de la carte. Le sentier y creuse la seule "
+                "trou\u00e9e, avec la rivi\u00e8re et la mare, par o\u00f9 le jour "
+                "entre."
+            ),
+            "image": "Screenshots/nouveaute_27.34.0_foret_fermee.png",
+            "image_alt": (
+                "La carte du voyage en for\u00eat : la canop\u00e9e ferm\u00e9e, le "
+                "sentier qui la traverse, une rivi\u00e8re et une mare."
+            ),
+        },
+    ],
     "27.33.0": [
         {
             "emoji": "\U0001F5FA",
