@@ -5,7 +5,7 @@ description: Créer, modifier ou publier un numéro du magazine Klavyé Kréyòl
 
 # Le magazine Klavyé Kréyòl
 
-Trois séries mensuelles, gratuites, de 16 pages A4 (18 pour les numéros 1) : `a1-n01` (débuter), `a2-n01` (avancer), `b1-n01` (discuter). Un numéro est un dossier `magazine/<numéro>/` dont `construire.py` écrit toutes les pages. Le n° 1 de chaque série est le modèle : l'ouvrir et regarder son PDF avant d'écrire.
+Trois séries mensuelles, gratuites, de 18 à 21 pages A4 (depuis les numéros de janvier 2027 : 19 pour l'A1, 21 pour l'A2 et le B1) : `a1-n01` (débuter), `a2-n01` (avancer), `b1-n01` (discuter). Un numéro est un dossier `magazine/<numéro>/` dont `construire.py` écrit toutes les pages. Le n° 1 de chaque série est le modèle : l'ouvrir et regarder son PDF avant d'écrire.
 
 Le magazine est en français ; le kréyòl est ce qu'on apprend. Lire `docs/CLAUDE.md` avant de toucher au site.
 
@@ -44,12 +44,14 @@ Pour un changement de style, montrer une seule page avant de la décliner dans l
 | 11 à 13 | L'heure, lecture, questions | Météo, lecture, questions | Questions, orthographe, écrire |
 | 14 | Mots croisés et solutions | idem | idem |
 | 15 | **La carte du numéro et son lieu** | idem | idem |
-| 16 | **Notre application**, le défi du mois | idem | idem |
+| Avant-dernière, dès le n° 2 | **Le calendrier du mois**, une phrase à dire | une phrase pour inviter | une question à poser |
+| Dernière | **Notre application**, le défi du mois | idem | idem |
 
 La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jour avec les titres.
 
 - **« An tan lontan » : une page dans chaque numéro, dans les trois séries, à partir du n° 2.** Elle explique la vie en Guadeloupe à cette époque, à partir du thème du mois : qui faisait quoi, avec quels outils, comment on mangeait, circulait, travaillait. Les mots viennent ensuite. Une scène dessinée, un encadré « La vie en ce temps-là », un objet ou un geste expliqué, un exercice. Le sujet du mois est dans `PROGRAMME-2027.md`, le modèle est la page 11 de `a1-n02`. Chaque fait a sa source dans `LIEUX.md`. La peine du travail se dit, sans la montrer comme un décor. **Dans les trois numéros 1 (18 pages) et le spécial (6 pages), c'est une double page**, ajoutée par `double()` de `antan.py` : à gauche on regarde les vraies photos, à droite on comprend et on s'exerce avec la règle du numéro. `python3 magazine/carte_postale.py` redresse une photo du livre. **La source est d'abord le livre que Medhi a donné**, *Scènes des Antilles antan lontan* (HC Éditions, 2009), en sept PDF : relire ses pages avant d'écrire, en tirer la scène, les objets, les gestes et l'explication, et le citer au bas de la page. Internet ne sert qu'à compléter. **Les textes et la mise en page du livre sont protégés** : redire les faits avec nos mots. **Les cartes postales, elles, s'impriment** (Medhi, 24 décembre 2026) quand elles sont dans le domaine public : photographe mort depuis plus de 70 ans (Phos, Edmond Littée, 1931), ou carte publiée depuis plus de 70 ans sans photographe connu (« La Guadeloupe illustrée », 1907 à 1910). Chercher le nom avant, noter la série et le numéro dans `LIEUX.md`, les créditer sur la page, garder une légende respectueuse et laisser de côté les enfants nus et les « types » coloniaux. Une ou deux photos par rubrique, avec `photo()`, redressées depuis le PDF ; le dessin reste à côté. Les personnages en pied et leurs charges sont dans `antan.py`. Si les PDF ne sont plus là, les redemander.
 - **« La plante du mois », « La bête du mois » et « La date du mois » reviennent chaque mois** depuis le A1 n° 2 : deux pages après « An tan lontan », donc 18 pages (`"pages": 18` dans `numero.json`, `numeros=range(1, 19)` dans `ecrire()`). Dessins dans `nature.py` et `kannaval.py`, jamais d'yeux sur la bête.
+- **« À ne pas rater », le calendrier du mois** : `agenda.page('a1-n06')`, juste avant `promo()`, après `agenda.brancher()`. Mêmes dates dans les trois séries, phrases selon le niveau. Pour un nouveau mois, ajouter son entrée à `MOIS` dans `agenda.py` : fêtes de commune dans `FETES.md` (les 32 communes), jours fériés, lunes, saison. **N'imprimer que ce qui est « Sûr » ou « Recoupé »**, jamais un horaire, ni un spectacle vu sur un seul site ; mettre à jour `VERIFIE`. Ajouter la page à `SOM`, `SUITE`, `range()`, `numero.json` et `docs/feuilleter.html`.
 - **Une seule règle de langue** par numéro, avec un moyen de la retenir.
 - **Tout exercice a sa solution**, page 14 ou au bas de la page. La refaire soi-même.
 - **Le lecteur est vouvoyé.** Les personnages, entre eux, peuvent se tutoyer.
@@ -179,6 +181,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | Le mois de l'édition, bien visible | `parution()` de `commun.py` le calcule d'après le numéro (n° 1 : décembre 2026) et l'imprime sur la couverture et page 2. Dans `docs/magazine.html` et `docs/index.html`, l'écrire à la main, « avril 2027 » |
 | Une licence d'utilisation | Le texte de Médhi est dans `LICENCE` de `commun.py`, `LICENCE.md`, la page « Vos magazines », l'EPUB et les PDF. Ne pas le changer sans lui. `tag_assets.py` interdit la modification des PDF |
 | Moins de découpage en A1 et A2, « ça va un peu trop loin » | La grande image (A1), le jeu de l'oie (A2) ; pas de cartes à découper |
+| Un calendrier des rendez-vous du mois, à partir de janvier 2027, avec les fêtes de chaque commune | L'avant-dernière page, `agenda.py` et `FETES.md`, § 2 |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 
@@ -189,6 +192,7 @@ Une nouvelle décision s'ajoute à ce tableau, le jour même.
 | `commun.py` | Carte du numéro, légendes, mentions légales, codes à scanner |
 | `adultes.py` | `kr()`, `cite()`, bulles, cases, mots croisés, `promo()`, `ecrire()`, styles |
 | `jeux.py`, `boites.json` | La grande image et le jeu de l'oie ; la taille des dessins, mesurée toute seule |
+| `agenda.py`, `FETES.md` | Le calendrier du mois ; les fêtes des 32 communes, avec leur fiabilité |
 | `une.py`, `personnages.py`, `silhouettes.py` | Couverture et papier découpé, personnages, formes |
 | `chercher.py`, `a_relire.py`, `fabriquer.py` | Trouver la matière, lister les phrases à relire, fabriquer et contrôler |
 | `dessiner.sh`, `decors.py`, `clavier.js` | Lieux et cartes, recadrage, mesure du défi |

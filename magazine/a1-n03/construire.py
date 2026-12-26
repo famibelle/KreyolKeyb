@@ -39,7 +39,7 @@ pages.append(couverture(('#7A1526', '#FFE9B0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Huit couleurs'), (4, 'Une scène, six répliques', 'Quel chapeau ?'), (6, 'La règle du numéro', 'La couleur passe derrière'), (7, 'Le corps', 'De la tête aux pieds'), (8, 'À vos crayons', 'Coloriez le costume'),
        (9, 'La grande image', 'La loge du carnaval'), (11, 'An tan lontan', 'La mascarade de Basse-Terre'), (12, 'La plante du mois', 'Woukou, le roucou'), (13, 'La bête du mois', 'Kabrit, le cabri'),
-       (14, 'La lecture', 'Le carnaval de Nina'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kannaval, à Basse-Terre'), (18, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', 'Le carnaval de Nina'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kannaval, à Basse-Terre'), (18, 'À ne pas rater', 'Le calendrier de février'), (19, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kannaval'); kr('Woukou'); kr('Kabrit')
 def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
     """Un personnage costumé : [dessus] se dessine dans son repère, sur sa tête."""
@@ -227,11 +227,13 @@ pages.append(rub('La carte du numéro', 'Kannaval, à Basse-Terre', h=106, pos='
 
 # 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'On chapo wouj, souplé !'; assert PHRASE == PAN[2][2]
+import agenda; agenda.brancher()
+pages.append(agenda.page('a1-n03'))
 pages.append(promo('a1-n03', 'mascarade_haut', 'Votre costume ?<br>Écrivez-le.', 'Le clavier connaît les habits et les couleurs, et vous souffle la suite.',
     'Man Titin', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), f'<p class="kr">{kr("Ki koulè ou vlé ?")}</p>', kr('On chapo') + ' <u>wou</u>',
     f'<p>Man Titin prépare votre costume. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre couleur.</li></ol>', 17, PHRASE,
     '<p><b>Le mois prochain :</b> le cacao</p><p>famibelle.github.io/KreyolKeyb</p>', pos='30% 100%'))
 
 SUITE = [('', ''), ('', ''), ('mascarade', 'Nommer'), ('rue_schoelcher', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('place_victoire', 'Montrer'), ('fontaine_marche', 'Colorier'), ('', 'Chercher'), ('', 'Réviser'),
-         ('mascarade', 'Regarder'), ('mamelles', 'Planter'), ('desirade', 'Observer'), ('mascarade', 'Lire'), ('mascarade', 'Écrire'), ('tambours', 'Jouer'), ('mascarade', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 3', SUITE, numeros=range(1, 19))
+         ('mascarade', 'Regarder'), ('mamelles', 'Planter'), ('desirade', 'Observer'), ('mascarade', 'Lire'), ('mascarade', 'Écrire'), ('tambours', 'Jouer'), ('mascarade', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 3', SUITE, numeros=range(1, 20))

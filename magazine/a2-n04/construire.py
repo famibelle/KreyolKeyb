@@ -43,7 +43,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Au téléphone', 'Demander comment on fait'), (4, 'Une scène, six répliques', 'Une matinée chez Man Titin'), (6, 'La règle du numéro', 'Il faut, il ne faut pas'), (7, 'Dire « le » et « les »', 'Le petit mot qui remplace'), (8, 'La recette en six gestes', 'De la racine à la cassave'),
        (9, "Le jeu de l'oie", 'Du jardin à la cassave'), (11, 'Donner une recette', 'À vous de cuisiner'), (12, 'Lecture', 'Qui a pris les feuilles ?'), (14, 'An tan lontan', 'La farine de manioc'), (16, 'La plante du mois', 'Fwomajé, le fromager'), (17, 'La bête du mois', 'Foumi, la fourmi-manioc'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Wouplanté, au marché'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Wouplanté, au marché'), (20, 'À ne pas rater', 'Le calendrier de mars'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Fwomajé', 'Foumi', 'Wouplanté'): kr(w)
 pages.append('<div class="colonne">' + decor('case_paille', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Annou fè kasav !")}</div><p class="gd">« Faisons des cassaves ! » Une racine rude, un feu, une galette dorée : ce mois-ci, vous suivez une recette, puis vous donnez la vôtre. Et vous apprenez à dire ce qu\'il faut faire, et ce qu\'il ne faut surtout pas faire.</p>')
  + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
@@ -218,11 +218,13 @@ pages.append(rub('La carte du numéro', 'Wouplanté, au marché', h=100, pos='0%
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Fò nou achté kasav !'
+import agenda; agenda.brancher()
+pages.append(agenda.page('a2-n04'))
 pages.append(promo('a2-n04', 'case_paille_haut', 'La liste des courses ?<br>En kréyòl.', 'Le clavier connaît les mots du kréyòl, et vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Ka fò nou achté ?")}</p>', kr('Fò nou') + ' <u>ach</u>',
     f'<p>Nina demande ce qu\'il faut acheter. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre liste.</li></ol>', 12, PHRASE,
     '<p><b>Le mois prochain :</b> départ pour la pêche</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
 SUITE = [('', ''), ('', ''), ('case_paille', 'Demander'), ('case_paille', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('case_paille', 'Remplacer'), ('riviere_peres', 'Cuisiner'), ('', 'Jouer'), ('', 'Réviser'),
-         ('fontaine_marche', 'Expliquer'), ('case_paille', 'Lire'), ('traversee_tres_rare', 'Écrire'), ('case_paille', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('traversee', 'Observer'), ('sofaia', 'Jouer'), ('marche_trois_rivieres_tres_rare', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 4', SUITE, 'a2', range(1, 21))
+         ('fontaine_marche', 'Expliquer'), ('case_paille', 'Lire'), ('traversee_tres_rare', 'Écrire'), ('case_paille', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('traversee', 'Observer'), ('sofaia', 'Jouer'), ('marche_trois_rivieres_tres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 4', SUITE, 'a2', range(1, 22))

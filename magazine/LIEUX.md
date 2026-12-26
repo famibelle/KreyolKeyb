@@ -271,3 +271,29 @@ Les pages web n'ont été lues que par extraits de recherche. Le livre a été l
 | 19 | LKP, 20 janvier 2009, 44 jours, une cinquantaine d'organisations | universalis.fr ; eurofound.europa.eu ; fr.wikipedia.org |
 
 « Pwofitasyon » : sens du Wiktionnaire (« comportement abusif »). « Ravèt pa ni rézon douvan poul » : relevé chez Sonny Rupaire, mais proverbe commun, imprimé sans nom d'auteur.
+
+## Le calendrier (A1, A2 et B1, n° 2 à 5, avant-dernière page)
+
+Dates vérifiées le 26 décembre 2026. Les fêtes des 32 communes et leur fiabilité : `FETES.md`.
+
+| Mois | Fait | Source |
+|---|---|---|
+| Tous | Jours de la semaine, Pâques le 28 mars 2027, jours gras, mi-carême | calcul ; aircaraibes.com, locasgp.com et karibinn.fr pour le carnaval 2027 |
+| Tous | Pleines et nouvelles lunes, heure de la Guadeloupe | calcul (bibliothèque ephem) |
+| Janvier | Parade des Rois, 3 janvier, Pointe-à-Pitre ; les horaires se contredisent, ils ne sont pas imprimés | aircaraibes.com, helloguadeloupe.fr, karibinn.fr ; un site dit le 10 |
+| Janvier | Galette à la frangipane ou à la goyave | rci.fm, « La galette, star de l'Épiphanie » |
+| Janvier | Fête indienne de Pombiray, fin janvier | guadeloupe.fr, weekend-evasion.fr |
+| Janvier | Baleines à bosse de décembre à mai ; le mois le plus favorable varie selon les sources, il n'est pas imprimé | aircaraibes.com, figaronautisme |
+| Janvier | L'igname | daaf.guadeloupe.agriculture.gouv.fr |
+| Février | 14 février 1952, Le Moule ; le nombre de morts n'est pas imprimé | rci.fm ; Schnakenbourg, Bulletin de la Société d'histoire de la Guadeloupe, n° 170, 2015 |
+| Février | Journée internationale de la langue maternelle, 21 février | UNESCO, novembre 1999 |
+| Février, mars | Vacances : 6 au 22 février, 25 mars au 12 avril | sites de calendriers scolaires, à confirmer auprès de l'académie |
+| Mars | Printemps des poètes, 8 au 31 mars 2027 | livreshebdo.fr |
+| Mars | Saint Joseph, Vieux-Habitants | catholique-guadeloupe.fr |
+| Mars | Vendredi saint chômé selon l'employeur | ffbatiment.fr, jours fériés et chômés de la Guadeloupe |
+| Mars, avril | Guadarun, 27 mars au 4 avril 2027 | guadarun.com |
+| Mars | Fête du crabe, Morne-à-l'Eau, 28 mars 2027 | compte Instagram de la fête ; guadeloupe.fr |
+| Mars, avril | Ponte des tortues luths dès mars | ONCFS, notes publiées par la DEAL Guadeloupe |
+| Avril | Journée de la Terre, 22 avril | ONU, résolution 63/278, 2009 |
+| Avril | Journée du livre et du droit d'auteur, 23 avril | UNESCO, 1995 |
+| Avril | Journée internationale du jazz, 30 avril | UNESCO, novembre 2011 |

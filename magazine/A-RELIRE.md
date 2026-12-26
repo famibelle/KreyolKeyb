@@ -239,6 +239,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Bon lanné !
+- [ ] Annou gadé kannaval-la !
+- [ ] On moso gato, souplé !
+- [ ] Nou ka dansé !
+- [ ] Nou ka manjé ansanm.
+
+**Page 19**
+
 - [ ] Ka ou vlé manjé ?
 
 ## A1, n° 3 : Le carnaval
@@ -349,6 +357,15 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An enmé kannaval !
 - [ ] Annou gadé kannaval-la.
 - [ ] Ki koulè chimiz a-y ?
+
+**Page 18**
+
+- [ ] Mi bèl mas !
+- [ ] Nou ka dansé oswè-la !
+- [ ] Tout moun an lari-la !
+- [ ] Ovwa, Vaval !
+- [ ] Nou ka sonjé.
+- [ ] An ka palé kréyòl.
 
 ## A1, n° 4 : Le cacao
 
@@ -468,6 +485,15 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Mété chimiz wouj a-w !
+- [ ] An ka li.
+- [ ] Bon fèt a tout moun !
+- [ ] Nou ka manjé pwason.
+- [ ] Annou manjé krab !
+- [ ] Nou ka bengné !
+
+**Page 19**
+
 - [ ] Ka ou ka bwè ?
 
 ## A1, n° 5 : La marchande de poisson
@@ -574,6 +600,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An vlé tala.
 
 **Page 18**
+
+- [ ] Annou kouri !
+- [ ] Lékòl ka koumansé.
+- [ ] Annou planté on pyébwa !
+- [ ] An ka li on liv.
+- [ ] An enmé mizik.
+
+**Page 19**
 
 - [ ] Ka ou vlé jòdila ?
 - [ ] On kilo dorad, souplé !
@@ -908,6 +942,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 20**
 
+- [ ] Bon lanné ! Ou vlé vin manjé akaz ?
+- [ ] Ou vlé vin vwè kannaval-la èvè nou ?
+- [ ] Ou ja manjé gato a gouyav ?
+- [ ] Ola défilé-la ka pasé ?
+- [ ] Ou vlé vin manjé èvè nou ?
+
+**Page 21**
+
 - [ ] Bonjou Ludo ! Ki jan a-w ?
 - [ ] Awa, tèt an mwen ka fè mwen mal.
 - [ ] Awa, tèt an mwen ka
@@ -1057,6 +1099,15 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An té enmé mizik-la.
 
 **Page 20**
+
+- [ ] Nou ké vwè-w douvan légliz-la.
+- [ ] Ou ka vini Bastè oswè-la ?
+- [ ] Mété on chapo wouj, é vini !
+- [ ] An ké mété on wòb blan é nwè.
+- [ ] Nou ké sonjé yo.
+- [ ] Annou palé kréyòl tout jouné-la !
+
+**Page 21**
 
 - [ ] Wi, nou
 - [ ] Wi, nou dansé tout lannuit !
@@ -1223,6 +1274,15 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 20**
 
+- [ ] Ou ja ni chimiz wouj a-w ?
+- [ ] Li on poèm ban-mwen.
+- [ ] Ou vlé vin vwè légliz-la èvè mwen ?
+- [ ] Ou ka travay vandrèdi ?
+- [ ] Vin manjé matété akaz !
+- [ ] Ou vlé vin bengné èvè nou ?
+
+**Page 21**
+
 - [ ] Ka fò nou achté ?
 - [ ] Fò nou achté kasav !
 
@@ -1386,6 +1446,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An pòkò ouvè kado an mwen.
 
 **Page 20**
+
+- [ ] Ou vlé vin kouri èvè nou ?
+- [ ] Lévé ! Lékòl ja wouvè.
+- [ ] Ou vlé planté on pyébwa èvè mwen ?
+- [ ] Ki liv ou ka li ?
+- [ ] Ou vlé vin kouté mizik ?
+
+**Page 21**
 
 - [ ] Zòt ja pati ?
 
@@ -1710,6 +1778,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 20**
 
+- [ ] Ka ou vlé chanjé lanné-lasa ?
+- [ ] Ès tout moun enmé kannaval ?
+- [ ] Ka ki pli bon : gouyav oben zanmann ?
+- [ ] Kimoun ka nétwayé lari-la apré ?
+- [ ] Ki manjé ka fè-w sonjé fanmi a-w ?
+
+**Page 21**
+
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.
 
@@ -1851,6 +1927,15 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Sé on krab !
 
 **Page 20**
+
+- [ ] Ès fò péyé pou vwè défilé-la ?
+- [ ] Ès timoun pé dansé tout lannuit ?
+- [ ] Poukwa dyab-la wouj ?
+- [ ] Poukwa nou ka pléré Vaval ?
+- [ ] Ès timoun konnèt istwa-lasa ?
+- [ ] Ès fò aprann kréyòl lékòl ?
+
+**Page 21**
 
 - [ ] Ou pito plim oben tanbou ?
 - [ ] Mwen, sé tanbou-la an enmé !
@@ -2031,6 +2116,15 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ou ka kalé zannanna !
 
 **Page 20**
+
+- [ ] Poukwa wouj é nwè ?
+- [ ] Ki poèm ou ka sonjé ?
+- [ ] Ki fèt a komin ou pli enmé ?
+- [ ] Ès tout moun dwèt rété san travay ?
+- [ ] Matété san krab, ès sé matété ?
+- [ ] Kimoun ka nétwayé plaj-la apré ?
+
+**Page 21**
 
 - [ ] Asi foto-la, ola yo yé ?
 - [ ] Yo ka travay an lizin-la.
@@ -2226,6 +2320,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pwofitasyon, sé lè moun ki ni fòs ka pran sa ki ta-w.
 
 **Page 20**
+
+- [ ] Poukwa moun ka kouri konsa ?
+- [ ] Ès timoun ka travay two bonnè ?
+- [ ] Ka nou ké lésé ba timoun an nou ?
+- [ ] Ès ou ja li on liv an kréyòl ?
+- [ ] Ki mizik ka fè-w dansé ?
+
+**Page 21**
 
 - [ ] Ka an ka di-yo ?
 

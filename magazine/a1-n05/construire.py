@@ -42,7 +42,7 @@ pages.append(couverture(('#12566B', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur l'étal, ce matin"), (4, 'Une scène, six répliques', 'Il est à combien ?'), (6, 'La règle du numéro', 'Celui-ci, et pas un autre'), (7, 'Peser', 'À la balance'), (8, 'Les nombres', 'De soixante à cent'),
        (9, 'La grande image', "L'étal au bord de l'eau"), (11, 'An tan lontan', 'La mer à vendre'), (12, 'La plante du mois', 'Le raisinier du bord de mer'), (13, 'La bête du mois', 'Tòti, la tortue'),
-       (14, 'La lecture', "Au retour d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Karant, à la Pointe des Châteaux'), (18, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', "Au retour d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Karant, à la Pointe des Châteaux'), (18, 'À ne pas rater', 'Le calendrier d\'avril'), (19, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Tòti', 'Karant'): kr(w)
 pages.append('<div class="colonne">' + decor('depart_peche', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ka ou vlé ?")}</div><p class="gd">« Que veux-tu ? » Il est tôt, les canots rentrent, et l\'étal brille. Il faut choisir vite, montrer du doigt, faire peser, payer. Ce mois-ci, vous achetez votre poisson en kréyòl, du premier bonjour jusqu\'au court-bouillon.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
@@ -209,11 +209,13 @@ pages.append(rub('La carte du numéro', 'Karant, quarante', h=106, pos='0% 100%'
 
 # 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'On kilo dorad, souplé !'
+import agenda; agenda.brancher()
+pages.append(agenda.page('a1-n05'))
 pages.append(promo('a1-n05', 'depart_peche_haut_peu_commun', 'Un kilo ?<br>Écrivez-le.', 'Le clavier connaît les mots de la mer, et vous souffle la suite.',
     'Man Titin', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), f'<p class="kr">{kr("Ka ou vlé jòdila ?")}</p>', kr('On kilo') + ' <u>dor</u>',
     f'<p>Man Titin tient l\'étal. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre poisson.</li></ol>', 18, PHRASE,
     '<p><b>Le mois prochain :</b> le ka parle</p><p>famibelle.github.io/KreyolKeyb</p>', pos='30% 100%'))
 
 SUITE = [('', ''), ('', ''), ('les_saintes', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('fontaine_marche', 'Peser'), ('ilet_gosier', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
-         ('depart_peche', 'Regarder'), ('grande_anse', 'Planter'), ('petite_terre', 'Observer'), ('petite_terre', 'Lire'), ('depart_peche', 'Écrire'), ('desirade', 'Jouer'), ('pointe_chateaux_rare', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 5', SUITE, numeros=range(1, 19))
+         ('depart_peche', 'Regarder'), ('grande_anse', 'Planter'), ('petite_terre', 'Observer'), ('petite_terre', 'Lire'), ('depart_peche', 'Écrire'), ('desirade', 'Jouer'), ('pointe_chateaux_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 5', SUITE, numeros=range(1, 20))

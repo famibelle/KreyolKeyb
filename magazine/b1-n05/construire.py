@@ -28,7 +28,7 @@ pages.append(couverture(('#CFDDE0', '#9C1B1B', '#1C2A30'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Juste, pas juste', 'Six phrases pour le dire'), (4, 'Pour ou contre', 'Parler tout de suite ?'), (5, 'À deux voix', 'Le compte est faux'), (6, 'La règle du numéro', 'Qui, et que'), (7, 'À vous de choisir', 'Un mot, ou rien ?'), (8, 'Expliquer', 'Du quai au navire'), (9, 'Le bon ton', 'Des mots justes'),
        (10, 'Lecture', 'Le compte de Sidoni'), (12, 'Convaincre', 'Relier ses raisons'), (13, "À vous d'écrire", 'Une lettre qui obtient'), (14, 'An tan lontan', 'Les quais de Pointe-à-Pitre'), (16, 'La plante du mois', 'Kanpèch, le campêche'), (17, 'La bête du mois', 'Mori, la morue'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pwofitasyon'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pwofitasyon'), (20, 'À ne pas rater', 'Le calendrier d\'avril'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Kanpèch', 'Mori', 'Pwofitasyon'): kr(w)
 pages.append('<div class="colonne">' + decor('riviere_peres_rare', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', potez(35, 291, .73, 0), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Sa pa jis !")}</div><p class="gd">« Ce n\'est pas juste ! » Un enfant le crie, un adulte l\'explique. Ce mois-ci, vous descendez sur les quais, là où l\'on portait le charbon sur la tête. Et vous apprenez à dire ce qui ne va pas, avec des mots justes.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
@@ -229,6 +229,8 @@ pages.append(rub('La carte du numéro', 'Pwofitasyon', h=106, pos='0% 80%').repl
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Menm travay, menm lajan !'
+import agenda; agenda.brancher()
+pages.append(agenda.page('b1-n05'))
 pages.append(promo('b1-n05', 'riviere_peres_rare', 'Dites-le bien,<br>dites-le en kréyòl.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Ka an ka di-yo ?")}</p>', kr('Menm travay, menm') + ' <u>laj</u>',
     f'<p>Nina va voir son patron, et elle cherche ses mots. Aidez-la :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec une phrase de la page 3.</li></ol>', 15, PHRASE,
@@ -257,6 +259,6 @@ CSS_B1 += '''.et{position:absolute;box-sizing:border-box;background:#FFFDF5;box-
 .et>i{position:absolute;left:-1.6mm;top:-1.6mm;width:10mm;height:10mm;background:var(--acc);color:#fff;font:700 16pt/9.6mm Lora;z-index:2}.trait{display:inline-block;width:20mm;height:5mm;border-bottom:.35mm solid #4A4234}
 .deux{width:100%;border-collapse:collapse;font-size:14pt;line-height:1.22}.deux td{padding:1.9mm 3mm 1.9mm 0;border-top:.25mm solid var(--fil);width:50%}.deux tr:first-child td{border:0}.serremoit .moit p{min-height:12.4mm;margin:0 0 1.4mm;font-size:13pt}'''
 SUITE = [('', ''), ('', ''), ('place_victoire', 'Nommer'), ('rue_schoelcher', 'Discuter'), ('fontaine_marche', 'Réclamer'), ('memorial_acte', 'Comprendre'), ('chalands', 'Choisir'), ('hydravion', 'Expliquer'), ('datcha', 'Apaiser'), ('les_saintes_rare', 'Lire'), ('riviere_peres', 'Répondre'), ('place_victoire', 'Convaincre'), ('rue_schoelcher', 'Écrire'), ('chalands', 'Regarder'), ('', 'Raconter'),
-         ('cabrouets', 'Planter'), ('les_saintes', 'Observer'), ('hydravion', 'Jouer'), ('riviere_peres_rare', 'Découvrir'), ('', '')]
+         ('cabrouets', 'Planter'), ('les_saintes', 'Observer'), ('hydravion', 'Jouer'), ('riviere_peres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 5', SUITE, 'b1', range(1, 21))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 5', SUITE, 'b1', range(1, 22))

@@ -49,7 +49,7 @@ pages.append(couverture(('#0E5C73', '#FFF6E0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Mettre la table'), (4, 'Une scène, six répliques', 'Au restaurant'), (6, 'La règle du numéro', 'Un seul mot pour dire non'), (7, "J'ai faim, j'ai soif", 'Dire comment on va, sans verbe'), (8, "La carte et l'addition", 'Compter de vingt à soixante'),
        (9, 'La grande image', 'La cuisine'), (11, 'An tan lontan', 'La vie des marchandes'), (12, 'La plante du mois', 'Mannyòk, le manioc'), (13, 'La bête du mois', 'Krab, le crabe de terre'),
-       (14, 'La lecture', 'Dimanche chez Man Titin'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kilibibi, et la Datcha'), (18, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', 'Dimanche chez Man Titin'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kilibibi, et la Datcha'), (18, 'À ne pas rater', 'Le calendrier de janvier'), (19, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kilibibi')
 pages.append('<div class="colonne">' + decor('les_saintes', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', pp(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("An fen !")}</div><p class="gd">« J\'ai faim ! » Deux mots, et toute la famille vous entend. Ce mois-ci, nous passons à table : au restaurant, chez Man Titin, et au marché d\'autrefois. Vous apprendrez aussi à dire non, ce qui sert quand le piment arrive. Deux rubriques commencent : la plante, et la bête.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
@@ -228,11 +228,13 @@ pages.append(rub('La carte du numéro', 'Kilibibi, à la Datcha', h=106, pos='0%
 
 # 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An fen ! An té ké vlé pwason.'; assert PHRASE == PAN[4][2]
+import agenda; agenda.brancher()
+pages.append(agenda.page('a1-n02'))
 pages.append(promo('a1-n02', 'les_saintes_haut', 'À table, le téléphone ?<br>Oui, en kréyòl.', 'Le clavier connaît les mots du repas, et vous souffle la suite.',
     'Man Titin', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), f'<p class="kr">{kr("Ka ou vlé manjé ?")}</p>', kr('An fen ! An té ké vlé') + ' <u>pwas</u>',
     f'<p>Man Titin prépare le repas. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Comptez vos touches.</li></ol>', 16, PHRASE,
     '<p><b>Le mois prochain :</b> le carnaval !</p><p>famibelle.github.io/KreyolKeyb</p>', pos='50% 100%'))
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Commander'), ('traversee', 'Comprendre'), ('petite_terre', 'Parler'), ('marie_galante', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
-         ('marche_trois_rivieres', 'Vendre'), ('mamelles', 'Planter'), ('grand_cul_de_sac', 'Observer'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 2', SUITE, numeros=range(1, 19))
+         ('marche_trois_rivieres', 'Vendre'), ('mamelles', 'Planter'), ('grand_cul_de_sac', 'Observer'), ('datcha', 'Lire'), ('grande_anse', 'Écrire'), ('pointe_chateaux', 'Jouer'), ('datcha_nuit', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 2', SUITE, numeros=range(1, 20))

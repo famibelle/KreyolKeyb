@@ -33,7 +33,7 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils travaillent', "Six façons de dire ce qu'on fait"), (4, 'Pour ou contre', 'Travailler le dimanche ?'), (5, 'Se présenter', "L'entretien d'embauche"), (6, 'La règle du numéro', 'Té ka, et tout revit'), (7, 'À vous de trier', 'Une fois, ou souvent ?'), (8, 'Raconter', 'Le fil du récit'), (9, 'Le bon ton', 'Tenir bon, sans se fâcher'),
        (10, 'Lecture', 'Le jardin kréyòl'), (12, 'Les mots', 'Un mot, deux usages'), (13, "À vous d'écrire", "Le portrait d'un ancien"), (14, 'An tan lontan', "La canne, du champ à l'usine"), (16, 'La plante du mois', 'Kafé, le caféier'), (17, 'La bête du mois', 'Bèf, le bœuf de travail'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Batiman, et le Mémorial ACTe'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Batiman, et le Mémorial ACTe'), (20, 'À ne pas rater', 'Le calendrier de janvier'), (21, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('train_canne', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', pp(LUDO, 24, 293, 1.05, geste='parler'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">« Et vous, que faites-vous dans la vie ? » La question arrive vite, et la réponse mérite mieux que deux mots. Ce mois-ci, vous parlez de votre métier, vous défendez un avis, et vous racontez le travail des anciens.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>dire ce que vous faites</li><li>répondre à un employeur</li><li>raconter une habitude passée</li><li>refuser poliment</li><li>faire un portrait</li></ul>", 'clair')
@@ -235,6 +235,8 @@ pages.append(rub('La carte du numéro', 'Batiman, le bâtiment', h=106, pos='0% 
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'I té ka travay adan kann.'
+import agenda; agenda.brancher()
+pages.append(agenda.page('b1-n02'))
 pages.append(promo('b1-n02', 'memorial_acte_haut', 'Une histoire de famille ?<br>Écrivez-la.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Ki travay granpapa a-w té ka fè ?")}</p>', kr('I té ka travay') + ' <u>ad</u>',
     f'<p>Nina vous interroge sur votre grand-père. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre histoire.</li></ol>', 11, PHRASE,
@@ -257,6 +259,6 @@ CSS_B1 = '''.nappe{position:absolute;text-align:center;white-space:nowrap;font-s
 CSS_B1 += '''.tria{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}.tria p{display:flex;align-items:center;gap:3mm;margin:0;min-height:20mm;line-height:1.2}.tria span{flex:1}.tria small{display:block;margin-top:.6mm;color:#4A4234;font-weight:400}.tria i{width:9mm;height:9mm;border:.4mm solid #4A4234;background:#fff;flex:none}
 .banque{display:flex;flex-wrap:wrap;gap:2mm 3mm;margin:0 0 2.4mm}.banque b{background:var(--or);color:#1A1A1A;padding:.5mm 3mm;font-size:13pt}.conj.b1.court td{padding:1.05mm 3mm}.conj.b1.court th{padding:1mm 3mm}'''
 SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Lire'), ('marche_trois_rivieres', 'Discuter'), ('rue_schoelcher', 'Répondre'), ('train_canne', 'Comprendre'), ('riviere_peres', 'Trier'), ('traversee', 'Raconter'), ('datcha', 'Demander'), ('recolte_cacao', 'Lire'), ('riviere_peres', 'Répondre'), ('sofaia', 'Comparer'), ('mamelles', 'Écrire'), ('train_canne', 'Regarder'), ('', 'Raconter'),
-         ('bouillante', 'Planter'), ('cabrouets', 'Observer'), ('grand_etang', 'Jouer'), ('memorial_acte', 'Découvrir'), ('', '')]
+         ('bouillante', 'Planter'), ('cabrouets', 'Observer'), ('grand_etang', 'Jouer'), ('memorial_acte', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 2', SUITE, 'b1', range(1, 21))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 2', SUITE, 'b1', range(1, 22))

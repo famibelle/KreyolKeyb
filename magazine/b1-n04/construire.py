@@ -30,7 +30,7 @@ pages.append(couverture(('#F4C64F', '#7A1230', '#2A1C10'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils travaillent', 'Six phrases sur le travail'), (4, 'Pour ou contre', 'La machine ou la main ?'), (5, 'À deux voix', 'Raconte-moi son métier'), (6, 'La règle du numéro', "On le fait, c'est fait"), (7, 'À vous de trier', 'Ils, on, ou déjà fait ?'), (8, 'Expliquer', 'Du champ à la boîte'), (9, 'Le bon ton', 'Dire ce qui ne va pas'),
        (10, 'Lecture', 'Quarante-cinq ans'), (12, 'Imaginer', 'Et si on changeait tout ?'), (13, "À vous d'écrire", 'Racontez un travail'), (14, 'An tan lontan', "L'usine d'ananas de Pointe-à-Pitre"), (16, 'La plante du mois', "Zannanna, l'ananas"), (17, 'La bête du mois', 'Foufou, le colibri'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Zannanna, aux Saintes'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Zannanna, aux Saintes'), (20, 'À ne pas rater', 'Le calendrier de mars'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Zannanna', 'Foufou'): kr(w)
 pages.append('<div class="colonne">' + decor('marche_trois_rivieres_peu_commun', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', pp(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka yo ka fè ?")}</div><p class="gd">« Que fait-on ? » On ouvre une boîte d\'ananas, et l\'on oublie les mains qui l\'ont remplie. Ce mois-ci, vous expliquez un travail, vous en discutez, et vous rencontrez celles qui le faisaient, debout, à Pointe-à-Pitre.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
@@ -218,6 +218,8 @@ pages.append(rub('La carte du numéro', 'Zannanna, aux Saintes', h=106, pos='0% 
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Yo ka travay an lizin-la.'
+import agenda; agenda.brancher()
+pages.append(agenda.page('b1-n04'))
 pages.append(promo('b1-n04', 'marche_trois_rivieres_haut_peu_commun', 'Le travail,<br>racontez-le en kréyòl.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Asi foto-la, ola yo yé ?")}</p>', kr('Yo ka') + ' <u>tra</u>',
     f'<p>Nina regarde la photo de la page 14. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre métier.</li></ol>', 16, PHRASE,
@@ -246,6 +248,6 @@ CSS_B1 += '''.et{position:absolute;box-sizing:border-box;background:#FFFDF5;box-
 .et>i{position:absolute;left:-1.6mm;top:-1.6mm;width:10mm;height:10mm;background:var(--acc);color:#fff;font:700 16pt/9.6mm Lora;z-index:2}.trait{display:inline-block;width:20mm;height:5mm;border-bottom:.35mm solid #4A4234}
 .deux{width:100%;border-collapse:collapse;font-size:14pt;line-height:1.22}.deux td{padding:1.9mm 3mm 1.9mm 0;border-top:.25mm solid var(--fil);width:50%}.deux tr:first-child td{border:0}.serremoit .moit p{min-height:12.4mm;margin:0 0 1.4mm;font-size:13pt}'''
 SUITE = [('', ''), ('', ''), ('marche_trois_rivieres', 'Lire'), ('marche_trois_rivieres_peu_commun', 'Discuter'), ('fontaine_marche', 'Répondre'), ('train_canne', 'Comprendre'), ('riviere_peres', 'Trier'), ('marche_trois_rivieres', 'Expliquer'), ('datcha', 'Apaiser'), ('recolte_cacao_rare', 'Lire'), ('', 'Répondre'), ('mamelles', 'Imaginer'), ('chalands', 'Écrire'), ('fontaine_marche', 'Regarder'), ('', 'Raconter'),
-         ('marche_trois_rivieres', 'Planter'), ('traversee', 'Observer'), ('cabrouets', 'Jouer'), ('les_saintes_rare', 'Découvrir'), ('', '')]
+         ('marche_trois_rivieres', 'Planter'), ('traversee', 'Observer'), ('cabrouets', 'Jouer'), ('les_saintes_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 4', SUITE, 'b1', range(1, 21))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 4', SUITE, 'b1', range(1, 22))

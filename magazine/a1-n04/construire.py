@@ -40,7 +40,7 @@ pages.append(couverture(('#4A2817', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur la table de Man Titin"), (4, 'Une scène, six répliques', 'Ça sent bon !'), (6, 'La règle du numéro', 'Un verbe seul commande'), (7, 'En cuisine', 'La recette, dans le bon ordre'), (8, 'Les quantités', 'Un peu, assez, trop'),
        (9, 'La grande image', 'La cour du cacao'), (11, 'An tan lontan', 'La cueillette du cacao'), (12, 'La plante du mois', 'Kako, le cacaoyer'), (13, 'La bête du mois', "Gouti, l'agouti"),
-       (14, 'La lecture', "Le jardin d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Chokola, et la récolte'), (18, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', "Le jardin d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Chokola, et la récolte'), (18, 'À ne pas rater', 'Le calendrier de mars'), (19, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Chokola', 'Kako', 'Gouti'): kr(w)
 pages.append('<div class="colonne">' + decor('recolte_cacao', 'width:100%;height:100%;display:block', '36% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Sa ka santi bon !")}</div><p class="gd">« Ça sent bon ! » Quelque part, un chocolat chauffe doucement. Ce mois-ci, nous remontons la piste : de la tasse à la casserole, de la casserole à l\'arbre. En chemin, vous apprendrez à demander, à refuser et à donner un ordre, avec le sourire.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
@@ -199,11 +199,13 @@ pages.append(rub('La carte du numéro', 'Chokola, le chocolat', h=106, pos='0% 1
 
 # 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'On chokola cho, souplé !'
+import agenda; agenda.brancher()
+pages.append(agenda.page('a1-n04'))
 pages.append(promo('a1-n04', 'recolte_cacao_haut', 'Un chocolat ?<br>Commandez-le.', 'Le clavier connaît les mots de la cuisine, et vous souffle la suite.',
     'Man Titin', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), f'<p class="kr">{kr("Ka ou ka bwè ?")}</p>', kr('On') + ' <u>chok</u>',
     f'<p>Man Titin vous reçoit. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre boisson.</li></ol>', 18, PHRASE,
     '<p><b>Le mois prochain :</b> la marchande de poisson</p><p>famibelle.github.io/KreyolKeyb</p>', pos='30% 100%'))
 
 SUITE = [('', ''), ('', ''), ('recolte_cacao', 'Nommer'), ('riviere_peres', 'Lire'), ('', 'Répondre'), ('sofaia', 'Comprendre'), ('mamelles', 'Cuisiner'), ('fontaine_marche', 'Doser'), ('', 'Chercher'), ('', 'Réviser'),
-         ('recolte_cacao', 'Regarder'), ('traversee', 'Planter'), ('grand_etang', 'Observer'), ('recolte_cacao', 'Lire'), ('recolte_cacao', 'Écrire'), ('sofaia', 'Jouer'), ('recolte_cacao_rare', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 4', SUITE, numeros=range(1, 19))
+         ('recolte_cacao', 'Regarder'), ('traversee', 'Planter'), ('grand_etang', 'Observer'), ('recolte_cacao', 'Lire'), ('recolte_cacao', 'Écrire'), ('sofaia', 'Jouer'), ('recolte_cacao_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 4', SUITE, numeros=range(1, 20))

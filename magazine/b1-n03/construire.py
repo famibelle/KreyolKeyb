@@ -31,7 +31,7 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils discutent', 'Six phrases pour débattre'), (4, 'Pour ou contre', 'Plumes ou ka ?'), (5, 'À deux voix', "Je ne suis pas d'accord !"), (6, 'La règle du numéro', "L'important passe devant"), (7, 'À vous de trier', 'Avec ki, ou sans ?'), (8, 'Nuancer', 'Oui, mais…'), (9, 'Le bon ton', "Critiquer l'idée, pas la personne"),
        (10, 'Lecture', 'Vaval est mort'), (12, 'Les proverbes', 'Le dernier mot'), (13, "À vous d'écrire", 'Donnez votre avis'), (14, 'An tan lontan', 'Le pantin de Basse-Terre'), (16, 'La plante du mois', 'Le gommier rouge, et son encens'), (17, 'La bête du mois', 'Poul, la poule'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bwété, et le cercle des ka'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bwété, et le cercle des ka'), (20, 'À ne pas rater', 'Le calendrier de février'), (21, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '62% 100%') + svg('0 0 70 297', costume(NINA, 34, 293, 1.05, PLUMES), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka ou ka di ?")}</div><p class="gd">« Qu\'en dis-tu ? » Chaque année, la question revient : préfère-t-on les plumes des grandes parades, ou les ka des groupes à po ? Ce mois-ci, vous prenez parti, vous nuancez, et vous restez amis.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>donner votre avis</li><li>mettre un mot en avant</li><li>dire « oui, mais »</li><li>calmer une discussion</li><li>citer un proverbe</li></ul>", 'clair')
@@ -215,6 +215,8 @@ pages.append(rub('La carte du numéro', 'Bwété, boiter', h=106, pos='30% 100%'
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Mwen, sé tanbou-la an enmé !'
+import agenda; agenda.brancher()
+pages.append(agenda.page('b1-n03'))
 pages.append(promo('b1-n03', 'place_victoire_haut_rare', 'Plumes ou ka ?<br>Répondez-lui.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Ou pito plim oben tanbou ?")}</p>', kr('Mwen, sé') + ' <u>tan</u>',
     f'<p>Nina attend votre avis. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre avis.</li></ol>', 17, PHRASE,
@@ -240,6 +242,6 @@ CSS_B1 += '''.trou{display:inline-block;width:14mm!important;height:7mm!importan
 .marche{position:absolute;width:36.4mm;color:#fff;padding:3mm 3mm;box-sizing:border-box}.marche b{display:block;font-size:14.6pt;line-height:1.18}.marche small{display:block;font-size:11.6pt;line-height:1.2;margin-top:1.2mm;color:#fff}
 .doux{width:100%;border-collapse:collapse;font-size:14.6pt}.doux th{text-align:left;font:700 15pt/1.2 Lora;background:var(--acc);color:#FFF8E6;padding:1.4mm 4mm}.doux td{width:50%;padding:1.7mm 4mm;border-bottom:.25mm solid var(--fil);line-height:1.2}.doux small{display:block;font-size:11.8pt;color:#4A4234}.doux s{color:#5A4B33}'''
 SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Lire'), ('mascarade', 'Discuter'), ('rue_schoelcher', 'Répondre'), ('tambours', 'Comprendre'), ('riviere_peres', 'Trier'), ('place_victoire', 'Nuancer'), ('datcha', 'Apaiser'), ('mascarade_rare', 'Lire'), ('tambours_rare', 'Répondre'), ('sofaia', 'Citer'), ('mamelles', 'Écrire'), ('mascarade', 'Regarder'), ('', 'Raconter'),
-         ('grande_vigie', 'Planter'), ('sofaia', 'Observer'), ('tambours', 'Jouer'), ('tambours_tres_rare', 'Découvrir'), ('', '')]
+         ('grande_vigie', 'Planter'), ('sofaia', 'Observer'), ('tambours', 'Jouer'), ('tambours_tres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 3', SUITE, 'b1', range(1, 21))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 3', SUITE, 'b1', range(1, 22))

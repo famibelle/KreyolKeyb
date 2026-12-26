@@ -39,7 +39,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'En direct', 'Trouver quelqu\'un dans la foule'), (4, 'Une scène, six répliques', 'Tu as vu le défilé ?'), (6, 'La règle du numéro', 'Le passé, sans rien ajouter'), (7, 'À vous de raconter', 'Du direct au souvenir'), (8, 'Décrire quelqu\'un', 'Qui est qui ?'),
        (9, "Le jeu de l'oie", 'Suivez le défilé'), (11, 'Faire raconter', 'Cinq questions'), (12, 'Lecture', 'Vaval est parti'), (14, 'An tan lontan', 'La rue des masques'), (16, 'La plante du mois', 'Kalbas, la calebasse'), (17, 'La bête du mois', 'Lanbi, le lambi'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bèlté, rue Schœlcher'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bèlté, rue Schœlcher'), (20, 'À ne pas rater', 'Le calendrier de février'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Kalbas', 'Lanbi', 'Bèlté'): kr(w)
 pages.append('<div class="colonne">' + decor('rue_schoelcher', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(LUDO, 34, 293, 1.05, LU, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Ou vwè sa ?")}</div><p class="gd">« Tu as vu ça ? » Le défilé passe, et l\'on voudrait tout garder. Ce mois-ci, vous le suivez en direct, puis vous le racontez le lendemain. Bonne nouvelle : pour parler d\'hier, il suffit souvent d\'enlever un mot.</p>')
  + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
@@ -224,11 +224,13 @@ pages.append(rub('La carte du numéro', 'Bèlté, rue Schœlcher', h=100, pos='0
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Wi, nou dansé tout lannuit !'
+import agenda; agenda.brancher()
+pages.append(agenda.page('a2-n03'))
 pages.append(promo('a2-n03', 'rue_schoelcher_haut_rare', 'Alors, ce défilé ?<br>Racontez.', 'Le clavier connaît les mots du kréyòl, et vous souffle la suite.',
     'Albè', svg('-16.5 -60 34 34', pp(ALBE, 0, 0, 1)), f'<p class="kr">{kr("Ou vwè défilé-la ?")}</p>', kr('Wi, nou') + ' <u>dans</u>',
     f'<p>Albè a tout manqué. Racontez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre souvenir.</li></ol>', 17, PHRASE,
     '<p><b>Le mois prochain :</b> le manioc et la cassave</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
 SUITE = [('', ''), ('', ''), ('mascarade', 'Trouver'), ('place_victoire', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('mascarade_rare', 'Raconter'), ('rue_schoelcher', 'Décrire'), ('', 'Jouer'), ('', 'Réviser'),
-         ('fontaine_marche', 'Demander'), ('mascarade_rare', 'Lire'), ('les_saintes_nuit', 'Écrire'), ('rue_schoelcher', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('petite_terre', 'Observer'), ('tambours', 'Jouer'), ('rue_schoelcher_rare', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 3', SUITE, 'a2', range(1, 21))
+         ('fontaine_marche', 'Demander'), ('mascarade_rare', 'Lire'), ('les_saintes_nuit', 'Écrire'), ('rue_schoelcher', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('petite_terre', 'Observer'), ('tambours', 'Jouer'), ('rue_schoelcher_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 3', SUITE, 'a2', range(1, 22))

@@ -49,7 +49,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Prendre rendez-vous', 'Au téléphone, avec le cabinet'), (4, 'Une scène, six répliques', 'Au cabinet'), (6, 'La règle du numéro', "J'ai mal : la personne, deux fois"), (7, 'Le corps', 'Où avez-vous mal ?'), (8, 'Donner un conseil', 'Il faut, il ne faut pas'),
        (9, "Le jeu de l'oie", 'Sur pied'), (11, 'En cas d\'urgence', "Vite, de l'aide !"), (12, 'Lecture', 'Ludo est malade'), (14, 'An tan lontan', 'Les bains de Dolé'), (16, 'La plante du mois', 'Gouyav, le goyavier'), (17, 'La bête du mois', 'Moustik, le moustique'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pongnèt, et la cascade'), (20, 'Notre application', 'Le défi du mois')]
+       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pongnèt, et la cascade'), (20, 'À ne pas rater', 'Le calendrier de janvier'), (21, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('ravine_chaude', 'width:100%;height:100%;display:block', '0% 100%') + svg('0 0 70 297', pp(DOK, 23, 293, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ki jan a-w ?")}</div><p class="gd">« Comment vas-tu ? » D\'habitude, on répond que tout va bien. Et les autres jours ? Ce mois-ci, Ludo a mal à la gorge. Il appelle, il consulte, il se repose. Vous apprendrez à dire ce qui ne va pas, et à aider quelqu\'un.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>prendre un rendez-vous</li><li>dire où vous avez mal</li><li>répondre au médecin</li><li>donner un conseil</li><li>appeler à l'aide</li></ul>", 'clair')
@@ -237,6 +237,8 @@ pages.append(rub('La carte du numéro', 'Pongnèt, et la cascade', h=96, pos='40
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Awa, tèt an mwen ka fè mwen mal.'
+import agenda; agenda.brancher()
+pages.append(agenda.page('a2-n02'))
 pages.append(promo('a2-n02', 'ravine_chaude_haut', 'Ça ne va pas ?<br>Dites-le.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'Nina', svg('-16.5 -60 34 34', pp(NINA, 0, 0, 1)), f'<p class="kr">{kr("Bonjou Ludo ! Ki jan a-w ?")}</p>', '@SAISIE@',
     f'<p>Nina prend de vos nouvelles. Répondez-lui :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec votre réponse.</li></ol>', 18, PHRASE,
@@ -244,5 +246,5 @@ pages.append(promo('a2-n02', 'ravine_chaude_haut', 'Ça ne va pas ?<br>Dites-le.
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Appeler'), ('bains_jaunes', 'Lire'), ('', 'Répondre'), ('desirade', 'Comprendre'), ('grande_anse', 'Nommer'), ('ilet_gosier', 'Conseiller'), ('', 'Jouer'), ('', 'Réviser'),
          ('desirade', 'Agir'), ('grande_anse', 'Lire'), ('ravine_chaude', 'Écrire'), ('ravine_chaude', 'Regarder'), ('', 'Raconter'),
-         ('traversee', 'Planter'), ('place_victoire', 'Observer'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 21))
+         ('traversee', 'Planter'), ('place_victoire', 'Observer'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 22))
