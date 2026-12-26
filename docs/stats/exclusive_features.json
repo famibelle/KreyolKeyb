@@ -10,8 +10,14 @@
       "description": "La carte du voyage porte maintenant le signe de ses lieux : le Mémorial ACTe et sa résille, la croix de la Pointe des Châteaux sur son rocher, le Grand Étang dans sa cuvette, la chute du Carbet, les deux Mamelles, le cratère fumant de la Soufrière, le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade. Un petit signe à côté de son jalon : le paysage, lui, reste à voir dans la fenêtre des cartes du carnet.",
       "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.34.0",
       "curated": true,
-      "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
-      "image_alt": "La carte du voyage entre les îles : le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade, chacun posé sur son île."
+      "image": "Screenshots/nouveaute_27.34.0_voyage_planche.gif",
+      "image_alt": "La carte du voyage parcourue de bout en bout, de la ville basse à la mer : la plaine à cannes, les mornes secs, les plages, la mangrove, la forêt, la montagne et les îles.",
+      "images_suite": [
+        {
+          "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
+          "image_alt": "La carte du voyage entre les îles : le moulin de Marie-Galante, le trou de la Gueule Grand Gouffre et le phare de la Désirade, chacun posé sur son île."
+        }
+      ]
     },
     {
       "version": "27.34.0",

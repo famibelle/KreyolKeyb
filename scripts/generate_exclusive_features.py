@@ -67,12 +67,24 @@ CURATED: dict[str, list[dict[str, str]]] = {
                 "de son jalon : le paysage, lui, reste \u00e0 voir dans la "
                 "fen\u00eatre des cartes du carnet."
             ),
-            "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
+            "image": "Screenshots/nouveaute_27.34.0_voyage_planche.gif",
             "image_alt": (
-                "La carte du voyage entre les \u00eeles : le moulin de "
-                "Marie-Galante, le trou de la Gueule Grand Gouffre et le "
-                "phare de la D\u00e9sirade, chacun pos\u00e9 sur son \u00eele."
+                "La carte du voyage parcourue de bout en bout, de la ville "
+                "basse \u00e0 la mer : la plaine \u00e0 cannes, les mornes "
+                "secs, les plages, la mangrove, la for\u00eat, la montagne "
+                "et les \u00eeles."
             ),
+            "images_suite": [
+                {
+                    "image": "Screenshots/nouveaute_27.34.0_reperes_voyage.png",
+                    "image_alt": (
+                        "La carte du voyage entre les \u00eeles : le moulin de "
+                        "Marie-Galante, le trou de la Gueule Grand Gouffre et "
+                        "le phare de la D\u00e9sirade, chacun pos\u00e9 sur son "
+                        "\u00eele."
+                    ),
+                },
+            ],
         },
         {
             "emoji": "\U0001F33F",
