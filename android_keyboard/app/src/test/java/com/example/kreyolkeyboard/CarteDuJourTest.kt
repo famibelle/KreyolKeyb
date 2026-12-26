@@ -127,6 +127,34 @@ class CarteDuJourTest {
         assertFalse("pas de jauge de révision", dos.any { it.contains("Niveau") })
     }
 
+    /**
+     * La face d'un aperçu : le médaillon dit que la carte reste à gagner, et
+     * ne nomme aucun jeu, puisque aucun ne l'a donnée (27.29.0). Les planches
+     * `monture_apercu` et `monture_gagnee` montrent les deux montures.
+     */
+    @Test
+    fun `le medaillon d'un apercu dit qu'elle reste a gagner`() {
+        val pasGagnee = CarteMot(
+            forme = "dlo", premiereFois = 0L, rencontres = 0,
+            numero = 0, jeux = emptySet(), boite = 0
+        )
+        val vue = CarteCarnet.complete(ctx, CarteCarnet.contenu(ctx, pasGagnee), apercu = true)
+        planche(vue, "monture_apercu")
+        val voix = vues(vue).mapNotNull { it.contentDescription?.toString() }
+        assertTrue("le médaillon se dit", voix.any { it == ctx.getString(R.string.carte_a_gagner_voix) })
+        assertFalse("aucun jeu n'est nommé", voix.any { it.startsWith("Gagnée à") })
+
+        val gagnee = CarteMot(
+            forme = "dlo", premiereFois = System.currentTimeMillis(), rencontres = 3,
+            numero = 7, jeux = setOf(JeuCarte.MOKWARE), boite = 2
+        )
+        val vue2 = CarteCarnet.complete(ctx, CarteCarnet.contenu(ctx, gagnee))
+        planche(vue2, "monture_gagnee")
+        val voix2 = vues(vue2).mapNotNull { it.contentDescription?.toString() }
+        assertTrue("le jeu se dit", voix2.any { it.contains("Mokwaré") })
+        assertFalse("elle n'est pas à gagner", voix2.any { it == ctx.getString(R.string.carte_a_gagner_voix) })
+    }
+
     @Test
     fun `le dos d'une carte gagnee garde ses deux cases`() {
         val carte = CarteMot(

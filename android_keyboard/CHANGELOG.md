@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.29.0] - 2026-12-26
+
+La carte du mot du jour dit ce qu'il lui manque.
+
+### 🔧 Modifié
+
+- **Le médaillon d'une carte qui reste à gagner** : là où la monture dorée restait creuse, elle porte maintenant la pochette du mot du jour et la mention « carte à gagner ». Aucun jeu n'y est nommé, puisque aucun ne vous l'a donnée.
+- Les lecteurs d'écran l'annoncent comme la carte le montre.
+
 ## [27.28.0] - 2026-12-26
 
 Le voyage se fait à travers la forêt.

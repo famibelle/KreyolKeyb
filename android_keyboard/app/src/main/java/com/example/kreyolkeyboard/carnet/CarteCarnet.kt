@@ -357,15 +357,16 @@ object CarteCarnet {
         // La provenance n'est pas une vue : c'est le médaillon, tracé par la
         // carte elle-même à partir du jeu. Une vue vide le double pour les
         // lecteurs d'écran, qui ne lisent pas une légende dessinée.
-        jeu?.let { gagneA ->
-            carte.posee(
-                View(context).apply {
-                    contentDescription = context.getString(R.string.carte_gagne_a, gagneA.libelle(context))
-                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-                },
-                Ornement.PROVENANCE
-            )
-        }
+        // En aperçu le médaillon ne nomme aucun jeu : il dit que la carte
+        // reste à gagner, et la vue vide dit la même chose, pas autre chose.
+        carte.posee(
+            View(context).apply {
+                contentDescription = jeu?.let { context.getString(R.string.carte_gagne_a, it.libelle(context)) }
+                    ?: context.getString(R.string.carte_a_gagner_voix)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            },
+            Ornement.PROVENANCE
+        )
         // Le poinçon de saison est gravé, lui aussi : une vue vide le dit.
         souvenir?.let {
             carte.posee(

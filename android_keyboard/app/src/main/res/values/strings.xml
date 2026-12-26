@@ -80,6 +80,11 @@
     <string name="dos_case_acquise">Carte acquise</string>
     <string name="dos_prochaine_aujourdhui">Prochaine révision : aujourd\'hui</string>
     <string name="dos_prochaine_demain">Prochaine révision : demain</string>
+    <!-- La légende en arc du médaillon d'une carte qu'on n'a pas encore gagnée. -->
+    <string name="carte_a_gagner_medaillon_haut">CARTE</string>
+    <string name="carte_a_gagner_medaillon_bas">À GAGNER</string>
+    <!-- Lue par les lecteurs d'écran à la place du médaillon dessiné. -->
+    <string name="carte_a_gagner_voix">Carte à gagner dans un jeu.</string>
     <string name="dos_apercu_titre">CETTE CARTE RESTE À GAGNER</string>
     <string name="dos_apercu_texte">Trouvez ce mot dans un jeu et la carte entre dans votre carnet, avec sa date et son numéro.</string>
     <string name="dos_rarete_0">On le lit tous les jours.</string>

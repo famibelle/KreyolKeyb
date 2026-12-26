@@ -2037,6 +2037,54 @@ object Ornement {
      * aux gemmes ; l'émail prend celle du **jeu**, pour que les deux ne se
      * confondent pas.
      */
+    /**
+     * Le médaillon d'une carte qui n'est pas encore au carnet : l'aperçu du
+     * mot du jour (27.26.0), où la monture restait vide.
+     *
+     * Une monture creuse disait « il manque quelque chose » sans dire quoi.
+     * Celle-ci dit l'état de la carte, et rien de plus : l'ornement n'a
+     * jamais eu le droit d'inventer une donnée, donc aucun jeu n'est nommé
+     * ici, puisque aucun ne l'a donnée. Son émail est un papier sourd, ni la
+     * couleur d'un jeu ni celle du mot, pour qu'elle ne passe jamais pour une
+     * carte gagnée ; la langue est celle du dos de la carte, « cette carte
+     * reste à gagner » (propriétaire, parti choisi sur maquette le
+     * 2026-12-26, parmi la monture vide, la monture retirée et un cabochon
+     * scellé).
+     */
+    fun dessinerMedaillonAGagner(context: Context, c: Canvas, p: Paint, m: Metal) {
+        val cx = PROVENANCE.centerX()
+        val cy = PROVENANCE.centerY()
+        email(c, p, 0xFFCDA468.toInt(), cx, cy)
+        // La pochette du mot du jour : le sachet qui reste à déchirer.
+        p.shader = null
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 1.5f
+        p.strokeCap = Paint.Cap.ROUND
+        p.strokeJoin = Paint.Join.ROUND
+        p.color = 0xD93A2E1E.toInt()
+        val sachet = Path()
+        sachet.addRoundRect(RectF(cx - 4.6f, cy - 5.4f, cx + 4.6f, cy + 5.4f), 1.4f, 1.4f, Path.Direction.CW)
+        c.drawPath(sachet, p)
+        p.strokeWidth = 1f
+        var x = cx - 4.6f
+        var haut = true
+        while (x < cx + 4.2f) {
+            c.drawLine(x, cy - 2.6f + (if (haut) -0.9f else 0.9f), x + 1.5f, cy - 2.6f + (if (haut) 0.9f else -0.9f), p)
+            x += 1.5f; haut = !haut
+        }
+        // La légende : elle ne nomme aucun jeu, elle dit l'état de la carte.
+        p.style = Paint.Style.FILL
+        p.color = m.trait
+        p.typeface = android.graphics.Typeface.create(
+            android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD
+        )
+        texteSurArc(c, p, context.getString(R.string.carte_a_gagner_medaillon_haut), cx, cy, R_EMAIL + 2.2f, true)
+        texteSurArc(c, p, context.getString(R.string.carte_a_gagner_medaillon_bas), cx, cy, R_MEDAILLON - 3.6f, false)
+        p.typeface = android.graphics.Typeface.DEFAULT
+        p.strokeCap = Paint.Cap.BUTT
+        p.strokeJoin = Paint.Join.MITER
+    }
+
     fun dessinerMedaillon(context: Context, c: Canvas, p: Paint, jeu: JeuCarte, m: Metal) {
         val cx = PROVENANCE.centerX()
         val cy = PROVENANCE.centerY()
@@ -4755,7 +4803,8 @@ class CarteOrnee(
                 intensite, dirX, dirY
             )
             if (antan) Ornement.dessinerCachetAntan(canvas, pinceau)
-            jeu?.let { Ornement.dessinerMedaillon(context, canvas, pinceau, it, Ornement.metal(rarete)) }
+            if (jeu != null) Ornement.dessinerMedaillon(context, canvas, pinceau, jeu, Ornement.metal(rarete))
+            else Ornement.dessinerMedaillonAGagner(context, canvas, pinceau, Ornement.metal(rarete))
             pivoterLesBosses(canvas, pinceau)
         }
         if (boite >= Sonje.BOITE_ACQUISE) Ornement.dessinerSceau(canvas, pinceau, vignette)

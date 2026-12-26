@@ -52,6 +52,27 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.29.0": [
+        {
+            "emoji": "\U0001F3C5",
+            "title": "La carte du jour dit ce qu'il lui manque",
+            "description": (
+                "Sur la carte du mot du jour, la monture dorée du médaillon "
+                "restait creuse : la carte n'est pas encore à vous, donc "
+                "aucun jeu ne pouvait y être nommé. Elle porte maintenant la "
+                "pochette du jour et la mention « carte à gagner », dans un "
+                "émail de papier qui ne la fait jamais passer pour une carte "
+                "gagnée. Les lecteurs d'écran l'annoncent de la même façon."
+            ),
+            "image": "Screenshots/nouveaute_27.29.0_medaillon_a_gagner.png",
+            "image_alt": (
+                "La carte du mot « dlo » en aperçu : son cadre d'argent, sa "
+                "fenêtre de paysage, le mot gravé sur la plaque, et au bas "
+                "du panneau le médaillon rond qui porte un petit sachet et "
+                "la légende « CARTE » au-dessus, « À GAGNER » au-dessous."
+            ),
+        },
+    ],
     "27.28.0": [
         {
             "emoji": "\U0001F6E4",
