@@ -85,7 +85,7 @@ class TableLyannajTest : BancDeTable<LyannajFragment>("lyannaj", { LyannajFragme
         capturer(decor, "2_trouve")
 
         // Un mot qui n'y est pas ne coûte rien.
-        tracer("lok".replace("lok", "kol").let { rangs("ko") + rangs("l") })
+        tracer("kol")
         assertTrue(bandeau, bandeau.contains("n'est pas dans la grille"))
         assertEquals(1, session.trouves.size)
 
@@ -153,6 +153,24 @@ class TableLyannajTest : BancDeTable<LyannajFragment>("lyannaj", { LyannajFragme
         assertTrue(bilan("4_bilan").contains("4 / 4"))
         tourner()
         assertTrue("la rotation rouvre le bilan", bilan("4_bilan").contains("4 / 4"))
+    }
+
+    @Test
+    fun uneEtapeDuVoyageSOuvreASaDifficulteEtSeFranchit() {
+        val etape = com.example.kreyolkeyboard.voyage.Voyage.ETAPES
+            .first { it.jeu == com.example.kreyolkeyboard.carnet.JeuCarte.LYANNAJ && it.palier != 1 }
+        ctx.getSharedPreferences("kreyol_voyage_prefs", android.content.Context.MODE_PRIVATE).edit().apply {
+            (1 until etape.numero).forEach { putInt("e_$it", 1) }
+        }.commit()
+        com.example.kreyolkeyboard.voyage.Voyage.lancer(ctx, etape.numero)
+        val jeu = LyannajFragment()
+        activite.supportFragmentManager.beginTransaction()
+            .replace(android.R.id.content, jeu, "etape").commitNow()
+        fragment = jeu
+        attendre(500)
+        assertEquals(etape.palier, memoire.difficulte.level)
+        session.roue.cibles.forEach { tracer(it) }
+        assertTrue(com.example.kreyolkeyboard.voyage.Voyage.franchie(ctx, etape.numero))
     }
 
     /** Sept lettres et six mots : la roue reste entière à l'écran, ses lettres assez grandes. */

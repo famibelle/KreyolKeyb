@@ -87,6 +87,9 @@ class LyannajFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?
     ): View {
         val ctx = requireContext()
+        // Une étape du voyage s'ouvre à sa difficulté.
+        if (savedInstanceState == null) Voyage.palierDemande(ctx, JeuCarte.LYANNAJ)
+            ?.let { memoire.difficulte = CrosswordDifficulty.fromLevel(it) }
         val colonne = LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16f), dp(4f), dp(16f), dp(16f))

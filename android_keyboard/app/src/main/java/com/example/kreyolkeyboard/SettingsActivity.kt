@@ -10697,7 +10697,7 @@ class SettingsActivity : AppCompatActivity() {
                     }
                     addView(tvVoyageProgres)
                     addView(TextView(activity).apply {
-                        text = "Les six jeux, étape par étape, de lieu en lieu."
+                        text = "Un jeu par étape, de lieu en lieu."
                         textSize = 13f
                         setTextColor(0xFFC9E7D4.toInt())
                         setPadding(0, dp(2f), 0, 0)
