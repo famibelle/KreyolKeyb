@@ -153,6 +153,21 @@ Même recherche, même réserve, le 27 décembre 2026.
 - **L'origine n'est retracée par aucune source sérieuse** : la page n'en dit rien.
 - **« Démaré », détacher** : corpus Potomitan (« démaré-mwen », contes marie-galantais). Le jeu avec « démarrer » est notre remarque.
 
+**Page 7, les lieux spirituels** (recherche du 27 décembre 2026, choix d'après la fiche « lieux spirituels » de Medhi).
+- **Roches gravées, Trois-Rivières** : ensemble précolombien, lieu spirituel probable selon un rapport de fouille de 2020 ; journals.openedition.org/adlfi, Bulletin de la Société d'histoire de la Guadeloupe n° 188. Ni date ni peuple imprimés : les sources ne concordent pas.
+- **Matouba** : 28 mai 1802, stèle et hommage chaque année ; rci.fm, mmoe.llc.ed.ac.uk (fiche 631), Bulletin de la SHG n° 131. Le nombre de morts varie : non imprimé.
+- **Îlet Macou** : chapelle en hommage aux marins disparus (lonelyplanet.fr, « Vieux-Bourg »), murs couverts de lambis laissés par les pêcheurs (fiche du sentier, geotrek.guadeloupe-parcnational.fr).
+- **La Soufrière** : « la vieille dame », « vié madanm-la », volcan surveillé et actif ; IPGP et article « La Grande Soufrière » de Wikipédia. La vénération kalinago de la fiche n'est confirmée nulle part : non imprimée.
+- **Temple de Changy** : lesilesdeguadeloupe.com. Aucune date imprimée.
+- **Écartés** : les grottes, carrefours et pierres de la fiche dont les coordonnées et les archives citées n'ont été retrouvées nulle part.
+
+**Page 8, l'arada, *Petiveria alliacea*.**
+- **Nom « arada » en Martinique, d'après un peuple d'Afrique de l'Ouest dont beaucoup de captifs furent déportés** : azmartinique.com, « Arada ». Le nom guadeloupéen reste à trouver : la fiche dit « malomé, malnommée », nom que d'autres sources donnent à *Euphorbia hirta*. La page le demande au lecteur.
+- **Usages : grippe, rhume, maux de tête, maux de dents** : TRAMIL (tramil.net) et Wikipédia. Usage de protection : fiche de Medhi, imprimé « on dit que ».
+- **« Amansa-senhor » au Brésil** : études de l'UFPA et de M. T. L. de Arruda Camargo (redalyc.org, fiocruz.br). Interprétation discutée, d'où « on raconte que ».
+- **Toxicité** : empoisonnements décrits par Peckolt en 1900. L'avertissement de la page doit rester.
+- **Interdiction de soigner** : déclaration de 1743, voir A2, n° 2.
+
 **Page 5, les lucioles** : la lueur sert à se trouver entre partenaires, espacepourlavie.ca et futura-sciences.com. « Klendenden » : dictionnaire de l'application et corpus Potomitan (« klendendé », « klendendeng » s'y lisent aussi).
 
 ## A1, numéro 3 : Le carnaval

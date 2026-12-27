@@ -1,4 +1,4 @@
-"""Hors-série du 31 décembre : sept pages pour souhaiter la bonne année en kréyòl.
+"""Hors-série du 31 décembre : neuf pages pour souhaiter la bonne année en kréyòl.
 
     python3 magazine/fabriquer.py hs-n01
 
@@ -84,7 +84,27 @@ pages.append(memoire.page('Le bain du premier matin', f"Le 1er janvier, au lever
     ('Demain matin : passez au futur', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(BEN, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">{KR("ké")} prend la place de {KR("ka")}, page 3.</p>'),
     ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(BEN, 1)), cadrage='50% 60%'))
 
-# 7 la carte
+# 7 quatre lieux spirituels
+LIEUX4 = [('roches_gravees', '50% 60%', 'Les roches gravées', 'Trois-Rivières', 'Wòch-la ka palé.', 'La roche parle.', "Des visages taillés dans la roche, bien avant l'arrivée de Christophe Colomb. Pour les archéologues, l'endroit était sans doute sacré. Personne ne sait plus lire ces signes."),
+    ('matouba', '50% 60%', 'Matouba', 'Saint-Claude', 'Nou pé ké obliyé yo.', 'Nous ne les oublierons pas.', "Le 28 mai 1802, Louis Delgrès et ses compagnons y meurent plutôt que de redevenir esclaves. Une stèle le rappelle. Chaque année, on vient s'y recueillir."),
+    ('ilet_macou', '50% 60%', "L'îlet Macou", "Morne-à-l'Eau", 'Nou ka sonjé sé maren-la.', 'Nous pensons aux marins.', "Dans la mangrove, une petite chapelle pour les marins disparus. Ses murs sont couverts de coquilles de lambi, que les pêcheurs de passage y ont laissées."),
+    ('soufriere', '50% 40%', 'La Soufrière', 'Saint-Claude', 'Vyé madanm-la pa ka dòmi.', 'La vieille dame ne dort pas.', "On l'appelle « la vieille dame », et on lui doit le respect : le volcan est toujours actif. Beaucoup montent la voir comme on rend visite à une aïeule, en silence.")]
+pages.append(memoire.lieux('Lieux spirituels', 'Là où l\'on baisse la voix', "Un premier de l'an, c'est aussi un moment pour se recueillir. Quatre lieux, quatre mémoires.", LIEUX4,
+    boite(12, 247, 186, 31, f"<h2>Et vous, où irez-vous ?</h2><p style='margin:0 0 1mm'>Un temple hindou comme celui de Changy, à Capesterre-Belle-Eau, une église, une tombe de famille, un coin de rivière : chacun a le sien.</p><p class='lig' style='margin:0'>{KR('An ké alé')} <i></i></p>", 'jaune', 'font-size:12pt;line-height:1.25'), pos='50% 60%'))
+
+# 8 rimèd razyé : l'arada
+NON = [('An ké obliyé.', "j'oublierai", 'An pé ké obliyé.'), ('Nou ké vann jaden-la.', 'nous vendrons le jardin', 'Nou pé ké vann jaden-la.'), ('Yo ké koupé pyébwa-la.', "ils couperont l'arbre", 'Yo pé ké koupé pyébwa-la.')]
+for *_, r in NON: kr(r)
+pages.append(memoire.page("Rimèd razyé : l'arada", "Une herbe du bord des chemins, qui sent l'ail quand on la froisse. En Martinique, on l'appelle l'arada. Et chez vous ?",
+    ('case_paille', '<path d="M-2 62Q46 57 93 60T188 58V80H-2Z" fill="#6FA552"/>' + memoire.arada(76, 72, .82) + memoire.arada(112, 74, .92) + memoire.arada(140, 71, .62) + pp(TITIN, 32, 74, .86, geste='parler')),
+    [('fèy', 'la feuille', 166, 74, 28)],
+    ('Une herbe qui a résisté', "<p>« Arada » : c'est ainsi qu'on appelait, dans les colonies, des captifs venus de l'actuel Bénin. On leur a pris leur nom. La plante a gardé le leur.</p><p>Au Brésil, les esclaves l'appelaient « amansa-senhor », dompte-maître. On raconte qu'ils s'en servaient pour adoucir la violence du maître.</p><p style='margin:0'>Soigner était interdit aux esclaves. Connaître une plante, et le transmettre, c'était déjà ne pas obéir.</p>"),
+    [('rimèd', 'le remède'), ('razyé', 'les broussailles'), ('fèy', 'la feuille'), ('rasin', 'la racine'), ('lodè', "l'odeur"), ('zansèt', "l'ancêtre"), ('obliyé', 'oublier')],
+    ('Ses usages', "<p style='margin:0 0 1mm'><b>Pour le corps :</b> la grippe, le rhume, les maux de tête et de dents.<br><b>Pour l'esprit :</b> on dit qu'elle éloigne le mal de la maison.</p><p style='margin:0'>C'est la tradition, pas une ordonnance. <b>Elle peut être toxique : n'en prenez pas sans l'avis d'un pharmacien.</b></p>"),
+    ('Dites non, au futur', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(NON, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">{KR("pé")} se place devant {KR("ké")}, page 3.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(NON, 1)), cadrage='50% 70%'))
+
+# 9 la carte
 ligne = lambda t, fr: f'<p class="lig"><span class="ou">{t}</span> <i></i><small>{fr}</small></p>'
 pages.append('<div class="rub seul">Votre carte de vœux</div>'
     + '<p class="modemploi">Écrivez à la main, prenez la carte en photo, envoyez-la. Imprimée, elle se découpe en suivant le bord.</p>'
@@ -105,5 +125,5 @@ import adultes; adultes.CSS += '''
 .papier4{position:absolute;left:14mm;right:14mm;bottom:9mm;background:#FFFDF5;padding:4mm 8mm 5mm;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.3)}.papier4 .lig{font-size:15pt;min-height:14mm;margin:0;position:relative;padding-bottom:4.4mm;flex-wrap:nowrap}.papier4 .lig small{position:absolute;right:0;bottom:0;font-size:9.4pt;color:#5A4B33}.papier4 .ou{width:auto;white-space:nowrap}
 '''
 SUITE = [('', ''), ('les_saintes_nuit', 'Souhaiter'), ('place_victoire_nuit', 'Promettre'), ('hydravion', 'Regarder'), ('', 'Écrire'), ('', 'Envoyer')]
-SUITE.insert(5, ('datcha', 'Se souvenir'))
-ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 8))
+SUITE[5:5] = [('datcha', 'Se souvenir'), ('soufriere', 'Se recueillir'), ('case_paille', 'Transmettre')]
+ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 10))

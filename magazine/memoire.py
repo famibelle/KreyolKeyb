@@ -183,3 +183,27 @@ def luciole(x, y, k=1.0, r=0):
     o += pose('M-3.4-4C-4 4-3 10 0 13C3 10 4 4 3.4-4Z', '#4A3323') + pose('M-3 5.4C-2.6 9.6-1.4 11.8 0 13C1.4 11.8 2.6 9.6 3 5.4Z', '#FFE88A')
     o += pose('M-3.8-3.6C-4-8.4 4-8.4 3.8-3.6Z', '#C8622E') + fil('M-1.4-7.4Q-3-11-5.4-11.6M1.4-7.4Q3-11 5.4-11.6', '#4A3323', .7)
     return _g(o, x, y, k, r)
+
+# ---------- l'arada et les lieux spirituels (spécial des vœux) ----------
+def arada(x, y, k=1.0):
+    """L'arada (Petiveria alliacea) : une herbe droite, des feuilles ovales et pointues, de longs épis grêles à fleurs blanches."""
+    f = 'M0 0C-4.6-3-5.4-9.4 0-16C5.4-9.4 4.6-3 0 0Z'; o = ''
+    for a, h, s in ((-15, 40, -1), (0, 52, 1), (15, 43, 1)):
+        o += fil(f'M0 0Q{a*.25} {-h*.5} {a} {-h}', '#5B7F48', 1.5) + fil(f'M{a} {-h}Q{a+s*3} {-h-11} {a+s*9} {-h-20}', '#7C9A5A', .9)
+        o += ''.join(f'<circle cx="{a+s*(1.4+7.4*t*t):.1f}" cy="{-h-3-16.4*t:.1f}" r="1.15" fill="#FFFDF5" stroke="#B9C7A2" stroke-width=".25"/>' for t in (.08, .26, .44, .62, .8, 1))
+    for i, (a, b, r, s) in enumerate(((-4, -14, -68, .9), (4, -12, 66, .95), (-8, -26, -78, 1), (1, -25, 58, 1), (8, -24, 82, .95), (-13, -36, -60, .85), (0, -39, -56, .95), (1, -41, 54, .9), (13, -36, 66, .9), (-15, -39, 14, .8), (0, -50, -34, .7), (15, -42, -28, .8))):
+        o += _g(pose(f, ('#5E9A55', '#7DB36A', '#4C8649')[i % 3]) + fil('M0-1V-13', '#CFE3BD', .4), a, b, s, r)
+    return _g(o, x, y, k)
+
+def lieux(rubrique, titre, chapo, L, bas, pos='50% 45%'):
+    """Quatre lieux, chacun avec son paysage, sa phrase en kréyòl et son texte. [L] : (décor, cadrage, nom, commune, phrase, sens, texte)."""
+    from adultes import rub, KR, decor
+    o = rub(rubrique, titre, chapo, h=44, pos=pos)
+    for i, (d, c, nom, ou, a, b, t) in enumerate(L):
+        x, y = 12 + 96 * (i % 2), 66 + 89 * (i // 2)
+        o += (f'<div class="b lieu" style="left:{x}mm;top:{y}mm;width:90mm;height:84mm">{decor(d, "width:100%;height:34mm;display:block", c)}'
+              f'<div><h3>{nom} <small>{ou}</small></h3><p>{t}</p><p class="ph">{KR(a)} <small>{b}</small></p></div></div>')
+    return o + bas
+CSS += """
+.lieu{background:var(--ton);box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18);overflow:hidden}.lieu>div:last-child{padding:3mm 5mm 0}.lieu h3{margin:0 0 1.4mm;font:700 15pt/1.1 Lora;color:var(--acc)}
+.lieu h3 small{font:600 10.4pt 'Source Sans 3',SS;color:#4A4234}.lieu p{margin:0 0 1.6mm;font-size:12pt;line-height:1.26}.lieu .ph{font-size:13pt;margin:0}.lieu .ph small{display:block;font:400 11pt/1.25 'Source Sans 3',SS!important;color:#4A4234}"""
