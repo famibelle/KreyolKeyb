@@ -104,7 +104,7 @@
    "niveau": "A1",
    "titre": "Le carnaval",
    "numero": "n° 3 · février 2027",
-   "pages": 19
+   "pages": 20
   },
   {
    "id": "a2-n03",
@@ -112,7 +112,7 @@
    "niveau": "A2",
    "titre": "Le défilé",
    "numero": "n° 3 · février 2027",
-   "pages": 21
+   "pages": 22
   },
   {
    "id": "b1-n03",
@@ -120,7 +120,7 @@
    "niveau": "B1",
    "titre": "Plumes ou ka ?",
    "numero": "n° 3 · février 2027",
-   "pages": 21
+   "pages": 22
   },
   {
    "id": "a1-n02",
@@ -176,7 +176,7 @@
    "niveau": "Spécial",
    "titre": "Les vœux en kréyòl",
    "numero": "",
-   "pages": 6
+   "pages": 7
   }
  ]
 }
