@@ -75,8 +75,16 @@ class PlancheVoyageTest {
         assertNotNull("la route manque", vueVoyage)
         (vueVoyage as com.example.kreyolkeyboard.voyage.VueVoyage).surEtape?.invoke(9)
         org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper()).idle()
-        val bouton = texte(fragment.requireView(), "Franchissez l'étape 8")
-        assertNotNull("une étape fermée devrait le dire", bouton)
+        // Depuis la 27.36.0 le bouton tient en un mot à côté du nom du lieu :
+        // ce qu'il faut franchir se lit sur la fiche, au-dessus de lui.
+        assertNotNull(
+            "une étape fermée devrait le dire",
+            texte(fragment.requireView(), "Franchissez l'étape 8")
+        )
+        val bouton = descendre(fragment.requireView()) {
+            it.tag == com.example.kreyolkeyboard.voyage.VoyageFragment.BOUTON
+        }
+        assertNotNull("le bouton de la fiche manque", bouton)
         assertTrue("le bouton d'une étape fermée devrait être éteint", bouton?.isEnabled == false)
     }
 

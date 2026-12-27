@@ -21,10 +21,31 @@ import com.example.kreyolkeyboard.VignetteJeu
  * « Vwayaj » : le voyage à travers la Guadeloupe, page de l'onglet « Kréyòl an
  * mwen » depuis la 27.35.0.
  *
- * En haut les étapes franchies, au milieu la route qui défile, en bas la
- * fiche de l'étape choisie et « Jouer ». « Jouer » ouvre le jeu de l'étape à
- * sa difficulté, dans l'onglet Jé ; au retour, l'onglet rouvre sur le voyage,
- * qui montre ce que la partie a donné.
+ * **La carte tient toute la page depuis la 27.36.0**, et tout se pose sur
+ * elle : le titre et les étapes franchies sur une étiquette de papier en
+ * haut, la fiche de l'étape choisie sur une feuille en bas, « Jouer » à sa
+ * droite. Avant, l'en-tête et la fiche étaient deux bandes qui l'encadraient,
+ * et il ne restait que 297 dp de route sur les 923 de l'écran (« la partie
+ * vwayaj est trop courte », le propriétaire, 2026-12-27, sur une maquette de
+ * trois variantes) ; la route en a maintenant 633, et elle continue sous la
+ * feuille au lieu de s'arrêter à son bord.
+ *
+ * Trois choses que cela impose :
+ *
+ * - **Ce qui est posé prend le doigt sur sa zone.** L'étiquette est en haut à
+ *   gauche, pas au milieu, pour ne pas couvrir le panneau de région que la
+ *   route dessine elle-même ; et la feuille du bas laisse le jalon courant
+ *   visible, puisque [VueVoyage.defilementVers] le place aux 68 % de la
+ *   fenêtre et qu'elle en couvre les 16 derniers.
+ * - **La fiche tient en une ligne**, donc le bouton dit « Jouer », « Rejouer »
+ *   ou « Fermé », et ce qu'il faut franchir avant se lit au-dessus de lui,
+ *   avec le jeu et les mots gagnés.
+ * - **Le sous-titre a disparu de l'écran** : « votre voyage à travers la
+ *   Guadeloupe » est la description de l'étiquette, pour qui lit l'écran à
+ *   voix haute.
+ *
+ * « Jouer » ouvre le jeu de l'étape à sa difficulté, dans l'onglet Jé ; au
+ * retour, l'onglet rouvre sur le voyage, qui montre ce que la partie a donné.
  *
  * Il n'a plus de chevron de sortie : il est la page, il n'y a rien à fermer.
  */
@@ -56,47 +77,13 @@ class VoyageFragment : Fragment() {
         fun dp(v: Float) = (v * d).toInt()
         selection = savedInstanceState?.getInt(SELECTION) ?: Voyage.actuelle(ctx)
 
-        val colonne = LinearLayout(ctx).apply {
-            orientation = LinearLayout.VERTICAL
+        val cadre = FrameLayout(ctx).apply {
             setBackgroundColor(Matiere.couleur(Matiere.FOND))
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.MATCH_PARENT
+            layoutParams = ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT
             )
         }
-
-        // L'en-tête : la sortie, le titre sur le carton, et les étapes
-        // franchies dans leur pastille de papier.
-        colonne.addView(LinearLayout(ctx).apply {
-            orientation = LinearLayout.HORIZONTAL
-            gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(16f), dp(10f), dp(16f), dp(8f))
-            addView(LinearLayout(ctx).apply {
-                orientation = LinearLayout.VERTICAL
-                layoutParams = LinearLayout.LayoutParams(
-                    0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
-                )
-                addView(TextView(ctx).apply {
-                    text = "Vwayaj"
-                    textSize = 22f
-                    setTypeface(null, Typeface.BOLD)
-                    setTextColor(Matiere.couleur(Matiere.ENCRE))
-                })
-                addView(TextView(ctx).apply {
-                    text = "Votre voyage à travers la Guadeloupe"
-                    textSize = 12f
-                    setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
-                })
-            })
-            tvTotal = TextView(ctx).apply {
-                textSize = 15f
-                setTypeface(null, Typeface.BOLD)
-                setTextColor(Matiere.couleur(Matiere.ENCRE))
-                background = Matiere.pilule(ctx, Matiere.PAPIER, 20f)
-                setPadding(dp(14f), dp(6f), dp(14f), dp(6f))
-            }
-            addView(tvTotal)
-        })
 
         vue = VueVoyage(ctx).apply { surEtape = { numero -> choisir(numero) } }
         // Les bêtes vivent dans leur propre vue, posée sur la route : elle
@@ -105,16 +92,24 @@ class VoyageFragment : Fragment() {
         faune = VueFaune(ctx, vue!!).apply {
             surTrouvaille = { numero -> soulever(numero) }
         }
-        // La route dans sa carte aux coins ronds : à fleur d'écran, le papier
-        // des régions touchait l'en-tête et la fiche.
+        // La route tient le cadre entier, d'un bord à l'autre, et ses coins
+        // du haut suivent ceux de la coque. En bas elle court jusque sous la
+        // feuille de l'étape : c'est ce qui dit qu'elle continue.
         defilement = ScrollView(ctx).apply {
-            layoutParams = LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-            ).apply { setMargins(dp(12f), 0, dp(12f), dp(12f)) }
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT
+            )
             isVerticalScrollBarEnabled = false
             clipToOutline = true
+            // Ce qui est posé sur la carte ne doit pas enfermer ses deux
+            // bouts : la route garde de quoi passer sous l'étiquette et
+            // au-dessus de la feuille, sinon le premier jalon, qui est tout
+            // en bas de trente-deux, reste à moitié caché par la fiche.
+            clipToPadding = false
+            setPadding(0, dp(58f), 0, dp(104f))
             background = GradientDrawable().apply {
-                cornerRadius = 16f * d
+                cornerRadii = floatArrayOf(18f * d, 18f * d, 18f * d, 18f * d, 0f, 0f, 0f, 0f)
                 setColor(Matiere.couleur(Matiere.PAPIER))
             }
             addView(android.widget.FrameLayout(ctx).apply {
@@ -128,29 +123,67 @@ class VoyageFragment : Fragment() {
             // La vue des bêtes ne dessine que ce qui est dans la fenêtre : il
             // lui faut donc savoir où l'on en est du défilement.
             setOnScrollChangeListener { _, _, y, _, _ ->
-                faune?.fenetre = y
+                faune?.fenetre = y - paddingTop
                 faune?.hauteurFenetre = height
             }
         }
-        colonne.addView(defilement)
+        cadre.addView(defilement)
 
-        colonne.addView(ficheEtape(dp = ::dp, d = d))
+        // L'étiquette du titre, posée en haut à gauche : au milieu elle
+        // couvrirait le panneau de région que la route peint elle-même.
+        cadre.addView(LinearLayout(ctx).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
+            background = Matiere.pilule(ctx, Matiere.PAPIER, 14f)
+            elevation = 6f * d
+            contentDescription = "Vwayaj, votre voyage à travers la Guadeloupe"
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.TOP or Gravity.START
+                setMargins(dp(12f), dp(12f), dp(12f), 0)
+            }
+            addView(TextView(ctx).apply {
+                text = "Vwayaj"
+                textSize = 20f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Matiere.couleur(Matiere.ENCRE))
+            })
+            tvTotal = TextView(ctx).apply {
+                textSize = 15f
+                setTypeface(null, Typeface.BOLD)
+                setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
+                setPadding(dp(12f), 0, 0, 0)
+            }
+            addView(tvTotal)
+        })
+
+        cadre.addView(ficheEtape(dp = ::dp, d = d))
 
         majTout()
-        return colonne
+        return cadre
     }
 
-    /** La fiche de l'étape choisie, toujours sous la route. */
+    /** La fiche de l'étape choisie, posée sur le bas de la route. */
     private fun ficheEtape(dp: (Float) -> Int, d: Float): View {
         val ctx = requireContext()
         return LinearLayout(ctx).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(14f), dp(12f), dp(14f), dp(14f))
+            setPadding(dp(10f), dp(10f), dp(10f), dp(10f))
             background = GradientDrawable().apply {
                 setColor(Matiere.couleur(Matiere.PAPIER))
-                cornerRadii = floatArrayOf(18f * d, 18f * d, 18f * d, 18f * d, 0f, 0f, 0f, 0f)
+                cornerRadius = 16f * d
             }
-            elevation = 8f * d
+            elevation = 10f * d
+            layoutParams = FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT
+            ).apply {
+                gravity = Gravity.BOTTOM
+                setMargins(dp(12f), 0, dp(12f), dp(12f))
+            }
 
             tvGain = TextView(ctx).apply {
                 textSize = 13f
@@ -163,10 +196,11 @@ class VoyageFragment : Fragment() {
 
             addView(LinearLayout(ctx).apply {
                 orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
                 cadreVignette = FrameLayout(ctx).apply {
                     layoutParams = LinearLayout.LayoutParams(
-                        dp(104f), LinearLayout.LayoutParams.WRAP_CONTENT
-                    ).apply { marginEnd = dp(12f) }
+                        dp(52f), LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { marginEnd = dp(10f) }
                 }
                 addView(cadreVignette)
                 addView(LinearLayout(ctx).apply {
@@ -175,41 +209,45 @@ class VoyageFragment : Fragment() {
                         0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
                     )
                     tvOu = TextView(ctx).apply {
-                        textSize = 12f
+                        textSize = 11f
                         setTypeface(null, Typeface.BOLD)
                         letterSpacing = 0.06f
                         setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
                     }
                     addView(tvOu)
                     tvLieu = TextView(ctx).apply {
-                        textSize = 19f
+                        textSize = 17f
                         setTypeface(null, Typeface.BOLD)
+                        maxLines = 2
                         setTextColor(Matiere.couleur(Matiere.ENCRE))
                     }
                     addView(tvLieu)
                     tvJeu = TextView(ctx).apply {
-                        textSize = 13f
+                        textSize = 12f
                         setTextColor(Matiere.couleur(Matiere.ENCRE_ATTENUEE))
-                        setPadding(0, dp(2f), 0, 0)
+                        setPadding(0, dp(1f), 0, 0)
                     }
                     addView(tvJeu)
                 })
-            })
 
-            bouton = TextView(ctx).apply {
-                textSize = 17f
-                setTypeface(null, Typeface.BOLD)
-                gravity = Gravity.CENTER
-                setTextColor(Color.WHITE)
-                setPadding(dp(16f), dp(13f), dp(16f), dp(13f))
-                background = Matiere.pilule(ctx, "#27864D", 26f)
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-                ).apply { topMargin = dp(12f) }
-                setOnClickListener { jouer() }
-            }
-            addView(bouton)
+                // Le bouton est à côté du nom, et il est court : le texte
+                // long d'une étape fermée se lit au-dessus, avec le jeu.
+                bouton = TextView(ctx).apply {
+                    textSize = 15f
+                    setTypeface(null, Typeface.BOLD)
+                    gravity = Gravity.CENTER
+                    setTextColor(Color.WHITE)
+                    setPadding(dp(16f), dp(11f), dp(16f), dp(11f))
+                    background = Matiere.pilule(ctx, "#27864D", 24f)
+                    tag = BOUTON
+                    layoutParams = LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { marginStart = dp(10f) }
+                    setOnClickListener { jouer() }
+                }
+                addView(bouton)
+            })
         }
     }
 
@@ -278,8 +316,10 @@ class VoyageFragment : Fragment() {
         }
         val mots = Voyage.mots(ctx, etape.numero)
         // La route ne porte que les noms de lieux : ce qui s'est passé à
-        // l'étape se lit ici, sur la fiche.
-        tvJeu?.text = buildString {
+        // l'étape se lit ici, sur la fiche. Et comme le bouton tient en un
+        // mot depuis la 27.36.0, c'est encore ici que se dit ce qu'il faut
+        // franchir avant d'ouvrir l'étape.
+        tvJeu?.text = if (!ouverte) "Franchissez l'étape ${etape.numero - 1}" else buildString {
             append(etape.jeu.nom)
             if (palier != null) append(", en $palier")
             if (etape.pourSouffler) append("  ·  pour souffler")
@@ -303,9 +343,16 @@ class VoyageFragment : Fragment() {
             isEnabled = ouverte
             alpha = if (ouverte) 1f else 0.45f
             text = when {
-                !ouverte -> "Franchissez l'étape ${etape.numero - 1}"
-                mots > 0 -> "Rejouer cette étape"
+                !ouverte -> "Fermé"
+                mots > 0 -> "Rejouer"
                 else -> "Jouer"
+            }
+            // Le mot seul ne suffit pas à qui écoute l'écran : la phrase
+            // entière dit à quoi et où.
+            contentDescription = when {
+                !ouverte -> "Étape fermée : franchissez l'étape ${etape.numero - 1}"
+                mots > 0 -> "Rejouer ${etape.jeu.nom} à ${etape.nom}"
+                else -> "Jouer ${etape.jeu.nom} à ${etape.nom}"
             }
         }
     }
@@ -389,10 +436,16 @@ class VoyageFragment : Fragment() {
      */
     internal fun placerLeDefilement() {
         val fenetre = defilement ?: return
-        if (fenetre.height > 0) {
-            vue?.let { fenetre.scrollTo(0, it.defilementVers(selection, fenetre.height)) }
-            faune?.fenetre = fenetre.scrollY
+        // La hauteur qui compte est celle qui reste à voir entre l'étiquette
+        // et la feuille : c'est là que le jalon doit tomber.
+        fun poser() {
+            val degagee = fenetre.height - fenetre.paddingTop - fenetre.paddingBottom
+            vue?.let { fenetre.scrollTo(0, it.defilementVers(selection, degagee)) }
+            faune?.fenetre = fenetre.scrollY - fenetre.paddingTop
             faune?.hauteurFenetre = fenetre.height
+        }
+        if (fenetre.height > 0) {
+            poser()
             return
         }
         fenetre.viewTreeObserver.addOnGlobalLayoutListener(
@@ -400,9 +453,7 @@ class VoyageFragment : Fragment() {
                 override fun onGlobalLayout() {
                     if (fenetre.height == 0) return
                     fenetre.viewTreeObserver.removeOnGlobalLayoutListener(this)
-                    vue?.let { fenetre.scrollTo(0, it.defilementVers(selection, fenetre.height)) }
-                    faune?.fenetre = fenetre.scrollY
-                    faune?.hauteurFenetre = fenetre.height
+                    poser()
                 }
             }
         )
@@ -428,5 +479,8 @@ class VoyageFragment : Fragment() {
 
     companion object {
         private const val SELECTION = "selection"
+
+        /** L'étiquette du bouton de la fiche, pour le retrouver au test. */
+        internal const val BOUTON = "bouton_etape"
     }
 }

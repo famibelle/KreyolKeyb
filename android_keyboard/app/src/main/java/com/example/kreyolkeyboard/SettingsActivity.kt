@@ -2512,7 +2512,14 @@ class SettingsActivity : AppCompatActivity() {
      * niveau. Partagée par l'accueil et « Kréyòl an mwen », qui doivent montrer
      * la même chose.
      */
-    private fun creerBarreNiveau(motsDecouverts: Int): View? {
+    private fun creerBarreNiveau(
+        motsDecouverts: Int,
+        // Sur la bande de « Kréyòl an mwen », le fond est déjà sarcelle : la
+        // barre s'y peint à l'envers, claire sur sombre, ou le chemin fait
+        // se confondrait avec le fond et on ne verrait que ce qui reste.
+        teinte: String = SARCELLE,
+        creux: String = "#DDE6E7"
+    ): View? {
         val index = getCurrentLevelIndex(motsDecouverts)
         if (index == CreoleLevels.MAX_INDEX) return null
         val seuils = calculateGaussianThresholds()
@@ -2522,8 +2529,8 @@ class SettingsActivity : AppCompatActivity() {
         return ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply {
             max = etape
             progress = fait
-            progressTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#0E6E76"))
-            progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Color.parseColor("#DDE6E7"))
+            progressTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(teinte))
+            progressBackgroundTintList = android.content.res.ColorStateList.valueOf(Color.parseColor(creux))
             layoutParams = FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT, enDp(10)).apply {
                 topMargin = enDp(8); bottomMargin = enDp(8)
             }
@@ -4997,9 +5004,9 @@ class SettingsActivity : AppCompatActivity() {
     }
     
     /**
-     * Le bandeau de « Kréyòl an mwen » : le titre, le niveau, la barre jusqu'au
-     * palier suivant et les mots découverts, au-dessus de la carte du voyage
-     * (27.35.0).
+     * Le bandeau de « Kréyòl an mwen » : le nom de l'onglet, le niveau, la
+     * barre jusqu'au palier suivant et les mots découverts, **sous** la carte
+     * du voyage depuis la 27.36.0.
      *
      * Il est ce qui reste de la page de chiffres sur un onglet qui ouvre
      * maintenant sur le voyage, et il la rouvre entière d'une touche. Il ne
@@ -5007,32 +5014,31 @@ class SettingsActivity : AppCompatActivity() {
      * l'icône visent précisément cet onglet ([LevelUpNotifier]), et sans lui
      * elles mèneraient à une carte qui ne dit pas le niveau.
      *
+     * Il tient en une bande : le titre de 24 sp a disparu, parce que l'onglet
+     * porte déjà le nom et que les 160 dp du bloc d'avant étaient pris sur la
+     * carte, qui n'avait plus que 297 dp sur 923. Le nom revient sur la bande,
+     * devant le palier, pour que la page se nomme encore.
+     *
      * Les chiffres se lisent dans le fichier d'usage : ils arrivent en fond,
      * comme ceux de l'accueil, pour que la carte défile dès la première image.
      */
     fun bandeauNiveau(): View {
         val colonne = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(enDp(16), enDp(8), enDp(16), enDp(8))
+            setPadding(enDp(12), enDp(10), enDp(12), enDp(10))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
             )
         }
-        colonne.addView(TextView(this).apply {
-            text = "Kréyòl an mwen"
-            textSize = 24f
-            setTypeface(null, Typeface.BOLD)
-            setTextColor(Matiere.couleur(Matiere.ENCRE))
-        })
 
         val emoji = TextView(this).apply {
-            textSize = 24f
+            textSize = 22f
             setPadding(0, 0, enDp(10), 0)
         }
         val nom = TextView(this).apply {
-            text = "Votre niveau"
-            textSize = 17f
+            text = "Kréyòl an mwen"
+            textSize = 15f
             setTypeface(null, Typeface.BOLD)
             setTextColor(Color.WHITE)
         }
@@ -5040,12 +5046,34 @@ class SettingsActivity : AppCompatActivity() {
             textSize = 13f
             setTextColor(0xFFDDEEEE.toInt())
         }
+        // Les mots découverts passent à droite du palier : sous lui, la
+        // phrase entière tombait sur deux lignes et la bande reprenait au
+        // voyage ce qu'on venait de lui rendre.
+        val compte = TextView(this).apply {
+            textSize = 13f
+            setTypeface(null, Typeface.BOLD)
+            setTextColor(0xFFDDEEEE.toInt())
+        }
         val texte = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             layoutParams = LinearLayout.LayoutParams(
                 0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f
             )
-            addView(nom)
+            addView(LinearLayout(this@SettingsActivity).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL
+                addView(
+                    nom,
+                    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+                )
+                addView(
+                    compte,
+                    LinearLayout.LayoutParams(
+                        LinearLayout.LayoutParams.WRAP_CONTENT,
+                        LinearLayout.LayoutParams.WRAP_CONTENT
+                    ).apply { marginStart = enDp(8) }
+                )
+            })
             addView(reste)
         }
         val ligne = LinearLayout(this).apply {
@@ -5055,11 +5083,11 @@ class SettingsActivity : AppCompatActivity() {
                 cornerRadius = enDp(16).toFloat()
                 setColor(Color.parseColor(SARCELLE))
             }
-            setPadding(enDp(14), enDp(11), enDp(14), enDp(11))
+            setPadding(enDp(14), enDp(10), enDp(14), enDp(10))
             layoutParams = LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT,
                 LinearLayout.LayoutParams.WRAP_CONTENT
-            ).apply { topMargin = enDp(8) }
+            )
             isClickable = true
             isFocusable = true
             contentDescription = "Mes chiffres"
@@ -5082,11 +5110,24 @@ class SettingsActivity : AppCompatActivity() {
                 if (isFinishing || isDestroyed) return@runOnUiThread
                 val parts = getCurrentLevel(stats.wordsDiscovered).split(" ")
                 emoji.text = parts[0]
-                nom.text = if (parts.size > 1) parts.drop(1).joinToString(" ") else ""
+                // Le nom de l'onglet reste sur la bande, devant le palier :
+                // le titre de 24 sp qui le disait est parti avec la place
+                // qu'il prenait sur la carte.
+                val palier = if (parts.size > 1) parts.drop(1).joinToString(" ") else ""
+                nom.text =
+                    if (palier.isEmpty()) "Kréyòl an mwen" else "Kréyòl an mwen  ·  $palier"
                 val pluriel = if (stats.wordsDiscovered > 1) "s" else ""
-                reste.text = phraseProgression(stats.wordsDiscovered) +
-                    "  ·  ${nombre(stats.wordsDiscovered)} mot$pluriel découvert$pluriel"
-                creerBarreNiveau(stats.wordsDiscovered)?.let { barre ->
+                compte.text = "${nombre(stats.wordsDiscovered)} mot$pluriel"
+                compte.contentDescription =
+                    "${nombre(stats.wordsDiscovered)} mot$pluriel découvert$pluriel"
+                reste.text = phraseProgression(stats.wordsDiscovered)
+                creerBarreNiveau(
+                    stats.wordsDiscovered, teinte = Matiere.PAPIER, creux = "#0A5056"
+                )?.let { barre ->
+                    (barre.layoutParams as FrameLayout.LayoutParams).apply {
+                        topMargin = enDp(7)
+                        bottomMargin = enDp(1)
+                    }
                     texte.addView(FrameLayout(this).apply { addView(barre) })
                 }
                 // L'utilisateur voit enfin sa progression : la pastille de
@@ -5097,7 +5138,7 @@ class SettingsActivity : AppCompatActivity() {
                     if (::tabBar.isInitialized) tabBar.post { updateTabBar() }
                 }
                 LevelUpNotifier.clear(this)
-                maybeCelebrateLevelUp(stats.wordsDiscovered, parts[0], nom.text.toString())
+                maybeCelebrateLevelUp(stats.wordsDiscovered, parts[0], palier)
             }
         }.start()
         return colonne
@@ -6330,17 +6371,24 @@ class SettingsActivity : AppCompatActivity() {
 
     // Fragment pour les statistiques
     /**
-     * « Kréyòl an mwen » : le bandeau du niveau, puis le voyage en pleine page
-     * (27.35.0, demandé par le propriétaire).
+     * « Kréyòl an mwen » : le voyage en pleine page, et le bandeau du niveau
+     * sous lui (27.35.0 puis 27.36.0, demandés par le propriétaire).
      *
      * L'onglet enchaînait le niveau, le mot du jour et vos mots, et le voyage
      * y était une bande, cinq écrans plus bas. L'onglet répond à « où j'en suis
      * dans mon kréyòl », et la carte y répond mieux qu'un pourcentage : elle
      * prend la page et s'ouvre à l'étape où l'on en est.
      *
-     * Rien n'est perdu : [bandeauNiveau] garde le niveau, la barre jusqu'au
-     * palier suivant et les mots découverts, et rouvre la page de chiffres
-     * entière d'une touche.
+     * La 27.35.0 la mettait encore sous le bandeau, et mesure faite elle
+     * n'avait que **297 dp sur les 923 de l'écran**, un tiers, parce que le
+     * titre et la bande en prenaient 160 avant qu'elle commence (« la partie
+     * vwayaj est trop courte », 2026-12-27). Le bandeau est donc passé
+     * dessous, en une bande, et le voyage a pris les deux tiers : il porte
+     * maintenant son titre et sa fiche d'étape posés sur la carte.
+     *
+     * Rien n'est perdu : [bandeauNiveau] garde le nom de l'onglet, le niveau,
+     * la barre jusqu'au palier suivant et les mots découverts, et rouvre la
+     * page de chiffres entière d'une touche.
      *
      * Le voyage n'a qu'une seule maison, celle-ci : la bannière du hub ne fait
      * que renvoyer à cet onglet, et il n'est plus un « ouvrable » du cadre des
@@ -6369,6 +6417,17 @@ class SettingsActivity : AppCompatActivity() {
                 )
             }
 
+            // La carte d'abord, et le niveau sous elle (27.36.0) : la page
+            // répond « où j'en suis dans mon kréyòl » par un chemin, pas par
+            // un pourcentage, et le chemin avait 297 dp sur 923.
+            val cadre = FrameLayout(activity).apply {
+                id = R.id.conteneur_voyage
+                layoutParams = LinearLayout.LayoutParams(
+                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
+                )
+            }
+            colonne.addView(cadre)
+
             bandeau = LinearLayout(activity).apply {
                 orientation = LinearLayout.VERTICAL
                 layoutParams = LinearLayout.LayoutParams(
@@ -6379,13 +6438,6 @@ class SettingsActivity : AppCompatActivity() {
             }
             colonne.addView(bandeau)
 
-            val cadre = FrameLayout(activity).apply {
-                id = R.id.conteneur_voyage
-                layoutParams = LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
-                )
-            }
-            colonne.addView(cadre)
             // Après une rotation, le système a restauré le voyage dans son
             // cadre, avec son étape : on ne le remplace pas.
             if (childFragmentManager.findFragmentById(R.id.conteneur_voyage) == null) {
