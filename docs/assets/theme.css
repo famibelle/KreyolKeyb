@@ -228,7 +228,7 @@ nav.site .nav-cta:hover { filter: brightness(1.1); text-decoration: none; }
   nav.site .nav-brand { margin-right: 0; width: 100%; }
   /* Hauteur de la barre basse, pour que le dernier paragraphe ne finisse pas
      dessous. */
-  body { padding-bottom: 92px; }
+  body { padding-bottom: 156px; }
 }
 
 /* Barre d'installation mobile : l'action principale dans la zone du pouce,
@@ -264,12 +264,37 @@ nav.site .nav-cta:hover { filter: brightness(1.1); text-decoration: none; }
     text-align: center;
     text-decoration: none;
   }
+  /* Le magazine, en contour : il se voit, mais l'installation reste le seul
+     bouton plein. Masqué sur la page du magazine, où il mènerait à elle-même. */
+  .install-bar-mag {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 420px;
+    margin: 4px 0 2px;
+    padding: 10px 18px;
+    border: 1.5px solid var(--sea);
+    border-radius: 999px;
+    color: var(--sea);
+    font-weight: 700;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+  }
+  .install-bar-mag[aria-current] { display: none; }
   .install-bar-alt {
     color: var(--ink-soft);
     font-size: 13px;
     text-decoration: none;
   }
   .install-bar-alt:hover { text-decoration: underline; }
+}
+
+/* Plusieurs pages posent leur propre marge de corps, plus courte que la barre :
+   le :has() passe devant, sans toucher à l'impression. */
+@media screen and (max-width: 640px) {
+  body:has(.install-bar) { padding-bottom: calc(156px + env(safe-area-inset-bottom)); }
+  body:has(.install-bar-mag[aria-current]) { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
 }
 
 /* Pied de page partagé : il recueille tout ce que la barre ne porte plus. */
