@@ -77,7 +77,7 @@ pages.append(rub('Une scène, six répliques', 'Ça sent bon !', "Lisez d'abord 
 REP = [('Ka an ka fè ?', 'B'), ('Ou vlé sik ?', 'D'), ('Ola lèt-la ?', 'A'), ('An pé bwè ?', 'C')]
 CHO = [('A', 'Lèt-la asi tab-la.'), ('B', 'Touné dousman !'), ('C', 'Awa, tann ! I cho.'), ('D', 'Wi, tibwen, souplé.')]
 pages.append('<i data-titre="Ça sent bon ! La suite" hidden=""></i>' + boite(12, 16, 186, 104, ''.join(case(i) for i in (4, 5)), 'pans')
- + boite(12, 128, 90, 68, f"<h2>Je peux ?</h2><p class='ph'>{kr('An pé bwè ?')}</p><p style='margin:2mm 0 0'>Le mot {KR('pé')} demande la permission. Le verbe suit, sans changer : {KR('An pé manjé ?')}, {KR('An pé vini ?')} Et pour refuser : {KR('Ou pa pé.')}</p>", 'jaune')
+ + boite(12, 128, 90, 68, f"<h2>Je peux ?</h2><p class='ph'>{kr('An pé bwè ?')}</p><p style='margin:2mm 0 0'>Le mot {KR('pé')} demande la permission. Le verbe suit, sans changer : {KR('An pé manjé ?')}, {KR('An pé vini ?')} Et pour refuser : {KR('Ou pé pa.')}</p>", 'jaune')
  + boite(108, 128, 90, 68, "<h2>En cuisine</h2><table class=\"voc\">" + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in [('mété', 'mettre'), ('touné', 'tourner'), ('koupé', 'couper'), ('chofé', 'chauffer'), ('chodyè', 'la casserole'), ('difé', 'le feu')]) + '</table>', 'clair vserre')
  + boite(12, 205, 186, 76, '<h2><span class="cr">✎</span> À chaque question sa réponse : écrivez la lettre</h2><div class="duo2 rep4"><div>' + ''.join(f'<p><i></i>{KR(q)}</p>' for q, _ in REP) + '</div><div>' + ''.join(f'<p style="min-height:9mm"><b>{l}</b>{KR(t)}</p>' for l, t in CHO) + '</div></div>', 'exo'))
 

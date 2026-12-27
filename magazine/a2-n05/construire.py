@@ -76,7 +76,7 @@ ORDQ = [4, 0, 3, 1, 2]; REPQ = [chr(97 + ORDQ.index(i)) for i in range(5)]
 pages.append('<i data-titre="Sur la plage, avant le jour, la suite" hidden=""></i>' + boite(12, 16, 186, 104, ''.join(case(i) for i in (4, 5)), 'pans')
  + boite(12, 126, 186, 94, '<h2><span class="cr">✎</span> Quelle réponse va avec quelle question ?</h2><div style="display:flex;gap:8mm"><div style="flex:1.12">' + ''.join(f'<p class="lig" style="margin:0 0 3mm;flex-wrap:nowrap"><span style="width:auto;flex:none">{i}. {KR(a)}<br><small>{b}</small></span> <i></i></p>' for i, (a, b, _, _) in enumerate(Q, 1)) + '</div><div style="flex:1">' + ''.join(f'<p style="margin:0 0 3mm"><b>{chr(97+k)}.</b> {KR(Q[i][2])}<br><small>{Q[i][3]}</small></p>' for k, i in enumerate(ORDQ)) + '</div></div>', 'exo')
  + boite(12, 230, 90, 50, '<h2>Les gestes du départ</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in [('lévé', 'se lever'), ('pati', 'partir'), ('rivé', 'arriver'), ('pousé', 'pousser')]) + '</table>', 'jaune')
- + boite(108, 230, 90, 50, f"<h2>Souhaiter bonne chance</h2><p>{KR('Bon chans !')}<br>Bonne chance !</p><p style='margin:0'>{KR('Pa pé, lanmè-la kalm.')}<br>N'aie pas peur, la mer est calme.</p>", 'clair'))
+ + boite(108, 230, 90, 50, f"<h2>Souhaiter bonne chance</h2><p>{KR('Bon chans !')}<br>Bonne chance !</p><p style='margin:0'>{KR('Pa pè, lanmè-la kalm.')}<br>N'aie pas peur, la mer est calme.</p>", 'clair'))
 
 # 6 la règle : ja, pòkò
 def etiquettes(mots):

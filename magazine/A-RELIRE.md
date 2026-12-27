@@ -394,7 +394,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An pé bwè ?
 - [ ] An pé manjé ?
 - [ ] An pé vini ?
-- [ ] Ou pa pé.
 - [ ] Ou vlé sik ?
 - [ ] Ola lèt-la ?
 - [ ] Lèt-la asi tab-la.
@@ -1440,7 +1439,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Kannòt-la.
 - [ ] Awa, i pòkò lévé.
 - [ ] Bon chans !
-- [ ] Pa pé, lanmè-la kalm.
+- [ ] Pa pè, lanmè-la kalm.
 - [ ] pousé kannòt-la.
 - [ ] Pousé kannòt-la.
 - [ ] Solèy-la ja lévé.
