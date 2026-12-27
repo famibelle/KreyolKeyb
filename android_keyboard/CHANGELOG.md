@@ -5,6 +5,30 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.38.0] - 2026-12-27
+
+Votre voyage à travers la Guadeloupe a maintenant sa nuit.
+
+### ✨ Ajouté
+
+- **La carte de nuit** : de 18 h 30 à 6 h, à l'heure de votre téléphone, le voyage passe au clair de lune. Les lampes s'allument dans la ville, des bougies éclairent les tombes de Morne-à-l'Eau, la lune brille sur l'eau et le phare de la Désirade tourne. Des lanternes suivent le chemin que vous avez déjà fait, et l'étape où vous en êtes brille comme une lampe.
+- **Des lucioles et des libellules** : la nuit, les animaux du jour dorment et les lucioles prennent leur place. Le jour, des libellules rouges volent près des mares et sur les terres ouvertes.
+
+### 🔧 Modifié
+
+- **De vrais colibris** : on les prenait pour des mouches. C'est maintenant le colibri madère, avec son long bec courbe et sa gorge pourpre, et il ne vole plus que devant ses fleurs de balisier.
+
+## [27.37.0] - 2026-12-27
+
+Votre voyage à travers la Guadeloupe prend toute la page.
+
+### 🔧 Modifié
+
+- **La carte en grand** : dans « Kréyòl an mwen », le chemin occupe maintenant la page entière, d'un bord à l'autre. Vous voyez deux fois plus de route d'un coup d'œil, et vous en suivez le fil sans vous arrêter à chaque écran.
+- **Le titre posé sur la carte** : « Vwayaj » et vos étapes franchies tiennent sur une petite étiquette de papier, en haut à gauche, qui ne mange plus la carte.
+- **L'étape sur une feuille** : le lieu où vous en êtes, son jeu et les mots que vous y avez gagnés se lisent sur une feuille posée en bas de la carte, avec le bouton pour jouer juste à côté du nom. Le chemin continue dessous au lieu de s'arrêter.
+- **Votre niveau sous la carte** : votre palier, les mots qu'il vous reste avant le suivant et vos mots découverts tiennent en une bande sous le voyage, et un toucher ouvre toujours vos chiffres en entier.
+
 ## [27.36.0] - 2026-12-27
 
 Un septième jeu : reliez les lettres d'un trait pour trouver les mots cachés.

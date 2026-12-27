@@ -12,9 +12,10 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Ce qui vit sur la carte du voyage : un colibri qui butine, un agouti qui
- * traverse le sentier, un garde-bœufs qui passe au-dessus de l'eau, et les
- * ronds des mares.
+ * Ce qui vit sur la carte du voyage : un colibri qui butine, une libellule au
+ * bord de l'eau, un agouti qui traverse le sentier, un garde-bœufs qui passe
+ * au-dessus de l'eau, et les ronds des mares. La nuit ([Nuit]), des lucioles
+ * prennent leur place. Les silhouettes sont dans [Volants].
  *
  * C'est une **vue à part**, posée sur [VueVoyage] et de la même taille, et
  * c'est tout l'intérêt : la route fait plus de quatre mille points de haut et
@@ -28,7 +29,7 @@ import kotlin.math.sin
  * coûte que sa liste de traits, quelques dizaines.
  *
  * Les espèces sont celles de la forêt tropicale de Guadeloupe, et chacune
- * bouge comme la sienne : le colibri est le seul à faire du sur-place, le
+ * bouge comme la sienne : le colibri est le seul oiseau à faire du sur-place, le
  * garde-bœufs bat des ailes sans planer, l'agouti traverse et disparaît sous
  * le couvert. Pas de chauve-souris, pas d'oiseau qui plane sans raison.
  *
@@ -55,8 +56,6 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
 
     private val plume = Color.parseColor("#FBFAF6")
     private val plumeOmbre = Color.parseColor("#D9D6CC")
-    private val colibriCorps = Color.parseColor("#2E7D5B")
-    private val colibriGorge = Color.parseColor("#C2185B")
     private val pelage = Color.parseColor("#8A6240")
     private val pelageClair = Color.parseColor("#A9825A")
     private val ombre = Color.parseColor("#22000000")
@@ -68,6 +67,16 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     private val feuilleHaute = Color.parseColor("#C98A33")
     private val nervure = Color.parseColor("#2F6A3B")
     private val fregateEncre = Color.parseColor("#3A4A52")
+
+    private val volants = Volants(d)
+
+    /**
+     * La nuit, les bêtes du jour dorment : le colibri, la libellule, l'agouti,
+     * l'aigrette et la frégate laissent la place aux lucioles, à la lune sur
+     * l'eau et au phare de la Désirade.
+     */
+    internal var nuit = false
+        set(valeur) { if (field != valeur) { field = valeur; invalidate() } }
 
     private val battement = Runnable { invalidate(); programmer() }
 
@@ -209,25 +218,7 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
         for (i in etapes.indices) {
             val y = route.centreY(i)
             if (y < haut || y > bas) continue
-            // Chaque bête chez elle : le colibri visite les balisiers de la
-            // forêt, l'agouti court sous le couvert, et sur l'eau de la
-            // mangrove il n'y a que l'aigrette et les rides.
-            when (route.terrain(i)) {
-                // Au large, la frégate : elle tourne sur les thermiques en
-                // dérivant, plane, et ne donne que de loin en loin deux
-                // battements lents. C'est sa manière de voler, et la seule.
-                VueVoyage.Terrain.MER, VueVoyage.Terrain.PLAGE -> fregate(canvas, i, t, f)
-                VueVoyage.Terrain.MANGROVE -> when (route.espece(i)) {
-                    0, 1, 2 -> gardeBoeufs(canvas, i, t, f)
-                    else -> ridesDuLagon(canvas, i, t, f)
-                }
-                else -> when (route.espece(i)) {
-                    0, 1 -> colibri(canvas, i, t, f)
-                    2 -> agouti(canvas, i, t, f)
-                    3 -> if (i % 5 == 3 || i % 4 == 1) gardeBoeufs(canvas, i, t, f)
-                    4 -> rondsDeLaMare(canvas, i, t, f)
-                }
-            }
+            if (nuit) laNuit(canvas, i, t, f) else leJour(canvas, i, t, f)
             // Rien ne tombe d'une canopée qu'il n'y a pas.
             if (f > 0f && route.terrain(i) != VueVoyage.Terrain.MANGROVE) {
                 feuillesTombees(canvas, i, f)
@@ -237,53 +228,191 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
     }
 
     /**
-     * Le colibri : il tient en l'air devant une fleur, repart d'un trait vers
-     * une autre, et recommence. Ses ailes ne se dessinent pas battue par
-     * battue, elles sont un voile : à soixante battements la seconde, aucun
-     * écran ne les montrerait autrement.
+     * Chaque bête chez elle : le colibri visite les balisiers de la forêt,
+     * l'agouti court sous le couvert, la libellule tient les mares et les
+     * terres ouvertes, et sur l'eau de la mangrove il y a l'aigrette et les
+     * rides.
+     */
+    private fun leJour(canvas: Canvas, i: Int, t: Float, f: Float) {
+        when (route.terrain(i)) {
+            // Au large, la frégate : elle tourne sur les thermiques en
+            // dérivant, plane, et ne donne que de loin en loin deux
+            // battements lents. C'est sa manière de voler, et la seule.
+            VueVoyage.Terrain.MER, VueVoyage.Terrain.PLAGE -> fregate(canvas, i, t, f)
+            VueVoyage.Terrain.MANGROVE -> when (route.espece(i)) {
+                0, 1, 2 -> gardeBoeufs(canvas, i, t, f)
+                else -> {
+                    ridesDuLagon(canvas, i, t, f)
+                    libellule(canvas, i, t, f)
+                }
+            }
+            VueVoyage.Terrain.FORET, VueVoyage.Terrain.MONTAGNE -> when {
+                route.aUnColibri(i) -> colibri(canvas, i, t, f)
+                // Le sommet de la Soufrière reste nu.
+                i + 1 >= 27 -> Unit
+                route.espece(i) == 2 -> agouti(canvas, i, t, f)
+                route.espece(i) == 3 && (i % 5 == 3 || i % 4 == 1) -> gardeBoeufs(canvas, i, t, f)
+                else -> libellule(canvas, i, t, f)
+            }
+            // Rien au-dessus des tombes : leur damier avale la libellule.
+            VueVoyage.Terrain.PLAINE -> Unit
+            else -> if (route.espece(i) == 2) agouti(canvas, i, t, f) else libellule(canvas, i, t, f)
+        }
+        if (route.terrain(i) == VueVoyage.Terrain.FORET) rondsDeLaMare(canvas, i, t, f)
+    }
+
+    /** Ce qui veille : les lucioles à terre, la lune sur l'eau, le phare. */
+    private fun laNuit(canvas: Canvas, i: Int, t: Float, f: Float) {
+        when (route.terrain(i)) {
+            VueVoyage.Terrain.MER -> {
+                clapotis(canvas, i, t, 0f, 1f)
+                if (i + 1 == 31) phare(canvas, i, t)
+            }
+            // La mer tient le bord gauche des plages, et le droit de la ville.
+            VueVoyage.Terrain.PLAGE -> clapotis(canvas, i, t, 0f, 0.24f)
+            VueVoyage.Terrain.VILLE -> clapotis(canvas, i, t, 0.82f, 1f)
+            VueVoyage.Terrain.MANGROVE -> {
+                clapotis(canvas, i, t, 0f, 1f)
+                lucioles(canvas, i, t, f, 4)
+            }
+            VueVoyage.Terrain.MORNE_SEC, VueVoyage.Terrain.PLAINE -> lucioles(canvas, i, t, f, 4)
+            VueVoyage.Terrain.MONTAGNE -> if (i + 1 < 27) lucioles(canvas, i, t, f, 6)
+            VueVoyage.Terrain.FORET -> {
+                rondsDeLaMare(canvas, i, t, f)
+                lucioles(canvas, i, t, f, 8)
+            }
+        }
+    }
+
+    /**
+     * Le colibri : il tient en l'air devant une fleur, le bec dedans, repart
+     * d'un trait vers une autre, et recommence.
      */
     private fun colibri(canvas: Canvas, i: Int, t: Float, f: Float) {
         // Trois balisiers, peints par la route, visités à tour de rôle en six
-        // secondes ; l'oiseau tient en l'air juste au-dessus de la fleur.
+        // secondes.
         val cycle = 6f
         val u = ((t + route.alea(i, 303) * cycle) % cycle) / cycle
-        val fleur = (u * 3f).toInt()
+        val fleur = (u * 3f).toInt().coerceAtMost(2)
         val dans = (u * 3f) - fleur
         val a = route.posteColibri(i, fleur)
         val b = route.posteColibri(i, (fleur + 1) % 3)
-        // Le trajet prend le quart du temps, le reste est du sur-place.
-        val av = (dans / 0.25f).coerceAtMost(1f)
+        // Le trajet prend le dernier quart du temps, le reste est du
+        // sur-place : il boit d'abord, il part ensuite.
+        val av = ((dans - 0.75f) / 0.25f).coerceIn(0f, 1f)
         val lisse = av * av * (3f - 2f * av)
-        // Il se tient au-dessus de la fleur, et non dessus : c'est ce qui
-        // donne au bec de quoi plonger dedans.
+        // Il se place du côté du bord, tourné vers la route : l'inverse le
+        // posait sur le sentier et sur les noms de lieux.
+        val sens = if (a[0] > width / 2f) -1f else 1f
         // Au coup sec il lâche sa fleur et file vers le couvert, puis
         // revient : il ne disparaît pas, c'est le seul oiseau qui sache
         // reculer et tenir en l'air.
         val fuite = f * 70f * d
-        val ecartX = if (a[0] > width / 2f) fuite else -fuite
-        val cx = a[0] + (b[0] - a[0]) * lisse + sin(t * 9f) * 0.8f * d + ecartX
-        val cy = a[1] + (b[1] - a[1]) * lisse + cos(t * 11f) * 0.8f * d - 7f * d - fuite * 0.35f
+        val x = a[0] + (b[0] - a[0]) * lisse + sin(t * 9f) * 0.8f * d - sens * fuite
+        val y = a[1] + (b[1] - a[1]) * lisse + cos(t * 11f) * 0.8f * d - 5f * d - fuite * 0.35f
+        volants.colibri(canvas, x, y, sens, t)
+    }
 
-        p.style = Paint.Style.FILL
-        p.color = ombre
-        canvas.drawOval(cx - 5f * d, cy + 6f * d, cx + 5f * d, cy + 9.5f * d, p)
-        p.color = 0x55FFFFFF
-        canvas.drawOval(cx - 11f * d, cy - 4.4f * d, cx - 1f * d, cy + 2.6f * d, p)
-        canvas.drawOval(cx + 1f * d, cy - 4.4f * d, cx + 11f * d, cy + 2.6f * d, p)
-        p.color = colibriCorps
-        canvas.drawOval(cx - 4.2f * d, cy - 3f * d, cx + 4.2f * d, cy + 3f * d, p)
-        p.color = colibriGorge
-        canvas.drawCircle(cx + 1.8f * d, cy + 0.5f * d, 1.7f * d, p)
-        // Le bec, dans la fleur quand il boit, vers la suivante quand il y
-        // vole : les deux se disent par le même point, celui où il va.
-        p.style = Paint.Style.STROKE
-        p.strokeWidth = 1.1f * d
-        p.color = colibriCorps
-        val ang = kotlin.math.atan2(b[1] - cy, b[0] - cx)
-        canvas.drawLine(
-            cx, cy, cx + cos(ang) * 7.5f * d, cy + sin(ang) * 7.5f * d, p
+    /**
+     * La libellule : elle file droit, s'arrête net, tourne sur place et
+     * repart. Quatre postes autour de la mare quand il y en a une, du côté
+     * que le sentier laisse libre sinon.
+     */
+    private fun libellule(canvas: Canvas, i: Int, t: Float, f: Float) {
+        if (route.sousUnPanneau(i)) return
+        val cycle = 9f
+        val u = ((t + route.alea(i, 303) * cycle) % cycle) / cycle * 4f
+        val k = u.toInt().coerceAtMost(3)
+        val dans = u - k
+        val avant = posteLibellule(i, k + 3)
+        val ici = posteLibellule(i, k)
+        val apres = posteLibellule(i, k + 1)
+        val arrivee = Volants.angle(ici[0] - avant[0], ici[1] - avant[1])
+        val depart = Volants.angle(apres[0] - ici[0], apres[1] - ici[1])
+        val av = ((dans - 0.78f) / 0.22f).coerceIn(0f, 1f)
+        val lisse = av * av * (3f - 2f * av)
+        val angle = Volants.tourner(arrivee, depart, ((dans - 0.5f) / 0.25f).coerceIn(0f, 1f))
+        val fuite = f * 60f * d
+        val x = ici[0] + (apres[0] - ici[0]) * lisse + sin(t * 5f) * 0.6f * d +
+            (if (ici[0] > width / 2f) fuite else -fuite)
+        val y = ici[1] + (apres[1] - ici[1]) * lisse + cos(t * 4f) * 0.6f * d - fuite * 0.4f
+        volants.libellule(canvas, x, y, angle, t)
+    }
+
+    private fun posteLibellule(i: Int, k: Int): FloatArray {
+        val n = k % 4
+        val mare = if (route.terrain(i) == VueVoyage.Terrain.FORET) route.centreMare(i) else null
+        val c = mare ?: route.posteColibri(i, 0)
+        val a = (n + route.alea(i, 1900 + n) * 0.6f) * 1.5708f
+        return floatArrayOf(
+            (c[0] + cos(a) * 34f * d).coerceIn(20f * d, width - 20f * d),
+            // Jamais plus haut que l'étiquette du lieu suivant.
+            maxOf(c[1], route.centreY(i) - route.pas * 0.36f) + sin(a) * 22f * d
         )
     }
+
+    /** Les lucioles d'une étape : chacune erre dans son coin et pulse à son heure. */
+    private fun lucioles(canvas: Canvas, i: Int, t: Float, f: Float, combien: Int) {
+        for (k in 0 until combien) {
+            val g = route.alea(i, 1920 + k)
+            val x = width * (0.05f + 0.9f * route.alea(i, 1930 + k)) + Volants.errance(t, g) * 16f * d
+            val y = route.centreY(i) - route.pas * route.alea(i, 1940 + k) +
+                Volants.errance(t * 0.8f, g + 0.37f) * 12f * d - f * 22f * d
+            // De trois à cinq secondes d'un éclat à l'autre ; la secousse
+            // les allume toutes.
+            val periode = 3f + 2f * route.alea(i, 1950 + k)
+            val eclat = Volants.pulsation(((t / periode) + g) % 1f)
+            volants.luciole(canvas, x, y, kotlin.math.max(eclat, f))
+        }
+    }
+
+    /**
+     * La lune sur l'eau : de courts traits clairs qui s'allument et
+     * s'éteignent sur place, entre les parts [de] et [a] de la largeur.
+     */
+    private fun clapotis(canvas: Canvas, i: Int, t: Float, de: Float, a: Float) {
+        p.style = Paint.Style.STROKE
+        p.strokeCap = Paint.Cap.ROUND
+        p.strokeWidth = 1.5f * d
+        p.color = Nuit.lune
+        for (k in 0 until if (a - de > 0.5f) 9 else 4) {
+            val vif = sin(t * (0.9f + route.alea(i, 1960 + k)) + k * 2.1f)
+            if (vif <= 0f) continue
+            val x = width * (de + (a - de) * route.alea(i, 1970 + k))
+            val y = route.centreY(i) - route.pas * route.alea(i, 1980 + k)
+            val l = (3f + 5f * route.alea(i, 1990 + k)) * d
+            p.alpha = (vif * 170).toInt()
+            canvas.drawLine(x - l, y, x + l, y, p)
+        }
+        p.alpha = 255
+        p.strokeCap = Paint.Cap.BUTT
+        p.style = Paint.Style.FILL
+    }
+
+    /** Le faisceau du phare, qui fait un tour en huit secondes. */
+    private fun phare(canvas: Canvas, i: Int, t: Float) {
+        val x = route.xRepere(i)
+        val y = route.centreY(i) - 12f * d
+        canvas.save()
+        canvas.translate(x, y)
+        canvas.rotate(t * 45f % 360f)
+        p.style = Paint.Style.FILL
+        p.color = Nuit.lampe
+        for (k in 1..3) {
+            p.alpha = 34
+            faisceau.rewind()
+            faisceau.moveTo(0f, 0f)
+            faisceau.lineTo(k * 28f * d, -k * 6f * d)
+            faisceau.lineTo(k * 28f * d, k * 6f * d)
+            faisceau.close()
+            canvas.drawPath(faisceau, p)
+        }
+        canvas.restore()
+        p.alpha = 255
+        canvas.drawCircle(x, y, 2.6f * d, p)
+    }
+
+    private val faisceau = Path()
 
     /**
      * L'agouti : il sort du couvert, traverse le sentier à petits bonds et
@@ -530,6 +659,7 @@ class VueFaune(context: Context, private val route: VueVoyage) : View(context) {
 
     /** Les ronds d'une mare : une goutte, trois anneaux qui s'ouvrent et s'effacent. */
     private fun rondsDeLaMare(canvas: Canvas, i: Int, t: Float, f: Float) {
+        if (route.sousUnPanneau(i)) return
         val m = route.centreMare(i) ?: return
         val cycle = 5f
         p.style = Paint.Style.STROKE

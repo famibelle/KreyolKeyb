@@ -52,6 +52,61 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.38.0": [
+        {
+            "emoji": "\U0001F319",
+            "title": "Votre voyage a sa nuit",
+            "description": (
+                "De 18 h 30 à 6 h, à l'heure de votre téléphone, la carte du "
+                "voyage passe au clair de lune. Les lampes s'allument dans la "
+                "ville, la lune brille sur l'eau, le phare de la Désirade "
+                "tourne, et des lanternes suivent le chemin que vous avez "
+                "déjà fait. Les lucioles sortent quand les animaux du jour "
+                "dorment. De jour, vous croiserez des libellules rouges et de "
+                "vrais colibris madère, au long bec courbe, devant leurs "
+                "fleurs de balisier. Où le trouver : la quatrième "
+                "destination, en bas de l'écran."
+            ),
+            "image": "Screenshots/nouveaute_27.38.0_voyage_de_nuit.png",
+            "image_alt": (
+                "La carte « Vwayaj » deux fois, à l'étape 18, Saut de la "
+                "Lézarde. À gauche, de jour : la forêt vert clair, un colibri "
+                "près de ses balisiers et une libellule rouge. À droite, de "
+                "nuit : la même forêt bleu sombre semée de lucioles, l'étape "
+                "18 entourée d'une lumière chaude, des lanternes sur le "
+                "chemin déjà fait, l'étiquette et la feuille de l'étape "
+                "sombres elles aussi."
+            ),
+        },
+    ],
+    "27.37.0": [
+        {
+            "emoji": "\U0001F5FA\uFE0F",
+            "title": "Votre voyage prend toute la page",
+            "description": (
+                "Le chemin \u00e0 travers la Guadeloupe occupe maintenant la "
+                "page enti\u00e8re, d'un bord \u00e0 l'autre : vous voyez deux "
+                "fois plus de route d'un coup d'\u0153il. Le titre et vos "
+                "\u00e9tapes franchies tiennent sur une petite \u00e9tiquette "
+                "de papier, et le lieu o\u00f9 vous en \u00eates se lit sur "
+                "une feuille pos\u00e9e en bas, avec le bouton pour jouer "
+                "juste \u00e0 c\u00f4t\u00e9 de son nom. Votre niveau et les "
+                "mots qu'il vous reste avant le suivant passent sous la "
+                "carte, et un toucher ouvre toujours vos chiffres en entier. "
+                "O\u00f9 le trouver : la quatri\u00e8me destination, en bas de "
+                "l'\u00e9cran."
+            ),
+            "image": "Screenshots/nouveaute_27.37.0_voyage_en_grand.png",
+            "image_alt": (
+                "L'onglet Kr\u00e9y\u00f2l an mwen : la carte du voyage sur "
+                "toute la page, avec Fort Delgr\u00e8s, Morne-\u00e0-l'Eau, le "
+                "M\u00e9morial ACTe et la Place de la Victoire ; une "
+                "\u00e9tiquette de papier « Vwayaj, 0 / 32 » en haut \u00e0 "
+                "gauche, la feuille de l'\u00e9tape et son bouton Jouer en "
+                "bas, puis la bande vert sarcelle du niveau sous la carte."
+            ),
+        },
+    ],
     "27.36.0": [
         {
             "emoji": "\U0001F517",
