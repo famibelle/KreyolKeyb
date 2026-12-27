@@ -39,7 +39,7 @@ pages.append(couverture(('#7A1526', '#FFE9B0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Huit couleurs'), (4, 'Une scène, six répliques', 'Quel chapeau ?'), (6, 'La règle du numéro', 'La couleur passe derrière'), (7, 'Le corps', 'De la tête aux pieds'), (8, 'À vos crayons', 'Coloriez le costume'),
        (9, 'La grande image', 'La loge du carnaval'), (11, 'An tan lontan', 'La mascarade de Basse-Terre'), (12, 'La plante du mois', 'Woukou, le roucou'), (13, "L'animal du mois", 'Kabrit, le cabri'),
-       (14, 'La lecture', 'Le carnaval de Nina'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kannaval, à Basse-Terre'), (18, 'À ne pas rater', 'Le calendrier de février'), (19, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', 'Le carnaval de Nina'), (16, 'Mémoire du pays', 'Le madras, un tissu qui parle'), (17, 'Mots croisés et solutions', 'Onze mots du numéro'), (18, 'La carte du numéro', 'Kannaval, à Basse-Terre'), (19, 'À ne pas rater', 'Le calendrier de février'), (20, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kannaval'); kr('Woukou'); kr('Kabrit')
 def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
     """Un personnage costumé : [dessus] se dessine dans son repère, sur sa tête."""
@@ -48,7 +48,7 @@ CH, LU = chapeau(R_), loup(3, -39.4, .3, J_)
 pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', coiffe(NINA, 35, 277, 1.05, CH), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Annou dansé !")}</div><p class="gd">« Dansons ! » Le ka approche, et la rue change de couleur. Ce mois-ci, vous vous habillez pour le carnaval : un chapeau, un masque, et les mots pour le dire. Avec huit couleurs, vous décrirez déjà tout ce qui passe.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer huit couleurs</li><li>choisir un vêtement</li><li>dire comment quelqu'un est habillé</li><li>nommer les parties du corps</li><li>demander qui est là</li></ul>", 'clair')
- + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
+ + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 17.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 huit couleurs, huit masques
@@ -128,7 +128,7 @@ for _, s in CORPSV: kr(s)
 # 8 à colorier
 CONS = [('Chapo-la vyolèt.', 'chapeau', VI), ('Figi-la blan.', 'peau', BL), ('Chimiz-la vè.', 'chemise', V_), ('Pantalon-la jòn.', 'pantalon', J_), ('Soulyé-la wouj.', 'chaussure', R_)]
 COLORIE = {k: c for _, k, c in CONS} | {'main': BL, 'ruban': BL, 'bouton': BL}
-pages.append(rub('À vos crayons', 'Coloriez le costume', "Lisez chaque phrase, puis prenez le bon crayon. Le modèle est page 16, tout petit : ne trichez pas.")
+pages.append(rub('À vos crayons', 'Coloriez le costume', "Lisez chaque phrase, puis prenez le bon crayon. Le modèle est page 17, tout petit : ne trichez pas.")
  + boite(12, 64, 104, 146, svg('-54 -86 108 172', pantin(0, 0, 1), 'width:88mm;height:140mm;display:block;margin:0 auto'), '', 'background:#fff;border:.5mm solid var(--acc);display:flex;align-items:center')
  + boite(122, 64, 76, 84, '<h2><span class="cr">✎</span> Les consignes</h2>' + ''.join(f'<p style="font-size:16pt;margin:0 0 3.4mm;display:flex;gap:3mm"><b>{i}.</b>{KR(a)}</p>' for i, (a, _, _) in enumerate(CONS, 1)) + '<p style="margin:0">Le ruban du chapeau, les mains et les boutons restent blancs.</p>', 'exo')
  + boite(122, 156, 76, 54, f"<h2>Le mot nouveau</h2><p style='margin:0'>{KR('figi')}, c'est le visage, la figure.</p><p style='margin:2mm 0 0'>Et {KR('tèt')} ? C'est la tête entière, avec les cheveux, {KR('chivé')}.</p>", 'jaune')
@@ -202,7 +202,24 @@ pages.append(bandeau(94, corps='<path d="M-2 14Q105 40 212 14" fill="none" strok
  + boite(12, 188, 88, 93, '<h2><span class="cr">✎</span> Et vous, au carnaval ?</h2><p>Terminez ces phrases. Il n\'y a pas de mauvaise réponse.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['An enmé koulè', 'An pa enmé', 'An ka mété on', 'An ka dansé èvè']), 'exo')
  + boite(106, 188, 92, 93, '<h2>Les quatre grands jours de 2027</h2><table class="jgras">' + ''.join(f'<tr><td>{a}</td><td>{b}</td></tr>' for a, b in JOURS) + '</table><p style="margin:2mm 0 0;font-size:10.8pt;line-height:1.2">Les heures et les rues changent d\'une ville à l\'autre : demandez le programme près de chez vous.</p>', 'jaune'))
 
-# 16 mots croisés
+# 14 (encart) et 16 : le crabe violoniste, et le madras. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import etoffe, rouleau, violoniste
+pages[13] += memoire.saviez(12, 242, 116, 40, 38, '#CFE3D2', '<path d="M-2 28Q18 25 40 28V42H-2Z" fill="#8C7355"/><path d="M8 28V8M8 14Q2 18 1 28M8 14Q15 18 16 28" stroke="#5C4430" stroke-width="1.3" fill="none"/>' + violoniste(18, 35, .8),
+    f'<p>Dans la mangrove, le <b>crabe violoniste</b> danse. Le mâle agite sa grosse pince pour plaire à une femelle.</p><p style="margin:0">{KR("Gadé krab-la ka dansé !")}<br>Regardez le crabe danser !</p>', '12pt')
+MAD = [('un foulard jaune', 'jòn', 'on mouchwa jòn'), ('un beau foulard rouge', 'wouj', 'on bèl mouchwa wouj'), ('deux foulards verts', 'vè', 'dé mouchwa vè')]
+for *_, r in MAD: kr(r)
+pages.append(memoire.page('Le madras, un tissu qui parle', "Nina en porte un sur la couverture, Man Titin tous les jours. D'où viennent ces carreaux ?",
+    ('rue_schoelcher', '<path d="M-2 14Q95 21 190 12" fill="none" stroke="#FFF6E0" stroke-width=".9"/>' + etoffe(8, 16.4, 30, 38, 1.3) + etoffe(44, 18, 30, 40, 1.05, '#E8D3C0') + etoffe(80, 18.2, 30, 38, 1.5, '#7FA7B8')
+        + bois('M-4 64H190V82H-4Z', '#A9713A') + rouleau(20, 61, 34, .8) + rouleau(64, 61, 34, .7, '#E8D3C0') + pp(TITIN, 150, 76, .9, geste='parler')),
+    [('madras', 'le madras', 62, 131, 34), ('mouchwa', 'le foulard', 123, 100, 28)],
+    ('Un tissu qui a voyagé', "<p>Ce coton à carreaux vient du sud de l'Inde. Il porte le nom d'une ville : Madras, aujourd'hui Chennai. Des marchands l'ont apporté aux Antilles.</p><p>Au temps de l'esclavage, des femmes le nouent sur leur tête. Peu à peu, elles en font une parure, avec ses plis et ses pointes.</p><p style='margin:0'>Aujourd'hui, il sort les jours de fête. Il dit : voilà d'où nous venons.</p>"),
+    [('madras', 'le madras'), ('mouchwa', 'le foulard'), ('twèl', 'la toile'), ('koulè', 'la couleur'), ('tèt', 'la tête'), ('maré', 'nouer, attacher'), ('fanm', 'la femme')],
+    ('On raconte que…', "<p>Les pointes de la coiffe donnaient des nouvelles du cœur. <b>Une :</b> il est libre. <b>Deux :</b> il est pris, mais on peut essayer. <b>Trois :</b> il est pris pour de bon.</p><p style='margin:0'>C'est une tradition : chaque famille a sa version.</p>"),
+    ('La couleur passe derrière', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _, _) in enumerate(MAD, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">{KR("bèl")}, lui, passe devant : voyez page 6.</p>'),
+    ' '.join(f'{i}. {r}.' for i, (*_, r) in enumerate(MAD, 1)), cadrage='50% 40%'))
+
+# 17 mots croisés
 DEF = dict(KANNAVAL='Il finit quand Vaval brûle', CHAPO='Sur la tête de Nina', PANTALON='Il cache les deux jambes', CHIMIZ='Elle a des boutons', SOULYÉ='Une à chaque pied', WOUJ='La couleur du roucou', BLAN='La couleur du lait', TANBOU='Sa voix fait danser', KABRIT='Il a des cornes et une barbe', BOUCH='Elle parle, elle chante', KOULÈ='Page 3, il y en a huit')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -212,9 +229,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(46, 44*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Deux mots portent un accent : {KR("é")} comme dans « été », {KR("è")} comme dans « mère ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 176, 186, 105, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '<h3 style="margin-top:3mm">Page 8</h3>' + svg('-52 -82 104 166', pantin(0, 0, 1, COLORIE), 'width:25mm;height:40mm;display:block;margin:0 auto') + '</div></div>', 'jaune'))
+ + boite(12, 176, 186, 105, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 17, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '<h3 style="margin-top:3mm">Page 8</h3>' + svg('-52 -82 104 166', pantin(0, 0, 1, COLORIE), 'width:25mm;height:40mm;display:block;margin:0 auto') + '</div></div>', 'jaune'))
 
-# 17 la carte du numéro : commune, choisie parce qu'elle montre la mascarade de la page 11
+# 18 la carte du numéro : commune, choisie parce qu'elle montre la mascarade de la page 11
 carte_du_numero('kannaval', 'chassecroise', 1, commune=True)
 pages.append(rub('La carte du numéro', 'Kannaval, à Basse-Terre', h=106, pos='0% 100%')
  + carte_lue('kannaval', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -225,7 +242,7 @@ pages.append(rub('La carte du numéro', 'Kannaval, à Basse-Terre', h=106, pos='
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. C'est une carte commune : une bonne première carte pour votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Pensez à quelqu'un que vous voyez tous les deux. L'autre demande {KR('Ki koulè chimiz a-y ?')} et devine de qui vous parlez.</p>", 'jaune'))
 
-# 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 19 le calendrier, 20 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'On chapo wouj, souplé !'; assert PHRASE == PAN[2][2]
 import agenda; agenda.brancher()
 pages.append(agenda.page('a1-n03'))
@@ -236,4 +253,5 @@ pages.append(promo('a1-n03', 'mascarade_haut', 'Votre costume ?<br>Écrivez-le.'
 
 SUITE = [('', ''), ('', ''), ('mascarade', 'Nommer'), ('rue_schoelcher', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('place_victoire', 'Montrer'), ('fontaine_marche', 'Colorier'), ('', 'Chercher'), ('', 'Réviser'),
          ('mascarade', 'Regarder'), ('mamelles', 'Planter'), ('desirade', 'Observer'), ('mascarade', 'Lire'), ('mascarade', 'Écrire'), ('tambours', 'Jouer'), ('mascarade', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 3', SUITE, numeros=range(1, 20))
+SUITE.insert(15, ('marche_trois_rivieres', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 3', SUITE, numeros=range(1, 21))

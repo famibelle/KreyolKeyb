@@ -1,4 +1,4 @@
-"""Hors-série du 31 décembre : six pages pour souhaiter la bonne année en kréyòl.
+"""Hors-série du 31 décembre : sept pages pour souhaiter la bonne année en kréyòl.
 
     python3 magazine/fabriquer.py hs-n01
 
@@ -63,12 +63,28 @@ MO = [('on lèt', 'une lettre'), ('lapòs', 'la poste'), ('on bato', 'un bateau'
 pages.append('<div class="rub seul">An tan lontan : écrivez comme en 1910</div><p class="modemploi">Une carte d\'autrefois avait peu de place. On allait donc à l\'essentiel : bonjour, un vœu, une nouvelle, au revoir.</p>'
     + '<div class="b" style="left:12mm;top:44mm;width:186mm;height:112mm;background:#F6E9CC;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.25)">' + svg('0 0 186 112', '<path d="M108 24V104" stroke="#8A5E34" stroke-width=".5"/><text x="93" y="15" text-anchor="middle" font-family="Lora" font-weight="700" font-size="8" fill="#5A3A1C">CARTE POSTALE</text><path d="M154 8H178V38H154Z" fill="#FFFDF5" stroke="#8A5E34" stroke-width=".5" stroke-dasharray="1.4 1"/><text x="166" y="24.4" text-anchor="middle" font-family="Source Sans 3,SS" font-size="4.4" fill="#5A3A1C">timbre</text>' + ''.join(f'<path d="M10 {y}H100" stroke="#8A5E34" stroke-width=".35"/>' for y in (44, 60, 76, 92)) + ''.join(f'<path d="M116 {y}H176" stroke="#8A5E34" stroke-width=".35"/>' for y in (60, 74, 88)), 'position:absolute;inset:0;width:186mm;height:112mm')
     + f'<div style="position:absolute;left:10mm;top:24mm;font-size:14pt">{KR("Bonjou")}</div><div style="position:absolute;left:10mm;top:46mm;font-size:14pt">{KR("An ka swété-w")}</div><div style="position:absolute;left:10mm;top:62mm;font-size:14pt">{KR("Isidan,")}</div><div style="position:absolute;left:10mm;top:95mm;font-size:14pt">{KR("An ké ékri-w ankò.")}</div></div>'
-    + boite(12, 170, 90, 62, '<h2>Les mots du courrier</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in MO) + '</table>', 'clair', 'font-size:12.6pt')
-    + boite(108, 170, 90, 62, f"<h2>Pour vous aider</h2><p>{KR('Isidan, nou byen.')}<br>Ici, nous allons bien.</p><p>{KR('Fanmi-la ka voyé bonjou.')}<br>La famille envoie le bonjour.</p><p style='margin:0'>{KR('An ké ékri-w ankò.')}<br>Je t'écrirai encore.</p>", 'jaune', F_)
-    + boite(12, 244, 186, 28, "<h2>Et si vous l'envoyiez vraiment ?</h2><p style='margin:0'>Recopiez votre carte, collez un timbre et postez-la à quelqu'un qui ne s'y attend pas. Vos mots mettront quelques jours : c'est tout le plaisir.</p>", 'clair', F_)
+    + boite(12, 166, 90, 50, '<h2>Les mots du courrier</h2><table class="voc">' + ''.join(f'<tr><td>{kr(a)}</td><td>{b}</td></tr>' for a, b in MO) + '</table>', 'clair courrier', 'font-size:12.2pt')
+    + boite(108, 166, 90, 50, f"<h2>Pour vous aider</h2><p>{KR('Isidan, nou byen.')}<br>Ici, nous allons bien.</p><p>{KR('Fanmi-la ka voyé bonjou.')}<br>La famille envoie le bonjour.</p><p style='margin:0'>{KR('An ké ékri-w ankò.')}<br>Je t'écrirai encore.</p>", 'jaune', F_)
+    + boite(12, 226, 90, 47, "<h2>Et si vous l'envoyiez vraiment ?</h2><p style='margin:0'>Recopiez votre carte, collez un timbre et postez-la à quelqu'un qui ne s'y attend pas. Vos mots mettront quelques jours : c'est tout le plaisir.</p>", 'clair', F_)
     + '<div class="b" style="left:12mm;top:277mm;width:112mm;font-size:7.6pt;line-height:1.25;color:#4A4234">Photos de la page 4 : cartes postales « La Guadeloupe illustrée », vers 1910. D\'après « Scènes des Antilles antan lontan », HC Éditions, 2009.</div>')
 
-# 6 la carte
+# 5 (encart) et 6 : la luciole, et le ben démaré. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import luciole
+pages[4] += memoire.saviez(108, 226, 90, 47, 27, '#16264F', luciole(13.5, 19, .56, 24) + lucioles(5, 3, 30, 24, 44, 3),
+    f'<p>Les <b>lucioles</b> de la page 2 se parlent : chaque lueur est un signal, pour se trouver dans le noir.</p><p style="margin:0">{KR("Klendenden-la limé !")}<br>La luciole s\'est allumée !</p>', '11.8pt')
+BEN = [('Nou ka lévé bonnè.', 'Nous nous levons tôt.', 'Nou ké lévé bonnè.'), ('An ka bengné.', 'Je me baigne.', 'An ké bengné.'), ('Yo ka chanté.', 'Ils chantent.', 'Yo ké chanté.')]
+for *_, r in BEN: kr(r)
+pages.append(memoire.page('Le bain du premier matin', f"Le 1er janvier, au lever du jour, des familles entières vont à la mer. C'est le {KR('ben démaré')}.",
+    ('grande_anse', '<path d="M-2-2H190V82H-2Z" fill="#F2A65A" opacity=".16"/>' + pp(ALBE, 26, 74, .86) + pp(TITIN, 74, 74, .86) + pp(NINA, 150, 74, .86, inv=True, geste='salut')),
+    [('lanmè', 'la mer', 100, 70, 30)],
+    ("Laisser l'année derrière soi", "<p>On se lève tôt, on descend à la plage ou à la rivière, souvent habillé de blanc. On entre dans l'eau, et l'on y laisse ce que l'année a eu de lourd.</p><p>Pour les uns, c'est une prière. Pour d'autres, une fête en famille. Les groupes à po y viennent parfois avec leurs ka : la saison du carnaval s'ouvre.</p><p style='margin:0'>On dit que l'eau emporte la malchance. C'est une croyance, et un beau matin.</p>"),
+    [('ben', 'le bain'), ('bengné', 'se baigner'), ('démaré', 'détacher'), ('lanmè', 'la mer'), ('rivyè', 'la rivière'), ('bonnè', 'tôt'), ('chans', 'la chance')],
+    ('Détacher, démarrer', f"<p>{KR('Maré')}, c'est attacher. {KR('Démaré')}, c'est défaire le nœud. Et l'oreille entend aussi « démarrer ».</p><p style='margin:0'><b>N'y allez pas seul</b>, et regardez la mer avant d'entrer.</p>"),
+    ('Demain matin : passez au futur', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(BEN, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">{KR("ké")} prend la place de {KR("ka")}, page 3.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(BEN, 1)), cadrage='50% 60%'))
+
+# 7 la carte
 ligne = lambda t, fr: f'<p class="lig"><span class="ou">{t}</span> <i></i><small>{fr}</small></p>'
 pages.append('<div class="rub seul">Votre carte de vœux</div>'
     + '<p class="modemploi">Écrivez à la main, prenez la carte en photo, envoyez-la. Imprimée, elle se découpe en suivant le bord.</p>'
@@ -80,7 +96,7 @@ pages.append('<div class="rub seul">Votre carte de vœux</div>'
 
 import adultes; adultes.CSS += '''
 .voeux .voc td{font-size:14pt;padding:2.1mm 2mm 2.1mm 0;line-height:1.2}.voeux .voc td:first-child{font-family:Lora;font-size:16pt}.voeux{padding-top:7mm}.kr,.voc td:first-child{color:#B31224}
-.compo{padding-top:6mm}.compo .lig{min-height:9mm;margin:0}.futur{padding-top:6mm}.page:nth-of-type(2) .folio{right:auto;left:11mm;flex-direction:row}
+.b.courrier .voc td{padding:.75mm 0!important;line-height:1.15}.compo{padding-top:6mm}.compo .lig{min-height:9mm;margin:0}.futur{padding-top:6mm}.page:nth-of-type(2) .folio{right:auto;left:11mm;flex-direction:row}
 .deb{margin:0 0 1.6mm;font-size:16pt}.choix{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6mm 3mm}.choix p{margin:0;background:var(--ton);padding:1.3mm 2.4mm;line-height:1.15}.choix b{font-size:14pt;display:block}.choix small{font-size:11pt;color:#4A4234}
 .reso{background:var(--ton)}.reso .mini{position:relative;height:44.4mm;overflow:hidden}.reso p{margin:2.4mm 3mm .8mm;font-size:14.4pt;line-height:1.18}.reso small{display:block;margin:0 3mm;font-size:11.4pt;line-height:1.2;color:#4A4234}
 .futur .q{margin:0;font-size:12.8pt;line-height:1.2}.futur .q small{white-space:nowrap;font-size:10.4pt;color:#4A4234}.futur .lig{min-height:7mm;margin:0 0 1.6mm}.mes .lig{min-height:10.4mm;font-size:16pt;margin-bottom:1.4mm}.mes .lig>b:first-child{color:var(--acc);font-family:Lora}
@@ -89,4 +105,5 @@ import adultes; adultes.CSS += '''
 .papier4{position:absolute;left:14mm;right:14mm;bottom:9mm;background:#FFFDF5;padding:4mm 8mm 5mm;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.3)}.papier4 .lig{font-size:15pt;min-height:14mm;margin:0;position:relative;padding-bottom:4.4mm;flex-wrap:nowrap}.papier4 .lig small{position:absolute;right:0;bottom:0;font-size:9.4pt;color:#5A4B33}.papier4 .ou{width:auto;white-space:nowrap}
 '''
 SUITE = [('', ''), ('les_saintes_nuit', 'Souhaiter'), ('place_victoire_nuit', 'Promettre'), ('hydravion', 'Regarder'), ('', 'Écrire'), ('', 'Envoyer')]
-ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 7))
+SUITE.insert(5, ('datcha', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 8))

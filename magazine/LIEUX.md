@@ -123,6 +123,38 @@ Tout ce qui suit a été lu dans des résultats de recherche le 27 décembre 202
 
 **B1, page 14, la mangouste** : introduite entre 1870 et 1900 contre les rats : Lorvelec et al., 2021, halshs-03150268 (RCI donne 1887, l'OFB les années 1930 : pas de date précise imprimée). Oiseaux et reptiles touchés : OFB. Proverbe : corpus Potomitan.
 
+## « Mémoire du pays » et « Le saviez-vous ? » (A1, A2 et B1, n° 3)
+
+Lu dans des résultats de recherche le 27 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
+
+**A1, page 16, le madras.**
+- **Coton du sud de l'Inde, au nom de la ville de Madras (Chennai), apporté par des marchands, noué par les femmes esclaves puis devenu parure** : tizestkreyol.com, culturiles.com, guadeloupe-voyage.fr. Sites de boutique ou de voyage : aucune date imprimée.
+- **Le sens des pointes de la coiffe** : « Le patrimoine vestimentaire », lycée Raymond-Néris (ac-martinique.fr), et copeps.fr. Les versions varient : imprimé sous « On raconte que ».
+
+**A1, page 14, le crabe violoniste** : le mâle agite sa grosse pince pour séduire la femelle, fiche du Parc national de la Guadeloupe (guadeloupe-parcnational.fr) et larousse.fr.
+
+**A2, page 18, mofwazé.** Une croyance, imprimée comme telle : personne changée en animal la nuit, qui épie ses voisins, prend dans les jardins et doit redevenir humaine avant le lever du soleil. carre-tropical.fr, dictionnaire de kapeskreyol, et le livre *Voukoum* (chapitre « Du mofwazé destructeur à la métamorphose créatrice »).
+
+**A2, page 12, le poulpe** : trois cœurs, couleur et texture de la peau qui changent, futura-sciences.com et reporterre.net.
+
+**B1, page 18, le fouet.**
+- **Arme du maître et du commandeur, reprise au carnaval par les mas a fwèt** : lesilesdeguadeloupe.com, « Le Fouet » ; thelinkfwi.fr, « Mas a Fwèt » ; rci.fm.
+- **Le carnaval comme mémoire et résistance** : « Le Mas des gwoup-a-po… une pratique de résistance ? », Terrains & travaux, 2023 (Cairn).
+- « Pour dire que la peine est finie » est notre lecture : à faire confirmer par un groupe à po.
+
+**B1, page 7, le héron garde-bœufs** : venu d'Afrique, en Guadeloupe à la fin des années 1950, nicheur en 1972 (Revue d'élevage et de médecine vétérinaire des pays tropicaux, Cirad, article 8792) ; océan traversé en volant (areq.net).
+
+## « Mémoire du pays » et « Le saviez-vous ? » (spécial 31 décembre)
+
+Même recherche, même réserve, le 27 décembre 2026.
+
+**Page 6, le ben démaré.**
+- **Bain de mer du 1er janvier, au petit matin, pour laisser le mauvais de l'année ; tenue blanche ; plage, rivière ou embouchure ; les groupes à po y lancent la saison** : la1ere.franceinfo.fr (« Une tradition du Nouvel an antillais : le bain démarré en Guadeloupe »), office de tourisme du Nord Grande-Terre (lenordguadeloupe.com, « Le Bain Démaré »), francealumni.fr, travelart.fr.
+- **L'origine n'est retracée par aucune source sérieuse** : la page n'en dit rien.
+- **« Démaré », détacher** : corpus Potomitan (« démaré-mwen », contes marie-galantais). Le jeu avec « démarrer » est notre remarque.
+
+**Page 5, les lucioles** : la lueur sert à se trouver entre partenaires, espacepourlavie.ca et futura-sciences.com. « Klendenden » : dictionnaire de l'application et corpus Potomitan (« klendendé », « klendendeng » s'y lisent aussi).
+
 ## A1, numéro 3 : Le carnaval
 
 - **Page 11, la mascarade.** Photo : carte postale « Guadeloupe, Basse-Terre, Mascarade », dans « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 140 et 141, partie droite. **Éditeur et année inconnus** : à chercher aux Archives départementales (série 5 FI). Les trois autres photos de la double page sont de Martinique : non reprises. Du texte viennent, redits : riches et pauvres, la foule sur les trottoirs, les dames au balcon, le masque qui libère, Vaval, le Moko-Jombi sur ses échasses.

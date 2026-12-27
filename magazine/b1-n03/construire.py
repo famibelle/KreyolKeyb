@@ -31,11 +31,11 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils discutent', 'Six phrases pour débattre'), (4, 'Pour ou contre', 'Plumes ou ka ?'), (5, 'À deux voix', "Je ne suis pas d'accord !"), (6, 'La règle du numéro', "L'important passe devant"), (7, 'À vous de trier', 'Avec ki, ou sans ?'), (8, 'Nuancer', 'Oui, mais…'), (9, 'Le bon ton', "Critiquer l'idée, pas la personne"),
        (10, 'Lecture', 'Vaval est mort'), (12, 'Les proverbes', 'Le dernier mot'), (13, "À vous d'écrire", 'Donnez votre avis'), (14, 'An tan lontan', 'Le pantin de Basse-Terre'), (16, 'La plante du mois', 'Le gommier rouge, et son encens'), (17, "L'animal du mois", 'Poul, la poule'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bwété, et le cercle des ka'), (20, 'À ne pas rater', 'Le calendrier de février'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Le fouet a changé de main'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Bwété, et le cercle des ka'), (21, 'À ne pas rater', 'Le calendrier de février'), (22, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '62% 100%') + svg('0 0 70 297', costume(NINA, 34, 293, 1.05, PLUMES), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka ou ka di ?")}</div><p class="gd">« Qu\'en dis-tu ? » Chaque année, la question revient : préfère-t-on les plumes des grandes parades, ou les ka des groupes à po ? Ce mois-ci, vous prenez parti, vous nuancez, et vous restez amis.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>donner votre avis</li><li>mettre un mot en avant</li><li>dire « oui, mais »</li><li>calmer une discussion</li><li>citer un proverbe</li></ul>", 'clair')
- + boite(10, 118, 52, 100, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair')
+ + boite(10, 118, 52, 100, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 19, ou au bas de la page.</p>", 'clair')
  + mentions(226, 56, SOURCES + ' Citations : Sonny Rupaire, « Somanbil », dans « Gran parad ti kou baton », Parabole, 1971 ; Yvandoc (Edwa Coradin), La Revue guadeloupéenne, 1962.', 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six phrases de Rupaire
@@ -93,7 +93,7 @@ SUI = [('Sé pa', "Ce n'est pas…"), ('Dapré mwen, sé', "D'après moi, c'est�
 QUES = [('Kimoun ?', 'Sé Ludo.'), ('Kitan ?', 'Sé dèmen.'), ('Ola ?', 'Sé la.'), ('Poukwa ?', 'Sé pou ri !')]
 for a, b in QUES: kr(a); kr(b)
 pages.append(rub('À vous de trier', 'Avec ki, ou sans ?', "Demandez-vous : le mot mis en avant fait-il l'action ? Si oui, il lui faut ki.")
- + boite(12, 62, 186, 122, f'<h2><span class="cr">✎</span> Écrivez {kr("ki")}, ou barrez la case</h2><div class="tria">' + ''.join(f'<p><b class="nn">{i}</b><span>{KR(a)} <i class="trou"></i> {KR(b)}<small>{f}</small></span></p>' for i, (a, b, f, _) in enumerate(TRI, 1)) + '</div>', 'exo')
+ + boite(12, 62, 186, 76, f'<h2><span class="cr">✎</span> Écrivez {kr("ki")}, ou barrez la case</h2><div class="tria court">' + ''.join(f'<p><b class="nn">{i}</b><span>{KR(a)} <i class="trou"></i> {KR(b)}<small>{f}</small></span></p>' for i, (a, b, f, _) in enumerate(TRI, 1)) + '</div>', 'exo')
  + boite(12, 194, 122, 87, '<h2><span class="cr">✎</span> Continuez librement</h2>' + ''.join(f'<p class="lig" style="margin:0">{KR(a)} <i></i></p><p style="margin:0 0 2.4mm"><small>{f}</small></p>' for a, f in SUI) + '<p class="lig"><i></i></p>', 'exo')
  + boite(140, 194, 58, 87, '<h2>Répondre court</h2><table class="voc un">' + ''.join(f'<tr><td><b>{a}</b><b class="kr">{b}</b></td></tr>' for a, b in QUES) + f'</table><p style="margin:2mm 0 0;font-size:12pt;line-height:1.24">Qui, quand, où, pourquoi : {KR("sé")} suffit, et la réponse claque.</p>', 'jaune'))
 
@@ -190,7 +190,23 @@ pages.append(rub("L'animal du mois", 'Poul, la poule', "Elle a des plumes, elle 
  + boite(12, 219, 186, 25, f"""<h2>Alors, le plus fort a-t-il toujours raison ?</h2><p style="margin:0">{Q('Ravèt pa ni rézon douvan poul!').replace('!</b>', '</b>')}, dit-on. Rupaire, lui, met la phrase dans la bouche d'une ouvrière, et la réponse vient aussitôt : seuls, non ; ensemble, peut-être.</p>""", 'jaune', 'font-size:12.4pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;grid-template-columns:1fr 1.12fr;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.4pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(PVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 18 mots croisés et solutions
+# 7 (encart) et 18 : le héron garde-bœufs, et le fouet des masques. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import fouet, garde_boeuf
+pages[6] += memoire.saviez(12, 146, 186, 38, 62, '#BFE0E6', '<path d="M-2 28Q30 24 64 28V40H-2Z" fill="#8FAE58"/><path d="M-2 33Q30 30 64 34V40H-2Z" fill="#6E8F43"/>' + garde_boeuf(16, 31.6, .6) + garde_boeuf(47, 35, .82, True),
+    f'<p>Ces plumes blanches qui suivent les bœufs ne sont pas d\'ici. Le <b>héron garde-bœufs</b> vient d\'Afrique. Il a passé l\'océan tout seul, et n\'est en Guadeloupe que depuis la fin des années 1950.</p><p style="margin:0">{KR("Sé van-la ki menné-y ?")} Est-ce le vent qui l\'a amené ?</p>', '12.4pt')
+FWE = [('<u>Fwèt-la</u> ka palé.', "C'est le fouet qui parle.", 'Sé fwèt-la ki ka palé.'), ('<u>Mas-la</u> ka fè timoun pè.', "C'est le masque qui fait peur aux enfants.", 'Sé mas-la ki ka fè timoun pè.'), ('Nou ka sonjé <u>zansèt an nou</u>.', "C'est de nos ancêtres que nous nous souvenons.", 'Sé zansèt an nou nou ka sonjé.')]
+for *_, r in FWE: kr(r)
+pages.append(memoire.page('Le fouet a changé de main', "Il claque au carnaval, et l'on sursaute. Ce bruit vient de loin.",
+    ('mascarade', pp(LUDO, 40, 76, 1, inv=True, geste='montrer') + f'<g transform="translate(40 76) scale(-1 1)">{loup(3, -39.4, .3, R_)}</g>' + fouet(76.5, 50, [(90, 22), (112, 12), (128, 24), (118, 44), (132, 58), (156, 50), (166, 62)])),
+    [('fwèt', 'le fouet', 146, 74, 30), ('mas', 'le masque', 16, 131, 26)],
+    ("Ce qu'il disait, ce qu'il dit", "<p>Sous l'esclavage, le fouet est l'arme du maître et du commandeur. Il punit, il menace, il fait taire.</p><p>Au carnaval, des masques l'ont pris en main. Ce sont les <b>mas a fwèt</b>. Leur fouet ne commande plus personne : il claque, pour rappeler la peine des anciens, et dire qu'elle est finie.</p><p style='margin:0'>L'objet est le même. Celui qui le tient a changé, et tout le sens avec lui.</p>"),
+    [('fwèt', 'le fouet ; froid'), ('mas', 'le masque'), ('mèt', 'le maître'), ('zansèt', "l'ancêtre"), ('pè', 'avoir peur'), ('sonjé', 'se souvenir'), ('libèté', 'la liberté')],
+    ('Pour ou contre ?', f"<p>Faut-il garder le fouet au carnaval ? On peut y voir une mémoire, ou une blessure.</p><p style='margin:0'>Répondez en deux phrases, une pour chaque avis : {KR('Dapré mwen, sé…')} {KR('Poutan…')}</p>"),
+    ('Mettez en avant le mot souligné', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span class="kr" style="width:auto;white-space:nowrap;font-weight:700"><span style="color:#1A1A1A;font-weight:400">{i}.</span> {a}</span><i></i></p>' for i, (a, _, _) in enumerate(FWE, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">Avec {KR("ki")}, ou sans ? Voyez page 7.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(FWE, 1)), cadrage='50% 70%'))
+
+# 19 mots croisés et solutions
 DEF = dict(TANBOU='Il parle avec sa peau', PLIM='Légère, sur un costume', LIDÉ='On en a une, on la défend', RÉZON="L'avoir ne suffit pas", KANNAVAL='Le sujet du débat', POUL='Le cafard a tort devant elle', LANSAN='Il parfume la rue', BWABWA='Un pantin', DÈY='Le deuil', DAKÒ='Du même avis', BWÉTÉ='La carte du numéro')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -200,9 +216,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(56, 60*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('bwété', 'chassecroise', 3)
 pages.append(rub('La carte du numéro', 'Bwété, boiter', h=106, pos='30% 100%').replace('@D@', 'tambours_tres_rare')
  + carte_lue('bwete', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -213,7 +229,7 @@ pages.append(rub('La carte du numéro', 'Bwété, boiter', h=106, pos='30% 100%'
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Dansez comme un animal du magazine. L'autre devine : {KR('Sé on krab !')} Puis on échange.</p>", 'jaune'))
 
-# 20 l'application : touches comptées par clavier.js
+# 21 le calendrier, 22 l'application : touches comptées par clavier.js
 PHRASE = 'Mwen, sé tanbou-la an enmé !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('b1-n03'))
@@ -243,5 +259,7 @@ CSS_B1 += '''.trou{display:inline-block;width:14mm!important;height:7mm!importan
 .doux{width:100%;border-collapse:collapse;font-size:14.6pt}.doux th{text-align:left;font:700 15pt/1.2 Lora;background:var(--acc);color:#FFF8E6;padding:1.4mm 4mm}.doux td{width:50%;padding:1.7mm 4mm;border-bottom:.25mm solid var(--fil);line-height:1.2}.doux small{display:block;font-size:11.8pt;color:#4A4234}.doux s{color:#5A4B33}'''
 SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Lire'), ('mascarade', 'Discuter'), ('rue_schoelcher', 'Répondre'), ('tambours', 'Comprendre'), ('riviere_peres', 'Trier'), ('place_victoire', 'Nuancer'), ('datcha', 'Apaiser'), ('mascarade_rare', 'Lire'), ('tambours_rare', 'Répondre'), ('sofaia', 'Citer'), ('mamelles', 'Écrire'), ('mascarade', 'Regarder'), ('', 'Raconter'),
          ('grande_vigie', 'Planter'), ('sofaia', 'Observer'), ('tambours', 'Jouer'), ('tambours_tres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
+CSS_B1 += '.tria.court{gap:.6mm 8mm}.tria.court p{min-height:13.6mm}'
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 3', SUITE, 'b1', range(1, 22))
+SUITE.insert(17, ('mascarade_tres_rare', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 3', SUITE, 'b1', range(1, 23))

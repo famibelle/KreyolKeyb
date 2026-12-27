@@ -39,12 +39,12 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'En direct', 'Trouver quelqu\'un dans la foule'), (4, 'Une scène, six répliques', 'Tu as vu le défilé ?'), (6, 'La règle du numéro', 'Le passé, sans rien ajouter'), (7, 'À vous de raconter', 'Du direct au souvenir'), (8, 'Décrire quelqu\'un', 'Qui est qui ?'),
        (9, "Le jeu de l'oie", 'Suivez le défilé'), (11, 'Faire raconter', 'Cinq questions'), (12, 'Lecture', 'Vaval est parti'), (14, 'An tan lontan', 'La rue des masques'), (16, 'La plante du mois', 'Kalbas, la calebasse'), (17, "L'animal du mois", 'Lanbi, le lambi'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bèlté, rue Schœlcher'), (20, 'À ne pas rater', 'Le calendrier de février'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Mofwazé, ceux qui changent de forme'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Bèlté, rue Schœlcher'), (21, 'À ne pas rater', 'Le calendrier de février'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Kalbas', 'Lanbi', 'Bèlté'): kr(w)
 pages.append('<div class="colonne">' + decor('rue_schoelcher', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(LUDO, 34, 293, 1.05, LU, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Ou vwè sa ?")}</div><p class="gd">« Tu as vu ça ? » Le défilé passe, et l\'on voudrait tout garder. Ce mois-ci, vous le suivez en direct, puis vous le racontez le lendemain. Bonne nouvelle : pour parler d\'hier, il suffit souvent d\'enlever un mot.</p>')
  + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>retrouver quelqu'un dans la foule</li><li>raconter ce que vous avez vu</li><li>décrire un costume</li><li>poser cinq questions</li></ul>", 'clair')
- + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p>', 'clair')
+ + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 19.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 en direct : tout est au présent, avec « ka »
@@ -198,8 +198,26 @@ pages.append(rub("L'animal du mois", 'Lanbi, le lambi', "Dans le défilé, ce lo
  + boite(12, 219, 186, 25, """<h2>À protéger</h2><p style="margin:0">On l'a trop pêché. En Guadeloupe, seuls les marins pêcheurs professionnels peuvent le prendre, à certaines périodes. Le commerce entre pays, coquilles comprises, est surveillé.</p>""", 'jaune', 'font-size:12.4pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;grid-template-columns:1fr 1.12fr;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.4pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(LVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 18 mots croisés
-DEF = dict(DÉFILÉ='Il passe dans la rue', TANBOU='Il parle avec sa peau', LANBI='Sa coquille est rose', KALBAS='Le fruit du chacha', BALKON='La meilleure place', FOTO='Un souvenir en image', VAVAL='Le roi que l\'on brûle', DIFÉ='Il est chaud, il monte', SANN='Ce qui reste de Vaval', BWABWA='Un pantin', BÈLTÉ='Le mot de la carte, page 19')
+# 12 (encart) et 18 : le poulpe, et le mofwazé. Sources dans LIEUX.md. Une croyance s'imprime comme une croyance.
+import memoire; memoire.brancher()
+from memoire import chien, ombre_d_homme, mur_de_case
+from pwason import chatou
+pages[11] += memoire.saviez(12, 242, 118, 40, 38, '#8CC4CF', '<path d="M-2 29Q18 24 40 30V42H-2Z" fill="#C9A878"/>' + chatou(19, 22, .56, '#B9805F'),
+    f'<p>Le <b>poulpe</b> se déguise sans costume : il change de couleur et même de peau. Il a aussi trois cœurs.</p><p style="margin:0">{KR("Chatou-la chanjé koulè !")}<br>Le poulpe a changé de couleur !</p>', '12pt')
+MOF = [('I ka tounen on chyen.', 'Il devient un chien.', 'I tounen on chyen.'), ('I ka pasé dèyè pòt-la.', 'Il passe derrière la porte.', 'I pasé dèyè pòt-la.'), ('Tout moun pè.', 'Tout le monde a peur.', 'Tout moun té pè.')]
+for *_, r in MOF: kr(r)
+pages.append(memoire.page(kr('Mofwazé'), "Un masque, et l'on devient un autre. Une vieille croyance dit que certains n'avaient pas besoin de masque.",
+    ('case_paille', '<path d="M-2-2H190V82H-2Z" fill="#0C1A33" opacity=".62"/><circle cx="20" cy="15" r="7" fill="#FFF3D0"/>' + mur_de_case(52, 8, 126, 56) + '<path d="M-2 62Q90 59 190 62V82H-2Z" fill="#3B3428"/><path d="M140 63H150L166 80H112Z" fill="#FFD774" opacity=".34"/>'
+        + ombre_d_homme(72, 63, .7) + chien(98, 73, .86)),
+    [('chyen', 'un chien…', 62, 131, 28), ('nonm', '… ou un homme ?', 96, 78, 36)],
+    ('On raconte que…', "<p>La nuit, certaines personnes pouvaient se changer en chien, en chat ou en cabri. On les appelait les <b>mofwazé</b>.</p><p>Elles allaient, dit-on, écouter aux portes et visiter les jardins des autres. Mais il leur fallait redevenir humaines avant le lever du soleil, ou garder à jamais leur forme d'animal.</p><p style='margin:0'>C'est une croyance, pas un fait. On la raconte encore.</p>"),
+    [('mofwazé', 'changer de forme'), ('tounen', 'devenir'), ('chyen', 'le chien'), ('lannuit', 'la nuit'), ('pòt', 'la porte'), ('solèy', 'le soleil'), ('pè', 'avoir peur')],
+    ('Du conte au carnaval', f"<p>Pendant les jours gras, tout le monde s'y essaie. Un masque, une autre voix, et votre voisine n'est plus votre voisine.</p><p style='margin:0'>Et vous, en quel animal ? Continuez : {KR('An tounen on…')}</p>"),
+    ('Racontez-le au passé', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(MOF, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">{KR("pè")} est un état : il demande {KR("té")}, page 6.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(MOF, 1)), cadrage='50% 60%'))
+
+# 19 mots croisés
+DEF = dict(DÉFILÉ='Il passe dans la rue', TANBOU='Il parle avec sa peau', LANBI='Sa coquille est rose', KALBAS='Le fruit du chacha', BALKON='La meilleure place', FOTO='Un souvenir en image', VAVAL='Le roi que l\'on brûle', DIFÉ='Il est chaud, il monte', SANN='Ce qui reste de Vaval', BWABWA='Un pantin', BÈLTÉ='Le mot de la carte, page 20')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 WL = [('vwè', 'Vaval.'), ('té ni', 'on bèl chapo.')]
@@ -209,9 +227,9 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
  + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 16', 'De haut en bas, ligne par ligne : ' + ' · '.join(str(n) for _, n in ETAP)) + S('Page 17', num_l('V' if v else 'F' for _, v in LVF))
-  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+  + '<h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('bèlté', 'chassecroise', 2)
 pages.append(rub('La carte du numéro', 'Bèlté, rue Schœlcher', h=100, pos='0% 100%').replace('@D@', 'rue_schoelcher_rare')
  + carte_lue('belte', 138, 38, 48, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -222,7 +240,7 @@ pages.append(rub('La carte du numéro', 'Bèlté, rue Schœlcher', h=100, pos='0
  + boite(124, 214, 74, 30, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 252, 186, 29, f'<h2><span class="cr">✎</span> La plus belle chose vue ce mois-ci</h2><p class="lig" style="margin:0">{KR("An vwè")} <i></i></p><p class="lig" style="margin:0">{KR("I té")} <i></i></p>', 'exo'))
 
-# 20 l'application : touches comptées par clavier.js
+# 21 le calendrier, 22 l'application : touches comptées par clavier.js
 PHRASE = 'Wi, nou dansé tout lannuit !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a2-n03'))
@@ -233,4 +251,5 @@ pages.append(promo('a2-n03', 'rue_schoelcher_haut_rare', 'Alors, ce défilé ?<b
 
 SUITE = [('', ''), ('', ''), ('mascarade', 'Trouver'), ('place_victoire', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('mascarade_rare', 'Raconter'), ('rue_schoelcher', 'Décrire'), ('', 'Jouer'), ('', 'Réviser'),
          ('fontaine_marche', 'Demander'), ('mascarade_rare', 'Lire'), ('les_saintes_nuit', 'Écrire'), ('rue_schoelcher', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('petite_terre', 'Observer'), ('tambours', 'Jouer'), ('rue_schoelcher_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 3', SUITE, 'a2', range(1, 22))
+SUITE.insert(17, ('case_paille_rare', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 3', SUITE, 'a2', range(1, 23))

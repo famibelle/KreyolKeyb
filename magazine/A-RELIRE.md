@@ -348,6 +348,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Moun-la ka ri : « Sé mwen, Albè ! »
 - [ ] an pa sav
 - [ ] Kannaval a Nina
+- [ ] Gadé krab-la ka dansé !
 
 **Page 15**
 
@@ -357,19 +358,25 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 16**
 
+- [ ] on mouchwa jòn
+- [ ] on bèl mouchwa wouj
+- [ ] dé mouchwa vè
+
+**Page 17**
+
 - [ ] on chapo blé
 - [ ] on chimiz blan
 - [ ] on wòb jòn
 - [ ] dé chimiz vè
 - [ ] on pantalon nwè
 
-**Page 17**
+**Page 18**
 
 - [ ] An enmé kannaval !
 - [ ] Annou gadé kannaval-la.
 - [ ] Ki koulè chimiz a-y ?
 
-**Page 18**
+**Page 19**
 
 - [ ] Mi bèl mas !
 - [ ] Nou ka dansé oswè-la !
@@ -1326,6 +1333,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Difé-la monté. Sann-la tonbé an dlo-la, é tanbou-la arété.
 - [ ] Apwé sa, pon moun pa palé. Alò, on timoun di : « I ké viré ! » É nou tout ri.
 - [ ] i ké viré
+- [ ] Chatou-la chanjé koulè !
 
 **Page 13**
 
@@ -1348,6 +1356,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] I tounen on chyen.
+- [ ] I pasé dèyè pòt-la.
+- [ ] Tout moun té pè.
+- [ ] An tounen on…
+- [ ] I ka tounen on chyen.
+- [ ] I ka pasé dèyè pòt-la.
+- [ ] Tout moun pè.
+
+**Page 19**
+
 - [ ] An vwè Vaval.
 - [ ] Nina chanté.
 - [ ] I té ni on chapo.
@@ -1356,7 +1374,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Nou kouri dèyè-y.
 - [ ] An té enmé mizik-la.
 
-**Page 20**
+**Page 21**
 
 - [ ] Nou ké vwè-w douvan légliz-la.
 - [ ] Ou ka vini Bastè oswè-la ?
@@ -1365,7 +1383,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Nou ké sonjé yo.
 - [ ] Annou palé kréyòl tout jouné-la !
 
-**Page 21**
+**Page 22**
 
 - [ ] Wi, nou
 - [ ] Wi, nou dansé tout lannuit !
@@ -2496,6 +2514,8 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] nou ka tann yo.
 - [ ] Sé dèmen
 - [ ] Dapré mwen, sé
+- [ ] Sé van-la ki menné-y ?
+- [ ] Dapré mwen, sé…
 
 **Page 8**
 
@@ -2548,11 +2568,17 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] sé ti-poul-la
 
-**Page 19**
+**Page 18**
+
+- [ ] Sé fwèt-la ki ka palé.
+- [ ] Sé mas-la ki ka fè timoun pè.
+- [ ] Sé zansèt an nou nou ka sonjé.
+
+**Page 20**
 
 - [ ] Sé on krab !
 
-**Page 20**
+**Page 21**
 
 - [ ] Ès fò péyé pou vwè défilé-la ?
 - [ ] Ès timoun pé dansé tout lannuit ?
@@ -2561,7 +2587,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ès timoun konnèt istwa-lasa ?
 - [ ] Ès fò aprann kréyòl lékòl ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ou pito plim oben tanbou ?
 - [ ] Mwen, sé tanbou-la an enmé !
@@ -3405,3 +3431,13 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ké ékri-w ankò.
 - [ ] Isidan, nou byen.
 - [ ] Fanmi-la ka voyé bonjou.
+- [ ] Klendenden-la limé !
+
+**Page 6**
+
+- [ ] Nou ké lévé bonnè.
+- [ ] An ké bengné.
+- [ ] Yo ké chanté.
+- [ ] ben démaré
+- [ ] Nou ka lévé bonnè.
+- [ ] An ka bengné.
