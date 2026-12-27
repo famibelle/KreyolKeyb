@@ -42,7 +42,7 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Au téléphone', 'Demander comment on fait'), (4, 'Une scène, six répliques', 'Une matinée chez Man Titin'), (6, 'La règle du numéro', 'Il faut, il ne faut pas'), (7, 'Dire « le » et « les »', 'Le petit mot qui remplace'), (8, 'La recette en six gestes', 'De la racine à la cassave'),
-       (9, "Le jeu de l'oie", 'Du jardin à la cassave'), (11, 'Donner une recette', 'À vous de cuisiner'), (12, 'Lecture', 'Qui a pris les feuilles ?'), (14, 'An tan lontan', 'La farine de manioc'), (16, 'La plante du mois', 'Fwomajé, le fromager'), (17, 'La bête du mois', 'Foumi, la fourmi-manioc'),
+       (9, "Le jeu de l'oie", 'Du jardin à la cassave'), (11, 'Donner une recette', 'À vous de cuisiner'), (12, 'Lecture', 'Qui a pris les feuilles ?'), (14, 'An tan lontan', 'La farine de manioc'), (16, 'La plante du mois', 'Fwomajé, le fromager'), (17, "L'animal du mois", 'Foumi, la fourmi-manioc'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Wouplanté, au marché'), (20, 'À ne pas rater', 'Le calendrier de mars'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Fwomajé', 'Foumi', 'Wouplanté'): kr(w)
 pages.append('<div class="colonne">' + decor('case_paille', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Annou fè kasav !")}</div><p class="gd">« Faisons des cassaves ! » Une racine rude, un feu, une galette dorée : ce mois-ci, vous suivez une recette, puis vous donnez la vôtre. Et vous apprenez à dire ce qu\'il faut faire, et ce qu\'il ne faut surtout pas faire.</p>')
@@ -155,7 +155,7 @@ pages.append(bandeau(92, corps='<path d="M-2 72Q50 66 105 70T212 68V96H-2Z" fill
 for _, r in QR: kr(r)
 
 # 14-15 an tan lontan. Le fond vient du livre de Medhi, p. 36 et 37 (magazine/LIEUX.md) : les faits, redits avec nos mots.
-AN = [('Ka ki asi tèt a madanm-la ?', "Qu'y a-t-il sur la tête de la dame ?", 'on pannyé'), ('Ki bèt ou ka vwè ?', 'Quelle bête vois-tu ?', 'on bèf'), ('Ka ki asi kaz-la ?', "Qu'y a-t-il sur la case ?", 'pay'), ('Ès moun-la ka travay yonn yonn ?', 'Les gens travaillent-ils un par un ?', 'Awa, ansanm')]
+AN = [('Ka ki asi tèt a madanm-la ?', "Qu'y a-t-il sur la tête de la dame ?", 'on pannyé'), ('Ki bèt ou ka vwè ?', 'Quel animal vois-tu ?', 'on bèf'), ('Ka ki asi kaz-la ?', "Qu'y a-t-il sur la case ?", 'pay'), ('Ès moun-la ka travay yonn yonn ?', 'Les gens travaillent-ils un par un ?', 'Awa, ansanm')]
 for *_, r in AN: kr(r)
 pages += double('La farine de manioc', "Une case de paille, un grand bassin, un feu. On vient en famille, entre voisins, et l'on ne repart pas sans sa farine.",
     [('farine-manioc', 69, '« Fabrication de la farine de manioc ». Guadeloupe.'), ('recolte-manioc', 58.9, '« Récolte du manioc ». Guadeloupe.')],
@@ -181,10 +181,10 @@ pages.append(rub('La plante du mois', 'Fwomajé, le fromager', "Le jour, un géa
  + boite(12, 217, 186, 30, f"""<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">8 mars.</b> La journée internationale des droits des femmes. Regardez encore les photos de la page 14 et de la page 15 : dans l'atelier à farine, les femmes étaient nombreuses. Leurs noms n'y sont pas écrits. Connaissez-vous une {KR('fanm')} de votre famille qui savait faire la cassave ?</p>""", 'clair', 'font-size:12.2pt;line-height:1.26')
  + boite(12, 254, 186, 27, '<h2><span class="cr">✎</span> Savoir (S) ou légende (L) ?</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0;font-size:12pt"><i style="flex:0 0 9mm"></i> {a}</p>' for a, _ in KW) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 17 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+# 17 l'animal du mois. Pas d'yeux sur l'animal (règle du propriétaire).
 FO = [('foumi', 'la fourmi'), ('fèy', 'la feuille'), ('nich', 'le nid'), ('chayé', 'porter, transporter'), ('koupé', 'couper'), ('travay', 'travailler'), ('chimen', 'le chemin')]
 FVF = [('Elle mange les feuilles qu\'elle coupe.', False), ('Elle cultive un champignon.', True), ("Elle est ici depuis les Arawaks.", False), ('Elle abîme les jardins.', True)]
-pages.append(rub('La bête du mois', 'Foumi, la fourmi-manioc', "Une petite voile verte traverse le sentier. Penchez-vous : quelqu'un la porte.", h=44, pos='50% 70%')
+pages.append(rub("L'animal du mois", 'Foumi, la fourmi-manioc', "Une petite voile verte traverse le sentier. Penchez-vous : quelqu'un la porte.", h=44, pos='50% 70%')
  + fenetre(12, 62, 186, 74, 'grand_etang', '<path d="M0 0H186V74H0Z" fill="#FFF6E0" opacity=".34"/><path d="M-2 56Q46 50 93 55T188 53V76H-2Z" fill="#8A5A34"/><path d="M-2 56Q46 50 93 55T188 53V56Q140 58 93 58T-2 59Z" fill="#5BA349"/>' + foumi(128, 66, 1.28, True) + foumi(62, 63, .74, True) + foumi(22, 64, .6, True, False), '50% 60%')
  + etq('foumi-la', 'la fourmi', 150, 68, 34)
  + boite(12, 146, 112, 66, """<h2>Une jardinière sous la terre</h2><p>Elle découpe un morceau de feuille et le rapporte au nid. Elle ne le mange pas : elle en nourrit un champignon, qu'elle cultive et qui, lui, nourrit la colonie.</p><p>Elle n'est pas d'ici. Elle est sans doute arrivée avec des plantes importées : on l'a vue pour la première fois en 1954, à Morne-à-l'Eau.</p><p style="margin:0">Depuis, elle a gagné presque toute l'île. Manioc, igname, patate douce : les jardiniers la redoutent.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')

@@ -27,7 +27,7 @@ pages.append(couverture(('#CFDDE0', '#9C1B1B', '#1C2A30'), 'Niveau B1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Juste, pas juste', 'Six phrases pour le dire'), (4, 'Pour ou contre', 'Parler tout de suite ?'), (5, 'À deux voix', 'Le compte est faux'), (6, 'La règle du numéro', 'Qui, et que'), (7, 'À vous de choisir', 'Un mot, ou rien ?'), (8, 'Expliquer', 'Du quai au navire'), (9, 'Le bon ton', 'Des mots justes'),
-       (10, 'Lecture', 'Le compte de Sidoni'), (12, 'Convaincre', 'Relier ses raisons'), (13, "À vous d'écrire", 'Une lettre qui obtient'), (14, 'An tan lontan', 'Les quais de Pointe-à-Pitre'), (16, 'La plante du mois', 'Kanpèch, le campêche'), (17, 'La bête du mois', 'Mori, la morue'),
+       (10, 'Lecture', 'Le compte de Sidoni'), (12, 'Convaincre', 'Relier ses raisons'), (13, "À vous d'écrire", 'Une lettre qui obtient'), (14, 'An tan lontan', 'Les quais de Pointe-à-Pitre'), (16, 'La plante du mois', 'Kanpèch, le campêche'), (17, "L'animal du mois", 'Mori, la morue'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pwofitasyon'), (20, 'À ne pas rater', 'Le calendrier d\'avril'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Kanpèch', 'Mori', 'Pwofitasyon'): kr(w)
 pages.append('<div class="colonne">' + decor('riviere_peres_rare', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', potez(35, 291, .73, 0), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Sa pa jis !")}</div><p class="gd">« Ce n\'est pas juste ! » Un enfant le crie, un adulte l\'explique. Ce mois-ci, vous descendez sur les quais, là où l\'on portait le charbon sur la tête. Et vous apprenez à dire ce qui ne va pas, avec des mots justes.</p>')
@@ -191,11 +191,11 @@ pages.append(rub('La plante du mois', 'Kanpèch, le campêche', "Il pique, il pa
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.8pt;flex-wrap:nowrap;min-height:7.6mm"><span style="width:auto;flex:1">{i}. {a}</span><i style="flex:0 0 8mm"></i></p>' for i, (a, _) in enumerate(GEX, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 for w in ('kanpèch', 'bwa-la', 'chabon'): kr(w)
 
-# 17 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+# 17 l'animal du mois. Pas d'yeux sur l'animal (règle du propriétaire).
 FOU = [('mori', 'la morue'), ('pwason', 'le poisson'), ('sèl', 'le sel'), ('frèt', 'froid'), ('akra', "l'accra"), ('chiktay', 'la chiquetaille'), ('fouyapen', "le fruit à pain")]
 FEX = [('Elle la conserve', 'sèl'), ("L'eau où elle vit l'est", 'frèt'), ("Beignet de morue", 'akra'), ('Émiettée et pimentée', 'chiktay')]
 for _, b in FEX: kr(b)
-pages.append(rub('La bête du mois', 'Mori, la morue', "Elle est de toutes nos tables, et n'a jamais nagé dans nos eaux.", h=44, pos='50% 70%')
+pages.append(rub("L'animal du mois", 'Mori, la morue', "Elle est de toutes nos tables, et n'a jamais nagé dans nos eaux.", h=44, pos='50% 70%')
  + photo('morue', 12, 62, 90, 58.4, '« Débarquement de la morue à Pointe-à-Pitre ».')
  + fenetre(108, 62, 90, 58.4, 'les_saintes_nuit', '<path d="M0 0H90V59H0Z" fill="#1F5F7C"/><path d="M0 0H90V16Q60 22 40 15T0 18Z" fill="#3B86A2"/>' + ''.join(fil(f'M{a} {b}q4-2 8 0', '#9CCBD8', .9, .6) for a, b in ((8, 8), (30, 11), (56, 7), (74, 11))) + mori(47, 33, .86) + mori(16, 50, .3) + mori(76, 50, .32, True))
  + boite(12, 138, 112, 78, """<h2>Une voyageuse du froid</h2><p>La morue vit dans l'Atlantique Nord. Un barbillon, sous le menton, lui fait sentir sa nourriture sur le fond.</p><p>Ouverte, salée, séchée, elle voyage sans pourrir. Dès le temps de l'esclavage, la moins bonne qualité part vers la Caraïbe, pour nourrir les personnes réduites en esclavage. La meilleure reste en Europe.</p><p style="margin:0">De cette part injuste, des cuisinières ont fait des merveilles : l'accra, la chiquetaille, le féroce. Le goût, lui, n'a pas été volé.</p>""", 'clair', 'font-size:12.6pt;line-height:1.28')

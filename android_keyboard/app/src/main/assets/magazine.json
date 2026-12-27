@@ -3,6 +3,30 @@
  "site": "https://famibelle.github.io/KreyolKeyb/",
  "numeros": [
   {
+   "id": "a1-n06",
+   "cle": "a1-n06",
+   "niveau": "A1",
+   "titre": "Le ka parle",
+   "numero": "n° 6 · mai 2027",
+   "pages": 19
+  },
+  {
+   "id": "a2-n06",
+   "cle": "a2-n06",
+   "niveau": "A2",
+   "titre": "La case d'autrefois",
+   "numero": "n° 6 · mai 2027",
+   "pages": 21
+  },
+  {
+   "id": "b1-n06",
+   "cle": "b1-n06",
+   "niveau": "B1",
+   "titre": "Des citoyens dans la rue",
+   "numero": "n° 6 · mai 2027",
+   "pages": 21
+  },
+  {
    "id": "a1-n05",
    "cle": "a1-n05",
    "niveau": "A1",

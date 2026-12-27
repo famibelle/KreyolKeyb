@@ -38,7 +38,7 @@ pages.append(couverture(('#7A1526', '#FFE9B0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Huit couleurs'), (4, 'Une scène, six répliques', 'Quel chapeau ?'), (6, 'La règle du numéro', 'La couleur passe derrière'), (7, 'Le corps', 'De la tête aux pieds'), (8, 'À vos crayons', 'Coloriez le costume'),
-       (9, 'La grande image', 'La loge du carnaval'), (11, 'An tan lontan', 'La mascarade de Basse-Terre'), (12, 'La plante du mois', 'Woukou, le roucou'), (13, 'La bête du mois', 'Kabrit, le cabri'),
+       (9, 'La grande image', 'La loge du carnaval'), (11, 'An tan lontan', 'La mascarade de Basse-Terre'), (12, 'La plante du mois', 'Woukou, le roucou'), (13, "L'animal du mois", 'Kabrit, le cabri'),
        (14, 'La lecture', 'Le carnaval de Nina'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Kannaval, à Basse-Terre'), (18, 'À ne pas rater', 'Le calendrier de février'), (19, 'Notre application', 'Le défi du mois')]
 kr('An tan lontan'); kr('Kannaval'); kr('Woukou'); kr('Kabrit')
 def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
@@ -177,10 +177,10 @@ pages.append(rub('La plante du mois', 'Woukou, le roucou', "Ouvrez la cosse : le
  + boite(12, 250, 186, 31, '<h2><span class="cr">✎</span> Cachez la liste, et retrouvez les mots</h2><div class="duo2">' + ''.join(f'<p class="lig"><span style="width:30mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(WEX, 1)) + '</div>', 'exo'))
 for _, s in WEX: kr(s)
 
-# 13 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+# 13 l'animal du mois. Pas d'yeux sur l'animal (règle du propriétaire).
 KAB = [('kabrit', 'le cabri'), ('kòn', 'la corne'), ('pyé', 'le pied, la patte'), ('zèb', "l'herbe"), ('mouton', 'le mouton'), ('tanbou', 'le ka'), ('mizik', 'la musique')]
 KVF = [('Le cabri créole est une grande chèvre.', False), ('Il supporte bien la chaleur.', True), ('Sa peau sert à faire des ka.', True), ('Akiyo est le nom du roi du carnaval.', False)]
-pages.append(rub('La bête du mois', 'Kabrit, le cabri', "Vous l'entendez au carnaval sans le voir : la voix du ka, c'est sa peau.", h=44, pos='50% 70%')
+pages.append(rub("L'animal du mois", 'Kabrit, le cabri', "Vous l'entendez au carnaval sans le voir : la voix du ka, c'est sa peau.", h=44, pos='50% 70%')
  + fenetre(12, 66, 186, 66, 'desirade', '<path d="M-2 50Q40 45 93 48T188 46V68H-2Z" fill="#10202A" opacity=".2"/><path d="M-2 51Q40 46 93 49T188 47V68H-2Z" fill="#8FA04A"/>' + ''.join(f'<path d="M{x} {y}q-1-4-2.6-5.6M{x} {y}q0-4 .4-6.6M{x} {y}q1.2-3.4 3-4.8" stroke="#5F7A2C" stroke-width=".8" fill="none" stroke-linecap="round"/>' for x, y in ((12, 58), (32, 62), (92, 63), (104, 57), (178, 59))) + '<ellipse cx="60" cy="60" rx="27" ry="2.2" fill="#10202A" opacity=".25"/>' + cabri(62, 60, .84) + '<ellipse cx="140" cy="60.4" rx="17" ry="2.2" fill="#10202A" opacity=".25"/>' + ka(140, 60, 1.08), '50% 60%')
  + f'<div class="etq" style="left:20mm;top:70mm;width:30mm">{KR("kabrit")}le cabri</div>' + f'<div class="etq" style="left:166mm;top:112mm;width:28mm">{KR("tanbou")}le ka</div>'
  + boite(12, 142, 108, 64, """<h2>Petit, et solide</h2><p>Le cabri créole descend de chèvres d'Afrique et d'Europe. Il est petit, il supporte la chaleur, et il résiste mieux que d'autres aux parasites.</p><p>Au carnaval, il donne son nom à des groupes entiers : les <b>groupes à po</b>, les « groupes à peau ». Leurs ka sont tendus de peau, de cabri surtout, parfois de mouton ou de vache.</p><p style="margin:0">Le premier, <b>Akiyo</b>, est né en 1979 du côté de Pointe-à-Pitre.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')

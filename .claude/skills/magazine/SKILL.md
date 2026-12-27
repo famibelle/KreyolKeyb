@@ -50,7 +50,7 @@ Pour un changement de style, montrer une seule page avant de la décliner dans l
 La liste exacte est la variable `SOM` de chaque `construire.py`, à tenir à jour avec les titres.
 
 - **« An tan lontan » : une page dans chaque numéro, dans les trois séries, à partir du n° 2.** Elle explique la vie en Guadeloupe à cette époque, à partir du thème du mois : qui faisait quoi, avec quels outils, comment on mangeait, circulait, travaillait. Les mots viennent ensuite. Une scène dessinée, un encadré « La vie en ce temps-là », un objet ou un geste expliqué, un exercice. Le sujet du mois est dans `PROGRAMME-2027.md`, le modèle est la page 11 de `a1-n02`. Chaque fait a sa source dans `LIEUX.md`. La peine du travail se dit, sans la montrer comme un décor. **Dans les trois numéros 1 (18 pages) et le spécial (6 pages), c'est une double page**, ajoutée par `double()` de `antan.py` : à gauche on regarde les vraies photos, à droite on comprend et on s'exerce avec la règle du numéro. `python3 magazine/carte_postale.py` redresse une photo du livre. **La source est d'abord le livre que Medhi a donné**, *Scènes des Antilles antan lontan* (HC Éditions, 2009), en sept PDF : relire ses pages avant d'écrire, en tirer la scène, les objets, les gestes et l'explication, et le citer au bas de la page. Internet ne sert qu'à compléter. **Les textes et la mise en page du livre sont protégés** : redire les faits avec nos mots. **Les cartes postales, elles, s'impriment** (Medhi, 24 décembre 2026) quand elles sont dans le domaine public : photographe mort depuis plus de 70 ans (Phos, Edmond Littée, 1931), ou carte publiée depuis plus de 70 ans sans photographe connu (« La Guadeloupe illustrée », 1907 à 1910). Chercher le nom avant, noter la série et le numéro dans `LIEUX.md`, les créditer sur la page, garder une légende respectueuse et laisser de côté les enfants nus et les « types » coloniaux. Une ou deux photos par rubrique, avec `photo()`, redressées depuis le PDF ; le dessin reste à côté. Les personnages en pied et leurs charges sont dans `antan.py`. Si les PDF ne sont plus là, les redemander.
-- **« La plante du mois », « La bête du mois » et « La date du mois » reviennent chaque mois** depuis le A1 n° 2 : deux pages après « An tan lontan », donc 18 pages (`"pages": 18` dans `numero.json`, `numeros=range(1, 19)` dans `ecrire()`). Dessins dans `nature.py` et `kannaval.py`, jamais d'yeux sur la bête.
+- **« La plante du mois », « L'animal du mois » et « La date du mois » reviennent chaque mois** depuis le A1 n° 2 : deux pages après « An tan lontan », donc 18 pages (`"pages": 18` dans `numero.json`, `numeros=range(1, 19)` dans `ecrire()`). Dessins dans `nature.py` et `kannaval.py`, jamais d'yeux sur l'animal.
 - **« À ne pas rater », le calendrier du mois** : `agenda.page('a1-n06')`, juste avant `promo()`, après `agenda.brancher()`. Mêmes dates dans les trois séries, phrases selon le niveau. Pour un nouveau mois, ajouter son entrée à `MOIS` dans `agenda.py` : fêtes de commune dans `FETES.md` (les 32 communes), jours fériés, lunes, saison. **N'imprimer que ce qui est « Sûr » ou « Recoupé »**, jamais un horaire, ni un spectacle vu sur un seul site ; mettre à jour `VERIFIE`. Ajouter la page à `SOM`, `SUITE`, `range()`, `numero.json` et `docs/feuilleter.html`.
 - **Une seule règle de langue** par numéro, avec un moyen de la retenir.
 - **Tout exercice a sa solution**, page 14 ou au bas de la page. La refaire soi-même.
@@ -72,7 +72,7 @@ python3 magazine/chercher.py "mangw[òo]v" 20     # les gloses, puis les phrases
 - L'orthographe varie d'un auteur à l'autre. Ne pas déclarer une forme fautive : la norme se tranche avec des enseignants.
 - **Ne pas lancer `KreyolComplet.py`** pour un numéro : il reconstruit les dictionnaires de l'application.
 
-**Faune, flore, croyances** : partir des fiches de Medhi (`lib/private/*_ref.md` du dépôt `famibelle/horoscope-ia`, à cloner en lecture) pour choisir la plante, la bête et une croyance, à chaque numéro. Elles donnent des idées, pas des preuves : tout fait se vérifie ailleurs (la fourmi-manioc y date des Arawaks, elle est arrivée vers 1954), et une croyance s'imprime comme une croyance (« on dit que »).
+**Faune, flore, croyances** : partir des fiches de Medhi (`lib/private/*_ref.md` du dépôt `famibelle/horoscope-ia`, à cloner en lecture) pour choisir la plante, l'animal et une croyance, à chaque numéro. Elles donnent des idées, pas des preuves : tout fait se vérifie ailleurs (la fourmi-manioc y date des Arawaks, elle est arrivée vers 1954), et une croyance s'imprime comme une croyance (« on dit que »).
 
 ## 4. La carte du numéro et son lieu
 
@@ -92,7 +92,7 @@ Une carte **rare ou très rare**, qu'on peut vraiment gagner en jouant. (Une dis
 Un magazine, pas une planche de cartes : on reprend l'univers des cartes (papier découpé, paysages, tranche de kraft), jamais leur cadre autour d'une page.
 
 - **Couverture** (`couverture()`) : un grand sujet en papier découpé dans un paysage, trois accroches au plus. L'intérieur reprend sa palette (`PALETTES`).
-- **Objets et bêtes** : `decoupe()`. **Jamais d'yeux** sur les animaux. Rien ne flotte : une ombre au sol, une taille cohérente.
+- **Objets et animaux** : `decoupe()`. **Jamais d'yeux** sur les animaux. Rien ne flotte : une ombre au sol, une taille cohérente.
 - **Paysages** : `magazine/decors/`, tirés de l'application.
 - **Lisible imprimé** : jamais sous 7,5 pt, contraste d'au moins 4,5:1, aucune information portée par la couleur seule.
 - Pas de tiret long ni demi-long : la fabrication s'arrête s'il y en a un.
@@ -178,6 +178,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | S'appuyer sur le livre qu'il a donné pour « An tan lontan » | Scènes et explications tirées de ses pages, § 2 |
 | Une rubrique sur la vie d'autrefois dans chaque magazine | « An tan lontan », § 2 |
 | « Bon lanné » pour souhaiter la bonne année | Cette forme partout, pas « Bòn ané » |
+| « Remplace bête par animal » | « L'animal du mois », et jamais « bête » dans un texte imprimé |
 | Le mois de l'édition, bien visible | `parution()` de `commun.py` le calcule d'après le numéro (n° 1 : décembre 2026) et l'imprime sur la couverture et page 2. Dans `docs/magazine.html` et `docs/index.html`, l'écrire à la main, « avril 2027 » |
 | Une licence d'utilisation | Le texte de Médhi est dans `LICENCE` de `commun.py`, `LICENCE.md`, la page « Vos magazines », l'EPUB et les PDF. Ne pas le changer sans lui. `tag_assets.py` interdit la modification des PDF |
 | Moins de découpage en A1 et A2, « ça va un peu trop loin » | La grande image (A1), le jeu de l'oie (A2) ; pas de cartes à découper |

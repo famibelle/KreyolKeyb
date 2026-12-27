@@ -30,7 +30,7 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Ils discutent', 'Six phrases pour débattre'), (4, 'Pour ou contre', 'Plumes ou ka ?'), (5, 'À deux voix', "Je ne suis pas d'accord !"), (6, 'La règle du numéro', "L'important passe devant"), (7, 'À vous de trier', 'Avec ki, ou sans ?'), (8, 'Nuancer', 'Oui, mais…'), (9, 'Le bon ton', "Critiquer l'idée, pas la personne"),
-       (10, 'Lecture', 'Vaval est mort'), (12, 'Les proverbes', 'Le dernier mot'), (13, "À vous d'écrire", 'Donnez votre avis'), (14, 'An tan lontan', 'Le pantin de Basse-Terre'), (16, 'La plante du mois', 'Le gommier rouge, et son encens'), (17, 'La bête du mois', 'Poul, la poule'),
+       (10, 'Lecture', 'Vaval est mort'), (12, 'Les proverbes', 'Le dernier mot'), (13, "À vous d'écrire", 'Donnez votre avis'), (14, 'An tan lontan', 'Le pantin de Basse-Terre'), (16, 'La plante du mois', 'Le gommier rouge, et son encens'), (17, "L'animal du mois", 'Poul, la poule'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Bwété, et le cercle des ka'), (20, 'À ne pas rater', 'Le calendrier de février'), (21, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '62% 100%') + svg('0 0 70 297', costume(NINA, 34, 293, 1.05, PLUMES), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka ou ka di ?")}</div><p class="gd">« Qu\'en dis-tu ? » Chaque année, la question revient : préfère-t-on les plumes des grandes parades, ou les ka des groupes à po ? Ce mois-ci, vous prenez parti, vous nuancez, et vous restez amis.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
@@ -179,10 +179,10 @@ pages.append(rub('La plante du mois', 'Le gommier rouge', "Avant même le premie
  + boite(12, 218, 186, 29, """<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">21 février.</b> C'est la Journée internationale de la langue maternelle, choisie par l'UNESCO en 1999. Elle rappelle le 21 février 1952 : à Dacca, des étudiants sont tués en défendant leur langue, le bengali. Ce jour-là, écrivez un message en kréyòl à quelqu'un que vous aimez.</p>""", 'clair', 'font-size:12.2pt;line-height:1.26')
  + boite(12, 252, 186, 29, '<h2><span class="cr">✎</span> En un mot de kréyòl</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0"><span style="width:50mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(GEX, 1)) + '</div>', 'exo', 'padding-top:4.6mm;padding-bottom:1.4mm'))
 
-# 17 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+# 17 l'animal du mois. Pas d'yeux sur l'animal (règle du propriétaire).
 POU = [('poul', 'la poule'), ('kòk', 'le coq'), ('zé', "l'œuf"), ('plim', 'la plume'), ('zèl', "l'aile"), ('poulayé', 'le poulailler'), ('ravèt', 'le cafard')]
 PVF = [("L'ancêtre de la poule vit dans les forêts d'Asie.", True), ('La poule attend la naissance pour parler à ses petits.', False), ('Dans un poulailler, chacune connaît son rang.', True), ('Dans le proverbe, le cafard a le dernier mot.', False)]
-pages.append(rub('La bête du mois', 'Poul, la poule', "Elle a des plumes, elle a du caractère, et le proverbe lui donne toujours raison.", h=44, pos='50% 70%')
+pages.append(rub("L'animal du mois", 'Poul, la poule', "Elle a des plumes, elle a du caractère, et le proverbe lui donne toujours raison.", h=44, pos='50% 70%')
  + fenetre(12, 62, 186, 74, 'sofaia', '<path d="M0 0H186V74H0Z" fill="#FFF6E0" opacity=".26"/>' + herbe(0, 56, 186, 18) + '<ellipse cx="78" cy="69" rx="26" ry="2.6" fill="#10202A" opacity=".24"/>' + poule(78, 69, 1.0) + ''.join(poule(a, b, .34, '#EFC04A', i) for a, b, i in ((122, 70, False), (138, 68, True), (152, 71, False))), '50% 80%')
  + f'<div class="nappe" style="left:30mm;top:72mm;width:32mm">{KR("poul")}la poule</div><div class="nappe" style="left:138mm;top:92mm;width:40mm">{KR("sé ti-poul-la")}les poussins</div>'
  + boite(12, 146, 108, 66, """<h2>Une grande bavarde</h2><p>Son ancêtre sauvage, le coq bankiva, vit encore dans les forêts d'Asie. L'homme l'a apprivoisé il y a des milliers d'années.</p><p>La poule a un cri pour chaque affaire. Elle parle même à ses petits quand ils sont encore dans l'œuf.</p><p style="margin:0">Dans un groupe, chacune connaît sa place : qui mange d'abord, qui attend son tour. De quoi mieux comprendre le proverbe de la page 12.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
@@ -211,7 +211,7 @@ pages.append(rub('La carte du numéro', 'Bwété, boiter', h=106, pos='30% 100%'
  + boite(140, 141, 58, 68, '<h2>Trois repères</h2>' + reperes_lieu([('1962', '« Bwété » pour Vaval, dans un discours à Basse-Terre.'), ('1979', "Naissance d'Akiyo, l'un des tout premiers groupes à po."), ('2014', "L'UNESCO inscrit le gwoka au patrimoine de l'humanité.")], 'var(--acc)'), 'jaune')
  + boite(12, 217, 90, 40, f"<h2>À retenir</h2><p style='margin:0'>{Q(chr(116)+'out té ka bwété ba'+chr(39)+'y').replace('>t', '>T', 1)}.<br>Tous boitaient pour lui.</p><p class='src' style='margin-top:1mm'>Yvandoc, 1962.</p>", 'jaune', 'font-size:12.4pt;line-height:1.25')
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Difficile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
- + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Dansez comme une bête du magazine. L'autre devine : {KR('Sé on krab !')} Puis on échange.</p>", 'jaune'))
+ + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Dansez comme un animal du magazine. L'autre devine : {KR('Sé on krab !')} Puis on échange.</p>", 'jaune'))
 
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Mwen, sé tanbou-la an enmé !'

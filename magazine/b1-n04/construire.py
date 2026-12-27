@@ -29,7 +29,7 @@ pages.append(couverture(('#F4C64F', '#7A1230', '#2A1C10'), 'Niveau B1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Ils travaillent', 'Six phrases sur le travail'), (4, 'Pour ou contre', 'La machine ou la main ?'), (5, 'À deux voix', 'Raconte-moi son métier'), (6, 'La règle du numéro', "On le fait, c'est fait"), (7, 'À vous de trier', 'Ils, on, ou déjà fait ?'), (8, 'Expliquer', 'Du champ à la boîte'), (9, 'Le bon ton', 'Dire ce qui ne va pas'),
-       (10, 'Lecture', 'Quarante-cinq ans'), (12, 'Imaginer', 'Et si on changeait tout ?'), (13, "À vous d'écrire", 'Racontez un travail'), (14, 'An tan lontan', "L'usine d'ananas de Pointe-à-Pitre"), (16, 'La plante du mois', "Zannanna, l'ananas"), (17, 'La bête du mois', 'Foufou, le colibri'),
+       (10, 'Lecture', 'Quarante-cinq ans'), (12, 'Imaginer', 'Et si on changeait tout ?'), (13, "À vous d'écrire", 'Racontez un travail'), (14, 'An tan lontan', "L'usine d'ananas de Pointe-à-Pitre"), (16, 'La plante du mois', "Zannanna, l'ananas"), (17, "L'animal du mois", 'Foufou, le colibri'),
        (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Zannanna, aux Saintes'), (20, 'À ne pas rater', 'Le calendrier de mars'), (21, 'Notre application', 'Le défi du mois')]
 for w in ('Zannanna', 'Foufou'): kr(w)
 pages.append('<div class="colonne">' + decor('marche_trois_rivieres_peu_commun', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', pp(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka yo ka fè ?")}</div><p class="gd">« Que fait-on ? » On ouvre une boîte d\'ananas, et l\'on oublie les mains qui l\'ont remplie. Ce mois-ci, vous expliquez un travail, vous en discutez, et vous rencontrez celles qui le faisaient, debout, à Pointe-à-Pitre.</p>')
@@ -180,11 +180,11 @@ pages.append(rub('La plante du mois', "Zannanna, l'ananas", "Ce n'est pas un arb
  + boite(12, 219, 186, 25, f"""<h2>La date du mois</h2><p style="margin:0"><b style="font:700 15pt/1.1 Lora;color:var(--acc)">22 mars.</b> C'est la Journée mondiale de l'eau. L'ananas s'en contente de peu. Et vous ? {KR('Fèmé dlo-la !')} Fermez le robinet !</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.8pt;flex-wrap:nowrap;min-height:7.6mm"><span style="width:auto;flex:1">{i}. {a}</span><i style="flex:0 0 8mm"></i></p>' for i, (a, _) in enumerate(GEX, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 17 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+# 17 l'animal du mois. Pas d'yeux sur l'animal (règle du propriétaire).
 FOU = [('foufou', 'le colibri'), ('bèk', 'le bec'), ('zèl', "l'aile"), ('plim', 'la plume'), ('nich', 'le nid'), ('volé', 'voler'), ('chans', 'la chance')]
 FEX = [('Ce qui le porte', 'zèl'), ('Ce qui boit la fleur', 'bèk'), ("Là où sont les œufs", 'nich'), ("Ce qu'il apporte, dit-on", 'chans')]
 for _, b in FEX: kr(b)
-pages.append(rub('La bête du mois', 'Foufou, le colibri', "Un bruit d'ailes, un éclair vert, et la place est vide. Vous l'avez vu ?", h=44, pos='50% 70%')
+pages.append(rub("L'animal du mois", 'Foufou, le colibri', "Un bruit d'ailes, un éclair vert, et la place est vide. Vous l'avez vu ?", h=44, pos='50% 70%')
  + fenetre(12, 62, 186, 74, 'traversee', '<path d="M0 0H186V74H0Z" fill="#FFF6E0" opacity=".4"/>' + herbe(0, 60, 186, 14) + pied(44, 72, .98, 'fleur') + foufou(100, 32, 1.05) + foufou(160, 46, .6, True), '50% 80%')
  + f'<div class="nappe" style="left:128mm;top:112mm;width:30mm">{KR("foufou-la")}le colibri huppé</div>'
  + boite(12, 146, 108, 66, """<h2>Petit, et très occupé</h2><p>Le colibri huppé niche chez nous. Le mâle porte une huppe qui brille au soleil. Il boit le nectar des fleurs, et attrape de tout petits insectes.</p><p>La femelle couve seule deux œufs blancs, dans un nid tenu par des fils d'araignée.</p><p style="margin:0">Dans la nature, ce sont surtout les colibris qui fécondent l'ananas. Alors viennent des graines dures ! Hawaï, au temps des grandes conserveries, a interdit d'en faire venir.</p>""", 'clair', 'font-size:12.4pt;line-height:1.26')

@@ -41,12 +41,12 @@ pages.append(couverture(('#12566B', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur l'étal, ce matin"), (4, 'Une scène, six répliques', 'Il est à combien ?'), (6, 'La règle du numéro', 'Celui-ci, et pas un autre'), (7, 'Peser', 'À la balance'), (8, 'Les nombres', 'De soixante à cent'),
-       (9, 'La grande image', "L'étal au bord de l'eau"), (11, 'An tan lontan', 'La mer à vendre'), (12, 'La plante du mois', 'Le raisinier du bord de mer'), (13, 'La bête du mois', 'Tòti, la tortue'),
+       (9, 'La grande image', "L'étal au bord de l'eau"), (11, 'An tan lontan', 'La mer à vendre'), (12, 'La plante du mois', 'Le raisinier du bord de mer'), (13, "L'animal du mois", 'Tòti, la tortue'),
        (14, 'La lecture', "Au retour d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Karant, à la Pointe des Châteaux'), (18, 'À ne pas rater', 'Le calendrier d\'avril'), (19, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Tòti', 'Karant'): kr(w)
 pages.append('<div class="colonne">' + decor('depart_peche', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ka ou vlé ?")}</div><p class="gd">« Que veux-tu ? » Il est tôt, les canots rentrent, et l\'étal brille. Il faut choisir vite, montrer du doigt, faire peser, payer. Ce mois-ci, vous achetez votre poisson en kréyòl, du premier bonjour jusqu\'au court-bouillon.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
- + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer huit bêtes de la mer</li><li>dire « celui-ci »</li><li>demander un prix, faire peser</li><li>compter jusqu'à cent</li><li>lire une histoire au bord de l'eau</li></ul>", 'clair')
+ + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer huit animaux de la mer</li><li>dire « celui-ci »</li><li>demander un prix, faire peser</li><li>compter jusqu'à cent</li><li>lire une histoire au bord de l'eau</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
@@ -106,7 +106,7 @@ pages.append(rub('Peser', 'À la balance', "Le nombre, la mesure, puis la chose 
  + boite(12, 212, 186, 69, '<h2><span class="cr">✎</span> Combien payez-vous ? Écrivez le prix en lettres</h2>' + ''.join(f'<p class="lig" style="margin-bottom:2mm"><span style="width:62mm">{i}. {KR(a)}</span><i></i>{KR("éwo")}</p>' for i, (a, _) in enumerate(CPT, 1)), 'exo'))
 for _, n in CPT: kr(NB[n])
 
-# 8 les nombres, et compter les bêtes dans l'eau
+# 8 les nombres, et compter les animaux dans l'eau
 DIZ = [(60, 'swasant'), (70, 'swasanndis'), (80, 'katrèven'), (90, 'katrèven-dis'), (100, 'san')]
 for _, a in DIZ: kr(a)
 VIV = [(20, 22, 0), (52, 50, 0), (98, 20, 1), (128, 56, 0), (166, 30, 1)]; DOR = [(34, 66, 0), (80, 38, 0), (160, 64, 1)]; BAL = [(60, 14, 0), (26, 40, 0), (66, 28, 1), (112, 36, 0), (148, 14, 0), (104, 70, 1), (142, 42, 1)]
@@ -117,7 +117,7 @@ pages.append(rub('Les nombres', 'De soixante à cent', f"Au numéro 2, vous comp
  + boite(12, 62, 186, 24, ''.join(f'<div><b>{n}</b><span>{kr(a)}</span></div>' for n, a in DIZ), 'diz')
  + fenetre(12, 96, 186, 82, 'mamelles', '<path d="M0 0H186V82H0Z" fill="#2E8FB3"/><path d="M0 0H186V30Q140 40 93 32T0 34Z" fill="#5DB4C6"/><path d="M0 0H186V12Q130 20 80 13T0 16Z" fill="#8FD0D6"/><path d="M0 76Q40 70 93 76T186 73V82H0Z" fill="#E3CF9E"/>'
      + ''.join(vivanno(a, b, .36, inv=bool(c)) for a, b, c in VIV) + ''.join(dorad(a, b, .36, inv=bool(c)) for a, b, c in DOR) + ''.join(balawou(a, b, .32, 0, bool(c)) for a, b, c in BAL) + tortue(82, 57, .42))
- + boite(12, 188, 90, 93, '<h2><span class="cr">✎</span> Comptez les bêtes dans l\'eau</h2>' + ''.join(f'<p class="lig" style="margin-bottom:1.6mm"><span style="width:44mm">{KR("Konmen " + a + " ?")}</span><i></i></p>' for a, *_ in MER) + f'<p style="margin:1mm 0 0">{KR("Konmen ?")} Combien ?</p>', 'exo')
+ + boite(12, 188, 90, 93, '<h2><span class="cr">✎</span> Comptez les animaux dans l\'eau</h2>' + ''.join(f'<p class="lig" style="margin-bottom:1.6mm"><span style="width:44mm">{KR("Konmen " + a + " ?")}</span><i></i></p>' for a, *_ in MER) + f'<p style="margin:1mm 0 0">{KR("Konmen ?")} Combien ?</p>', 'exo')
  + boite(108, 188, 90, 56, '<h2><span class="cr">✎</span> De dix en dix : il en manque quatre</h2><p style="margin:0;line-height:2">' + ', '.join('<i class="trou"></i>' if t else KR(a) for a, t in SAU) + '.</p>', 'exo')
  + boite(108, 250, 90, 31, f"<h2>À voix haute</h2><p style='margin:0'>{KR('Man Titin ni swasanndis lanné.')}<br>Man Titin a soixante-dix ans. Et vous ?</p>", 'jaune', 'font-size:12.6pt;line-height:1.25'))
 for *_, a in MER: kr(a)
@@ -134,10 +134,10 @@ D = D_
 COUCHES9 = ['<path d="M0 60Q50 57 93 60T186 59V112H0Z" fill="#2E8FB3"/><path d="M0 76Q50 73 93 76T186 75V112H0Z" fill="#3FA6C0"/><path d="M0 104Q50 99 100 104T186 102V182H0Z" fill="#E3CF9E"/>', ('kannot', 46, 80, 26, dict(l=52, ombre=False)), ('toti', 150, 98, 24, dict(ombre=False)), ('rezen', 156, 50, 40, dict(ombre=False, dx=22, dy=30)),
     coiffe(TITIN, 93, 140, 1.0), fond(128, '#2E7D94'), etagere(128), ('pwason', 22, 125, 24, dict(l=32)), ('chatou', 58, 125, 22), ('lanbi', 128, 125, 21), ('chadwon', 164, 125, 23), ('balans', 30, 177, 34), ('krab', 82, 177, 22), ('sitwon', 118, 177, 14), ('nas', 156, 177, 27)]
 pages.append(grande_image("La grande image : l'étal au bord de l'eau", CARTES, D, 5, 'les_saintes', COUCHES9, points={'lanme': (112, 88, 112, 88)}, pos='35% 0%', haut=60))
-pages.append(verifier(CARTES, D, 5, f"""L'un montre une bête de l'image. L'autre la commande : {KR('An vlé krab-lasa, souplé.')}"""))
+pages.append(verifier(CARTES, D, 5, f"""L'un montre un animal de l'image. L'autre le commande : {KR('An vlé krab-lasa, souplé.')}"""))
 
 # 11 an tan lontan. Le fond vient du livre de Medhi, p. 108 et 109 (magazine/LIEUX.md) : les faits, redits avec nos mots.
-CHER = [("Un large chapeau", 'on chapo'), ("Des bêtes à pinces", 'krab'), ("Deux marmites", 'dé chodyè'), ("Une main tendue", 'on lanmen')]
+CHER = [("Un large chapeau", 'on chapo'), ("Des animaux à pinces", 'krab'), ("Deux marmites", 'dé chodyè'), ("Une main tendue", 'on lanmen')]
 pages.append(rub('An tan lontan', 'La mer à vendre', "Les pêcheurs prennent, les marchandes vendent. La mer passe de main en main.")
  + photo('marchandes-de-homards-173', 12, 64, 64, 88.4, 'Marchandes de homards et de crabes.')
  + photo('marchandes-de-roussins', 82, 64, 62, 88.2, 'Marchandes de « roussins ».')
@@ -161,10 +161,10 @@ pages.append(rub('La plante du mois', 'Le raisinier du bord de mer', "Ses feuill
  + boite(12, 254, 186, 27, '<h2><span class="cr">✎</span> Cachez la liste, et retrouvez les mots</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0"><span style="width:30mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(PEX, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 for _, s in PEX: kr(s)
 
-# 13 la bête du mois. Pas d'yeux sur la bête (règle du propriétaire).
+# 13 l'animal du mois. Pas d'yeux sur l'animal (règle du propriétaire).
 GOU = [('tòti', 'la tortue'), ('najé', 'nager'), ('zé', "l'œuf"), ('ponn', 'pondre'), ('lannuit', 'la nuit'), ('zèb', "l'herbe"), ('dousman', 'doucement')]
 GVF = [("La tortue verte adulte mange de l'herbe.", True), ("Elle pond ses œufs dans l'eau.", False), ('On peut acheter de la tortue au marché.', False), ('Elle revient vers la plage où elle est née.', True)]
-pages.append(rub('La bête du mois', "Tòti, la tortue", "Celle-ci n'est pas à vendre. Elle passe, elle respire, elle replonge.", h=44, pos='50% 60%')
+pages.append(rub("L'animal du mois", "Tòti, la tortue", "Celle-ci n'est pas à vendre. Elle passe, elle respire, elle replonge.", h=44, pos='50% 60%')
  + fenetre(12, 66, 186, 70, 'mamelles', '<path d="M0 0H186V70H0Z" fill="#2E8FB3"/><path d="M0 0H186V34Q140 42 93 35T0 38Z" fill="#5DB4C6"/><path d="M0 0H186V13Q130 21 80 14T0 17Z" fill="#9AD6DA"/>' + ''.join(f'<path d="M{a} 0L{a-26} 70H{a-8}L{a+8} 0Z" fill="#fff" opacity=".1"/>' for a in (60, 104, 168)) + '<path d="M0 62Q40 56 93 62T186 59V70H0Z" fill="#E3CF9E"/>'
      + ''.join(fil(f'M{a} {65+(i%3)}q{(-1)**i*2} -5 {(-1)**i*.6} -{9+i%4}', ('#3F7A46', '#6BA548')[i % 2], 1.1) for i, a in enumerate(range(4, 186, 4))) + tortue(78, 34, 1.06) + tortue(154, 26, .5, 8), '50% 70%')
  + etq('tòti', 'la tortue verte', 18, 72, 32)

@@ -44,7 +44,7 @@ Le fond vient de *Scènes des Antilles antan lontan*, HC Éditions, 2009, redit 
 
 Droits : « La Guadeloupe illustrée », 1907 à 1910, sans photographe connu. Pour les quatre cartes sans série identifiée, aucun nom n'est lisible sur la reproduction : **chercher l'éditeur au dos ou aux Archives départementales** (cote 5 FI). Phos (mort en 1931) serait libre ; Boisel a réédité ses clichés.
 
-## « La plante du mois » et « La bête du mois » (A1, n° 2, p. 12 et 13)
+## « La plante du mois » et « L'animal du mois » (A1, n° 2, p. 12 et 13)
 
 Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choisir le sujet, **jamais à imprimer un fait** : elles sont écrites à la main et sans références. Tout ce qui est imprimé ici a été revérifié ailleurs.
 
@@ -76,7 +76,7 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Page 17, Darboussier et le Mémorial ACTe** : construction de 1867 à 1869 et fermeture en 1980, fr.wikipedia.org, « Usine sucrière Darboussier », et pop.culture.gouv.fr, PA97100021 (La 1ère donne 1861 pour la construction : écarté) ; ouverture en mai 2015 sur le site de l'usine et passerelle vers le jardin du Morne Mémoire, pedagogie.ac-guadeloupe.fr, « MACTe, formes et mémoires ». Lus dans des extraits.
 - **Pages 10 à 12, les phrases de Sylviane Telchid** : « Les cahiers créoles du patrimoine de la Caraïbe », n° 4, CRDP de la Guadeloupe, 2008, au mot près. Dates (1941-2023) : rci.fm. **L'accord de ses ayants droit est à demander.** « Ka woulé » est rendu par « travailler dur » : à faire relire.
 
-## « La plante du mois » et « La bête du mois » (A2, n° 2, p. 16 et 17)
+## « La plante du mois » et « L'animal du mois » (A2, n° 2, p. 16 et 17)
 
 - **La feuille de goyavier (Psidium guajava, « Goyave, Gouyav ») est à la Pharmacopée française, liste A, pour les troubles digestifs et le diabète** : « Plantes des départements français d'outre-mer inscrites à la Pharmacopée française », Bernard Weniger, 20 avril 2020, ethnopharmacologia.org. C'est la feuille qui y figure, pas le fruit : à redire ainsi.
 - **Le bois d'Inde (« Bwa denn », Pimenta racemosa) et le thé pays (« Té péyi », Capraria biflora) y figurent aussi** : même liste, lignes Guadeloupe.
@@ -84,7 +84,7 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Une quarantaine d'espèces de moustiques en Guadeloupe, une seule transmet la dengue et le chikungunya** : guide de l'ARS Guadeloupe sur le chikungunya (guadeloupe.developpement-durable.gouv.fr, Chik_ARS_A5_12p_GUIDE_HD.pdf).
 - **L'Aedes aegypti pond dans de petites collections d'eau claire (gouttières, dessous de pots, fûts, vases), ne se développe ni dans la mangrove ni en forêt, pique durant la journée et surtout au lever et au coucher du soleil, et vole à moins de cent mètres de sa naissance** : dossier de presse de la préfecture et de l'ARS de Guadeloupe (guadeloupe.developpement-durable.gouv.fr, Dossier_de_presse_v.pdf), au mot près. **Rien n'est imprimé sur le traitement de la maladie** : le numéro dit déjà qu'il ne remplace pas un médecin.
 
-## « La plante du mois » et « La bête du mois » (B1, n° 2, p. 16 et 17)
+## « La plante du mois » et « L'animal du mois » (B1, n° 2, p. 16 et 17)
 
 - **Gabriel de Clieu développe la culture du café en Martinique dans les années 1720 et œuvre pour son introduction en Guadeloupe** : document du ministère de la Culture (culture.gouv.fr). **La date d'arrivée du caféier en Guadeloupe n'est pas imprimée** : aucune source consultée ne la donne ; l'article de Gérard Lafleur, « La culture du café en Guadeloupe, de son introduction à sa quasi disparition », *Bulletin de la Société d'Histoire de la Guadeloupe* n° 145 (2006), erudit.org, reste à lire.
 - **L'habitation La Grivelière, au fond de la vallée de la Grande Rivière des Vieux-Habitants, a produit du café jusqu'en 1983 et est classée monument historique depuis 1987 ; Vieux-Habitants est la plus ancienne commune de la Guadeloupe (1636)** : rci.fm, « TRANCHES D'HISTOIRES : l'habitation La Grivelière et son café ».
@@ -272,7 +272,55 @@ Les pages web n'ont été lues que par extraits de recherche. Le livre a été l
 
 « Pwofitasyon » : sens du Wiktionnaire (« comportement abusif »). « Ravèt pa ni rézon douvan poul » : relevé chez Sonny Rupaire, mais proverbe commun, imprimé sans nom d'auteur.
 
-## Le calendrier (A1, A2 et B1, n° 2 à 5, avant-dernière page)
+## A1, numéro 6 : « Le ka parle »
+
+Les pages web n'ont été lues que par extraits de recherche. Le livre a été lu en entier pour les pages citées.
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 11 | Danse sur l'herbe, joueurs assis, chanteur et réponses | « Scènes des Antilles antan lontan », HC Éditions, 2009, page 138 |
+| 11, 17 | Gwoka inscrit par l'Unesco en 2014 ; sept rythmes | ich.unesco.org, élément 00991 ; helloguadeloupe.fr ; fullfeast.com |
+| 11 | Code noir de 1685, article 16 : rassemblements interdits | texte du Code noir (lycee.clionautes.org) ; erudit.org, Bulletin de la Société d'histoire de la Guadeloupe ; kariculture.net |
+| 12 | 27 mai 1848, le gouverneur Layrle proclame l'abolition | memoire-esclavage.org ; la1ere.franceinfo.fr ; rci.fm |
+| 12 | Flamboyant : Madagascar, floraison, gousses | en.wikipedia.org, « Delonix regia » ; tela-botanica.org, Smart'Flore |
+| 13 | Hylodes : chant la nuit, œufs hors de l'eau | guadeloupe-parcnational.fr ; inpn.mnhn.fr ; amphibiaweb.org |
+| 14 | Le samedi soir | récit inventé pour le magazine |
+
+## A2, numéro 6 : « La case d'autrefois »
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 14, 15 | La chaumière, la case en paille, les familles de travailleurs | même livre, pages 34 et 35. La carte de la case en paille ne nomme pas l'île : la page ne l'attribue pas |
+| 13, 15 | Cuisine à part, feu, basilic dans un « kawo » de jardin | Jak Berthelot et Martin Gaumé, *Kaz antiyé, jan moun ka rété*, 1982, par le corpus (deux courtes citations, accord à demander) |
+| 14, 15 | Après 1848, les nouveaux libres s'installent sur des terres vacantes | maisonscreoles.net ; terres-de-guadeloupe.com |
+| 15 | La tôle après 1928 ; cases en gaulettes encore nombreuses à Marie-Galante en 1956 | guadeloupe-decouverte.eu ; guadeloupe-leguide.fr |
+| 16 | Basilic : origine indienne, nom grec « royal », tige carrée | en.wiktionary.org, « basilicum » ; en.wikipedia.org, « Basil » ; ucdavis.edu |
+| 16 | 20 mai, journée mondiale des abeilles | un.org |
+| 17 | Zandoli : endémique, fanon du mâle, change de couleur, mange insectes et fruits | fr.wikipedia.org, « Ctenonotus marmoratus » ; mnhn.fr |
+| 17 | Anolis brun signalé en 2023 à Jarry, venu avec des plantes | arb-guadeloupe.fr ; especes-envahissantes-outremer.fr |
+
+## B1, numéro 6 : « Des citoyens dans la rue »
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 8 | Un défilé se déclare à l'avance | service-public.fr, déclaration de manifestation |
+| 10 | Flora, le bus et le maire | récit inventé pour le magazine, et présenté comme tel sur la page |
+| 12 | 1789, « libres et égaux en droits » | Déclaration des droits de l'homme et du citoyen, article premier |
+| 14, 15 | Goût du débat, mairie au centre des émotions, élection de 1908, toilettes et balcons, grèves | même livre, pages 118 à 121. Les cartes de Martinique de ces pages ne sont pas reprises |
+| 14 | Boisneuf : descendant de personnes esclaves, avocat, maire, député ; foule du 17 mai 1925 | outremers360.com ; patrimoinepointois.org. Dates de mandat contradictoires : non imprimées |
+| 14 | Août 1848, premier vote ; Louisy Mathieu député | assemblee-nationale.fr ; ladograve.com |
+| 14 | Droit de vote des femmes, 1944 | ordonnance du 21 avril 1944 |
+| 15 | Grève de février 1910, Capesterre, délégués, hausse des salaires, morts | ugtg.org ; zcl.tv ; pedagogie.ac-guadeloupe.fr. Le nombre des morts varie : non imprimé |
+| 16 | Canne : graminée de 2 à 6 m ; Nouvelle-Guinée, 8 000 ans ; deuxième voyage de Colomb | useful-plants.linnaeus.naturalis.nl ; cirad.fr ; erudit.org |
+| 16 | Récolte de février à juin, floraison d'octobre à décembre | daaf.guadeloupe.agriculture.gouv.fr ; agritrop.cirad.fr |
+| 16, 19 | Delgrès : proclamation du 10 mai 1802, repli au Matouba, 28 mai, environ 300 personnes | archives-nationales-outre-mer.culture.gouv.fr ; memoire-esclavage.org ; herodote.net |
+| 17 | Tyran gris : perchoir en vue, insectes, attaque les rapaces près du nid | en.wikipedia.org, « Gray kingbird » ; audubon.org ; sora.unm.edu ; guide des oiseaux de la DEAL |
+| 17 | « O pipirit chantan », à l'aube | corpus, Yvandoc (Edwa Coradin) et Gisèle Pineau |
+| 19 | Fort nommé Delgrès en 1989, mémorial en 2002 | en.wikipedia.org, « Fort Delgrès » ; memoire-esclavage.org |
+
+« Chouval douvan pa vé di genyen kous » : proverbe relevé dans « Bel poveb kréyol », potomitan.info.
+
+## Le calendrier (A1, A2 et B1, n° 2 à 6, avant-dernière page)
 
 Dates vérifiées le 26 décembre 2026. Les fêtes des 32 communes et leur fiabilité : `FETES.md`.
 

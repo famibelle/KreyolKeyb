@@ -28,8 +28,10 @@ def codes(images):
     """Tous les codes d'une page, lus à quatre échelles comme le ferait un téléphone plus ou moins près."""
     lu = {}
     for i, im in enumerate(images, 1):
-        for k in (1, 1.25, 1.6, 2):
-            v = cv2.resize(im, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
+        h, l = im.shape[0] // 2, im.shape[1] // 2                                   # la page entière, puis chaque quart, comme un téléphone qui s'approche
+        vues = [(im, k) for k in (1, 1.25, 1.6, 2)] + [(im[a:a + h, b:b + l], k) for a in (0, h) for b in (0, l) for k in (1.25, 1.6, 3)]
+        for z, k in vues:
+            v = cv2.resize(z, None, fx=k, fy=k, interpolation=cv2.INTER_CUBIC)
             ok, t, _, _ = cv2.QRCodeDetector().detectAndDecodeMulti(v)      # un feuillage chargé peut le tromper : la lecture simple complète
             for x in (*(t if ok else ()), cv2.QRCodeDetector().detectAndDecode(v)[0]):
                 if x: lu.setdefault(x, i)
