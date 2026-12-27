@@ -376,6 +376,7 @@ class VoyageFragment : Fragment() {
         super.onResume()
         majTout()
         placerLeDefilement()
+        poserLHeure()
         faune?.demarrer()
         val ctx = context ?: return
         Secret.noterVisite(ctx)
@@ -421,9 +422,30 @@ class VoyageFragment : Fragment() {
         }.start()
     }
 
+    /**
+     * Le jour ou la nuit, à l'heure du téléphone ([Nuit]), et le rendez-vous
+     * suivant : la planche s'assombrit sous les yeux de qui la regarde à la
+     * tombée du jour, sans attendre qu'il revienne.
+     */
+    private fun poserLHeure() {
+        val nuit = Nuit.ilFaitNuit()
+        vue?.nuit = nuit
+        faune?.nuit = nuit
+        // Le fond se voit aux deux bouts de la route : du papier blanc au
+        // bout d'une planche de nuit ferait un écran allumé.
+        (defilement?.background as? GradientDrawable)?.setColor(
+            if (nuit) Nuit.fond else Matiere.couleur(Matiere.PAPIER)
+        )
+        defilement?.removeCallbacks(bascule)
+        defilement?.postDelayed(bascule, Nuit.avantLaBascule() + 500L)
+    }
+
+    private val bascule = Runnable { if (isAdded) poserLHeure() }
+
     /** Rien ne bat des ailes quand l'écran n'est plus là. */
     override fun onPause() {
         super.onPause()
+        defilement?.removeCallbacks(bascule)
         faune?.arreter()
     }
 

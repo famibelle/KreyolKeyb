@@ -50,6 +50,14 @@ class VueVoyage(context: Context) : View(context) {
     var etat: Etat? = null
         set(valeur) { field = valeur; invalidate() }
 
+    /**
+     * La nuit : les pinceaux du paysage passent sous le clair de lune de
+     * [Nuit.filtre], et ce qui éclaire (fenêtres, bougies, lanternes, jeton
+     * en cours) se peint par-dessus, hors du filtre.
+     */
+    internal var nuit = false
+        set(valeur) { if (field != valeur) { field = valeur; invalidate() } }
+
     /** Appelée avec le numéro de l'étape touchée. */
     var surEtape: ((Int) -> Unit)? = null
 
@@ -83,6 +91,8 @@ class VueVoyage(context: Context) : View(context) {
     private val bois = Matiere.couleur(Matiere.BOIS)
     private val boisBord = Matiere.couleur(Matiere.BOIS_BORD)
     private val creux = Matiere.couleur(Matiere.CREUX)
+    /** Un jeton fermé la nuit : éteint, mais son cadenas se lit encore. */
+    private val creuxDeNuit = Color.parseColor("#7C8790")
 
     /**
      * La terre du sentier : chaude là où l'on est passé, pâlie et reprise par
@@ -173,6 +183,8 @@ class VueVoyage(context: Context) : View(context) {
         strokeJoin = Paint.Join.ROUND
     }
     private val bosquet = Paint(Paint.ANTI_ALIAS_FLAG)
+    /** Ce qui éclaire : jamais sous le filtre de nuit. */
+    private val feu = Paint(Paint.ANTI_ALIAS_FLAG)
     private val jeton = Paint(Paint.ANTI_ALIAS_FLAG)
     private val trait = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val texte = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -225,14 +237,60 @@ class VueVoyage(context: Context) : View(context) {
     override fun onDraw(canvas: Canvas) {
         val e = etat ?: return
         profils.clear()
+        clairDeLune(nuit)
         dessinerRegions(canvas)
         dessinerSols(canvas)
         dessinerEaux(canvas)
         dessinerForet(canvas)
         dessinerSentier(canvas, e)
         dessinerReperes(canvas)
+        clairDeLune(false)
+        if (nuit) dessinerLanternes(canvas, e)
         etapes.indices.forEach { dessinerEtape(canvas, e, it) }
         dessinerPanneaux(canvas, e)
+    }
+
+    /** Pose ou retire le filtre de nuit sur les pinceaux du paysage. */
+    private fun clairDeLune(pose: Boolean) {
+        val f = if (pose) Nuit.filtre else null
+        for (pinceau in arrayOf(fond, voie, bosquet, jeton)) pinceau.colorFilter = f
+    }
+
+    /** Une petite lumière chaude et son halo, hors du filtre de nuit. */
+    private fun lumiere(canvas: Canvas, x: Float, y: Float, r: Float) {
+        feu.color = Nuit.lampe
+        feu.alpha = 26
+        canvas.drawCircle(x, y, r * 4.6f, feu)
+        feu.alpha = 54
+        canvas.drawCircle(x, y, r * 2.6f, feu)
+        feu.alpha = 255
+        canvas.drawCircle(x, y, r, feu)
+    }
+
+    /**
+     * Les lanternes du chemin déjà fait.
+     *
+     * Le jour, ce chemin se distingue par sa terre chaude ; la nuit éteint
+     * cet écart, et le chemin qu'on n'a pas marché, plus pâle, se serait
+     * même vu davantage. Les lanternes le disent mieux que la terre : c'est
+     * éclairé jusqu'où l'on est allé.
+     */
+    private fun dessinerLanternes(canvas: Canvas, e: Etat) {
+        val vue = canvas.clipBounds
+        val pos = FloatArray(2)
+        val tan = FloatArray(2)
+        for (i in 0 until etapes.size - 1) {
+            if (e.mots[i] <= 0) continue
+            if (centreY(i) < vue.top - pas || centreY(i + 1) > vue.bottom + pas) continue
+            val mesure = PathMeasure(tronçon(i), false)
+            for (k in 0 until 3) {
+                // Entre les deux jetons, et sous l'étiquette du suivant.
+                mesure.getPosTan(mesure.length * (0.27f + k * 0.14f), pos, tan)
+                val cote = if (k % 2 == 0) 1f else -1f
+                val ecart = (sentier * 0.5f + 3f * d) * cote
+                lumiere(canvas, pos[0] + tan[1] * ecart, pos[1] - tan[0] * ecart, 1.9f * d)
+            }
+        }
     }
 
     /** Une bande de papier par région, du bas de sa première étape au haut de sa dernière. */
@@ -361,8 +419,7 @@ class VueVoyage(context: Context) : View(context) {
         for (i in etapes.indices) {
             val y = centreY(i)
             if (y < vue.top - pas || y > vue.bottom + pas) continue
-            val cote = if (centreX(i) > width / 2f) -1f else 1f
-            val x = centreX(i) + cote * (if (terrain(i) == Terrain.MER) 48f else 56f) * d
+            val x = xRepere(i)
             if (x < 24f * d || x > width - 24f * d) continue
             when (i + 1) {
                 2 -> repereMemorial(canvas, x, y)
@@ -376,6 +433,12 @@ class VueVoyage(context: Context) : View(context) {
                 31 -> rephare(canvas, x, y)
             }
         }
+    }
+
+    /** Où se pose le repère de l'étape [i], à la hauteur de son jalon. */
+    internal fun xRepere(i: Int): Float {
+        val cote = if (centreX(i) > width / 2f) -1f else 1f
+        return centreX(i) + cote * (if (terrain(i) == Terrain.MER) 48f else 56f) * d
     }
 
     /** De quel côté le repère d'une étape se pose, 0 si elle n'en a pas. */
@@ -533,16 +596,19 @@ class VueVoyage(context: Context) : View(context) {
     /** Le phare de la Désirade : la tour blanche et son faisceau. */
     private fun rephare(canvas: Canvas, x: Float, y: Float) {
         ombreRepere(canvas, x, y, 11f * d)
-        jeton.color = vapeur
-        jeton.alpha = 130
-        val faisceau = Path().apply {
-            moveTo(x, y - 6f * d)
-            lineTo(x + 26f * d, y - 16f * d)
-            lineTo(x + 26f * d, y + 4f * d)
-            close()
+        // La nuit le faisceau tourne : c'est [VueFaune] qui le peint.
+        if (!nuit) {
+            jeton.color = vapeur
+            jeton.alpha = 130
+            val faisceau = Path().apply {
+                moveTo(x, y - 6f * d)
+                lineTo(x + 26f * d, y - 16f * d)
+                lineTo(x + 26f * d, y + 4f * d)
+                close()
+            }
+            canvas.drawPath(faisceau, jeton)
+            jeton.alpha = 255
         }
-        canvas.drawPath(faisceau, jeton)
-        jeton.alpha = 255
         jeton.color = calcaire
         canvas.drawRect(x - 4.5f * d, y - 10f * d, x + 4.5f * d, y + 8f * d, jeton)
         jeton.color = toitRouge
@@ -584,6 +650,11 @@ class VueVoyage(context: Context) : View(context) {
             voie.color = faitage
             voie.strokeWidth = 1.6f * d
             canvas.drawLine(cx - l / 2 + 2f * d, cy, cx + l / 2 - 2f * d, cy, voie)
+            // La nuit, deux cases sur trois ont une lampe sous l'auvent, au
+            // bord du toit : d'en haut, une fenêtre ne se voit pas.
+            if (nuit && alea(i, 1780 + k) > 0.33f) {
+                lumiere(canvas, cx + (alea(i, 1790 + k) - 0.5f) * l * 0.6f, cy + h / 2 + 1f * d, 1.8f * d)
+            }
         }
         // Les amandiers pays de la place, en rang.
         for (k in 0 until 5) {
@@ -629,6 +700,9 @@ class VueVoyage(context: Context) : View(context) {
                 voie.strokeWidth = 1.4f * d
                 canvas.drawLine(cx, y - 11f * d, cx, y - 7f * d, voie)
                 canvas.drawLine(cx - 2f * d, y - 9.6f * d, cx + 2f * d, y - 9.6f * d, voie)
+                // La bougie du soir, au pied de la tombe, comme dans la
+                // fenêtre des cartes.
+                if (nuit) lumiere(canvas, cx + 4f * d, y + 1f * d, 1.2f * d)
             }
         }
         // Deux flamboyants au bord du champ.
@@ -1042,7 +1116,7 @@ class VueVoyage(context: Context) : View(context) {
             canvas.drawOval(cx - r * 1.2f, cy - r * 0.7f, cx + r * 1.2f, cy + r * 0.7f, bosquet)
             canvas.drawCircle(cx - r * 0.5f, cy - r * 0.3f, r * 0.6f, bosquet)
         }
-        if (!sommet && espece(i) <= 1) for (k in 0 until 3) {
+        if (aUnColibri(i)) for (k in 0 until 3) {
             val f = posteColibri(i, k)
             balisier(canvas, f[0], f[1], i, k)
         }
@@ -1735,7 +1809,7 @@ class VueVoyage(context: Context) : View(context) {
                 touffe(canvas, px, py, r, i, 70 + k)
             }
             // Les balisiers, là où un colibri vient butiner.
-            if (espece(i) <= 1) for (k in 0 until 3) {
+            if (aUnColibri(i)) for (k in 0 until 3) {
                 val f = posteColibri(i, k)
                 balisier(canvas, f[0], f[1], i, k)
             }
@@ -1821,6 +1895,26 @@ class VueVoyage(context: Context) : View(context) {
      */
     internal fun espece(i: Int): Int = (alea(i, 300) * 6f).toInt().coerceIn(0, 5)
 
+    /**
+     * Le colibri ne vit que là où la route peint ses balisiers : la forêt et
+     * la montagne, sauf le sommet de la Soufrière. Ailleurs il tenait en
+     * l'air devant un toit ou de la terre sèche, sans fleur, et c'est la
+     * moitié de ce qui le faisait prendre pour une mouche.
+     */
+    internal fun aUnColibri(i: Int): Boolean = !sousUnPanneau(i) && when (terrain(i)) {
+        Terrain.FORET -> espece(i) !in 2..4
+        Terrain.MONTAGNE -> espece(i) !in 2..4 && i + 1 < 27
+        else -> false
+    }
+
+    /**
+     * Le tronçon qui part de l'étape [i] porte-t-il le panneau de la région
+     * suivante ? Rien n'y vole ni n'y ondule : les bêtes se dessinent
+     * par-dessus la route, et passeraient sur ce qui est écrit.
+     */
+    internal fun sousUnPanneau(i: Int): Boolean =
+        i + 1 < etapes.size && etapes[i + 1].region != etapes[i].region
+
     /** Les trois fleurs que visite le colibri de l'étape [i]. */
     internal fun posteColibri(i: Int, k: Int): FloatArray {
         val x = centreX(i)
@@ -1882,6 +1976,16 @@ class VueVoyage(context: Context) : View(context) {
         val ici = etape.numero == e.actuelle && ouverte
         val r = if (ici) rayon * 1.18f else rayon
 
+        // La nuit, l'étape en cours est une lampe : c'est elle qu'on cherche.
+        if (nuit && ici) {
+            feu.color = Nuit.lampe
+            for (k in 0 until 4) {
+                feu.alpha = 22 + k * 10
+                canvas.drawCircle(x, y, r + (34f - k * 8f) * d, feu)
+            }
+            feu.alpha = 255
+        }
+
         if (etape.numero == e.selection) {
             jeton.color = Color.parseColor("#55B8894A")
             canvas.drawCircle(x, y, r + 9f * d, jeton)
@@ -1894,7 +1998,7 @@ class VueVoyage(context: Context) : View(context) {
         jeton.alpha = 255
 
         jeton.color = when {
-            !ouverte -> creux
+            !ouverte -> if (nuit) creuxDeNuit else creux
             franchie -> vert
             else -> Matiere.couleur(Matiere.PAPIER)
         }
@@ -1924,7 +2028,10 @@ class VueVoyage(context: Context) : View(context) {
 
         // Le nom du lieu sous le jeton : c'est lui qu'on vient voir, le
         // numéro ne dit que l'ordre.
-        nom.color = if (ouverte) encre else encreAttenuee
+        nom.color = when {
+            nuit -> if (ouverte) Nuit.encre else Nuit.encreAttenuee
+            else -> if (ouverte) encre else encreAttenuee
+        }
         nom.typeface = if (ici) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
         val large = width * 0.44f
         val coupe = TextUtils.ellipsize(etape.nom, nom, large, TextUtils.TruncateAt.END)
@@ -1943,7 +2050,7 @@ class VueVoyage(context: Context) : View(context) {
             RectF(boite.left, boite.top + 2f * d, boite.right, boite.bottom + 2f * d),
             6f * d, 6f * d, jeton
         )
-        jeton.color = Matiere.couleur(Matiere.PAPIER)
+        jeton.color = if (nuit) Nuit.papier else Matiere.couleur(Matiere.PAPIER)
         jeton.alpha = if (ouverte) 245 else 215
         canvas.drawRoundRect(boite, 6f * d, 6f * d, jeton)
         jeton.alpha = 255

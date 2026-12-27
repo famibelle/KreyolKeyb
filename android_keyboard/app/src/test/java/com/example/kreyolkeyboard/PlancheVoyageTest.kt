@@ -5,8 +5,10 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import android.widget.TextView
+import com.example.kreyolkeyboard.voyage.Nuit
 import com.example.kreyolkeyboard.voyage.Voyage
 import com.example.kreyolkeyboard.voyage.VoyageFragment
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
@@ -19,6 +21,7 @@ import org.robolectric.RuntimeEnvironment
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.util.Calendar
 
 /**
  * L'écran du voyage, monté pour de vrai.
@@ -42,6 +45,22 @@ class PlancheVoyageTest {
     fun vider() {
         ctx.getSharedPreferences("kreyol_voyage_prefs", Context.MODE_PRIVATE)
             .edit().clear().commit()
+        ilEst(10)
+    }
+
+    /** La planche change avec l'heure : un test ne doit pas en dépendre. */
+    @After
+    fun rendreLHeure() {
+        Nuit.maintenant = { Calendar.getInstance() }
+    }
+
+    private fun ilEst(heure: Int, minute: Int = 0) {
+        Nuit.maintenant = {
+            Calendar.getInstance().apply {
+                set(Calendar.HOUR_OF_DAY, heure); set(Calendar.MINUTE, minute)
+                set(Calendar.SECOND, 0); set(Calendar.MILLISECOND, 0)
+            }
+        }
     }
 
     @Test
@@ -201,15 +220,83 @@ class PlancheVoyageTest {
         }
     }
 
+    /** Les bornes : 18 h 30 et 6 h, et le rendez-vous qui y mène. */
+    @Test
+    fun laNuitTombeA18h30EtSeLeveA6h() {
+        for ((h, m, nuit) in listOf(
+            Triple(5, 59, true), Triple(6, 0, false), Triple(12, 0, false),
+            Triple(18, 29, false), Triple(18, 30, true), Triple(0, 0, true)
+        )) {
+            ilEst(h, m)
+            assertEquals("à $h h $m", nuit, Nuit.ilFaitNuit())
+        }
+        ilEst(18, 0); assertEquals(30 * 60_000L, Nuit.avantLaBascule())
+        ilEst(23, 0); assertEquals(7 * 3_600_000L, Nuit.avantLaBascule())
+        ilEst(5, 0); assertEquals(3_600_000L, Nuit.avantLaBascule())
+    }
+
+    /**
+     * La planche suit l'heure à l'ouverture, et bascule sous les yeux de qui
+     * la regarde : à 18 h 29 il fait jour, une minute après il fait nuit.
+     */
+    @Test
+    fun laPlancheSuitLHeureDuTelephone() {
+        ilEst(18, 29)
+        val vue = ecran()
+        val route = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueVoyage }
+            as com.example.kreyolkeyboard.voyage.VueVoyage
+        val faune = descendre(vue) { it is com.example.kreyolkeyboard.voyage.VueFaune }
+            as com.example.kreyolkeyboard.voyage.VueFaune
+        assertEquals("il fait encore jour", false, route.nuit)
+        fun clarte(): Int {
+            val b = Bitmap.createBitmap(vue.width, vue.height, Bitmap.Config.ARGB_8888)
+            vue.draw(Canvas(b))
+            // Au bord de la carte, à mi-hauteur : du paysage, jamais un jeton.
+            return android.graphics.Color.green(b.getPixel(4, vue.height / 2))
+        }
+        val jour = clarte()
+        ilEst(18, 30)
+        org.robolectric.Shadows.shadowOf(android.os.Looper.getMainLooper())
+            .idleFor(java.time.Duration.ofSeconds(61))
+        assertEquals("la nuit n'est pas tombée sur la route", true, route.nuit)
+        assertEquals("les bêtes n'ont pas suivi", true, faune.nuit)
+        assertTrue("la planche ne s'est pas assombrie", clarte() < jour * 0.6f)
+    }
+
+    /**
+     * Un colibri a toujours ses fleurs : il ne vit qu'en forêt et en
+     * montagne, là où la route peint des balisiers.
+     */
+    @Test
+    fun pasDeColibriSansBalisier() {
+        val route = com.example.kreyolkeyboard.voyage.VueVoyage(ctx)
+        val chez = Voyage.ETAPES.map { it.numero - 1 }.filter { route.aUnColibri(it) }
+        assertTrue("plus aucun colibri sur la planche", chez.size >= 4)
+        chez.forEach {
+            assertTrue(
+                "un colibri sans fleur à l'étape ${it + 1}",
+                route.terrain(it) in listOf(
+                    com.example.kreyolkeyboard.voyage.VueVoyage.Terrain.FORET,
+                    com.example.kreyolkeyboard.voyage.VueVoyage.Terrain.MONTAGNE
+                )
+            )
+        }
+    }
+
     @Test
     fun planche() {
         if (dossier == null) return
         File(dossier, "maquette").mkdirs()
         garder(ecran(), "voyage_depart.png")
 
-        // Un voyage commencé : neuf étapes franchies, deux régions ouvertes.
-        (1..9).forEach { franchir(it) }
-        garder(ecran(), "voyage_en_cours.png")
+        // Les mêmes étapes de jour et de nuit, tout le long de la route.
+        for (etape in intArrayOf(3, 7, 10, 14, 18, 21, 25, 31)) for (heure in intArrayOf(10, 21)) {
+            Voyage.ETAPES.forEach { if (it.numero < etape && Voyage.mots(ctx, it.numero) == 0) franchir(it.numero) }
+            Voyage.prendreGain(ctx)
+            ilEst(heure)
+            garder(ecran(), "voyage_%02d_%s.png".format(etape, if (heure == 10) "jour" else "nuit"))
+        }
+        ilEst(10)
 
         // Le hub des jeux, où la bannière du voyage vient sous celle du
         // carnet : c'est par là qu'on y entre.
@@ -224,28 +311,9 @@ class PlancheVoyageTest {
             View.MeasureSpec.makeMeasureSpec((800 * dh).toInt(), View.MeasureSpec.EXACTLY)
         )
         vh.layout(0, 0, (360 * dh).toInt(), (800 * dh).toInt())
-        assertNotNull("la bannière du voyage manque", texte(vh, "Étape 10 sur 32"))
+        assertNotNull("la bannière du voyage manque", texte(vh, "sur 32"))
         garder(vh, "voyage_hub.png")
         activite!!.supportFragmentManager.beginTransaction().remove(hub).commitNow()
-
-        // L'aperçu de « Kréyòl an mwen », construit par réflexion : la carte
-        // est privée, et son onglet demande les statistiques d'usage.
-        val carte = SettingsActivity::class.java
-            .getDeclaredMethod("carteDuVoyage").apply { isAccessible = true }
-            .invoke(activite!!) as View
-        val d = ctx.resources.displayMetrics.density
-        val l = (360 * d).toInt()
-        carte.measure(
-            View.MeasureSpec.makeMeasureSpec(l - (32 * d).toInt(), View.MeasureSpec.EXACTLY),
-            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED)
-        )
-        carte.layout(0, 0, carte.measuredWidth, carte.measuredHeight)
-        val b = Bitmap.createBitmap(carte.measuredWidth, carte.measuredHeight, Bitmap.Config.ARGB_8888)
-        b.eraseColor(Matiere.couleur(Matiere.FOND))
-        carte.draw(Canvas(b))
-        File(dossier, "maquette/voyage_apercu.png").outputStream().use {
-            b.compress(Bitmap.CompressFormat.PNG, 100, it)
-        }
     }
 
     // ---- Les outils du test.
