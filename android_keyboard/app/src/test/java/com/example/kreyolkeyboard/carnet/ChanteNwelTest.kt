@@ -127,13 +127,13 @@ class ChanteNwelTest {
 
     /**
      * Le calendrier n'est pas un jeu : il ne doit compter nulle part comme
-     * tel, sans quoi les six cartes du hub, les séries et la fiche d'un jeu
-     * se mettraient à parler d'un septième.
+     * tel, sans quoi les cartes du hub, les séries et la fiche d'un jeu
+     * se mettraient à parler d'un de trop.
      */
     @Test
     fun `Chante Nwel n'est pas un jeu`() {
         assertFalse(JeuCarte.NWEL in JeuCarte.JEUX)
         assertEquals("un identifiant neuf, jamais réutilisé", JeuCarte.NWEL, JeuCarte.parId("nw"))
-        assertEquals(6, JeuCarte.JEUX.size)
+        assertEquals(7, JeuCarte.JEUX.size)
     }
 }

@@ -13,9 +13,9 @@ import android.view.View
  * La vignette peinte d'un jeu : une petite scène du jeu sur un aplat de sa
  * couleur, et son nom sur une plaque de kraft.
  *
- * Les sept cartes du hub portaient un emoji de 40 sp au-dessus de leur titre.
+ * Les cartes du hub portaient un emoji de 40 sp au-dessus de leur titre.
  * Un emoji est dessiné par la police du téléphone : il change d'un appareil à
- * l'autre, il ne dit pas de quoi le jeu a l'air, et sept emoji de familles
+ * l'autre, il ne dit pas de quoi le jeu a l'air, et des emoji de familles
  * différentes alignés font une liste d'icônes, pas une étagère de jeux. La
  * vignette montre la grille de Mots Mêlés, les lettres de bois de Mots
  * Mélangés, la phrase à trou de Fraz a twou : on reconnaît le jeu avant
@@ -26,7 +26,7 @@ import android.view.View
  * image dans l'APK.
  *
  * **Les mots des scènes sont attestés**, jamais inventés pour l'occasion :
- * `kaz`, `péyi`, `dlo` et `manjé` sont tous au dictionnaire livré et glosés.
+ * `kaz`, `péyi`, `dlo`, `manjé` et `lyann` sont tous au dictionnaire livré et glosés.
  *
  * La plaque est le kraft de [Matiere], le brun de l'application : le blanc y
  * fait 7,61:1. Porté de LuxKeyb 74.3.0, dont la plaque prend leur `ENCRE_BOIS`.
@@ -38,7 +38,7 @@ class VignetteJeu(
     private val fond: Int
 ) : View(context) {
 
-    enum class Scene { SONJE, MELES, MELANGES, KARENAJ, CLOZE, MOKWARE, AN_PLAS }
+    enum class Scene { SONJE, MELES, MELANGES, KARENAJ, CLOZE, MOKWARE, AN_PLAS, LYANNAJ }
 
     companion object {
         private const val REF_L = 476f
@@ -53,6 +53,7 @@ class VignetteJeu(
             "Fraz a twou" -> Scene.CLOZE
             "Mokwaré" -> Scene.MOKWARE
             "Mo an plas" -> Scene.AN_PLAS
+            "Lyannaj" -> Scene.LYANNAJ
             else -> null
         }
     }
@@ -102,6 +103,7 @@ class VignetteJeu(
             Scene.CLOZE -> cloze(canvas)
             Scene.MOKWARE -> mokware(canvas)
             Scene.AN_PLAS -> anPlas(canvas)
+            Scene.LYANNAJ -> lyannaj(canvas)
         }
         canvas.restore()
 
@@ -119,7 +121,7 @@ class VignetteJeu(
         canvas.restore()
     }
 
-    // --- les sept scènes, dans le repère 476 × 196 -------------------------
+    // --- les huit scènes, dans le repère 476 × 196 -------------------------
 
     private fun rect(c: Canvas, x: Float, y: Float, x2: Float, y2: Float, r: Float, couleur: Int) {
         p.style = Paint.Style.FILL
@@ -261,5 +263,30 @@ class VignetteJeu(
         rect(c, REF_L - 250, REF_H - 108, REF_L - 20, REF_H - 40, 12f, bois)
         lettre(c, "MANJÉ", REF_L - 135, REF_H - 74, 34f, encreBois)
         c.restore()
+    }
+
+    /** Les lettres de Lyannaj dans leur kwi, « lyann » relié d'un trait. */
+    private fun lyannaj(c: Canvas) {
+        val lettres = listOf(
+            Triple("L", 86f, 128f), Triple("Y", 150f, 54f), Triple("A", 236f, 134f),
+            Triple("N", 318f, 54f), Triple("N", 390f, 128f)
+        )
+        p.color = Color.parseColor("#6E2410")
+        c.drawOval(22f, 8f, REF_L - 22, REF_H - 6, p)
+        p.style = Paint.Style.STROKE
+        p.strokeWidth = 14f
+        p.strokeJoin = Paint.Join.ROUND
+        p.color = Color.parseColor("#FFC24B")
+        val trace = Path()
+        lettres.forEachIndexed { i, (_, x, y) -> if (i == 0) trace.moveTo(x, y) else trace.lineTo(x, y) }
+        c.drawPath(trace, p)
+        p.style = Paint.Style.FILL
+        for ((s, x, y) in lettres) {
+            p.color = boisBord
+            c.drawCircle(x, y + 5, 33f, p)
+            p.color = bois
+            c.drawCircle(x, y, 33f, p)
+            lettre(c, s, x, y, 40f, encreBois)
+        }
     }
 }

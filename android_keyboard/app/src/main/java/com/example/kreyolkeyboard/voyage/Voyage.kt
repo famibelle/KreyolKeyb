@@ -24,7 +24,7 @@ import com.example.kreyolkeyboard.carnet.Lieu
  * - **Pas d'objectif à thème.** Leurs niveaux à thème lisent des champs
  *   sémantiques, qu'aucune source créole ne donne (voir `CLAUDE.md`).
  *
- * Hors du voyage, tout reste ouvert : les six jeux et toutes leurs
+ * Hors du voyage, tout reste ouvert : les jeux et toutes leurs
  * difficultés. Le voyage ne ferme rien, il propose un ordre.
  *
  * Ce qui est gardé tient dans un fichier de préférences à part
@@ -89,24 +89,32 @@ object Voyage {
             get() = values().take(ordinal).sumOf { it.lieux.size } + 1
     }
 
-    /** Les six jeux qui jalonnent le voyage, dans l'ordre où ils tournent. */
+    /**
+     * Les six jeux qui jalonnent le voyage, dans l'ordre où ils tournent.
+     *
+     * Lyannaj y tient la place de Mo an Karénaj depuis la 27.36.0 : essayé par
+     * des enfants, deviner cinq lettres sans aucun indice de sens les arrêtait,
+     * et une étape qu'on ne passe pas ferme toutes les suivantes. Il prend sa
+     * place exacte dans la rotation : aucune autre étape ne change de jeu, et
+     * une étape déjà franchie le reste. Mo an Karénaj se joue toujours depuis Jé.
+     */
     private val JEUX = listOf(
         JeuCarte.MOTS_MELES, JeuCarte.FRAZ_A_TWOU, JeuCarte.MOTS_MELANGES,
-        JeuCarte.MOKWARE, JeuCarte.MO_AN_KARENAJ, JeuCarte.MO_AN_PLAS
+        JeuCarte.MOKWARE, JeuCarte.LYANNAJ, JeuCarte.MO_AN_PLAS
     )
 
     /**
-     * Les trois jeux qui ont une difficulté, et les seuls dont une étape
+     * Les quatre jeux qui ont une difficulté, et les seuls dont une étape
      * puisse en imposer une.
      *
      * Mots Mêlés et Mots Mélangés tirent toujours au même niveau (leur écran
-     * n'offre pas le choix), et Mo an Karénaj n'a pas de niveaux du tout :
+     * n'offre pas le choix) :
      * leur étape dit donc seulement « une partie de ce jeu ». Ouvrir une
      * difficulté qu'on ne peut ni voir ni rejouer hors du voyage aurait été
      * une promesse que l'écran du jeu dément.
      */
     private val AVEC_PALIER = setOf(
-        JeuCarte.FRAZ_A_TWOU, JeuCarte.MOKWARE, JeuCarte.MO_AN_PLAS
+        JeuCarte.FRAZ_A_TWOU, JeuCarte.MOKWARE, JeuCarte.LYANNAJ, JeuCarte.MO_AN_PLAS
     )
 
     /**
@@ -130,7 +138,7 @@ object Voyage {
     /**
      * Une étape : un lieu, un jeu, une difficulté.
      *
-     * [palier] est nul pour les trois jeux qui n'ont pas de difficulté
+     * [palier] est nul pour les deux jeux qui n'ont pas de difficulté
      * (voir [AVEC_PALIER]).
      */
     data class Etape(
@@ -218,7 +226,7 @@ object Voyage {
     /**
      * La difficulté à ouvrir pour [jeu] quand il est lancé depuis le voyage :
      * 1 facile, 2 normal, 3 difficile, comme les `level` des jeux. Nulle hors
-     * du voyage, pour un autre jeu que celui de l'étape, et pour les trois
+     * du voyage, pour un autre jeu que celui de l'étape, et pour les deux
      * jeux qui n'ont pas de difficulté.
      */
     fun palierDemande(ctx: Context, jeu: JeuCarte): Int? =
@@ -228,8 +236,8 @@ object Voyage {
      * Une partie finie, annoncée par le jeu au moment où il ouvre sa pochette.
      *
      * Elle ne compte que si elle est celle de l'étape en cours et qu'elle a
-     * donné au moins un mot : une partie de Mo an Karénaj perdue montre le
-     * mot sans le faire trouver, et n'ouvre donc rien.
+     * donné au moins un mot : une partie de Lyannaj que les indices ont
+     * écrite en entier montre les mots sans les faire trouver, et n'ouvre rien.
      *
      * [palier] est la difficulté **jouée**, nulle pour un jeu qui n'en a pas.
      * Une partie jouée plus dur que l'étape ne demandait compte : ce qu'on a

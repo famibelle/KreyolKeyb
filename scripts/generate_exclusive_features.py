@@ -52,6 +52,27 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.36.0": [
+        {
+            "emoji": "\U0001F517",
+            "title": "« Lyannaj », reliez les lettres pour trouver les mots",
+            "description": (
+                "Un septième jeu : des lettres de bois posées en rond dans un "
+                "kwi, et les mots cachés s'écrivent d'un trait du doigt, d'une "
+                "lettre à l'autre. Le sens en français du mot cherché est "
+                "toujours affiché, et chaque mot trouvé rejoint votre carnet. "
+                "Dans le voyage, il prend la place de Mo an Karénaj, trop "
+                "difficile pour les plus jeunes. Où le trouver : l'onglet Jé, "
+                "la dernière carte."
+            ),
+            "image": "Screenshots/nouveaute_27.36.0_lyannaj.png",
+            "image_alt": (
+                "Le jeu Lyannaj : des cases vides en haut, et dessous un kwi "
+                "où un trait doré relie les lettres K, O et U ; le mot KOU "
+                "s'écrit sur un bandeau rouge."
+            ),
+        },
+    ],
     "27.35.0": [
         {
             "emoji": "\U0001F5FA\uFE0F",
