@@ -5,6 +5,19 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.38.0] - 2026-12-27
+
+Votre voyage à travers la Guadeloupe a maintenant sa nuit.
+
+### ✨ Ajouté
+
+- **La carte de nuit** : de 18 h 30 à 6 h, à l'heure de votre téléphone, le voyage passe au clair de lune. Les lampes s'allument dans la ville, des bougies éclairent les tombes de Morne-à-l'Eau, la lune brille sur l'eau et le phare de la Désirade tourne. Des lanternes suivent le chemin que vous avez déjà fait, et l'étape où vous en êtes brille comme une lampe.
+- **Des lucioles et des libellules** : la nuit, les animaux du jour dorment et les lucioles prennent leur place. Le jour, des libellules rouges volent près des mares et sur les terres ouvertes.
+
+### 🔧 Modifié
+
+- **De vrais colibris** : on les prenait pour des mouches. C'est maintenant le colibri madère, avec son long bec courbe et sa gorge pourpre, et il ne vole plus que devant ses fleurs de balisier.
+
 ## [27.37.0] - 2026-12-27
 
 Votre voyage à travers la Guadeloupe prend toute la page.

@@ -52,6 +52,33 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.38.0": [
+        {
+            "emoji": "\U0001F319",
+            "title": "Votre voyage a sa nuit",
+            "description": (
+                "De 18 h 30 à 6 h, à l'heure de votre téléphone, la carte du "
+                "voyage passe au clair de lune. Les lampes s'allument dans la "
+                "ville, la lune brille sur l'eau, le phare de la Désirade "
+                "tourne, et des lanternes suivent le chemin que vous avez "
+                "déjà fait. Les lucioles sortent quand les animaux du jour "
+                "dorment. De jour, vous croiserez des libellules rouges et de "
+                "vrais colibris madère, au long bec courbe, devant leurs "
+                "fleurs de balisier. Où le trouver : la quatrième "
+                "destination, en bas de l'écran."
+            ),
+            "image": "Screenshots/nouveaute_27.38.0_voyage_de_nuit.png",
+            "image_alt": (
+                "La carte « Vwayaj » deux fois, à l'étape 18, Saut de la "
+                "Lézarde. À gauche, de jour : la forêt vert clair, un colibri "
+                "près de ses balisiers et une libellule rouge. À droite, de "
+                "nuit : la même forêt bleu sombre semée de lucioles, l'étape "
+                "18 entourée d'une lumière chaude, des lanternes sur le "
+                "chemin déjà fait, l'étiquette et la feuille de l'étape "
+                "sombres elles aussi."
+            ),
+        },
+    ],
     "27.37.0": [
         {
             "emoji": "\U0001F5FA\uFE0F",
