@@ -3,6 +3,30 @@
  "site": "https://famibelle.github.io/KreyolKeyb/",
  "numeros": [
   {
+   "id": "a1-n07",
+   "cle": "a1-n07",
+   "niveau": "A1",
+   "titre": "À la fontaine",
+   "numero": "n° 7 · juin 2027",
+   "pages": 19
+  },
+  {
+   "id": "a2-n07",
+   "cle": "a2-n07",
+   "niveau": "A2",
+   "titre": "Le linge et le fer",
+   "numero": "n° 7 · juin 2027",
+   "pages": 21
+  },
+  {
+   "id": "b1-n07",
+   "cle": "b1-n07",
+   "niveau": "B1",
+   "titre": "L'eau, une richesse",
+   "numero": "n° 7 · juin 2027",
+   "pages": 21
+  },
+  {
    "id": "a1-n06",
    "cle": "a1-n06",
    "niveau": "A1",

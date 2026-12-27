@@ -320,7 +320,45 @@ Les pages web n'ont été lues que par extraits de recherche. Le livre a été l
 
 « Chouval douvan pa vé di genyen kous » : proverbe relevé dans « Bel poveb kréyol », potomitan.info.
 
-## Le calendrier (A1, A2 et B1, n° 2 à 6, avant-dernière page)
+## A1, numéro 7 : « À la fontaine »
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 11 | La fontaine de Pointe-à-Pitre, rendez-vous des femmes et des enfants ; eau courante rare, citernes, mares, tonneaux, jarres ; enfants porteurs d'eau | *Scènes des Antilles antan lontan*, HC Éditions, 2009, pages 78 et 79. La photo des enfants porteurs (p. 79) n'est pas reprise |
+| 12 | Mangue : récolte surtout en juin et juillet, Julie en tête du marché | CIRAD, projet FRECAULT, 2001, agritrop.cirad.fr/576931 |
+| 12 | Environ 120 variétés réunies à Vieux-Habitants ; origine asiatique. Dates d'introduction contradictoires : non imprimées | revue *Fruits*, CIRAD |
+| 13 | Ouassou : « roi des sources », plus de 30 cm sans les pinces, larves en eau saumâtre, remontée par la terre, élevage d'une espèce asiatique | fiches du Parc national de la Guadeloupe ; inpn.mnhn.fr, taxon 534442 ; fr.vikidia.org |
+| 17 | Îlet du Gosier : quelques centaines de mètres, inhabité, un phare. Date du phare contradictoire : non imprimée | guides de voyage, à recouper ; « grand gosier », le pélican, étymologie usuelle de la commune, donnée au conditionnel |
+
+## A2, numéro 7 : « Le linge et le fer »
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 14 | La blanchisseuse, sa table, son fer, son réchaud, le linge plié | même livre, page 18, et la photo elle-même. La porteuse de la page 19 est de Fort-de-France : non reprise |
+| 15 | Les blanchisseuses de Martinique, dans l'eau dès l'aube, le linge battu sur les roches | Lafcadio Hearn, *Two Years in the French West Indies*, 1890, « Les Blanchisseuses » (domaine public). La page dit bien « la Martinique voisine » |
+| 15 | La Rivière des Pères, photo recadrée au-dessus des baigneurs | même livre ; des enfants nus figurent plus bas, jamais imprimés |
+| 16 | Savonnier : saponine, ancien usage pour la lessive, fruit toxique et irritant, endort les poissons, graine noire et dure | wikiwand.com, « Sapindus saponaria » ; UF/IFAS (Université de Floride) ; base EPPO. Aucun nom kréyòl trouvé : la page le demande au lecteur |
+| 17 | Raton : espèce d'Amérique du Nord introduite, envahissante depuis l'arrêté du 8 février 2018, emblème du Parc, nocturne, omnivore, mange des œufs | ofb.gouv.fr, « raton laveur » ; rapport 2019 du Parc national sur les îlets ; especes-exotiques-envahissantes.fr |
+| 19 | Le marché et sa fontaine | même livre ; décor de l'application |
+
+## B1, numéro 7 : « L'eau, une richesse »
+
+| Page | Fait imprimé | Source |
+|---|---|---|
+| 8, 19 | Environ 90 % de l'eau potable prélevée en Basse-Terre ; plus de cinquante cours d'eau ; Grande-Terre calcaire | IEDOM, 2021 ; DEAL Guadeloupe, plan d'alimentation en eau potable |
+| 8 | Plus de la moitié de l'eau perdue en fuites. Les sources disent 60 % ou 68 % : aucun des deux chiffres n'est imprimé | mêmes sources, et la presse sur le SMGEAG |
+| 10 | Sidoni et son cahier | récit inventé pour le magazine, et présenté comme tel sur la page |
+| 12 | Une goutte par seconde : 4,3 litres par jour | calcul, à vingt gouttes par millilitre, refait par construire.py |
+| 14, 15 | La chute de la Lézarde, la prise d'eau de Petit-Bourg | même livre, page 12, et les photos |
+| 14 | Saut de la Lézarde : sentier raide, accès à vérifier. Un site dit le sentier fermé depuis 2015, sans confirmation | lesdeuxpiedsdehors.com ; rci.fm |
+| 15 | Passes à ouassous et à anguilles sur les prises d'eau | Parc national de la Guadeloupe |
+| 16 | 27 espèces de broméliacées ; petits réservoirs habités ; épiphyte, ne se nourrit pas de l'arbre ; une espèce endémique menacée | guide du Conservatoire botanique, 2022 ; Carrias, 2013 (Guyane) ; livret du Grand Étang ; inpn.mnhn.fr, taxon 629019 |
+| 17 | Anguille d'Amérique : mer des Sargasses, vie en rivière, retour pour pondre | ministère québécois de la faune ; Parc national de la Guadeloupe |
+| 19 | Route de la Traversée, d'une côte à l'autre ; Parc national créé le 20 février 1989 | dossier de presse des 30 ans du Parc, guadeloupe.developpement-durable.gouv.fr ; en.wikipedia.org |
+
+« Yo pa ka chayé dlo an panyen » : proverbe relevé dans « Bel poveb kréyol », potomitan.info.
+
+## Le calendrier (A1, A2 et B1, n° 2 à 7, avant-dernière page)
 
 Dates vérifiées les 26 et 27 décembre 2026, sur les sites des villes quand ils répondent. « En 2026 » s'imprime quand la ville n'a pas encore publié 2027 : à remplacer dès que la date paraît. Les fêtes des 32 communes et leur fiabilité : `FETES.md`.
 
@@ -356,3 +394,8 @@ Dates vérifiées les 26 et 27 décembre 2026, sur les sites des villes quand il
 | Mai | « Mwa Mé a Gwayav », « Mai, mois des Aïeux », « Mai Habissois » | villedegoyave.fr ; lemoule.fr ; karibinfo.com, 26 mai 2025 |
 | Mai | Terre de Blues, au week-end de la Pentecôte ; dates de 2027 pas encore officielles | jds.fr, kazamariegalante.com |
 | Mai | Cérémonie du 27 mai au fort Delgrès | karibinfo.com, 26 mai 2025 ; rci.fm |
+| Juin | Journée mondiale de l'environnement, 5 juin ; journée mondiale de l'océan, 8 juin | un.org |
+| Juin | Fête des pères, 20 juin 2027 ; fête de la musique, 21 juin | calcul (troisième dimanche) ; culture.gouv.fr |
+| Juin | Saint-Jean : bûcher de Baie-Mahault, flambeaux et régates du Moule (19 au 21 juin 2026) | sites des communes |
+| Juin | Port-Louis, fête dès le 26 juin 2026 ; Saint-François, Rendez-vous aux jardins, 6 juin 2026 ; Deshaies, saint Pierre et saint Paul | sites des communes |
+| Juin | Saison des cyclones, du 1er juin au 30 novembre | Météo-France |
