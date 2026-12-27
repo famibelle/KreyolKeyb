@@ -76,7 +76,15 @@ enum class JeuCarte(
      * les cartes gagnées stockent ces identifiants. Le brun d'écorce n'est
      * porté par aucune autre provenance.
      */
-    TROUVAILLE("tv", "En chemin", "🍃", 0xFF7A5C2E.toInt());
+    TROUVAILLE("tv", "En chemin", "🍃", 0xFF7A5C2E.toInt()),
+
+    /**
+     * Un vrai jeu, celui-là, le septième : il est dans [JEUX]. Ajouté en fin
+     * d'énumération avec un `id` neuf, comme les provenances ci-dessus, parce
+     * que les cartes gagnées stockent ces identifiants. Le rouge brique n'est
+     * porté par aucun autre jeu, et fait 5,94:1 sous du blanc.
+     */
+    LYANNAJ("ly", "Lyannaj", "🔗", 0xFFB23C17.toInt());
 
     /** Le nom affiché : celui du jeu, ou de la provenance qui n'en est pas un. */
     @Suppress("UNUSED_PARAMETER")
@@ -87,7 +95,7 @@ enum class JeuCarte(
         fun parId(id: String): JeuCarte? = PAR_ID[id]
 
         /**
-         * Les six vrais jeux, dans l'ordre du hub : tout compteur de jeux
+         * Les sept vrais jeux, dans l'ordre du hub : tout compteur de jeux
          * part d'ici.
          *
          * La liste est **nommée**, et non filtrée par exclusions. Chaque
@@ -97,7 +105,7 @@ enum class JeuCarte(
          * carnet.
          */
         val JEUX: List<JeuCarte> = listOf(
-            MOTS_MELES, MOTS_MELANGES, MO_AN_KARENAJ, FRAZ_A_TWOU, MOKWARE, MO_AN_PLAS
+            MOTS_MELES, MOTS_MELANGES, MO_AN_KARENAJ, FRAZ_A_TWOU, MOKWARE, MO_AN_PLAS, LYANNAJ
         )
     }
 }

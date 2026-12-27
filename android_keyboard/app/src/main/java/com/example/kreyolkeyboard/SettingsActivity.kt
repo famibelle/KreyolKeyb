@@ -54,6 +54,7 @@ import com.example.kreyolkeyboard.cloze.ClozeDifficulty
 import com.example.kreyolkeyboard.cloze.ClozeQuestion
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseData
 import com.example.kreyolkeyboard.chassecroise.ChasseCroiseSession
+import com.example.kreyolkeyboard.lyannaj.LyannajFragment
 import com.example.kreyolkeyboard.crossword.CrosswordData
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.crossword.CrosswordGrid
@@ -2108,7 +2109,7 @@ class SettingsActivity : AppCompatActivity() {
                 Matiere.surtitre(this@SettingsActivity, "Jouer"),
                 LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
             )
-            addView(texteAccueil("les sept jeux  ›", 14f, gris, gras = true).apply {
+            addView(texteAccueil("les huit jeux  ›", 14f, gris, gras = true).apply {
                 setOnClickListener { ouvrirJeux() }
             })
         })
@@ -2144,9 +2145,9 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /**
-     * Les sept jeux de la bande, dans l'ordre du hub.
+     * Les huit jeux de la bande, dans l'ordre du hub.
      *
-     * Six d'entre eux donnent leur nom et leur couleur par [JeuCarte], qui
+     * Sept d'entre eux donnent leur nom et leur couleur par [JeuCarte], qui
      * est la source : seule la révision, qui n'est pas un jeu à cartes, est
      * écrite ici, avec le violet de sa tuile. Le hub (`GamesFragment.jeux`)
      * suit la même liste.
@@ -4250,14 +4251,15 @@ class SettingsActivity : AppCompatActivity() {
 
         addGuideSection(
             mainLayout, "#F0F8E8", "🎮 Jouer avec les mots",
-            "L'onglet « Jé » réunit six jeux de mots en kréyòl :\n" +
+            "L'onglet « Jé » réunit sept jeux de mots en kréyòl :\n" +
                     "• Mots Mêlés : retrouvez les mots cachés dans la grille.\n" +
                     "• Mots Mélangés : remettez les lettres dans l'ordre.\n" +
                     "• Mo an Karénaj : devinez le mot de 5 lettres en 6 essais.\n" +
                     "• Fraz a twou : complétez la phrase à laquelle il manque un mot.\n" +
                     "• Mokwaré : écrivez les mots dans la grille, d'après leur sens.\n" +
                     "• Mo an plas : casez les mots donnés dans la grille vide. Celui-là se " +
-                    "joue même sans connaître le kréyòl, puisque les mots vous sont donnés.\n\n" +
+                    "joue même sans connaître le kréyòl, puisque les mots vous sont donnés.\n" +
+                    "• Lyannaj : reliez les lettres d'un trait pour écrire les mots cachés.\n\n" +
                     "Chaque jeu vous dit ce que veut dire le mot trouvé."
         )
 
@@ -10261,9 +10263,7 @@ class SettingsActivity : AppCompatActivity() {
 
         private val jeux = listOf(
             // La révision en tête : c'est la seule carte qui ait quelque chose
-            // à faire aujourd'hui plutôt qu'à n'importe quel moment. Le
-            // septième jeu annoncé étant arrivé, la cale de la rangée impaire
-            // ressert : sept cartes laissent la dernière rangée à moitié vide.
+            // à faire aujourd'hui plutôt qu'à n'importe quel moment.
             Jeu("📚", "Sonjé", "Révisez vos cartes à intervalle régulier",
                 "#5E35B1") { BoiteFragment() },
             Jeu("🎲", "Mots Mêlés", "Retrouvez les mots cachés dans la grille",
@@ -10277,11 +10277,13 @@ class SettingsActivity : AppCompatActivity() {
             Jeu("🧩", "Mokwaré", "Écrivez les mots dans la grille, d'après leur sens",
                 "#C2185B") { CrosswordFragment() },
             Jeu("🔡", "Mo an plas", "Casez les mots donnés dans la grille vide",
-                "#00796B") { ChasseCroiseFragment() }
+                "#00796B") { ChasseCroiseFragment() },
+            Jeu("🔗", "Lyannaj", "Reliez les lettres d'un trait pour trouver les mots",
+                "#B23C17") { LyannajFragment() }
         )
 
         /**
-         * Tout ce qui s'ouvre dans le cadre : les sept jeux.
+         * Tout ce qui s'ouvre dans le cadre : les huit jeux.
          *
          * Le voyage s'y ouvrait aussi, par sa bannière. Depuis la 27.35.0 il
          * est la page de « Kréyòl an mwen » et n'a plus qu'une maison : la
@@ -10427,12 +10429,12 @@ class SettingsActivity : AppCompatActivity() {
 
             // Deux cartes par ligne : une carte pleine largeur pour chacun
             // aurait poussé les derniers jeux hors de l'écran, là où on ne les
-            // découvre plus. Une ligne incomplète (le nombre de jeux est
+            // découvre plus. Une ligne incomplète (un nombre de jeux
             // impair) reçoit une cale de même poids, faute de quoi sa carte
             // s'étirerait sur toute la largeur. Quatre par ligne sur une
-            // tablette couchée : les sept jeux y tiennent alors sur un écran,
+            // tablette couchée : les huit jeux y tiennent alors sur un écran,
             // au lieu de cartes de 50 cm de large qu'il fallait faire défiler.
-            colonne.addView(Matiere.surtitre(activity, "Les sept jeux").apply {
+            colonne.addView(Matiere.surtitre(activity, "Les huit jeux").apply {
                 (layoutParams as? LinearLayout.LayoutParams)?.topMargin = enDp(16)
             })
 
@@ -10636,7 +10638,7 @@ class SettingsActivity : AppCompatActivity() {
             val jeux = Carnet.jeuxRepresentes(ctx)
             tvCarnetDetail?.apply {
                 if (jeux.isEmpty()) {
-                    text = "Les six jeux y versent."
+                    text = "Les sept jeux y versent."
                     setTextColor(0xFFCFC2F0.toInt())
                 } else {
                     // Les emojis des jeux qui ont déjà donné une carte : la

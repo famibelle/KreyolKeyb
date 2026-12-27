@@ -2285,6 +2285,15 @@ object Ornement {
                 carre(-1.9f, -1.9f - 4.2f, 3.8f, false)
                 carre(-1.9f, -1.9f + 4.2f, 3.8f, false)
             }
+            // Trois lettres reliées d'un trait.
+            JeuCarte.LYANNAJ -> {
+                trait(-5f, 3.5f, 0f, -4.5f)
+                trait(0f, -4.5f, 5f, 3.5f)
+                p.style = Paint.Style.FILL
+                c.drawCircle(cx - 5f, cy + 3.5f, 2.4f, p)
+                c.drawCircle(cx, cy - 4.5f, 2.4f, p)
+                c.drawCircle(cx + 5f, cy + 3.5f, 2.4f, p)
+            }
             // Une bulle de parole : on dit bonjour.
             JeuCarte.ACCUEIL -> {
                 p.strokeWidth = 1.3f

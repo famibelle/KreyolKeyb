@@ -24,7 +24,7 @@ import com.example.kreyolkeyboard.carnet.Lieu
  * - **Pas d'objectif à thème.** Leurs niveaux à thème lisent des champs
  *   sémantiques, qu'aucune source créole ne donne (voir `CLAUDE.md`).
  *
- * Hors du voyage, tout reste ouvert : les six jeux et toutes leurs
+ * Hors du voyage, tout reste ouvert : les jeux et toutes leurs
  * difficultés. Le voyage ne ferme rien, il propose un ordre.
  *
  * Ce qui est gardé tient dans un fichier de préférences à part
@@ -89,7 +89,12 @@ object Voyage {
             get() = values().take(ordinal).sumOf { it.lieux.size } + 1
     }
 
-    /** Les six jeux qui jalonnent le voyage, dans l'ordre où ils tournent. */
+    /**
+     * Les six jeux qui jalonnent le voyage, dans l'ordre où ils tournent.
+     *
+     * Lyannaj, le septième jeu, n'y est pas : l'ajouter à la rotation
+     * changerait le jeu d'étapes déjà franchies.
+     */
     private val JEUX = listOf(
         JeuCarte.MOTS_MELES, JeuCarte.FRAZ_A_TWOU, JeuCarte.MOTS_MELANGES,
         JeuCarte.MOKWARE, JeuCarte.MO_AN_KARENAJ, JeuCarte.MO_AN_PLAS

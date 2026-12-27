@@ -59,7 +59,7 @@
         <item quantity="other">Tapé %d fois</item>
     </plurals>
     <string name="ou_trouver_titre">OÙ LE GAGNER</string>
-    <string name="ou_trouver_aucun">Ce mot n\'est dans aucune grille de Mokwaré ni de Mo an plas, ni dans les phrases de Fraz a twou. Les trois autres jeux tirent leurs mots au hasard : il peut y sortir.</string>
+    <string name="ou_trouver_aucun">Ce mot n\'est dans aucune grille de Mokwaré ni de Mo an plas, ni dans les phrases de Fraz a twou. Les quatre autres jeux tirent leurs mots au hasard : il peut y sortir.</string>
     <string name="ou_trouver_sur">sur %1$s</string>
     <plurals name="ou_trouver_grilles">
         <item quantity="one">%1$s : %2$d grille</item>
@@ -116,7 +116,7 @@
     <string name="titre_serie_complete">Série complète</string>
     <string name="titre_serie_complete_cond">Compléter une série</string>
     <string name="titre_tour_des_jeux">Tour des jeux</string>
-    <string name="titre_tour_des_jeux_cond">Une carte gagnée dans chacun des six jeux</string>
+    <string name="titre_tour_des_jeux_cond">Une carte gagnée dans chacun des sept jeux</string>
     <string name="titre_cadeau">Cadeau reçu</string>
     <string name="titre_cadeau_cond">Recevoir une carte d\'un autre téléphone</string>
     <string name="theme_du_jour_bandeau">🗓️ Thème du jour : %1$s · %2$d/%3$d</string>
@@ -181,7 +181,7 @@
     <string name="carnet_recevoir">🎁 Recevoir</string>
     <string name="carnet_tous">Tous</string>
     <string name="carnet_vide">Le carnet est vide.</string>
-    <string name="carnet_vide_explication">Chaque mot gagné dans l\'un des six jeux devient une carte et vient s\'ajouter ici. Trouvez un mot, devinez-en un, écrivez-en un : la première carte est à une partie d\'ici.</string>
+    <string name="carnet_vide_explication">Chaque mot gagné dans l\'un des sept jeux devient une carte et vient s\'ajouter ici. Trouvez un mot, devinez-en un, écrivez-en un : la première carte est à une partie d\'ici.</string>
     <string name="carte_ceder">🤝 Céder</string>
     <string name="carte_ecu_niveau">NIVEAU</string>
     <string name="carte_ecu_vues">VUES</string>
@@ -346,7 +346,7 @@
     <string name="serie_complete">Série complète : %1$s</string>
     <string name="serie_complete_court">Complète ✓</string>
     <string name="serie_enluminures">Les illustrations</string>
-    <string name="serie_jeux">Les six jeux</string>
+    <string name="serie_jeux">Les sept jeux</string>
     <string name="serie_nombres">Les nombres</string>
     <string name="serie_paysages">Les paysages</string>
     <string name="serie_progression">%1$d / %2$d</string>
@@ -440,6 +440,7 @@
     <string name="bilan_cartes_neuves">Cartes neuves</string>
     <string name="bilan_points">Points</string>
     <string name="bilan_indices">Indices</string>
+    <string name="bilan_mots_en_plus">Mots en plus</string>
     <string name="bilan_mots_trouves">Mots trouvés</string>
     <string name="bilan_mots_places">Mots placés</string>
     <string name="bilan_reprises">Reprises</string>
