@@ -261,6 +261,25 @@ class PlancheVoyageTest {
         assertEquals("la nuit n'est pas tombée sur la route", true, route.nuit)
         assertEquals("les bêtes n'ont pas suivi", true, faune.nuit)
         assertTrue("la planche ne s'est pas assombrie", clarte() < jour * 0.6f)
+        // L'étiquette et la fiche suivent, et tout ce qu'elles portent se lit
+        // encore (4,5:1, le seuil du texte courant).
+        val lus = listOf("Vwayaj", "0 / ${Voyage.taille}", "ÉTAPE 1", Voyage.etape(1)!!.nom, Voyage.etape(1)!!.jeu.nom)
+        for (mot in lus) {
+            val t = texte(vue, mot)
+            assertNotNull("« $mot » manque", t)
+            assertTrue(
+                "« $mot » ne se lit pas la nuit",
+                androidx.core.graphics.ColorUtils.calculateContrast(t!!.currentTextColor, Nuit.papier) >= 4.5
+            )
+        }
+        // Le papier lui-même : un point de la fiche, à son bord gauche.
+        val b = Bitmap.createBitmap(vue.width, vue.height, Bitmap.Config.ARGB_8888)
+        vue.draw(Canvas(b))
+        val d = resources().displayMetrics.density
+        assertEquals("la fiche est restée claire", Nuit.papier,
+            b.getPixel((16 * d).toInt(), vue.height - (40 * d).toInt()))
+        assertEquals("l'étiquette est restée claire", Nuit.papier,
+            b.getPixel((18 * d).toInt(), (30 * d).toInt()))
     }
 
     /**
@@ -292,7 +311,8 @@ class PlancheVoyageTest {
         // Les mêmes étapes de jour et de nuit, tout le long de la route.
         for (etape in intArrayOf(3, 7, 10, 14, 18, 21, 25, 31)) for (heure in intArrayOf(10, 21)) {
             Voyage.ETAPES.forEach { if (it.numero < etape && Voyage.mots(ctx, it.numero) == 0) franchir(it.numero) }
-            Voyage.prendreGain(ctx)
+            // Le gain reste à dire à une étape, pour voir aussi sa couleur.
+            if (etape == 10) franchir(9) else Voyage.prendreGain(ctx)
             ilEst(heure)
             garder(ecran(), "voyage_%02d_%s.png".format(etape, if (heure == 10) "jour" else "nuit"))
         }

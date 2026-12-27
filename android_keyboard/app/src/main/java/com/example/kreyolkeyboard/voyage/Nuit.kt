@@ -60,6 +60,8 @@ internal object Nuit {
     val papier = Color.parseColor("#1B2A38")
     val encre = Color.parseColor("#F3EBD8")
     val encreAttenuee = Color.parseColor("#AEB8BF")
+    /** Le vert du gain, éclairci : celui du jour s'éteint sur le papier de nuit. */
+    val vert = Color.parseColor("#6FD39A")
     /** Le fond derrière la route, vu à ses deux bouts. */
     val fond = Color.parseColor("#1F2F3C")
     /** Une flamme, une ampoule, une fenêtre : la même lumière chaude. */

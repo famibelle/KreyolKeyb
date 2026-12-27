@@ -54,6 +54,10 @@ class VoyageFragment : Fragment() {
     private var vue: VueVoyage? = null
     private var defilement: ScrollView? = null
     private var faune: VueFaune? = null
+    /** Les deux papiers posés sur la carte, que la nuit assombrit avec elle. */
+    private var etiquette: View? = null
+    private var tvTitre: TextView? = null
+    private var fiche: View? = null
     private var tvTotal: TextView? = null
     private var tvLieu: TextView? = null
     private var tvOu: TextView? = null
@@ -131,7 +135,7 @@ class VoyageFragment : Fragment() {
 
         // L'étiquette du titre, posée en haut à gauche : au milieu elle
         // couvrirait le panneau de région que la route peint elle-même.
-        cadre.addView(LinearLayout(ctx).apply {
+        etiquette = LinearLayout(ctx).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(14f), dp(8f), dp(14f), dp(8f))
@@ -145,12 +149,13 @@ class VoyageFragment : Fragment() {
                 gravity = Gravity.TOP or Gravity.START
                 setMargins(dp(12f), dp(12f), dp(12f), 0)
             }
-            addView(TextView(ctx).apply {
+            tvTitre = TextView(ctx).apply {
                 text = "Vwayaj"
                 textSize = 20f
                 setTypeface(null, Typeface.BOLD)
                 setTextColor(Matiere.couleur(Matiere.ENCRE))
-            })
+            }
+            addView(tvTitre)
             tvTotal = TextView(ctx).apply {
                 textSize = 15f
                 setTypeface(null, Typeface.BOLD)
@@ -158,9 +163,11 @@ class VoyageFragment : Fragment() {
                 setPadding(dp(12f), 0, 0, 0)
             }
             addView(tvTotal)
-        })
+        }
+        cadre.addView(etiquette)
 
-        cadre.addView(ficheEtape(dp = ::dp, d = d))
+        fiche = ficheEtape(dp = ::dp, d = d)
+        cadre.addView(fiche)
 
         majTout()
         return cadre
@@ -436,6 +443,17 @@ class VoyageFragment : Fragment() {
         (defilement?.background as? GradientDrawable)?.setColor(
             if (nuit) Nuit.fond else Matiere.couleur(Matiere.PAPIER)
         )
+        // L'étiquette et la fiche suivent la carte : en papier clair, elles
+        // faisaient deux lampes sur la nuit (propriétaire, 2026-12-27).
+        val papier = if (nuit) Nuit.papier else Matiere.couleur(Matiere.PAPIER)
+        val encre = if (nuit) Nuit.encre else Matiere.couleur(Matiere.ENCRE)
+        val attenuee = if (nuit) Nuit.encreAttenuee else Matiere.couleur(Matiere.ENCRE_ATTENUEE)
+        for (feuille in listOf(etiquette, fiche)) {
+            (feuille?.background as? GradientDrawable)?.setColor(papier)
+        }
+        for (t in listOf(tvTitre, tvLieu)) t?.setTextColor(encre)
+        for (t in listOf(tvTotal, tvOu, tvJeu)) t?.setTextColor(attenuee)
+        tvGain?.setTextColor(if (nuit) Nuit.vert else vert)
         defilement?.removeCallbacks(bascule)
         defilement?.postDelayed(bascule, Nuit.avantLaBascule() + 500L)
     }
@@ -490,6 +508,9 @@ class VoyageFragment : Fragment() {
         super.onDestroyView()
         vue = null
         defilement = null
+        etiquette = null
+        tvTitre = null
+        fiche = null
         tvTotal = null
         tvLieu = null
         tvOu = null
