@@ -1,6 +1,6 @@
 # Les fêtes des 32 communes, mois par mois
 
-Sert à la page « À ne pas rater » (`agenda.py`). Recherche du 26 décembre 2026, faite sur des résultats de moteur de recherche : les sites des agendas n'ont pas pu être ouverts.
+Sert à la page « À ne pas rater » (`agenda.py`). Recherche du 26 décembre 2026, complétée le 27 sur les sites des villes. Le Moule, Le Gosier et Saint-François tiennent un vrai agenda ; au 27 décembre il s'arrête à la fin de 2026.
 
 **Comment lire.** Une fête patronale dure souvent plusieurs semaines autour du jour du saint. Le jour du saint ne change pas, le programme change chaque année : demander à la mairie avant d'imprimer une date de programme.
 
@@ -55,6 +55,15 @@ Sert à la page « À ne pas rater » (`agenda.py`). Recherche du 26 décembre 2
 | Décembre | **Les Abymes** | Immaculée Conception, 8 décembre | Sûr |
 
 En gras : la commune, à sa fête patronale (les 32 y sont).
+
+## Relire les agendas des villes
+
+Le programme de 2027 y paraîtra au fil des mois. Pour chaque numéro, relire :
+
+- `https://www.lemoule.fr/spip.php?page=calendrier_quete.json&start=2027-01-01&end=2027-07-31` ; la même adresse sur `www.villedugosier.fr` et `www.villesaintfrancois.fr`.
+- `villedegoyave.fr/fr/agenda` et l'agenda de `villedevieuxhabitants.fr`, vides le 27 décembre 2026. Petit-Bourg demande un contrôle « je ne suis pas un robot » ; Baillif n'a pas répondu ; tourisme-deshaies.com n'a pas d'agenda, et n'est pas un site officiel.
+
+Vu en 2026 et pas imprimé : Ti Goziéval, le carnaval des enfants (Le Gosier, 21 janvier), KAKIKA (Belle-Plaine, 16 mai), marché aux puces du Moule le deuxième dimanche d'avril à juillet, fête du Moule en juin, Festi Danse en juillet.
 
 ## Sources
 

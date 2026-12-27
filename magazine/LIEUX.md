@@ -322,7 +322,7 @@ Les pages web n'ont été lues que par extraits de recherche. Le livre a été l
 
 ## Le calendrier (A1, A2 et B1, n° 2 à 6, avant-dernière page)
 
-Dates vérifiées le 26 décembre 2026. Les fêtes des 32 communes et leur fiabilité : `FETES.md`.
+Dates vérifiées les 26 et 27 décembre 2026, sur les sites des villes quand ils répondent. « En 2026 » s'imprime quand la ville n'a pas encore publié 2027 : à remplacer dès que la date paraît. Les fêtes des 32 communes et leur fiabilité : `FETES.md`.
 
 | Mois | Fait | Source |
 |---|---|---|
@@ -345,3 +345,14 @@ Dates vérifiées le 26 décembre 2026. Les fêtes des 32 communes et leur fiabi
 | Avril | Journée de la Terre, 22 avril | ONU, résolution 63/278, 2009 |
 | Avril | Journée du livre et du droit d'auteur, 23 avril | UNESCO, 1995 |
 | Avril | Journée internationale du jazz, 30 avril | UNESCO, novembre 2011 |
+| Janvier | Défilés du dimanche : Sainte-Anne 10, Anse-Bertrand 17, Les Abymes 24, Capesterre-Belle-Eau 31 ; Terre-de-Bas et Marie-Galante, samedi 16 | programme de Guadeloupe La 1ère, repris par actu-medias.info le 26 décembre 2026 ; Terre-de-Bas aussi sur legrandsudcaraibe.com |
+| Janvier | Marché aux puces de Saint-François, 3 janvier 2027 | villesaintfrancois.fr, article 539 |
+| Janvier, février | « Le Moule en héritage », carnaval du Moule | lemoule.fr, « Grands rendez-vous culturels » |
+| Février | Samedi 6 : groupes à peaux à Pointe-à-Pitre (Kongo Karayib) et à Sainte-Rose ; le nom de celui de Sainte-Rose varie, il n'est pas imprimé | Guadeloupe La 1ère ; carnavaldeguadeloupe.fr |
+| Février | Parade de nuit du lundi gras, Saint-François (16 février 2026) | agenda de villesaintfrancois.fr |
+| Mars | Rondes du Gran Gouzié, 29 mars 2026 | agenda de villedugosier.fr ; le-sportif.com |
+| Mars, avril | Le Moule : fête du crabe 28 mars, marché aux puces 12 avril, circuit des moulins 25 avril 2026 | agenda de lemoule.fr |
+| Avril, mai | Le Gosier : bal de quadrille 18 avril, fête du drapeau haïtien 18 mai 2026 | agenda de villedugosier.fr |
+| Mai | « Mwa Mé a Gwayav », « Mai, mois des Aïeux », « Mai Habissois » | villedegoyave.fr ; lemoule.fr ; karibinfo.com, 26 mai 2025 |
+| Mai | Terre de Blues, au week-end de la Pentecôte ; dates de 2027 pas encore officielles | jds.fr, kazamariegalante.com |
+| Mai | Cérémonie du 27 mai au fort Delgrès | karibinfo.com, 26 mai 2025 ; rci.fm |

@@ -184,6 +184,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | Moins de découpage en A1 et A2, « ça va un peu trop loin » | La grande image (A1), le jeu de l'oie (A2) ; pas de cartes à découper |
 | Un calendrier des rendez-vous du mois, à partir de janvier 2027, avec les fêtes de chaque commune | L'avant-dernière page, `agenda.py` et `FETES.md`, § 2 |
 | Des commandes de lecture moins grosses et plus claires | « Page précédente », « Page suivante », « Tous les numéros » ; barres fines, la page d'abord |
+| Les activités des communes dans le calendrier | L'encadré « Dans les communes » de `agenda.py` ; relire les agendas des villes (adresses dans `FETES.md`), écrire « en 2026 » tant que la date de 2027 n'est pas parue |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 
