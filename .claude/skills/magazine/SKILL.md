@@ -156,13 +156,13 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 1. `docs/feuilleter.html` : une ligne par numéro dans `NUMEROS` (titre, dossier, nombre de pages), et sa clé dans l'expression de `lire()`. Le spécial du 31 décembre est `#voeux`. Un n° 2 a sa clé, `#a1-n02`, placée avant `a1` dans l'expression ; garder `#a1` et `#a1-5` valables : ces liens ont été envoyés à des lecteurs.
 2. `docs/magazine.html` : la fiche du numéro, dans la section `#a1`, `#a2` ou `#b1`. « Feuilleter » est le bouton principal, « Imprimer le PDF » et « Télécharger l'EPUB » viennent après. L'image de la carte est `docs/magazine/carte-<mot>.webp`, à copier à la main. Le numéro précédent reste en ligne, à la même adresse.
 3. `docs/index.html` : la bande « Vos magazines » fait défiler tous les numéros, du plus récent au premier. Ajouter le nouveau **en tête** de la liste `#kiosque` (couverture, titre, niveau et numéro), sans retirer les autres.
-4. Ouvrir ces pages dans Chromium, à 1 280, 390 et 320 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html`, essayer « Avant », « Après », le glissé du doigt, l'agrandissement et le retour.
+4. Ouvrir ces pages dans Chromium, à 1 280, 390 et 320 px : ni débordement, ni image cassée, ni lien mort. Dans `feuilleter.html`, essayer « Page précédente », « Page suivante », le glissé du doigt, l'agrandissement et le retour.
 5. Pousser la branche de travail. **Demander avant de fusionner dans `main`**, à chaque fois : c'est ce qui met en ligne.
 6. Attendre la fin du déploiement (`pages build and deployment`), puis comparer les fichiers du site à ceux du dépôt. Vérifier trop tôt donne l'ancienne version.
 
 ## 9. La page à feuilleter
 
-`docs/feuilleter.html` est faite pour quelqu'un de peu à l'aise avec un téléphone : un lien, et la couverture s'affiche. La garder simple : deux gros boutons, un toucher pour agrandir, un bouton pour revenir. Pas de compte, de menu, de réglage ni de bibliothèque ajoutée. `#b1-4` ouvre à la page 4. En paysage à partir de 900 px, deux pages côte à côte.
+`docs/feuilleter.html` est faite pour quelqu'un de peu à l'aise avec un téléphone : un lien, et la couverture s'affiche. La garder simple : deux boutons discrets qui disent où ils mènent (« Page précédente », « Page suivante », 44 px de haut), un toucher pour agrandir, un bouton pour revenir. Pas de compte, de menu, de réglage ni de bibliothèque ajoutée. `#b1-4` ouvre à la page 4. En paysage à partir de 900 px, deux pages côte à côte.
 
 ## 10. Ce que Medhi a déjà tranché
 
@@ -182,6 +182,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | Une licence d'utilisation | Le texte de Médhi est dans `LICENCE` de `commun.py`, `LICENCE.md`, la page « Vos magazines », l'EPUB et les PDF. Ne pas le changer sans lui. `tag_assets.py` interdit la modification des PDF |
 | Moins de découpage en A1 et A2, « ça va un peu trop loin » | La grande image (A1), le jeu de l'oie (A2) ; pas de cartes à découper |
 | Un calendrier des rendez-vous du mois, à partir de janvier 2027, avec les fêtes de chaque commune | L'avant-dernière page, `agenda.py` et `FETES.md`, § 2 |
+| Des commandes de lecture moins grosses et plus claires | « Page précédente », « Page suivante », « Tous les numéros » ; barres fines, la page d'abord |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 
