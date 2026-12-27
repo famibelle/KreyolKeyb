@@ -93,6 +93,36 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Les bœufs-tirants courent par catégories A, B et C, menés par des associations, à Sainte-Anne (Grand Prix des Volcans) comme à Anse-Bertrand (Grand Prix des Titans du Nord)** : rci.fm, pages « bœufs-tirants » et résultats de Grand Prix.
 - **À Marie-Galante, les chants de labour donnaient la cadence et guidaient les bêtes ; Les Forçats (Grand-Bourg) et Les Rapides (Saint-Louis) y mènent des attelages** : fiche d'inventaire du patrimoine culturel immatériel, « Chants de labour dans les pratiques et rituels du charronnage ancestral sur l'île de Marie-Galante », culture.gouv.fr.
 - **Le bœuf créole cède la place à des croisés dans les attelages** : document de l'INRAE (hal.inrae.fr). **Aucune proportion n'est imprimée** : la source n'en donne pas.
+## « Mémoire du pays » et « Le saviez-vous ? » (A1, A2 et B1, n° 2)
+
+Tout ce qui suit a été lu dans des résultats de recherche le 27 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
+
+**A1, page 16, l'igname.**
+- **Venue avec la traite, en réserve de voyage, parce qu'elle se garde longtemps** : fiche « Igname, plante alimentaire », alimenterre.org ; « Panorama historique sur les plantes alimentaires à féculents en Afrique centrale », researchgate.net. Une espèce, *Dioscorea trifida* (kouskouch), est d'Amérique : la page ne dit donc pas « toutes les ignames ».
+- **Domestiquée en Afrique de l'Ouest depuis des millénaires** : mêmes sources. Aucune date imprimée.
+- **Le mot : nyami, « quelque chose à manger » en Guinée, puis inhame, puis igname** : Vitrine linguistique de l'OQLF, fiche « igname ».
+- **Plantée dans le jardin des esclaves** : « Mi sa yo té ka planté adan jaden kréyòl : patat, ziyanm… », Sylviane Telchid (voir B1, n° 2).
+
+**A1, page 14, le sucrier** : nectar, et sucre pris sur les tables des restaurants : allaboutbirds.org et birdscaribbean.org, « Bananaquit ». « Sikriyé » : corpus Potomitan.
+
+**A2, page 18, les rimèd razyé.**
+- **Déclaration du roi du 1er février 1743 : défense aux esclaves de composer des remèdes et de soigner, sauf la morsure de serpent, peine pouvant aller jusqu'à la mort** : Archives nationales d'outre-mer, A4 ; Lucien Peytraud, « L'esclavage aux Antilles françaises avant 1789 », livre II, chapitre VI (Wikisource, Gallica).
+- **Enregistrée à la Guadeloupe le 1er juillet 1743** : registre du Conseil souverain, série 1B (ghcaraibe.org).
+- **Loi du 27 mai 2009 (LODEOM), qui ouvre la Pharmacopée française aux plantes d'outre-mer** : assemblee-nationale.fr, questions 60800 et 81921. Les plantes y entrent en août 2013 (voir A2, page 16).
+- **Citronnelle : fièvre, rhume, toux. Gros thym : toux** : enquêtes TRAMIL, citées par une thèse de l'université des Antilles, dumas-04110768. L'usage du gros thym contre la fièvre n'y est pas retenu : ne pas l'imprimer. **Goyavier : digestion** : Pharmacopée (voir A2, page 16).
+- **Ni dose, ni recette, et le renvoi au pharmacien** : à garder à chaque plante.
+
+**A2, page 12, le mabouya** : nom rapproché de « mauvais esprit », sans danger, mange moustiques et insectes : fr.vikidia.org, « Mabuya ». Une seule source pour le sens du nom : imprimé au conditionnel. La croyance qu'il colle à la peau n'a pas été retrouvée : pas imprimée.
+
+**B1, page 18, le canal des Rotours.**
+- **Creusé de 1826 à 1829, sous le gouverneur Jean-Julien Angot, baron des Rotours, par des hommes libres et des esclaves (200 à 400 selon les sources), de la plaine de Grippon à la mer** : slaveryandremembrance.org ; lenordguadeloupe.com ; Archives départementales, « Fragment de l'histoire du canal de navigation des Rotours ».
+- **Une trentaine de morts** : lenordguadeloupe.com et Lonely Planet, pas une étude d'historien. Imprimé au conditionnel. **À vérifier aux Archives départementales.**
+- **Marais asséchés ; chalands de sucre jusqu'en 1979** : mêmes sources. La longueur varie de 6 à 10 km : pas imprimée.
+- **« Kannal Déwotou »** : dialogue entre Léontin et Dèdèt, corpus Potomitan.
+- La scène montre des chalands de canne, pas une vue exacte du canal.
+
+**B1, page 14, la mangouste** : introduite entre 1870 et 1900 contre les rats : Lorvelec et al., 2021, halshs-03150268 (RCI donne 1887, l'OFB les années 1930 : pas de date précise imprimée). Oiseaux et reptiles touchés : OFB. Proverbe : corpus Potomitan.
+
 ## A1, numéro 3 : Le carnaval
 
 - **Page 11, la mascarade.** Photo : carte postale « Guadeloupe, Basse-Terre, Mascarade », dans « Scènes des Antilles antan lontan », HC Éditions, 2009, p. 140 et 141, partie droite. **Éditeur et année inconnus** : à chercher aux Archives départementales (série 5 FI). Les trois autres photos de la double page sont de Martinique : non reprises. Du texte viennent, redits : riches et pauvres, la foule sur les trottoirs, les dames au balcon, le masque qui libère, Vaval, le Moko-Jombi sur ses échasses.

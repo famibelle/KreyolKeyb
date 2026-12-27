@@ -33,11 +33,11 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils travaillent', "Six façons de dire ce qu'on fait"), (4, 'Pour ou contre', 'Travailler le dimanche ?'), (5, 'Se présenter', "L'entretien d'embauche"), (6, 'La règle du numéro', 'Té ka, et tout revit'), (7, 'À vous de trier', 'Une fois, ou souvent ?'), (8, 'Raconter', 'Le fil du récit'), (9, 'Le bon ton', 'Tenir bon, sans se fâcher'),
        (10, 'Lecture', 'Le jardin kréyòl'), (12, 'Les mots', 'Un mot, deux usages'), (13, "À vous d'écrire", "Le portrait d'un ancien"), (14, 'An tan lontan', "La canne, du champ à l'usine"), (16, 'La plante du mois', 'Kafé, le caféier'), (17, "L'animal du mois", 'Bèf, le bœuf de travail'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Batiman, et le Mémorial ACTe'), (20, 'À ne pas rater', 'Le calendrier de janvier'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Le canal des Rotours'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Batiman, et le Mémorial ACTe'), (21, 'À ne pas rater', 'Le calendrier de janvier'), (22, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('train_canne', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', pp(LUDO, 24, 293, 1.05, geste='parler'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Bonjou !")}</div><p class="gd">« Et vous, que faites-vous dans la vie ? » La question arrive vite, et la réponse mérite mieux que deux mots. Ce mois-ci, vous parlez de votre métier, vous défendez un avis, et vous racontez le travail des anciens.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>dire ce que vous faites</li><li>répondre à un employeur</li><li>raconter une habitude passée</li><li>refuser poliment</li><li>faire un portrait</li></ul>", 'clair')
- + boite(10, 118, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair')
+ + boite(10, 118, 52, 100, f"<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 19, ou au bas de la page.</p>", 'clair')
  + mentions(226, 56, SOURCES + ' Citations : Sylviane Telchid, « Les cahiers créoles du patrimoine de la Caraïbe », n° 4, CRDP de la Guadeloupe, 2008.', 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six métiers
@@ -210,7 +210,25 @@ pages.append(rub("L'animal du mois", 'Bèf, le bœuf de travail', "Il a tiré la
  + boite(12, 244, 186, 37, '<h2><span class="cr">✎</span> Vrai ou faux ?</h2><table class="vf" style="font-size:11.4pt"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(BEF_VF, 1)) + '</table>', 'exo vserre'))
 cite('Poukisa nou ka vwè tout bèf maré bò chimen ?')
 
-# 18 mots croisés et solutions
+# 14 (encart) et 18 : la mangouste, et le canal des Rotours. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import mangous, pied_kann
+import re as _re
+_i = pages[13].rindex('style="', 0, pages[13].index('La vie en ce temps-là')); _j = pages[13].index('"', _i + 7); VIE = pages[13][_i:_j]
+assert _re.search(r'top:176\.3\d*mm.*height:100\.\d+mm', VIE), VIE
+pages[13] = pages[13].replace(VIE, _re.sub(r'height:[\d.]+mm', 'height:57mm', VIE)).replace('font-size:15.6pt;line-height:1.34', 'font-size:14.6pt;line-height:1.3') + memoire.saviez(12, 238, 186, 41, 62, '#F1DDA6', '<path d="M-2 35Q30 32 64 34.6V42H-2Z" fill="#8A5A34"/>' + ''.join(pied_kann(x, 37, k) for x, k in ((8, .56), (55, .54))) + mangous(33, 37.8, .56),
+    f'<p>Vers la fin du XIXe siècle, les planteurs font venir la <b>mangouste</b> contre les rats de la canne. Les rats sont restés. La mangouste s\'attaque aussi aux oiseaux et aux reptiles du pays.</p><p style="margin:0">{KR(cite("mété mangous an kaloj poul"))}, mettre la mangouste dans le poulailler. <small>Proverbes du site Potomitan</small></p>', '12pt')
+KAN = [('Yo ka fouyé tè-la.', 'Ils creusent la terre.', 'Yo té ka fouyé tè-la.'), ('Bato ka pòté sik.', 'Des bateaux portent du sucre.', 'Bato té ka pòté sik.'), ('Travay-la rèd.', 'Le travail est dur.', 'Travay-la té rèd.')]
+for *_, r in KAN: kr(r)
+pages.append(memoire.page('Le canal des Rotours', "Il traverse Morne-à-l'Eau sans faire de bruit. On oublie que des hommes l'ont creusé.",
+    ('chalands', ''), [('kannal-la', 'le canal', 22, 126, 34), ('bato-la', 'le bateau', 78, 127, 34)],
+    ('Des bras, et des vies', "<p>Entre 1826 et 1829, des centaines d'hommes creusent un canal entre la plaine de Grippon et la mer. Les uns sont libres, les autres esclaves. Une trentaine y seraient morts.</p><p>Le canal assèche les marais, et la canne gagne du terrain. Puis des chalands y portent le sucre, jusqu'en 1979.</p><p style='margin:0'>Il a reçu le nom du gouverneur, le baron des Rotours. Pas celui des hommes qui l'ont creusé.</p>"),
+    [('kannal', 'le canal'), ('fouyé', 'creuser'), ('tè', 'la terre'), ('sik', 'le sucre'), ('pòté', 'porter, apporter'), ('zèsklav', "l'esclave"), ('rèd', 'dur, pénible')],
+    ('À qui le nom ?', f"<p>Faut-il rebaptiser le canal, ou raconter toute son histoire sur une plaque ? Donnez votre avis : {KR('Dapré mwen, fò nou…')}</p><p style='margin:0'>Dans un dialogue du corpus, on dit {KR('kannal Déwotou')}, et l'on y attrape des crabes.</p>"),
+    ('Racontez le chantier, au passé', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.4mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(KAN, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">Attention, la phrase 3 se passe de {KR("ka")}.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(KAN, 1)), cadrage='50% 72%'))
+
+# 19 mots croisés et solutions
 DEF = dict(TRAVAY='Le sujet de ce numéro', PATWON="Il dirige l'entreprise", LAJAN='On le gagne, puis il file', JADEN='Il est kréyòl, page 10', ZOUTI='Le coutelas en est un', KANN='Elle donne le sucre', LIZIN='Le train de cannes y arrive', DIMANCH='Faut-il travailler ce jour-là ?', KONMÈS='On y vend, on y achète', TIMOUN='Ils ont besoin de leur famille', BATIMAN='La carte du numéro')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
@@ -220,9 +238,9 @@ EC = min(9.6, 94 / LX, 92 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes, ou presque.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('batiman', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Batiman, le bâtiment', h=106, pos='0% 100%')
  + carte_lue('batiman', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -233,7 +251,7 @@ pages.append(rub('La carte du numéro', 'Batiman, le bâtiment', h=106, pos='0% 
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Mimez un métier. L'autre devine : {KR('Ou ka vann pen !')} Puis on échange.</p>", 'jaune'))
 
-# 20 l'application : touches comptées par clavier.js
+# 21 le calendrier, 22 l'application : touches comptées par clavier.js
 PHRASE = 'I té ka travay adan kann.'
 import agenda; agenda.brancher()
 pages.append(agenda.page('b1-n02'))
@@ -259,6 +277,7 @@ CSS_B1 = '''.nappe{position:absolute;text-align:center;white-space:nowrap;font-s
 CSS_B1 += '''.tria{display:grid;grid-template-columns:1fr 1fr;gap:2mm 8mm}.tria p{display:flex;align-items:center;gap:3mm;margin:0;min-height:20mm;line-height:1.2}.tria span{flex:1}.tria small{display:block;margin-top:.6mm;color:#4A4234;font-weight:400}.tria i{width:9mm;height:9mm;border:.4mm solid #4A4234;background:#fff;flex:none}
 .banque{display:flex;flex-wrap:wrap;gap:2mm 3mm;margin:0 0 2.4mm}.banque b{background:var(--or);color:#1A1A1A;padding:.5mm 3mm;font-size:13pt}.conj.b1.court td{padding:1.05mm 3mm}.conj.b1.court th{padding:1mm 3mm}'''
 SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Lire'), ('marche_trois_rivieres', 'Discuter'), ('rue_schoelcher', 'Répondre'), ('train_canne', 'Comprendre'), ('riviere_peres', 'Trier'), ('traversee', 'Raconter'), ('datcha', 'Demander'), ('recolte_cacao', 'Lire'), ('riviere_peres', 'Répondre'), ('sofaia', 'Comparer'), ('mamelles', 'Écrire'), ('train_canne', 'Regarder'), ('', 'Raconter'),
-         ('bouillante', 'Planter'), ('cabrouets', 'Observer'), ('grand_etang', 'Jouer'), ('memorial_acte', 'Découvrir'), ('', 'Sortir'), ('', '')]
+         ('bouillante', 'Planter'), ('cabrouets', 'Observer'), ('grand_cul_de_sac', 'Se souvenir'), ('grand_etang', 'Jouer'), ('memorial_acte', 'Découvrir'), ('', 'Sortir'), ('', '')]
+CSS_B1 += '.page .b.serre.quinze .som{padding:.95mm 0!important}.quinze .som>div{line-height:1.02}.quinze .som strong,.quinze .som div span{line-height:1.02}.quinze .som>b{height:7mm}'      # seize lignes au sommaire
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 2', SUITE, 'b1', range(1, 22))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 2', SUITE, 'b1', range(1, 23))

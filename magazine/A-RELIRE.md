@@ -211,6 +211,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Yo ka manjé, yo ka palé, yo ka ri.
 - [ ] Apwé, Albè ka di : « Manjé-lasa bon bon bon ! An pa fen ankò ! »
 - [ ] Dimanch a Man Titin
+- [ ] Gadé sikriyé-la !
 
 **Page 15**
 
@@ -220,6 +221,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] A midi, an ka manjé
 
 **Page 16**
+
+- [ ] An pa enmé ziyanm.
+- [ ] Nou pa ka manjé ziyanm.
+- [ ] Ziyanm-la pa kuit.
+- [ ] On moso ziyanm, souplé !
+- [ ] An enmé ziyanm.
+- [ ] Nou ka manjé ziyanm.
+- [ ] Ziyanm-la kuit.
+
+**Page 17**
 
 - [ ] An pa enmé kafé.
 - [ ] Ou pa fen ?
@@ -233,11 +244,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Man Titin cho
 - [ ] Yo kontan
 
-**Page 17**
+**Page 18**
 
 - [ ] Ban-mwen kilibibi, souplé.
 
-**Page 18**
+**Page 19**
 
 - [ ] Bon lanné !
 - [ ] Annou gadé kannaval-la !
@@ -245,7 +256,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Nou ka dansé !
 - [ ] Nou ka manjé ansanm.
 
-**Page 19**
+**Page 20**
 
 - [ ] Ka ou vlé manjé ?
 
@@ -1050,6 +1061,10 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pa kouri, ou ni lafyèv !
 - [ ] Fò ou bwè dlo, ka fè cho.
 
+**Page 2**
+
+- [ ] Rimèd razyé
+
 **Page 3**
 
 - [ ] Bonjou ! Ès ou té ké pé ban-mwen on randévou ?
@@ -1060,6 +1075,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Kò an mwen pa bon.
 - [ ] Bonjou, misyé ! Ki koté ou ni mal ?
 - [ ] Gòj an mwen ka fè mwen mal.
+- [ ] An ni lafyèv.
 
 **Page 4**
 
@@ -1142,6 +1158,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] onlo dlo
 - [ ] té ka li
 - [ ] bò kabann-la
+- [ ] Mabouya ka manjé moustik.
 
 **Page 13**
 
@@ -1152,7 +1169,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ka i mandé ?
 - [ ] Doktè-la di mwen
 - [ ] Apwé, an
-- [ ] Rimèd razyé
 
 **Page 14**
 
@@ -1175,14 +1191,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] bwa denn
 
-**Page 19**
+**Page 20**
 
 - [ ] Pongnèt an mwen ka fè mwen mal.
 - [ ] bwè dlo-la, i pa bon.
 - [ ] kouri, ou ni lafyèv !
 - [ ] bwè dlo, ka fè cho.
 
-**Page 20**
+**Page 21**
 
 - [ ] Bon lanné ! Ou vlé vin manjé akaz ?
 - [ ] Ou vlé vin vwè kannaval-la èvè nou ?
@@ -1190,7 +1206,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ola défilé-la ka pasé ?
 - [ ] Ou vlé vin manjé èvè nou ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Bonjou Ludo ! Ki jan a-w ?
 - [ ] Awa, tèt an mwen ka fè mwen mal.
@@ -2366,16 +2382,27 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Yo té ka fouyé tè-la.
+- [ ] Bato té ka pòté sik.
+- [ ] Travay-la té rèd.
+- [ ] Dapré mwen, fò nou…
+- [ ] Yo ka fouyé tè-la.
+- [ ] Bato ka pòté sik.
+- [ ] Travay-la rèd.
+- [ ] kannal-la
+
+**Page 19**
+
 - [ ] sé la ki ni bon fréchè
 - [ ] bò on rivyè
 - [ ] onpil kalité pwa
 - [ ] asi on mòn ou byen adan on fon
 
-**Page 19**
+**Page 20**
 
 - [ ] Ou ka vann pen !
 
-**Page 20**
+**Page 21**
 
 - [ ] Ka ou vlé chanjé lanné-lasa ?
 - [ ] Ès tout moun enmé kannaval ?
@@ -2383,7 +2410,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Kimoun ka nétwayé lari-la apré ?
 - [ ] Ki manjé ka fè-w sonjé fanmi a-w ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ki travay granpapa a-w té ka fè ?
 - [ ] I té ka travay adan kann.

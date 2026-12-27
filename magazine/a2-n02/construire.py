@@ -49,11 +49,11 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Prendre rendez-vous', 'Au téléphone, avec le cabinet'), (4, 'Une scène, six répliques', 'Au cabinet'), (6, 'La règle du numéro', "J'ai mal : la personne, deux fois"), (7, 'Le corps', 'Où avez-vous mal ?'), (8, 'Donner un conseil', 'Il faut, il ne faut pas'),
        (9, "Le jeu de l'oie", 'Sur pied'), (11, 'En cas d\'urgence', "Vite, de l'aide !"), (12, 'Lecture', 'Ludo est malade'), (14, 'An tan lontan', 'Les bains de Dolé'), (16, 'La plante du mois', 'Gouyav, le goyavier'), (17, "L'animal du mois", 'Moustik, le moustique'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pongnèt, et la cascade'), (20, 'À ne pas rater', 'Le calendrier de janvier'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Rimèd razyé, les plantes qui soignent'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Pongnèt, et la cascade'), (21, 'À ne pas rater', 'Le calendrier de janvier'), (22, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('ravine_chaude', 'width:100%;height:100%;display:block', '0% 100%') + svg('0 0 70 297', pp(DOK, 23, 293, 1.05, geste='salut'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ki jan a-w ?")}</div><p class="gd">« Comment vas-tu ? » D\'habitude, on répond que tout va bien. Et les autres jours ? Ce mois-ci, Ludo a mal à la gorge. Il appelle, il consulte, il se repose. Vous apprendrez à dire ce qui ne va pas, et à aider quelqu\'un.</p>')
  + boite(76, 69, 122, 155, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>prendre un rendez-vous</li><li>dire où vous avez mal</li><li>répondre au médecin</li><li>donner un conseil</li><li>appeler à l'aide</li></ul>", 'clair')
- + boite(10, 122, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p><p>Ce magazine apprend des mots. <b>Il ne remplace pas un médecin.</b></p>', 'clair')
+ + boite(10, 122, 52, 96, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 19.</p><p>Ce magazine apprend des mots. <b>Il ne remplace pas un médecin.</b></p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 le rendez-vous
@@ -210,7 +210,24 @@ pages.append(rub("L'animal du mois", 'Moustik, le moustique', "Il y a une quaran
  + boite(12, 244, 186, 37, '<h2><span class="cr">✎</span> Vrai ou faux ?</h2><table class="vf" style="font-size:11.6pt"><tr><th></th><th>vrai</th><th>faux</th></tr>' + ''.join(f'<tr><td>{i}. {q}</td><td><i></i></td><td><i></i></td></tr>' for i, (q, _) in enumerate(MOU_VF, 1)) + '</table>', 'exo vserre'))
 cite('An alèrjik a piké a moustik.')
 
-# 18 mots croisés
+# 12 (encart) et 18 : le mabouya, et les rimèd razyé. Sources dans LIEUX.md. Aucune dose, aucune recette.
+import memoire; memoire.brancher()
+from memoire import sitwonel, gwo_ten, mabouya
+pages[11] += memoire.saviez(12, 238, 118, 44, 38, '#F3E3C2', '<path d="M0 0H38V44H0Z" fill="#E9D3A6"/>' + ''.join(f'<path d="M0 {y}H38" stroke="#C9AE7C" stroke-width=".6"/>' for y in (9, 20, 31, 42)) + mabouya(20, 23, .62, -52),
+    f'<p>Le <b>mabouya</b> fait peur : son nom voudrait dire « mauvais esprit ». Il est pourtant sans danger, et mange les moustiques de la page 17.</p><p style="margin:0">{KR("Mabouya ka manjé moustik.")}<br>Le mabouya mange les moustiques.</p>', '12pt')
+RAZ = [('An ka tousé.', 'Je tousse.', 'B'), ('An ni lafyèv.', "J'ai de la fièvre.", 'A'), ('Vant an mwen ka fè mwen mal.', "J'ai mal au ventre.", 'C')]
+pages.append(memoire.page(kr('Rimèd razyé'), "Les remèdes des bois et du jardin. Un savoir interdit, transmis quand même, puis reconnu.",
+    ('sofaia', '<path d="M-2 38Q46 32 93 37T188 35V80H-2Z" fill="#6FA552"/>' + herbe(-2, 62, 190, 18) + pp(TITIN, 28, 74, .84, geste='parler') + pp(NINA, 164, 74, .84, inv=True)
+        + sitwonel(71, 68, .9) + gwo_ten(103, 68, .8) + pied_gouyavier(135, 68, .84)),
+    [],
+    ('Un savoir qui a résisté', "<p>En 1743, le roi défend aux esclaves des colonies de préparer des remèdes et de soigner les malades. La peine peut aller jusqu'à la mort. La Guadeloupe enregistre le texte la même année.</p><p>Le savoir passe pourtant, de bouche à oreille, du jardin à la case.</p><p style='margin:0'>Longtemps encore, ces plantes restent absentes du registre officiel. La loi de 2009 leur en ouvre la porte.</p>"),
+    [('rimèd', 'le remède'), ('razyé', 'les broussailles'), ('fèy', 'la feuille'), ('jaden', 'le jardin'), ('dòktè-fèy', 'qui soigne par les plantes'), ('swen', 'le soin'), ('konnèt', 'connaître')],
+    ('Trois plantes, trois usages', "<p style='margin:0 0 1mm'><b>A. La citronnelle :</b> le rhume, la toux, la fièvre.<br><b>B. Le gros thym :</b> la toux.<br><b>C. La feuille de goyavier :</b> la digestion.</p><p style='margin:0'>C'est la tradition, pas une ordonnance. <b>Avant d'en prendre, demandez à un pharmacien.</b></p>"),
+    ('Quelle plante, autrefois ?', '<p style="margin:0 0 1mm">Écrivez A, B ou C.</p>' + ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap;flex:1">{i}. {KR(a)}</span><i style="flex:0 0 11mm"></i></p>' for i, (a, _, _) in enumerate(RAZ, 1))),
+    ' · '.join(f'{i}. {r}' for i, (*_, r) in enumerate(RAZ, 1)) + '. La citronnelle convient aussi pour la toux.', cadrage='50% 0%')
+ + ''.join(f'<div class="nappe" style="left:{x}mm;top:138mm;width:{l}mm;padding:1.4mm 0"><b style="font-size:11.4pt">{t}</b></div>' for t, x, l in (('A. la citronnelle', 66, 34), ('B. le gros thym', 102, 30), ('C. le goyavier', 134, 28))))
+
+# 19 mots croisés
 DEF = dict(TÈT='Elle porte le chapeau', GÒJ='Ludo y a mal', LAFYÈV='Elle fait monter le thermomètre', DOKTÈ='On prend rendez-vous pour le voir', LOPITAL="L'ambulance y conduit", PONGNÈT='Entre la main et le bras', RIMÈD="Il est écrit sur l'ordonnance", SOUP='Man Titin en apporte une', LINÈT='Pour mieux voir', LAGRIP='Elle cloue Ludo au lit', MALDAN='On appelle le dentiste')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
@@ -221,10 +238,10 @@ EC = min(9.6, 94 / LX, 88 / HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et avec les accents.')
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 16', num_l(b for _, b in GOU_EX)) + S('Page 17', ' · '.join(f'<b>{i}</b> {"vrai" if v else "faux"}' for i, (_, v) in enumerate(MOU_VF, 1))) + S('Page 19', num_l(a for a, _ in WL))
-  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(60, 50*LX/HX):.1f}mm;height:{min(60, 50*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+ + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 13', num_l(b for _, b in QR)) + S('Page 16', num_l(b for _, b in GOU_EX)) + S('Page 17', ' · '.join(f'<b>{i}</b> {"vrai" if v else "faux"}' for i, (_, v) in enumerate(MOU_VF, 1))) + S('Page 20', num_l(a for a, _ in WL))
+  + '<h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(60, 50*LX/HX):.1f}mm;height:{min(60, 50*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('pongnèt', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Pongnèt, et la cascade', h=96, pos='40% 100%').replace('@D@', 'cascade_ecrevisses')
  + carte_lue('pongnet', 138, 36, 46, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -235,7 +252,7 @@ pages.append(rub('La carte du numéro', 'Pongnèt, et la cascade', h=96, pos='40
  + boite(116, 205, 82, 26, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 239, 186, 43, f'<h2><span class="cr">✎</span> {kr("Fò ou")} (il faut que tu) ou {kr("Pa")} (ne… pas) ?</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0">{i}. <i></i> <b class="kr">{c}</b></p>' for i, (_, c) in enumerate(WL, 1)) + f'</div><p class="lig" style="margin:0">{KR("Fò nou")} <i></i></p>', 'exo'))
 
-# 20 l'application : touches comptées par clavier.js
+# 21 le calendrier, 22 l'application : touches comptées par clavier.js
 PHRASE = 'Awa, tèt an mwen ka fè mwen mal.'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a2-n02'))
@@ -246,5 +263,5 @@ pages.append(promo('a2-n02', 'ravine_chaude_haut', 'Ça ne va pas ?<br>Dites-le.
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Appeler'), ('bains_jaunes', 'Lire'), ('', 'Répondre'), ('desirade', 'Comprendre'), ('grande_anse', 'Nommer'), ('ilet_gosier', 'Conseiller'), ('', 'Jouer'), ('', 'Réviser'),
          ('desirade', 'Agir'), ('grande_anse', 'Lire'), ('ravine_chaude', 'Écrire'), ('ravine_chaude', 'Regarder'), ('', 'Raconter'),
-         ('traversee', 'Planter'), ('place_victoire', 'Observer'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 22))
+         ('traversee', 'Planter'), ('place_victoire', 'Observer'), ('traversee', 'Se souvenir'), ('ilet_gosier', 'Jouer'), ('cascade_ecrevisses', 'Découvrir'), ('', 'Sortir'), ('', '')]
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 2', SUITE, 'a2', range(1, 23))
