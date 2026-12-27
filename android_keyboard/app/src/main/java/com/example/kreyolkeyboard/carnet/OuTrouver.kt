@@ -12,7 +12,7 @@ import com.example.kreyolkeyboard.crossword.CrosswordData
  *
  * Ne dit que ce que le code sait vraiment : les grilles de Mokwaré et de
  * Mo an plas, et les phrases de Fraz a twou, sont livrées dans l'APK et se
- * comptent. Les trois autres jeux tirent leurs mots au hasard dans le
+ * comptent. Les quatre autres jeux tirent leurs mots au hasard dans le
  * dictionnaire : promettre un mot à Mo an Karénaj serait une promesse qu'on
  * ne tient pas.
  *

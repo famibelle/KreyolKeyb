@@ -130,9 +130,10 @@ Cette approche garantit des suggestions **authentiques** et **culturellement app
 - Des **phrases d'exemple** sur 548 mots : des extraits d'auteurs guadeloupéens avec leur crédit, et des phrases de Chalviraj avec leur traduction
 - Les **mots voisins** s'ouvrent d'un toucher
 
-### 🎮 **Six jeux de mots**
+### 🎮 **Sept jeux de mots**
 *Mots Mêlés*, *Mots Mélangés*, *Mo an Karénaj*, *Fraz a twou* (389 phrases à trous),
-*Mokwaré* (180 grilles de mots croisés) et *Mo an plas* (180 grilles). Ils ne tirent
+*Mokwaré* (180 grilles de mots croisés), *Mo an plas* (180 grilles) et *Lyannaj* (des
+lettres en rond à relier d'un trait). Ils ne tirent
 que dans des mots qui ont une traduction à montrer : un jeu qui ne sait pas dire ce que
 son mot veut dire n'apprend que l'orthographe.
 

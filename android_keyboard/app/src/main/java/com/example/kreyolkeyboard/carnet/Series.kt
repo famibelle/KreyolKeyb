@@ -23,7 +23,7 @@ import org.json.JSONObject
  *   `creole_series.json`, que `Dictionnaires/generate_blasons.py` écrit à
  *   côté de `creole_blasons.json` (24.0.0). Absent, la série est vide et le
  *   carnet ne l'affiche pas ;
- * - [JEUX] : une carte de chacun des six jeux ;
+ * - [JEUX] : une carte de chacun des sept jeux ;
  * - [PAYSAGES] : chaque lieu des cartes à chacune de ses quatre heures ;
  * - [ANTAN] : l'édition spéciale « An tan lontan », les seize scènes d'autrefois
  *   à leurs quatre heures, hors de l'album des paysages (27.10.0). Ses cartes

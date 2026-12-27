@@ -5,6 +5,19 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.36.0] - 2026-12-27
+
+Un septième jeu : reliez les lettres d'un trait pour trouver les mots cachés.
+
+### ✨ Ajouté
+
+- **« Lyannaj », des lettres à relier du doigt** : cinq à sept lettres de bois sont posées en rond dans un kwi, et l'on glisse de l'une à l'autre pour écrire les mots cachés dans la grille. Le sens français du mot cherché est toujours affiché : on devine un mot kréyòl, pas une anagramme. Chaque mot trouvé rejoint le carnet, même s'il n'était pas demandé. « Indice » écrit une lettre, « Mélanger » change leur ordre. On peut aussi toucher les lettres une à une, avec un lecteur d'écran compris. « Lyannaj » veut dire lien, liaison, solidarité.
+
+### 🔧 Modifié
+
+- **Lyannaj remplace Mo an Karénaj dans le voyage** : deviner un mot de cinq lettres sans aucun indice arrêtait les plus jeunes, et une étape qu'on ne passe pas ferme toutes les suivantes. Les étapes déjà franchies le restent, et Mo an Karénaj se joue toujours depuis l'onglet Jé.
+- La série et le titre qui demandaient une carte de chacun des six jeux en demandent sept. Un titre déjà gagné reste gagné.
+
 ## [27.35.0] - 2026-12-26
 
 « Kréyòl an mwen » ouvre maintenant sur votre voyage à travers la Guadeloupe.

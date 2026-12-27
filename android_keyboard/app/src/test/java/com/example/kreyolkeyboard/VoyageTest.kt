@@ -26,9 +26,9 @@ import org.robolectric.annotation.Config
  *   étape qui compterait sur un ordinal se tromperait au prochain ajout ;
  * - **une étape ne compte que la partie qu'elle a demandée** : le jeu de
  *   l'étape, au moins à sa difficulté, et au moins un mot trouvé. Une partie
- *   de Mo an Karénaj perdue montre le mot sans le faire trouver ;
+ *   de Lyannaj écrite par les indices montre les mots sans les faire trouver ;
  * - **l'ordre ne s'ouvre que pas à pas**, ce qui est tout ce que le voyage
- *   impose : hors de lui, les six jeux restent ouverts à toutes leurs
+ *   impose : hors de lui, les jeux restent ouverts à toutes leurs
  *   difficultés.
  */
 @RunWith(RobolectricTestRunner::class)
@@ -68,7 +68,7 @@ class VoyageTest {
 
     @Test
     fun `seuls les jeux qui ont une difficulte en recoivent une`() {
-        val avec = setOf(JeuCarte.FRAZ_A_TWOU, JeuCarte.MOKWARE, JeuCarte.MO_AN_PLAS)
+        val avec = setOf(JeuCarte.FRAZ_A_TWOU, JeuCarte.MOKWARE, JeuCarte.LYANNAJ, JeuCarte.MO_AN_PLAS)
         Voyage.ETAPES.forEach { etape ->
             if (etape.jeu in avec) {
                 assertTrue(
@@ -79,8 +79,9 @@ class VoyageTest {
                 assertNull("étape ${etape.numero} : ce jeu n'a pas de niveaux", etape.palier)
             }
         }
-        // Les six jeux jalonnent le voyage : aucun n'est oublié.
-        assertEquals(6, Voyage.ETAPES.map { it.jeu }.toSet().size)
+        // Tous les jeux jalonnent le voyage, sauf Mo an Karénaj, trop difficile
+        // pour des enfants : Lyannaj a pris sa place.
+        assertEquals(JeuCarte.JEUX.toSet() - JeuCarte.MO_AN_KARENAJ, Voyage.ETAPES.map { it.jeu }.toSet())
     }
 
     @Test
@@ -92,6 +93,16 @@ class VoyageTest {
         assertTrue(Voyage.ouverte(ctx, 2))
         assertEquals(2, Voyage.actuelle(ctx))
         assertEquals(1, Voyage.franchies(ctx))
+    }
+
+    /** Une étape gagnée quand elle se jouait à Mo an Karénaj reste gagnée. */
+    @Test
+    fun `changer le jeu d'une etape ne la referme pas`() {
+        val etape = Voyage.ETAPES.first { it.jeu == JeuCarte.LYANNAJ }
+        ctx.getSharedPreferences("kreyol_voyage_prefs", Context.MODE_PRIVATE)
+            .edit().putInt("e_${etape.numero}", 1).commit()
+        assertTrue(Voyage.franchie(ctx, etape.numero))
+        assertTrue(Voyage.ouverte(ctx, etape.numero + 1))
     }
 
     @Test

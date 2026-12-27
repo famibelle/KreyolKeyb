@@ -55,7 +55,7 @@ class SeriesTest {
     fun laSerieDesJeuxIgnoreLaBienvenue() {
         val cartes = listOf(carte("kréyòl", 1, setOf(JeuCarte.ACCUEIL)))
         val a = Series.avancement(Serie.JEUX, cartes, { it }, { null }, emptyList())
-        assertEquals(6, a.total)
+        assertEquals(7, a.total)
         assertEquals(0, a.remplis)
     }
 
