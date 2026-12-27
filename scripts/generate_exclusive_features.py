@@ -52,6 +52,34 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.37.0": [
+        {
+            "emoji": "\U0001F5FA\uFE0F",
+            "title": "Votre voyage prend toute la page",
+            "description": (
+                "Le chemin \u00e0 travers la Guadeloupe occupe maintenant la "
+                "page enti\u00e8re, d'un bord \u00e0 l'autre : vous voyez deux "
+                "fois plus de route d'un coup d'\u0153il. Le titre et vos "
+                "\u00e9tapes franchies tiennent sur une petite \u00e9tiquette "
+                "de papier, et le lieu o\u00f9 vous en \u00eates se lit sur "
+                "une feuille pos\u00e9e en bas, avec le bouton pour jouer "
+                "juste \u00e0 c\u00f4t\u00e9 de son nom. Votre niveau et les "
+                "mots qu'il vous reste avant le suivant passent sous la "
+                "carte, et un toucher ouvre toujours vos chiffres en entier. "
+                "O\u00f9 le trouver : la quatri\u00e8me destination, en bas de "
+                "l'\u00e9cran."
+            ),
+            "image": "Screenshots/nouveaute_27.37.0_voyage_en_grand.png",
+            "image_alt": (
+                "L'onglet Kr\u00e9y\u00f2l an mwen : la carte du voyage sur "
+                "toute la page, avec Fort Delgr\u00e8s, Morne-\u00e0-l'Eau, le "
+                "M\u00e9morial ACTe et la Place de la Victoire ; une "
+                "\u00e9tiquette de papier « Vwayaj, 0 / 32 » en haut \u00e0 "
+                "gauche, la feuille de l'\u00e9tape et son bouton Jouer en "
+                "bas, puis la bande vert sarcelle du niveau sous la carte."
+            ),
+        },
+    ],
     "27.36.0": [
         {
             "emoji": "\U0001F517",

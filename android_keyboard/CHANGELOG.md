@@ -5,6 +5,17 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.37.0] - 2026-12-27
+
+Votre voyage à travers la Guadeloupe prend toute la page.
+
+### 🔧 Modifié
+
+- **La carte en grand** : dans « Kréyòl an mwen », le chemin occupe maintenant la page entière, d'un bord à l'autre. Vous voyez deux fois plus de route d'un coup d'œil, et vous en suivez le fil sans vous arrêter à chaque écran.
+- **Le titre posé sur la carte** : « Vwayaj » et vos étapes franchies tiennent sur une petite étiquette de papier, en haut à gauche, qui ne mange plus la carte.
+- **L'étape sur une feuille** : le lieu où vous en êtes, son jeu et les mots que vous y avez gagnés se lisent sur une feuille posée en bas de la carte, avec le bouton pour jouer juste à côté du nom. Le chemin continue dessous au lieu de s'arrêter.
+- **Votre niveau sous la carte** : votre palier, les mots qu'il vous reste avant le suivant et vos mots découverts tiennent en une bande sous le voyage, et un toucher ouvre toujours vos chiffres en entier.
+
 ## [27.36.0] - 2026-12-27
 
 Un septième jeu : reliez les lettres d'un trait pour trouver les mots cachés.
