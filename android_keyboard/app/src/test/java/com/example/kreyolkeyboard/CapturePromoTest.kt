@@ -23,10 +23,12 @@ import com.example.kreyolkeyboard.carnet.Booster
 import com.example.kreyolkeyboard.carnet.Carillon
 import com.example.kreyolkeyboard.carnet.Carnet
 import com.example.kreyolkeyboard.carnet.CarteCarnet
+import com.example.kreyolkeyboard.carnet.CarteOrnee
 import com.example.kreyolkeyboard.carnet.Dechirure
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.LecteurCartes
 import com.example.kreyolkeyboard.carnet.Lieu
+import com.example.kreyolkeyboard.carnet.Ornement
 import com.example.kreyolkeyboard.carnet.Rarete
 import com.example.kreyolkeyboard.crossword.CrosswordDifficulty
 import com.example.kreyolkeyboard.lyannaj.LyannajFragment
@@ -392,6 +394,39 @@ class CapturePromoTest {
             journal.append("${x.toInt()} ${y.toInt()} ${carte.rotationY}\n")
         }
         fichier("pouce/journal.txt").writeText(journal.toString())
+    }
+
+    /** Deux vraies cartes et leur dos, détourés, pour la partie sur la table. */
+    @Test
+    fun table() {
+        TranslationDictionary.charger(ctx)
+        TranslationDictionary.chargerExemples(ctx)
+        Carnet::class.java.getDeclaredField("charge").apply { isAccessible = true }.setBoolean(Carnet, false)
+        Carnet.charger(ctx)
+        attendre(2000)
+        val mots = mapOf("kaz" to "kaz", "zannanna" to "zannanna")
+        for ((mot, nom) in mots) {
+            Carnet.ajouter(ctx, mot, JeuCarte.LYANNAJ)
+            val contenu = CarteCarnet.contenu(ctx, Carnet.cartes(ctx).first { it.forme == mot })
+            println("carte $mot ${contenu.rarete} ${contenu.glose}")
+            val carte = CarteCarnet.complete(ctx, contenu).also { (it as? CarteOrnee)?.enTheatre() }
+            carte.measure(View.MeasureSpec.makeMeasureSpec(900, View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
+            carte.layout(0, 0, carte.measuredWidth, carte.measuredHeight)
+            detourer(carte.measuredWidth, carte.measuredHeight, "table/$nom") { carte.draw(it) }
+        }
+        val logo = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.logo_potomitan)
+        detourer(900, 1320, "table/dos") {
+            it.scale(3f, 3f)
+            Ornement.dosOrne(it, Rarete.COMMUN, Carnet.COULEUR, "Sanblé", logo)
+        }
+    }
+
+    private fun detourer(l: Int, h: Int, nom: String, dessin: (Canvas) -> Unit) {
+        val b = Bitmap.createBitmap(l, h, Bitmap.Config.ARGB_8888)
+        dessin(Canvas(b))
+        fichier("$nom.png").outputStream().use { b.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        b.recycle()
     }
 
     // ------------------------------------------------------------- le voyage

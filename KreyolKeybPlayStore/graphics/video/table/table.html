@@ -1,0 +1,54 @@
+<!doctype html><!-- La partie de cartes. `rendu(t)` dessine l'instant t ; voir rendre.js. Scène reprise de LuxKeyb. --><meta charset=utf8>
+<link rel=stylesheet href=/fredoka-embed.css><style>
+*{margin:0;box-sizing:border-box}body{width:1080px;height:1920px;overflow:hidden;background:#F5F2EA;font-family:Fredoka;font-weight:700;color:#1C2624;position:relative}
+canvas{position:absolute;inset:0}#ui{position:absolute;inset:0}.e{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.g{background:#0E6E76;color:#fff;font-size:54px;padding:10px 38px 12px;border-radius:60px;box-shadow:0 8px 24px #0006;border:5px solid #fff}
+.t{display:flex;gap:7px}.t b{width:66px;height:72px;border-radius:10px;background:#fffdf8;box-shadow:0 5px 0 #0E6E76,0 9px 14px #0006;font-size:48px;line-height:70px;text-align:center;color:#0E6E76}.t.o b{box-shadow:0 5px 0 #8d8d85,0 9px 14px #0005;color:#4B5750}</style><div id=ui></div>
+<script type=module>
+import * as T from '/three.module.js'
+const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(1080,1920);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping
+document.body.prepend(R.domElement)
+const S=new T.Scene,L=new T.TextureLoader
+const tex=async u=>{const t=await L.loadAsync(u);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t}
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647
+function bois(){const c=document.createElement('canvas');c.width=2048;c.height=2048;const x=c.getContext('2d');const n=7,h=2048/n
+ for(let i=0;i<n;i++){const l=44+rnd()*9;x.fillStyle=`hsl(${27+rnd()*4},46%,${l}%)`;x.fillRect(0,i*h,2048,h)
+  x.save();x.beginPath();x.rect(0,i*h,2048,h);x.clip()
+  for(let k=0;k<70;k++){const y=i*h+rnd()*h,a=4+rnd()*14,p=rnd()*6,f=1+rnd()*2;x.strokeStyle=`hsla(${22+rnd()*8},50%,${rnd()<.6?l-14:l+9}%,${.1+rnd()*.25})`;x.lineWidth=1+rnd()*4;x.beginPath();for(let u=0;u<=2048;u+=32)x.lineTo(u,y+a*Math.sin(p+f*u/500));x.stroke()}
+  x.restore();x.fillStyle='#3a1f0c99';x.fillRect(0,i*h,2048,4);x.fillStyle='#ffffff22';x.fillRect(0,i*h+4,2048,2)}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=16;return t}
+const std=(o)=>new T.MeshStandardMaterial({roughness:.6,...o})
+S.add(new T.HemisphereLight(0xffffff,0xc9a27a,2.1))
+const sun=new T.DirectionalLight(0xfff0d8,2.3);sun.position.set(-26,46,8);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-45,right:45,top:45,bottom:-45,far:120});sun.shadow.radius=5;sun.shadow.bias=-.0006;S.add(sun)
+function table(w,p){const s=new T.Shape,r=5,a=w/2,b=p/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b)
+ const g=new T.ExtrudeGeometry(s,{depth:2,bevelEnabled:true,bevelSize:.4,bevelThickness:.4,bevelSegments:4});const t=bois();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/56,1/56);t.offset.set(.5,.5)
+ const m=new T.Mesh(g,[std({map:t,roughness:.55}),std({color:0x8a5428})]);m.rotation.x=-Math.PI/2;m.position.y=-2.4;m.receiveShadow=true;S.add(m)}
+const faces={};for(const n of['kaz','zannanna','dos'])faces[n]=await tex(`/cartes/${n}.png`)
+const pg=new T.PlaneGeometry(6.3,9.24),mat=n=>new T.MeshStandardMaterial({map:faces[n],alphaTest:.5,roughness:.45})
+function carte(n,x,z,rot=0,y=.05){const g=new T.Group;for(const[f,r,dy]of[[n,-Math.PI/2,.012],['dos',Math.PI/2,-.012]]){const m=new T.Mesh(pg,mat(f));m.castShadow=m.receiveShadow=true;m.rotation.set(r,0,r>0?Math.PI:0);m.position.y=dy;g.add(m)}g.position.set(x,y,z);g.rotation.order='YXZ';g.rotation.y=rot;S.add(g);return g}
+function paquet(x,z,rot,h=1.4){for(let i=0;i<=h/.07;i++)carte('dos',x+(rnd()-.5)*.12,z+(rnd()-.5)*.12,rot+(rnd()-.5)*.03,.04+i*.07)}
+function lueur(x,z,rot,w,h,coul,y=.03){const c=document.createElement('canvas');c.width=512;c.height=640;const q=c.getContext('2d');q.shadowColor=coul;q.shadowBlur=70;q.fillStyle=coul;for(let i=0;i<3;i++){q.beginPath();q.roundRect(100,100,312,440,26);q.fill()}
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const m=new T.Mesh(new T.PlaneGeometry(w*512/312,h*640/440),new T.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));m.rotation.set(-Math.PI/2,0,rot);m.position.set(x,y,z);S.add(m);return m}
+function tasse(x,z,c,liq,rot=0){const g=new T.Group,pr=[[0,.0],[2.1,0],[2.5,.5],[2.7,5.2],[2.45,5.2],[2.25,.6],[0,.5]].map(a=>new T.Vector2(...a));const m=new T.Mesh(new T.LatheGeometry(pr,64),std({color:c,roughness:.3,side:T.DoubleSide}));const l=new T.Mesh(new T.CircleGeometry(2.42,48),std({color:liq,roughness:.2}));l.rotation.x=-Math.PI/2;l.position.y=4.4;const a=new T.Mesh(new T.TorusGeometry(1.35,.33,16,40),m.material);a.position.set(3.3,2.8,0);for(const o of[m,l,a]){o.castShadow=o.receiveShadow=true;g.add(o)}g.position.set(x,0,z);g.rotation.y=rot;S.add(g)}
+const cam=new T.PerspectiveCamera(38,1080/1920,1,400);const U=document.getElementById('ui')
+const vue=(dy)=>{cam.setViewOffset(1080,1920,0,-dy,1080,1920);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
+const pt=(x,y,z)=>{const p=new T.Vector3(x,y,z).project(cam);return[(p.x+1)*540,(1-p.y)*960]}
+let H='';const nb='\u00a0'
+const cl=v=>Math.max(0,Math.min(1,v)),mx=(t,a,b)=>cl((t-a)/(b-a)),ea=u=>1-(1-u)**3,ss=u=>u*u*(3-2*u),lr=(a,b,u)=>a+(b-a)*u
+const pop=(t,a)=>{const u=mx(t,a,a+.3);return u<=0?0:1+2.2*(u-1)**3+1.2*(u-1)**2}
+const et=(c,x,y,t,k=1,o=1,st='')=>{if(k>0&&o>0)H+=`<div class="e ${c}" style="left:${x}px;top:${y}px;opacity:${o};transform:translate(-50%,-50%) scale(${k});${st}">${t}</div>`}
+const tuiles=(m,t,t0,pas,o='')=>`<div class="t ${o}">${[...m].map((l,i)=>`<b style="transform:scale(${pop(t,t0+i*pas)})">${l}</b>`).join('')}</div>`
+const cadre=(fov,p,l,dy)=>{cam.fov=fov;cam.position.set(...p);cam.lookAt(...l);vue(dy)}
+// une carte part face cachée du paquet P, se retourne et se pose en Q
+const poseDe=(g,t,a,P,Q)=>{const u=ss(mx(t,a,a+.6));g.visible=t>=a;g.position.set(lr(P[0],Q[0],u),lr(1.5,Q[3]??.06,u)+7*Math.sin(Math.PI*u),lr(P[1],Q[1],u));g.rotation.set(0,lr(0,Q[2],u),Math.PI*(1-ss(mx(u,.15,.9))));g.scale.setScalar(lr(1,Q[4],u))}
+// elle repart, face cachée, sous le paquet du gagnant
+const range=(g,t,a,P,Q)=>{const u=ss(mx(t,a,a+.6));if(u<=0)return;g.position.set(lr(Q[0],P[0],u),lr(Q[3]??.06,.1,u)+3.2*Math.sin(Math.PI*u),lr(Q[1],P[1],u));g.rotation.set(lr(Q[5]??0,0,u),lr(Q[2],P[2],u),-Math.PI*ss(mx(u,.1,.8)));g.scale.setScalar(lr(Q[4],1,u));if(u>=1)g.visible=false}
+let anime
+{table(50,50);const A=[-10.5,-15,.1],B=[9.2,15.5,-.1];paquet(...A);paquet(...B);tasse(-12,-3.4,0x0e6e76,0x4a2814,2.8);tasse(11.2,-13.5,0xc97f1e,0x4a2814,.5)
+ const K=[-7.2,5.2,.1,.06,1.05],Q0=[2.2,-3.2,-.1,.06,1.2],Q=[1.9,.2,-.1,7,1.4,.95],k=carte('kaz',0,0),q=carte('zannanna',0,0),l=lueur(1.9,0,0,9.2,13.3,'#ffe9b8',6.75);l.rotation.order='YXZ'
+ anime=t=>{cadre(41,[0,40,46],[0,1.6,-1],130);poseDe(k,t,.25,A,K);poseDe(q,t,1.15,B,Q0);const w=ea(mx(t,2.75,3.25)),fl=.25*Math.sin((t-3.25)*2.2)*mx(t,3.25,3.55);if(t>2.75){q.position.set(lr(Q0[0],Q[0],w),lr(.06,7,w)+fl,lr(Q0[1],Q[1],w));q.scale.setScalar(lr(1.2,1.4,w));q.rotation.x=.95*w}
+  const o=1-mx(t,4.35,4.55);l.position.set(q.position.x,q.position.y-.25,q.position.z-.3);l.rotation.set(-Math.PI/2+q.rotation.x,-.1,0);l.material.opacity=w*o;range(k,t,4.5,B,K);range(q,t,4.7,B,Q)
+  const p=pt(-7,0,11);et('',p[0]+10,p[1]+40,tuiles('KAZ',t,.85,.1,'o'),1,o);et('',735,1330,tuiles('ZANNANNA',t,1.75,.09),1,o);et('g',735,1440,`8${nb}lettres${nb}: gagné${nb}!`,pop(t,2.9),o)}}
+window.rendu=t=>{H='';anime(t);U.innerHTML=H;R.render(S,cam)}
+rendu(0);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));window.pret=1
+</script>

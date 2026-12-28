@@ -1,4 +1,4 @@
-"""La vidéo de promotion verticale : 48 s, 1080x1920, 30 i/s.
+"""La vidéo de promotion verticale : 50 s, 1080x1920, 30 i/s.
 
 Méthode et rythme repris de la vidéo de LuxKeyb. Tous les écrans et tous les
 sons viennent du code de l'application (`CapturePromoTest.kt`, voir README.md) ;
@@ -249,7 +249,7 @@ MOT, FICHE = "ananas", 2.15
 
 def dictionnaire(t):
     im = base().copy()
-    bas = titre(im, f"Un mot vous échappe{NB}?", "Il le traduit", t, 0.15, 4.25)
+    bas = titre(im, f"Un mot vous échappe{NB}?", "Il le traduit", t, 0.15, 3.75)
     n = sum(t >= 0.3 + 0.2 * (i + 1) for i in range(len(MOT)))
     e = cap(f"dico/{n:02d}").crop((0, 0, 1233, 1560)).copy()
     if 1.8 <= t < FICHE + 0.1:
@@ -271,7 +271,7 @@ LÂCHÉ = next(i for i in range(20, len(TRAIT)) if not TRAIT[i][2])
 
 def lyannaj(t):
     im = base().copy()
-    bas = titre(im, "Apprendre en jouant,", "à tout âge", t, 0.15, 4.75)
+    bas = titre(im, "Apprendre en jouant,", "à tout âge", t, 0.15, 3.95)
     k = round(t * FPS)
     # Le mot trouvé : on passe d'un fondu par-dessus la pluie de papier.
     def vue(i):
@@ -322,14 +322,33 @@ def écran_pochette(k):
 
 def pochette(t):
     im = base().copy()
-    bas = titre(im, "Chaque mot gagné", "devient une carte", t, 0.15, 6.25)
+    bas = titre(im, "Chaque mot gagné", "devient une carte", t, 0.15, 5.95)
     téléphone(im, écran_pochette(round(t * FPS)), bas + 20, t)
+    return im
+
+
+# --------------------------------------------- 5 bis. La partie de cartes
+
+PARTIE, HAUT_TABLE = 5.4, 420     # `table/rendre.js` ; le mot le plus long gagne
+
+
+@functools.lru_cache(8)
+def film(k):
+    """Une image de la table (`film.mp4`), déposée à plat par `main`."""
+    return Image.open(CAP / "table" / "film" / f"{k + 1:03d}.jpg").convert("RGB")
+
+
+def partie(t):
+    im = base().copy()
+    rampe = np.clip(np.arange(H - HAUT_TABLE) / 50, 0, 1) * 255
+    im.paste(film(min(161, round(t * FPS))), (0, HAUT_TABLE), Image.fromarray(np.repeat(rampe[:, None], W, 1).astype("uint8")))
+    titre(im, "Une partie de cartes ?".replace(" ?", NB + "?"), "Le mot le plus long gagne", t, 0.15, PARTIE - 0.25, taille=72)
     return im
 
 
 # ------------------------------------------------------------ 6. Le voyage
 
-VOYAGE, HAUT_V, PIED = 8.5, 480, 1330
+VOYAGE, HAUT_V, PIED = 8.1, 480, 1330
 # (arrivée, départ, étape)
 HALTES = ((0, 0.9, 1), (2.0, 2.6, 8), (3.7, 4.3, 17), (5.4, 6.0, 27), (7.0, 99, 32))
 K = W / 1233
@@ -408,8 +427,8 @@ def voyage(t):
     # le compte d'une région ne monte qu'une fois le chemin passé par là
     avant = max([0] + [m for q, _, m in HALTES if t >= max(q, 0.15)])
     après = next(m for _, q, m in HALTES if t <= q)
-    for a, b, g, d in panneaux():
-        état = après if a >= y and t >= 0.15 else avant
+    for (a, b, g, d), dernière in zip(panneaux(), (32, 27, 21, 15, 11, 6)):
+        état = après if t >= 0.15 and r >= min(après, dernière) - 0.02 else avant
         a, b = max(0, a - haut), min(n, b + bouge - haut)
         if b > a:
             z[a:b, g:d] = sum(route(état)[haut + round(bouge * q / pas) + a:haut + round(bouge * q / pas) + b, g:d].astype(np.float32)
@@ -480,7 +499,7 @@ def pastille(nom, coul, k=1.0):
 
 def magazines(t):
     im = base().copy()
-    titre(im, "Chaque mois,", "trois magazines gratuits", t, 0.15, 5.75)
+    titre(im, "Chaque mois,", "trois magazines gratuits", t, 0.15, 5.05)
     cy = 1040
     f = doux(mélange(t, FOCUS, FOCUS + 0.4))
     tour = doux(mélange(t, OUVRE, OUVRE + 0.7))
@@ -552,8 +571,8 @@ def fin(t):
     return im
 
 
-SCÈNES = [(clavier, DURÉE_1 + DURÉE_2), (dictionnaire, 4.5), (lyannaj, 5.0), (pochette, 6.5),
-          (voyage, VOYAGE), (magazines, 6.0), (fin, 5.5)]
+SCÈNES = [(clavier, DURÉE_1 + DURÉE_2), (dictionnaire, 4.0), (lyannaj, 4.2), (pochette, 6.2), (partie, PARTIE),
+          (voyage, VOYAGE), (magazines, 5.3), (fin, 4.8)]
 DURÉE = sum(d for _, d in SCÈNES)
 
 
@@ -561,7 +580,7 @@ DURÉE = sum(d for _, d in SCÈNES)
 
 def sons():
     """(instant, son, gain) : tous viennent de `carnet/Carillon.kt`."""
-    C, D, L, P, VO, M, F = [sum(d for _, d in SCÈNES[:i]) for i in range(7)]
+    C, D, L, P, T, VO, M, F = [sum(d for _, d in SCÈNES[:i]) for i in range(8)]
     out = [(C + q, "tic", 1.5) for q in INSTANTS[1:]]
     out += [(C + INSTANTS[11], "mot_trouve", 0.8), (C + INSTANTS[-1], "reussite", 1)]
     out += [(D + 0.3 + 0.2 * (i + 1), "tic", 1.5) for i in range(len(MOT))]
@@ -573,6 +592,9 @@ def sons():
     out += [(P + SORT - 0.05, "rabat", 1), (P + SORT, "montee", 0.9),
             (P + CARTE + 0.45, "retournement", 1.2), (P + CARTE + 0.75, "carte_rare", 1),
             (P + PENCHE + 0.55, "souffle", 0.6), (P + PENCHE + 1.4, "souffle", 0.5)]
+    out += [(T + 0.3, "retournement", 1), (T + 0.82, "rabat", 0.8), (T + 1.2, "retournement", 1), (T + 1.72, "rabat", 0.8)]
+    out += [(T + 0.9 + 0.1 * i, "tic", 1.3) for i in range(3)] + [(T + 1.8 + 0.09 * i, "tic", 1.3) for i in range(8)]
+    out += [(T + 2.75, "reussite", 1), (T + 4.5, "souffle", 0.8), (T + 4.7, "souffle", 0.8), (T + 5.25, "rabat", 0.7)]
     # de plus en plus gai : une note, deux, trois, le carillon, puis la série
     out += [(VO + a + (0.15 if i == 0 else 0), n, 0.95) for i, ((a, _, _), n) in enumerate(
         zip(HALTES, ("carte_commun", "mot_trouve", "fin_session", "carte_tres_rare", "serie")))]
@@ -639,6 +661,9 @@ def fixe(t):
 
 
 def main():
+    (CAP / "table" / "film").mkdir(exist_ok=True)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(CAP / "table" / "film.mp4"), "-q:v", "2",
+                    str(CAP / "table" / "film" / "%03d.jpg")], check=True)
     if len(sys.argv) > 3:
         with Pool(4) as p:
             p.map(fixe, sys.argv[3:], chunksize=1)
