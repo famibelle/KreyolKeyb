@@ -98,4 +98,5 @@ if __name__ == '__main__':
     # Magazine du clavier annoncerait un numéro de moins qu'il n'en existe.
     if site and not rate:
         subprocess.run([sys.executable, str(M.parent / 'scripts' / 'generate_magazine_asset.py')], check=False)
+        subprocess.run([sys.executable, str(M.parent / 'scripts' / 'generate_share_pages.py')], check=False)      # l'aperçu de chaque lien partagé
     sys.exit(rate)

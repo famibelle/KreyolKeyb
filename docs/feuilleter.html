@@ -14,6 +14,8 @@
 <meta property="og:url" content="https://famibelle.github.io/KreyolKeyb/feuilleter.html">
 <meta property="og:image" content="https://famibelle.github.io/KreyolKeyb/magazine/klavye-kreyol-a1-n01.jpg">
 <!-- Adresse : feuilleter.html#a1, ou feuilleter.html#a1-5 pour ouvrir à la page 5 ; feuilleter.html#a1-n02 pour un numéro 2 ; feuilleter.html#voeux pour le spécial du 31 décembre.
+     Le lecteur affiche ensuite l'adresse à partager, feuilleter/a1.html ou feuilleter/a1.html#5 : chaque numéro y a son propre aperçu
+     (pages écrites par python3 scripts/generate_share_pages.py).
      Les images de magazine/pages/ viennent de python3 magazine/fabriquer.py --site a1-n01. -->
 <style>
 *{box-sizing:border-box}
@@ -72,13 +74,18 @@ a,button{font:inherit;font-weight:700;color:inherit}
     voeux: ['Les vœux en kréyòl', 'hs-n01', 9]
   }, N = 16;
   var $ = function (i) { return document.getElementById(i); }, pages = $('pages'), loupe = $('loupe'), grande = $('grande');
+  var BASE = new URL('.', location.href).href;      // prise avant que l'adresse ne change : elle passe ensuite dans feuilleter/
   var num, page, vues = [], v = 0, attente;
   function lire() {
-    var m = /^#(a1-n07|a2-n07|b1-n07|a1-n06|a2-n06|b1-n06|a1-n05|a2-n05|b1-n05|a1-n04|a2-n04|b1-n04|a1-n03|a2-n03|b1-n03|a1-n02|a2-n02|b1-n02|a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash) || [0, 'a1'];
+    var m = /^#(a1-n07|a2-n07|b1-n07|a1-n06|a2-n06|b1-n06|a1-n05|a2-n05|b1-n05|a1-n04|a2-n04|b1-n04|a1-n03|a2-n03|b1-n03|a1-n02|a2-n02|b1-n02|a1|a2|b1|voeux)(?:-(\d+))?$/.exec(location.hash);
+    if (!m) {        // l'adresse à partager : feuilleter/b1-n02.html#5
+      var c = /\/feuilleter\/([a-z0-9-]+)\.html$/.exec(location.pathname), h = /^#(\d+)$/.exec(location.hash);
+      m = c && NUMEROS[c[1]] ? [0, c[1], h && h[1]] : [0, 'a1'];
+    }
     N = NUMEROS[m[1]][2];
     return [m[1], Math.min(N, Math.max(1, +m[2] || 1))];
   }
-  function src(p) { return 'magazine/pages/' + NUMEROS[num][1] + '/' + (p < 10 ? '0' : '') + p + '.webp'; }
+  function src(p) { return BASE + 'magazine/pages/' + NUMEROS[num][1] + '/' + (p < 10 ? '0' : '') + p + '.webp'; }
   function large() { return innerWidth > innerHeight && innerWidth >= 900; }        // deux pages côte à côte, comme un vrai magazine ouvert
   function charger() {
     [v, v + 1, v - 1, v + 2].forEach(function (i) {
@@ -89,7 +96,7 @@ a,button{font:inherit;font-weight:700;color:inherit}
     var q = vues[v].p;
     $('ou').innerHTML = (q.length > 1 ? q[0] + ' et ' + q[1] : q[0]) + '<small> sur ' + N + '</small>'; $('ou').setAttribute('aria-label', 'Page ' + q.join(' et ') + ' sur ' + N);
     $('avant').disabled = v === 0; $('apres').disabled = v === vues.length - 1;
-    history.replaceState(null, '', '#' + num + (q[0] > 1 ? '-' + q[0] : ''));
+    try { history.replaceState(null, '', BASE + 'feuilleter/' + num + '.html' + (q[0] > 1 ? '#' + q[0] : '')); } catch (e) {}      // refusé quand la page est ouverte depuis le disque
   }
   function monter() {
     var d = large(); vues = []; pages.textContent = '';
@@ -108,9 +115,12 @@ a,button{font:inherit;font-weight:700;color:inherit}
     pages.scrollTo({ left: v * pages.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     aller.t = Date.now();
   }
+  function meta(p, t) { document.querySelector('meta[property="og:' + p + '"]').content = t; }
   function ouvrir() {
     var l = lire(); num = l[0]; page = l[1];
-    $('titre').textContent = NUMEROS[num][0]; document.title = NUMEROS[num][0] + ' : feuilleter Klavyé Kréyòl'; $('retour').href = 'magazine.html#' + num;
+    $('titre').textContent = NUMEROS[num][0]; document.title = NUMEROS[num][0] + ' : feuilleter Klavyé Kréyòl'; $('retour').href = BASE + 'magazine.html#' + num;
+    // iMessage lit l'aperçu dans la page déjà ouverte, pas dans feuilleter/<numéro>.html
+    meta('title', NUMEROS[num][0] + ' · magazine Klavyé Kréyòl'); meta('url', BASE + 'feuilleter/' + num + '.html'); meta('image', BASE + 'magazine/klavye-kreyol-' + NUMEROS[num][1] + '.jpg');
     reduire(); monter();
   }
   function agrandir(n, fx, fy) {
