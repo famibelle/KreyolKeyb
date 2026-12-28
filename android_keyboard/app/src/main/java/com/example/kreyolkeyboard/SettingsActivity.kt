@@ -510,7 +510,7 @@ class SettingsActivity : AppCompatActivity() {
         val accueilDuJour = AccueilDuJour.mode(
             prefs.getBoolean("onboarding_completed", false), isKeyboardEnabled(), isKeyboardSelected()
         ) == ModeAccueil.DU_JOUR
-        val autreChose = pochetteAccueilOuverte || currentTab != 0 || jeuOuvert != -1 ||
+        val autreChose = pochetteAccueilOuverte || lecteurDuJour?.ouvert == true || currentTab != 0 || jeuOuvert != -1 ||
             !prefs.getBoolean("activation_success_card_shown", false) ||
             supportFragmentManager.fragments.any { it is androidx.fragment.app.DialogFragment }
         if (!VisiteGuidee.doitSeLancer(
@@ -6618,32 +6618,54 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    /** Le sachet déchiré, et la carte complétée quand le disque a répondu. */
+    /**
+     * Le sachet déchiré, puis **la carte qui en sort, en grand**.
+     *
+     * Jusqu'en 27.38.0, le dos de la carte montait du sachet puis tout
+     * s'effaçait : l'accueil revenait avec sa petite vignette, et la carte
+     * qu'on venait de voir sortir ne se retournait jamais. Elle s'ouvre
+     * maintenant d'elle-même ([ouvrirLaCarteDuJour]).
+     *
+     * La vignette lit les gloses, les exemples et le paysage, jamais sur le
+     * fil principal : elle se prépare **pendant** la déchirure, pour que
+     * l'accueil ne reparaisse pas entre le sachet et la carte. On attend donc
+     * les deux, dans l'ordre où ils arrivent.
+     */
     private fun dechirerLaPochette(
         carte: LinearLayout, tvMot: TextView, tvGlose: TextView, tvVersDico: TextView,
         zoneVignette: FrameLayout, zoneScellee: LinearLayout, zoneExtras: LinearLayout,
         vu: MotDuJourVu
     ) {
         val racine = findViewById<ViewGroup>(android.R.id.content) ?: return
+        var dechiree = false
+        var prete = false
+        var vignette: View? = null
+        // Appelée sur le fil principal seulement, par les deux chemins.
+        fun reveler() {
+            if (!dechiree || !prete || isFinishing || isDestroyed) return
+            devoilerLeMotDuJour(
+                carte, tvMot, tvGlose, tvVersDico, zoneVignette,
+                zoneScellee, zoneExtras, vu, vignette
+            )
+            // Un mot sans carte dessinable s'affiche en texte sur l'accueil.
+            if (vignette != null) ouvrirLaCarteDuJour()
+        }
         com.example.kreyolkeyboard.carnet.Dechirure.poser(
             racine, 1, !com.example.kreyolkeyboard.carnet.Pochette.animationsReduites(this), vu.rarete,
             MotDuJour.TITRE_POCHETTE, picto = SachetMadras.PICTO
         ) {
             MotDuJour.marquerOuverte(this, vu.mot)
-            // La vignette lit les gloses, les exemples et le paysage :
-            // jamais sur le fil principal, et la carte d'accueil se
-            // complète quand elle arrive.
-            Thread {
-                val v = vignetteDuMotDuJour(vu.mot)
-                runOnUiThread {
-                    if (isFinishing || isDestroyed) return@runOnUiThread
-                    devoilerLeMotDuJour(
-                        carte, tvMot, tvGlose, tvVersDico, zoneVignette,
-                        zoneScellee, zoneExtras, vu, v
-                    )
-                }
-            }.start()
+            dechiree = true
+            reveler()
         }
+        Thread {
+            val v = vignetteDuMotDuJour(vu.mot)
+            runOnUiThread {
+                vignette = v
+                prete = true
+                reveler()
+            }
+        }.start()
     }
 
     /**
