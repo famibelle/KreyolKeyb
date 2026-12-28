@@ -28,12 +28,12 @@ pages.append(couverture(('#CFDDE0', '#9C1B1B', '#1C2A30'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Juste, pas juste', 'Six phrases pour le dire'), (4, 'Pour ou contre', 'Parler tout de suite ?'), (5, 'À deux voix', 'Le compte est faux'), (6, 'La règle du numéro', 'Qui, et que'), (7, 'À vous de choisir', 'Un mot, ou rien ?'), (8, 'Expliquer', 'Du quai au navire'), (9, 'Le bon ton', 'Des mots justes'),
        (10, 'Lecture', 'Le compte de Sidoni'), (12, 'Convaincre', 'Relier ses raisons'), (13, "À vous d'écrire", 'Une lettre qui obtient'), (14, 'An tan lontan', 'Les quais de Pointe-à-Pitre'), (16, 'La plante du mois', 'Kanpèch, le campêche'), (17, "L'animal du mois", 'Mori, la morue'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Pwofitasyon'), (20, 'À ne pas rater', 'Le calendrier d\'avril'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', '1849 : qui a été payé ?'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Pwofitasyon'), (21, 'À ne pas rater', 'Le calendrier d\'avril'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Kanpèch', 'Mori', 'Pwofitasyon'): kr(w)
 pages.append('<div class="colonne">' + decor('riviere_peres_rare', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', potez(35, 291, .73, 0), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Sa pa jis !")}</div><p class="gd">« Ce n\'est pas juste ! » Un enfant le crie, un adulte l\'explique. Ce mois-ci, vous descendez sur les quais, là où l\'on portait le charbon sur la tête. Et vous apprenez à dire ce qui ne va pas, avec des mots justes.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 74, "<h2>Vous saurez</h2><ul><li>dire qu'une chose est injuste</li><li>réclamer votre dû</li><li>préciser qui, et quoi</li><li>relier vos raisons</li></ul>", 'clair')
- + boite(10, 101, 52, 66, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair', 'font-size:12.6pt;line-height:1.26')
+ + boite(10, 101, 52, 66, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 19, ou au bas de la page.</p>", 'clair', 'font-size:12.6pt;line-height:1.26')
  + mentions(226, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six phrases
@@ -42,9 +42,9 @@ SIX = [(a.replace('rèspèkté', 'respèkté'), b) for a, b in SIX]
 MOTSF = [('jis', 'juste'), ('dwa', 'le droit'), ('rèspé', 'le respect'), ('travay', 'le travail'), ('lajan', "l'argent"), ('pwofitasyon', "l'abus, l'exploitation")]
 DUR = [('Deux paies différentes', 2), ('On parle dans le vide', 4), ('On vous fait taire', 3)]
 pages.append(rub('Juste, pas juste', 'Six phrases pour le dire', "Des phrases courtes, faites pour être dites debout, d'une voix calme. Apprenez-en une par jour.")
- + boite(12, 62, 120, 158, ''.join(f'<div class="ep" style="margin-bottom:10.4mm"><b>{i}</b><div><b class="kr" style="font-size:17pt">{kr(p)}</b><small>{f}</small></div></div>' for i, (p, f) in enumerate(SIX, 1)))
+ + boite(12, 62, 120, 118, ''.join(f'<div class="ep" style="margin-bottom:3.6mm"><b>{i}</b><div><b class="kr" style="font-size:17pt">{kr(p)}</b><small>{f}</small></div></div>' for i, (p, f) in enumerate(SIX, 1)))
  + boite(140, 66, 58, 84, '<h2>Les mots clés</h2><table class="voc un">' + ''.join(f'<tr><td><b class="kr">{kr(a)}</b><small>{b}</small></td></tr>' for a, b in MOTSF) + '</table>', 'jaune')
- + boite(140, 160, 58, 60, f"<h2>Un mot fort</h2><p style='margin:0'>{KR('Pwofitasyon')} : quand le plus fort abuse de sa force. En 2009, une foule l'a crié dans la rue. Son histoire est page 19.</p>", 'clair')
+ + boite(140, 160, 58, 60, f"<h2>Un mot fort</h2><p style='margin:0'>{KR('Pwofitasyon')} : quand le plus fort abuse de sa force. En 2009, une foule l'a crié dans la rue. Son histoire est page 20.</p>", 'clair')
  + boite(12, 230, 186, 51, '<h2><span class="cr">✎</span> Quelle phrase ? Écrivez son numéro</h2><div class="reg3">' + ''.join(f'<p class="lig">{a} : <i></i></p>' for a, _ in DUR) + f'</div><p class="lig" style="margin:0">Et vous ? {KR("Sa ki pa jis, sé")} <i></i></p>', 'exo'))
 
 # 4 pour ou contre
@@ -203,8 +203,24 @@ pages.append(rub("L'animal du mois", 'Mori, la morue', "Elle est de toutes nos t
  + boite(12, 224, 186, 21, """<h2>Trop pêchée</h2><p style="margin:0">Le 2 juillet 1992, le Canada ferme la pêche à la morue sur sa côte est : il n'en restait presque plus.</p>""", 'jaune', 'font-size:12.4pt;line-height:1.24')
  + boite(12, 252, 186, 29, '<h2><span class="cr">✎</span> En un mot de kréyòl</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0"><span style="width:50mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(FEX, 1)) + '</div>', 'exo', 'padding-top:4.6mm;padding-bottom:1.4mm'))
 
-# 18 mots croisés et solutions
-DEF = dict(PWOFITASYON='Le mot de la carte, page 19', CHABON='Le vapeur en mange', PANNYÉ='On le porte sur la tête', KANPÈCH='Il pique, il teint, il brûle', MORI='Elle arrive salée', DWA='Nous avons celui de parler', PLANCH='Entre le quai et le navire', LAJAN="Il en manque, page 5", KARANT='Le compte de Sidoni', BATO='Il siffle avant le jour', LOU='Le panier plein')
+# 3 (encart) et 18 : le kio, et l'indemnité de 1849. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import registre, encrier, kio
+pages[2] += memoire.saviez(12, 182, 120, 38, 40, '#BFE0E6', '<path d="M-2 25Q10 22 22 25T44 25V40H-2Z" fill="#2E8FB3"/><path d="M-2 26H17V40H-2Z" fill="#6E5A46"/><path d="M-2 26H17V28.4H-2Z" fill="#A08A6A"/><path d="M30 28.6l3.4-1.8 2.6 1.6-1.4 2.4-3.8.2Z" fill="#E9C98A"/>' + kio(9.6, 26, .62),
+    f'<p>Le héron vert s\'appelle ici <b>kio</b>, comme son cri. On en a vu pêcher avec un appât : un bout de pain sur l\'eau.</p><p style="margin:0">{KR("I ka atann pwason-la.")} Il attend le poisson.</p>', '12pt')
+IND = [('Yo pa péyé moun', 'té ka travay.', 'ki'), ('Lajan-la', 'yo bay la pa jis.', 'rien'), ('Pa oubliyé sa', 'pasé la.', 'ki')]
+for a, b, _ in IND: kr(a + ' ' + b)
+pages.append(memoire.page('1849 : qui a été payé ?', "L'esclavage est aboli. Un an plus tard, l'État sort son argent. Regardez à qui il va.",
+    ('rue_schoelcher_rare', '<path d="M-2-2H190V82H-2Z" fill="#10202A" opacity=".34"/><path d="M-2 62H190V82H-2Z" fill="#6A4225"/><path d="M-2 62H190V64.4H-2Z" fill="#A9703F"/>' + registre(76, 73, 1.12) + encrier(163, 74, .84)),
+    [('lajan', "l'argent", 163, 71, 30)],
+    ('Le compte de la liberté', "<p><b>27 avril 1848.</b> À Paris, un décret abolit l'esclavage. En Guadeloupe, la révolte gronde : le gouverneur proclame la liberté dès le 27 mai, avant même l'arrivée du texte.</p><p><b>30 avril 1849.</b> Une loi accorde une indemnité, pour toutes les colonies. Elle est réservée aux propriétaires, grands et petits.</p><p style='margin:0'>À ceux qui ont travaillé toute leur vie sans salaire, cette loi ne donne rien.</p>"),
+    [('jis', 'juste'), ('lalwa', 'la loi'), ('lajan', "l'argent"), ('kont', 'le compte'), ('péyé', 'payer'), ('travay', 'le travail'), ('oubliyé', 'oublier')],
+    ('Discutez-en', f"<p>Depuis 2021, des chercheurs du CNRS publient en ligne la liste des propriétaires indemnisés : <b>esclavage-indemnites.fr</b>. On peut y chercher un nom.</p><p style='margin:0'>Faut-il ouvrir ces registres ? {KR('Dapré mwen…')}</p>"),
+    ('Écrivez ki, ou barrez', ''.join(f'<p style="margin:0;min-height:9.8mm">{i}. {KR(a)} <span class="trou" style="border-bottom:.35mm solid #4A4234"></span> {KR(b)}</p>' for i, (a, b, _) in enumerate(IND, 1)) + '<p style="margin:1mm 0 0;font-size:10.8pt">Qui agit ? Voyez page 7. ' + KR("oubliyé") + ' : oublier.</p>'),
+    ' '.join(f'{i}. {r}.' for i, (*_, r) in enumerate(IND, 1)), corps='12.1pt', cadrage='50% 40%'))
+
+# 19 mots croisés et solutions
+DEF = dict(PWOFITASYON='Le mot de la carte, page 20', CHABON='Le vapeur en mange', PANNYÉ='On le porte sur la tête', KANPÈCH='Il pique, il teint, il brûle', MORI='Elle arrive salée', DWA='Nous avons celui de parler', PLANCH='Entre le quai et le navire', LAJAN="Il en manque, page 5", KARANT='Le compte de Sidoni', BATO='Il siffle avant le jour', LOU='Le panier plein')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -214,9 +230,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(56, 60*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('pwofitasyon', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Pwofitasyon', h=106, pos='0% 80%').replace('@D@', 'riviere_peres_rare')
  + carte_lue('pwofitasyon', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -227,7 +243,7 @@ pages.append(rub('La carte du numéro', 'Pwofitasyon', h=106, pos='0% 80%').repl
  + boite(108, 221, 90, 38, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile.</p>", 'clair', 'font-size:12.4pt')
  + boite(12, 266, 186, 15, f"<p style='margin:0;font-size:12pt;line-height:1.2'><b>À retenir.</b> {KR('Pwofitasyon, sé lè moun ki ni fòs ka pran sa ki ta-w.')} L'abus, c'est quand celui qui a la force prend ce qui est à toi.</p>", 'jaune'))
 
-# 20 l'application : touches comptées par clavier.js
+# 22 l'application : touches comptées par clavier.js
 PHRASE = 'Menm travay, menm lajan !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('b1-n05'))
@@ -261,4 +277,5 @@ CSS_B1 += '''.et{position:absolute;box-sizing:border-box;background:#FFFDF5;box-
 SUITE = [('', ''), ('', ''), ('place_victoire', 'Nommer'), ('rue_schoelcher', 'Discuter'), ('fontaine_marche', 'Réclamer'), ('memorial_acte', 'Comprendre'), ('chalands', 'Choisir'), ('hydravion', 'Expliquer'), ('datcha', 'Apaiser'), ('les_saintes_rare', 'Lire'), ('riviere_peres', 'Répondre'), ('place_victoire', 'Convaincre'), ('rue_schoelcher', 'Écrire'), ('chalands', 'Regarder'), ('', 'Raconter'),
          ('cabrouets', 'Planter'), ('les_saintes', 'Observer'), ('hydravion', 'Jouer'), ('riviere_peres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 5', SUITE, 'b1', range(1, 22))
+SUITE.insert(17, ('rue_schoelcher', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 5', SUITE, 'b1', range(1, 23))

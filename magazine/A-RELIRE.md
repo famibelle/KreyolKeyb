@@ -613,6 +613,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 16**
 
+- [ ] fanm-lasa
+- [ ] kannòt-lasa
+- [ ] sé péchè-lasa
+
+**Page 17**
+
 - [ ] balans-lasa
 - [ ] sé lanbi-lasa
 - [ ] sé machann-lasa
@@ -620,12 +626,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] dé chodyè
 - [ ] on lanmen
 
-**Page 17**
+**Page 18**
 
 - [ ] Karant éwo, i two chè !
 - [ ] An vlé tala.
 
-**Page 18**
+**Page 19**
 
 - [ ] Annou kouri !
 - [ ] Lékòl ka koumansé.
@@ -633,7 +639,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ka li on liv.
 - [ ] An enmé mizik.
 
-**Page 19**
+**Page 20**
 
 - [ ] Ka ou vlé jòdila ?
 - [ ] On kilo dorad, souplé !
@@ -1696,6 +1702,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ludo pran on bèl pwason, é i voyé-y ba pélikan-la. « Mi kado a-w, zanmi ! »
 - [ ] on pélikan
 - [ ] on bèl pwason
+- [ ] Pwason-la ka volé !
 
 **Page 13**
 
@@ -1724,6 +1731,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Nou ja pati.
+- [ ] Yo pòkò la.
+- [ ] lòt bò
+
+**Page 19**
+
 - [ ] An pòkò manjé
 - [ ] Kannòt-la ja pati.
 - [ ] Ludo pòkò rivé.
@@ -1733,11 +1746,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] yo ka manjé, é yo ka dòmi
 - [ ] Kannòt-la ja pati !
 
-**Page 19**
+**Page 20**
 
 - [ ] An pòkò ouvè kado an mwen.
 
-**Page 20**
+**Page 21**
 
 - [ ] Ou vlé vin kouri èvè nou ?
 - [ ] Lévé ! Lékòl ja wouvè.
@@ -1745,7 +1758,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ki liv ou ka li ?
 - [ ] Ou vlé vin kouté mizik ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Zòt ja pati ?
 
@@ -2835,6 +2848,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Fò yo respèkté moun ki ka travay.
 - [ ] Sa, sé pwofitasyon.
 - [ ] Sa ki pa jis, sé
+- [ ] I ka atann pwason-la.
 - [ ] Menm travay, menm
 - [ ] Menm travay, menm lajan !
 
@@ -2991,11 +3005,22 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Adan sak
 - [ ] Moun an pa ka vwè asi foto-la, sé
 
-**Page 19**
+**Page 18**
+
+- [ ] Yo pa péyé moun té ka travay.
+- [ ] Lajan-la yo bay la pa jis.
+- [ ] Pa oubliyé sa pasé la.
+- [ ] Dapré mwen…
+- [ ] Yo pa péyé moun
+- [ ] yo bay la pa jis.
+- [ ] Pa oubliyé sa
+- [ ] pasé la.
+
+**Page 20**
 
 - [ ] Pwofitasyon, sé lè moun ki ni fòs ka pran sa ki ta-w.
 
-**Page 20**
+**Page 21**
 
 - [ ] Poukwa moun ka kouri konsa ?
 - [ ] Ès timoun ka travay two bonnè ?
@@ -3003,7 +3028,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ès ou ja li on liv an kréyòl ?
 - [ ] Ki mizik ka fè-w dansé ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ka an ka di-yo ?
 

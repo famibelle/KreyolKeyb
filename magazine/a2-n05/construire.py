@@ -42,12 +42,12 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Au téléphone', 'Se donner rendez-vous'), (4, 'Une scène, six répliques', 'Sur la plage, avant le jour'), (6, 'La règle du numéro', 'Déjà, ou pas encore ?'), (7, 'Dire où on en est', 'Six heures du matin'), (8, 'La pêche en six gestes', 'Un coup de senne'),
        (9, "Le jeu de l'oie", 'De la nuit au retour'), (11, 'Raconter une matinée', 'À vous de raconter'), (12, 'Lecture', 'Le cadeau de la mer'), (14, 'An tan lontan', 'Les pêcheurs de Pointe-Noire'), (16, 'La plante du mois', "Gonmyé, l'arbre à canots"), (17, "L'animal du mois", 'Pélikan, le grand gosier'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Kado, à Pointe-Noire'), (20, 'À ne pas rater', 'Le calendrier d\'avril'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Partir, une nuit sans lune'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Kado, à Pointe-Noire'), (21, 'À ne pas rater', 'Le calendrier d\'avril'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Gonmyé', 'Pélikan', 'Kado'): kr(w)
 pages.append('<div class="colonne">' + decor('depart_peche_rare', 'width:100%;height:100%;display:block', '22% 100%') + svg('0 0 70 297', coiffe(ALBE, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Ou ja lévé ?")}</div><p class="gd">« Tu es déjà levé ? » Il fait encore nuit, le café fume, et le canot attend sur les galets. Ce mois-ci, vous partez avec les pêcheurs. Et vous apprenez à dire ce qui est déjà fait, et ce qui ne l\'est pas encore.</p>')
- + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
+ + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>donner un rendez-vous</li><li>dire « déjà » et « pas encore »</li><li>situer une action : quand, pendant, avant</li><li>raconter une matinée</li></ul>", 'clair')
- + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p>', 'clair')
+ + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 19.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 au téléphone
@@ -194,8 +194,24 @@ pages.append(rub("L'animal du mois", 'Pélikan, le grand gosier', "Il monte, il 
  + boite(12, 221, 186, 23, f"""<h2>Le bon geste</h2><p style="margin:0">Il niche ? On passe au large, sans bruit et sans drone. {KR('Lésé pélikan-la dòmi !')} Laissez dormir le pélican !</p>""", 'jaune', 'font-size:12.6pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.8pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(FVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 18 mots croisés
-DEF = dict(KANNÒT='On le pousse à plusieurs', PÉLIKAN='Il pêche avec son bec', SENN='Le grand filet', KÒD='On la tire ensemble', LANK='Elle retient le bateau', SOLÈY='Il se lève après les pêcheurs', KAFÉ="Albè l'a déjà bu", CHAPO='Tous en portent, page 14', KADO='Le mot de la carte, page 19', DOUVANJOU="L'aube", GONMYÉ="L'arbre à canots")
+# 12 (encart) et 18 : le poisson volant, et la dissidence. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import houle, exocet, canot_de_nuit
+pages[11] += memoire.saviez(12, 242, 118, 40, 38, '#BFE0E6', '<path d="M-2 31Q8 28 19 31T40 31V42H-2Z" fill="#2E8FB3"/><path d="M-2 36Q8 33 19 36T40 36V42H-2Z" fill="#3FA6C0"/>' + exocet(20, 19, .54, -14),
+    f'<p>Poursuivi, le <b>poisson volant</b> jaillit de l\'eau et plane sur ses nageoires, parfois sur plus de cinquante mètres.</p><p style="margin:0">{KR("Pwason-la ka volé !")}<br>Le poisson vole !</p>', '12pt')
+DIS = [("Le canot est déjà à l'eau.", 'Kannòt-la ja an dlo.'), ('Nous sommes déjà partis.', 'Nou ja pati.'), ('Ils ne sont pas encore là.', 'Yo pòkò la.')]
+for _, r in DIS: kr(r)
+pages.append(memoire.page('Partir, une nuit sans lune', "Certaines nuits, dans les années 1940, les canots n'allaient pas pêcher.",
+    ('les_saintes_nuit', '<path d="M-2-2H190V82H-2Z" fill="#141F42"/><path d="M-2 20Q30 12 62 19T124 16T190 21V82H-2Z" fill="#1C2B55"/>' + ''.join(f'<circle cx="{a}" cy="{b}" r="{r}" fill="#F6EBC4"/>' for a, b, r in ((14, 10, .5), (31, 22, .4), (47, 7, .6), (66, 15, .4), (83, 5, .5), (99, 21, .5), (118, 9, .6), (134, 18, .4), (151, 6, .5), (169, 14, .6), (180, 25, .4), (24, 31, .4), (109, 30, .4))) + '<path d="M92 46Q108 34 118 36Q128 22 140 27Q150 20 160 31Q172 32 192 46Z" fill="#0E1730"/>' + houle(46, '#1B3A5E') + houle(56, '#16304F') + canot_de_nuit(72, 68, 1.12) + houle(74, '#0F243D')),
+    [('kannòt', 'le canot', 158, 124, 28), ('lòt bò', "l'autre côté", 150, 71, 34)],
+    ('La dissidence', "<p>1940. La France est battue. En Guadeloupe, le gouverneur Sorin suit le maréchal Pétain. Des jeunes refusent.</p><p>Entre Bananier et Trois-Rivières, des pêcheurs les prennent à bord, la nuit. Cap sur la <b>Dominique</b>, île anglaise : de là, on rejoint la France libre. Le courant est fort, la marine patrouille, et beaucoup ne savent pas nager.</p><p style='margin:0'>Avec la Martinique, on compte de 4 000 à 5 000 départs jusqu'en 1943.</p>"),
+    [('lannuit', 'la nuit'), ('lalin', 'la lune'), ('lanmè', 'la mer'), ('kaché', 'cacher'), ('pati', 'partir'), ('rivé', 'arriver'), ('lwen', 'loin')],
+    ('Se souvenir', "<p>On les appelle les <b>dissidents</b>. Longtemps, on a peu parlé d'eux. À Trois-Rivières, au bord de la mer, un monument rappelle leur départ.</p><p style='margin:0'>Et chez vous, quelqu'un est-il parti ? Demandez aux anciens.</p>"),
+    ('Déjà, ou pas encore ?', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(DIS, 1)) + '<p style="margin:1.6mm 0 0;font-size:10.8pt">' + KR("ja") + ' ou ' + KR("pòkò") + ', page 6. « Nous » : ' + KR("nou") + ' ; « ils » : ' + KR("yo") + '.</p>'),
+    ' '.join(f'{i}. {r}' for i, (_, r) in enumerate(DIS, 1)), corps='12.1pt'))
+
+# 19 mots croisés
+DEF = dict(KANNÒT='On le pousse à plusieurs', PÉLIKAN='Il pêche avec son bec', SENN='Le grand filet', KÒD='On la tire ensemble', LANK='Elle retient le bateau', SOLÈY='Il se lève après les pêcheurs', KAFÉ="Albè l'a déjà bu", CHAPO='Tous en portent, page 14', KADO='Le mot de la carte, page 20', DOUVANJOU="L'aube", GONMYÉ="L'arbre à canots")
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -206,9 +222,9 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
  + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 16', num_l(l for _, l in KW)) + S('Page 17', VF_(FVF))
-  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+  + '<h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('kado', 'chassecroise', 2)
 pages.append(rub('La carte du numéro', 'Kado, à Pointe-Noire', h=100, pos='0% 100%').replace('@D@', 'depart_peche_rare')
  + carte_lue('kado', 138, 38, 48, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -219,7 +235,7 @@ pages.append(rub('La carte du numéro', 'Kado, à Pointe-Noire', h=100, pos='0% 
  + boite(124, 214, 74, 30, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 252, 186, 29, f'<h2><span class="cr">✎</span> Et vous, ce mois-ci ?</h2><p class="lig" style="margin:0">{KR("An ja")} <i></i></p><p class="lig" style="margin:0">{KR("An pòkò")} <i></i></p>', 'exo'))
 
-# 20 l'application : touches comptées par clavier.js
+# 22 l'application : touches comptées par clavier.js
 PHRASE = 'Kannòt-la ja pati !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a2-n05'))
@@ -230,4 +246,5 @@ pages.append(promo('a2-n05', 'depart_peche_haut_rare', 'Trop tard, Ludo !<br>Éc
 
 SUITE = [('', ''), ('', ''), ('grande_anse_nuit', 'Inviter'), ('les_saintes_rare', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('depart_peche', 'Situer'), ('grande_anse', 'Pêcher'), ('', 'Jouer'), ('', 'Réviser'),
          ('les_saintes', 'Raconter'), ('ilet_gosier', 'Lire'), ('ilet_gosier', 'Écrire'), ('depart_peche', 'Regarder'), ('', 'Répondre'), ('sofaia', 'Planter'), ('ilet_gosier', 'Observer'), ('desirade', 'Jouer'), ('depart_peche_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 5', SUITE, 'a2', range(1, 22))
+SUITE.insert(17, ('les_saintes_nuit', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 5', SUITE, 'a2', range(1, 23))

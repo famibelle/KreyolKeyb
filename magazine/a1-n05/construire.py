@@ -42,12 +42,12 @@ pages.append(couverture(('#12566B', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur l'étal, ce matin"), (4, 'Une scène, six répliques', 'Il est à combien ?'), (6, 'La règle du numéro', 'Celui-ci, et pas un autre'), (7, 'Peser', 'À la balance'), (8, 'Les nombres', 'De soixante à cent'),
        (9, 'La grande image', "L'étal au bord de l'eau"), (11, 'An tan lontan', 'La mer à vendre'), (12, 'La plante du mois', 'Le raisinier du bord de mer'), (13, "L'animal du mois", 'Tòti, la tortue'),
-       (14, 'La lecture', "Au retour d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Karant, à la Pointe des Châteaux'), (18, 'À ne pas rater', 'Le calendrier d\'avril'), (19, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', "Au retour d'Albè"), (16, 'Mémoire du pays', 'Manman dlo, la dame des eaux'), (17, 'Mots croisés et solutions', 'Onze mots du numéro'), (18, 'La carte du numéro', 'Karant, à la Pointe des Châteaux'), (19, 'À ne pas rater', 'Le calendrier d\'avril'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Tòti', 'Karant'): kr(w)
 pages.append('<div class="colonne">' + decor('depart_peche', 'width:100%;height:100%;display:block', '30% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ka ou vlé ?")}</div><p class="gd">« Que veux-tu ? » Il est tôt, les canots rentrent, et l\'étal brille. Il faut choisir vite, montrer du doigt, faire peser, payer. Ce mois-ci, vous achetez votre poisson en kréyòl, du premier bonjour jusqu\'au court-bouillon.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer huit animaux de la mer</li><li>dire « celui-ci »</li><li>demander un prix, faire peser</li><li>compter jusqu'à cent</li><li>lire une histoire au bord de l'eau</li></ul>", 'clair')
- + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
+ + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 17.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots : l'étal, deux rangées
@@ -184,7 +184,23 @@ pages.append(bandeau(94, corps='<path d="M-2 78H212V96H-2Z" fill="#8A5A34"/><pat
  + boite(12, 188, 104, 93, '<h2><span class="cr">✎</span> À votre tour d\'acheter</h2><p>Vous êtes devant l\'étal. Terminez les phrases.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Bonjou ! Ou ni', 'Kijan', 'An vlé', 'Mèsi,']), 'exo')
  + boite(122, 188, 76, 93, f"<h2>Le court-bouillon</h2><p>{KR('Koubouyon')} : ici, ce n'est pas l'eau où l'on plonge le poisson, c'est tout le plat, avec sa sauce à la tomate.</p><p>Dedans : {KR('sitwon')}, {KR('lay')}, {KR('siv')}, {KR('tomat')}, {KR('piman')}. Le citron, l'ail, la cive, la tomate, le piment.</p><p style='margin:0'>Et chez vous ? {KR('Ki pwason ou enmé ?')}</p>", 'jaune', 'font-size:13pt;line-height:1.27'))
 
-# 16 mots croisés
+# 14 (encart) et 16 : le crabe sémafòt, et Manman dlo. Sources dans LIEUX.md. Une croyance s'imprime comme une croyance.
+import memoire; memoire.brancher()
+from memoire import houle, manman_dlo, krab_violoniste
+pages[13] += memoire.saviez(12, 245, 118, 36, 40, '#CFE3D2', '<path d="M-2 25Q20 21 42 26V40H-2Z" fill="#A88A62"/><path d="M-2 14Q20 9 42 13V27Q20 21-2 25Z" fill="#7FA98C"/>' + krab_violoniste(20, 31, .9),
+    f'<p>Ce crabe replie sa grosse pince sur son cœur, comme pour dire « c\'est ma faute ». D\'où son nom : {KR("krab sémafòt")}.</p><p style="margin:0">Seul le mâle a une pince pareille.</p>', '12pt')
+DLO = [('cette femme-ci', 'fanm-lasa'), ('ce canot-ci', 'kannòt-lasa'), ('ces pêcheurs-ci', 'sé péchè-lasa')]
+for _, r in DLO: kr(r)
+pages.append(memoire.page('Manman dlo, la dame des eaux', "Celle-ci n'est pas sur l'étal. On la raconte le soir, à ceux qui vont sur l'eau.",
+    ('les_saintes', '<path d="M-2-2H190V82H-2Z" fill="#F6D9A8"/><circle cx="96" cy="30" r="13" fill="#F2A24A"/><path d="M-2 22Q30 13 62 21T124 18T190 23V60H-2Z" fill="#F8E6BE" opacity=".8"/>' + houle(46, '#3D93A8') + houle(56, '#2E7F9B') + manman_dlo(52, 67, 1.02) + coiffe(ALBE, 142, 66, .62, True, 'montrer') + kannot(142, 73, 1.12) + houle(74, '#1F6680')),
+    [('chivé', 'les cheveux', 15, 74, 28), ('péchè', 'le pêcheur', 164, 72, 30)],
+    ('On raconte que…', "<p>Moitié femme, moitié poisson, <b>Manman dlo</b> garde les eaux. Ses cheveux sont très longs. À un pêcheur, elle demande un peigne, et l'homme sent bien qu'il ne peut pas refuser.</p><p>On dit aussi aux enfants qu'elle vit au fond des bassins. De quoi leur apprendre à se méfier de l'eau.</p><p style='margin:0'>Elle ressemble à <b>Mami Wata</b>, l'esprit des eaux en Afrique de l'Ouest. Son souvenir a passé l'océan.</p>"),
+    [('dlo', "l'eau"), ('lanmè', 'la mer'), ('fanm', 'la femme'), ('pwason', 'le poisson'), ('chivé', 'les cheveux'), ('péchè', 'le pêcheur'), ('kannòt', 'le canot')],
+    ('Et le lamantin ?', "<p>Ce grand animal tranquille broute sous l'eau. On dit qu'il a fait rêver les marins, et naître des sirènes.</p><p style='margin:0'>À force de chasse, il a disparu de Guadeloupe il y a plus de cent ans. En juillet 2025, on pense en avoir revu un, au Moule.</p>"),
+    ('Montrez-la du doigt, page 6', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(DLO, 1)) + '<p style="margin:1.6mm 0 0;font-size:10.8pt">Pour plusieurs, ' + KR("sé") + ' se met devant.</p>'),
+    ' '.join(f'{i}. {r}' for i, (_, r) in enumerate(DLO, 1)), corps='12.2pt'))
+
+# 17 mots croisés
 DEF = dict(VIVANNO='Un poisson rouge, mais pas en bocal', DORAD='On la pèse, page 7', KRAB='Il marche de côté', LANBI='Grosse coquille, rose dedans', CHATOU='Huit bras', TÒTI='Protégée depuis 1991', BALANS='Elle donne le poids', KANNÒT='Il rentre le matin', NAS='Le piège du pêcheur', SITWON='Vert, et acide', KARANT='Dix de plus que trente')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -194,9 +210,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(54, 56*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Avec les accents : {KR("é")} comme dans « été », {KR("è")} comme dans « mère ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 17, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 17 la carte du numéro
+# 18 la carte du numéro
 carte_du_numero('karant', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Karant, quarante', h=106, pos='0% 100%').replace('@D@', 'pointe_chateaux_rare')
  + carte_lue('karant', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -207,7 +223,7 @@ pages.append(rub('La carte du numéro', 'Karant, quarante', h=106, pos='0% 100%'
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Cachez des pièces dans la main. {KR('Konmen ?')} L'autre répond en kréyòl. S'il trouve, il garde les pièces.</p>", 'jaune'))
 
-# 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 20 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'On kilo dorad, souplé !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a1-n05'))
@@ -218,4 +234,5 @@ pages.append(promo('a1-n05', 'depart_peche_haut_peu_commun', 'Un kilo ?<br>Écri
 
 SUITE = [('', ''), ('', ''), ('les_saintes', 'Nommer'), ('les_saintes', 'Lire'), ('', 'Répondre'), ('petite_terre', 'Comprendre'), ('fontaine_marche', 'Peser'), ('ilet_gosier', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
          ('depart_peche', 'Regarder'), ('grande_anse', 'Planter'), ('petite_terre', 'Observer'), ('petite_terre', 'Lire'), ('depart_peche', 'Écrire'), ('desirade', 'Jouer'), ('pointe_chateaux_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 5', SUITE, numeros=range(1, 20))
+SUITE.insert(15, ('les_saintes', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 5', SUITE, numeros=range(1, 21))

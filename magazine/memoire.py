@@ -251,3 +251,54 @@ def ermite(x, y, k=1.0, inv=False, c='#C9A06A'):
     o += pose('M5-8C9-12 15-9 17-5C15-2 11-1 8-3Z', '#7A4BA0') + fil('M11-4.6L17-5', '#3E2550', .7)
     o += pose('M8-6C7-16-2-20-9-15C-14-12-18-13-21-17C-20-9-17-2-9-1C-3 0 6 0 8-6Z', c) + fil('M3-14Q-1-8 1-1M-5-16.6Q-9-9-6-1M-12-13.6Q-15-9-13-3', '#8A6238', .9)
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'
+
+# ---------- avril : Manman dlo, le crabe sémafòt, la dissidence, le poisson volant, le registre de 1849, le kio ----------
+def houle(y, c, l=190, b=84, h=4): return f'<path d="M-2 {y}Q12 {y-h} 26 {y}' + ''.join(f'T{a} {y}' for a in range(54, l + 30, 28)) + f'V{b}H-2Z" fill="{c}"/>'
+def manman_dlo(x, y, k=1.0):
+    """Manman dlo, vue de dos, assise sur son rocher : la chevelure couvre tout le dos, elle lève un peigne. Le rocher touche l'eau en y = 0."""
+    p, e = '#7A4A30', '#2F8C7E'
+    o = pose('M-34 4C-32-8-22-13-10-13C6-15 20-12 26-4L31 4Z', '#6F6A62') + plat('M-30 2C-24-6-14-9-2-9C-10-4-18 0-20 4H-31Z', '#8C867C', .8)
+    o += pose('M-9-15C-12-9-6-4 6-4C18-4 24-2 30 3C34 0 38-1 45-2C41 3 40 7 43 13C37 11 32 10 28 8C18 6 8 5-2 3C-14 1-18-8-13-17Z', e)
+    o += ''.join(f'<path d="M{a} {b}q2.2 2.6 4.4 0" fill="none" stroke="#BFE3D2" stroke-width=".6" opacity=".8"/>' for a, b in ((-9, -9), (-4, -6), (-7, -4), (1, -3), (-2, 0), (6, -1), (11, 0), (16, 1.6), (5, 2.4), (21, 3)))
+    o += fil('M30 4L42 0M30 6L40 10', '#BFE3D2', .6)
+    o += pose('M-14-34C-19-30-20-22-15-17L-11.6-19C-14-23-14-28-11-31Z', p) + pose('M9-35C15-37 18-43 16-50L12.8-49.4C13.4-44 11-40 7-38.6Z', p)
+    o += pose('M9-51H19V-48.6H9Z', '#E9C46A') + ''.join(fil(f'M{a}-49V-45.6', '#E9C46A', .8) for a in (10, 12, 14, 16, 18))
+    o += pose('M-1-56C-10-56-13-48-12-40C-13-30-17-20-15-9C-8-5 4-5 9-10C12-20 9-30 9-40C10-49 7-56-1-56Z', '#1E1712')
+    o += ''.join(fil(d, '#5A4030', .7) for d in ('M-4-53C-10-44-9-28-11-10', 'M-1-54C-4-42-4-26-5-8', 'M2-53C3-42 1-26 2-8', 'M5-50C7-40 5-26 7-12'))
+    return _g(o + pose('M-11-46C-6-49 4-49 8.6-46.6L8.4-44C3-46-5-46-11.4-43Z', '#E9C46A'), x, y, k)
+def krab_violoniste(x, y, k=1.0):
+    """Le crabe « sémafòt » : une énorme pince repliée devant lui. Le sol en y = 0, sans œil."""
+    o = plat('M-17 .8A17 1.6 0 1 0 17 .8A17 1.6 0 1 0-17 .8Z', '#10202A', .24)
+    o += ''.join(fil(f'M{s*8}-6Q{s*(13+i*2.4)} {-11+i*2.6} {s*(13+i*3)} 0', '#8A4E22', 1.9) for s in (-1, 1) for i in range(3)) + fil('M-3-15V-20M3-15V-20', '#8A4E22', 1.2)
+    o += pose('M-12-13C-7-17 7-17 12-13C12-7 8-3 0-3C-8-3-12-7-12-13Z', '#B8672C') + plat('M-9-13C-4-15.4 4-15.4 9-13C4-12-4-12-9-13Z', '#D98B4A', .8)
+    o += fil('M10-9Q17-9 15-3', '#E59A3A', 3) + pose('M16-7C10-10 0-9-7-4C-2-5 3-4.6 7-3C1-2.6-4-.6-7 2.4C1 3.4 11 2.6 16-1Z', '#F0A93C') + fil('M7-3L13-3.4', '#A8651A', .7) + pose('M-11-8C-15-8-16-5-14-3L-12-5Z', '#F0A93C')
+    return _g(o, x, y, k)
+def exocet(x, y, k=1.0, r=-12):
+    """Le poisson volant : les nageoires ouvertes comme des ailes, la queue en fourche, la pointe basse plus longue."""
+    o = pose('M-20 0L-31-8L-27 0L-34 13L-19 3Z', '#2A5E86') + pose('M6-2C0-14-10-22-24-26C-20-16-12-6-2 1Z', '#A9D2DE') + fil('M4-3L-20-24M1-2L-18-17M-2-1L-13-10', '#5E93AC', .6)
+    o += pose('M27 0C21-5 8-7-4-5C-12-4-18-2-22-1V2C-14 5 0 7 12 5.4C20 4.6 25 3 27 0Z', '#2F6E99') + plat('M-21 1.4C-6 3 12 3 26.4.6C24 3.4 18 4.8 12 5.4C0 7-14 5-21 1.4Z', '#EEF3EF')
+    return _g(o + pose('M9 1C5 8-2 13-13 16C-11 9-5 3 2 0Z', '#C9E4EA') + fil('M7 2L-10 14M4 2L-6 9', '#5E93AC', .6) + pose('M-9 3L-16 9L-15 2Z', '#A9D2DE'), x, y, k, r)
+def canot_de_nuit(x, y, k=1.0):
+    """Un canot de pêche, la nuit : le pêcheur à l'arrière avec sa rame, cinq passagers serrés. Des ombres, sans visage. L'eau en y = 0."""
+    o = fil('M-33-17L-46 6', '#8A6238', 1.4) + pose('M-49 3L-44 5L-47 14C-51 13-52 8-49 3Z', '#8A6238')
+    for a, h, c, chap in ((-29, 27, '#4A5A72', 1), (-14, 19, '#5B4A58', 0), (-3, 21, '#3F5563', 0), (8, 18, '#665040', 2), (18, 20, '#46566E', 0), (28, 18, '#55475E', 0)):
+        o += pose(f'M{a-6}-8C{a-6.4} {-h+3} {a-4} {-h} {a} {-h}C{a+4} {-h} {a+6.4} {-h+3} {a+6}-8Z', c) + pose(f'M{a-3.4} {-h-3.6}A3.4 4 0 1 1 {a+3.4} {-h-3.6}A3.4 4 0 1 1 {a-3.4} {-h-3.6}Z', '#2A1C16')
+        if chap == 1: o += pose(f'M{a-8} {-h-5}C{a-4} {-h-7} {a-3} {-h-11} {a} {-h-11}C{a+3} {-h-11} {a+4} {-h-7} {a+8} {-h-5}Z', '#A08A56')
+        if chap == 2: o += pose(f'M{a-3.8} {-h-4}C{a-4} {-h-9} {a+4} {-h-9} {a+3.8} {-h-4}Z', '#8E3A3A')
+    o += fil('M-34-20L-28-15', '#2A1C16', 2)
+    return _g(o + pose('M-44-13C-20-8 20-8 47-18C43-6 36 0 29 2H-29C-38-1-42-6-44-13Z', '#24455C') + plat('M-43-10.6C-20-5.4 20-5.4 45.6-14.6L44.6-12C20-2.4-20-2.4-42-8Z', '#B08C3C'), x, y, k)
+def registre(x, y, k=1.0):
+    """Le registre de l'indemnité, ouvert sur une table : à gauche les propriétaires, à droite les anciens esclaves. 116 de large, le bas en y = 0."""
+    t = lambda a, b, s, c, q, w=400, f='Lora': f'<text x="{a}" y="{b}" font-family="{f}" font-size="{s}" fill="{c}" text-anchor="middle" font-weight="{w}">{q}</text>'
+    o = pose('M-60-52H60V3H-60Z', '#5A2E1E') + pose('M-57-54C-38-58-16-57 0-52V0C-16-5-38-6-57-2Z', '#FBF1D6') + pose('M57-54C38-58 16-57 0-52V0C16-5 38-6 57-2Z', '#F6E9C6') + plat('M0-52C-5-54-9-55-13-55.4V-4C-9-3.4-4-2 0 0C4-2 9-3.4 13-4V-55.4C9-55 5-54 0-52Z', '#8A6238', .16)
+    o += ''.join(fil(f'M{s*52} {-b}Q{s*34} {-b-2} {s*16} {-b+1}', '#C9B88A', .4) for s in (-1, 1) for b in (16, 23, 30, 37))
+    o += t(-32, -44, 5, '#4A2E1C', 'Aux propriétaires', 700) + t(-32, -25, 7.8, '#1F4E3A', '126 millions', 700) + t(-32, -17.6, 5, '#1F4E3A', 'de francs')
+    return _g(o + t(33, -44, 5, '#4A2E1C', 'Aux anciens esclaves', 700) + t(33, -22, 13, '#A32A1C', 'rien', 700), x, y, k)
+def encrier(x, y, k=1.0):
+    """L'encrier et sa plume, le bas en y = 0."""
+    return _g(plat('M-11 .6A11 1.4 0 1 0 11 .6A11 1.4 0 1 0-11 .6Z', '#10202A', .25) + fil('M2-12L17-40', '#CFC6B0', 1) + pose('M8-24C8-36 16-48 27-54C28-42 22-30 10-22Z', '#F6F1E2') + fil('M9-23L25-51', '#B8AC8E', .6) + pose('M-9 0C-11-6-9-11-5-12V-15H5V-12C9-11 11-6 9 0Z', '#26344A') + plat('M-6-3C-7-6-6-9-4-10H-2C-4-8-5-5-4-2Z', '#7C90AE', .7), x, y, k)
+def kio(x, y, k=1.0, inv=False):
+    """Le kio, le héron vert, ramassé au bord de l'eau, le bec pointé. Les pattes en y = 0, sans œil."""
+    o = fil('M-2-9L-3 0M3-9L4 0M-3 0L-7 1M-3 0L1 1M4 0L0 1M4 0L8 1', '#E0A030', 1.2) + pose('M-22-9C-16-20-4-25 8-23C13-21 13-13 7-9C-2-5-12-7-22-4L-25-5Z', '#3E6E68') + ''.join(fil(d, '#8FB5A6', .6) for d in ('M-18-9C-10-15-2-18 5-18', 'M-14-7C-6-11 1-13 7-13'))
+    o += pose('M4-10C2-18 6-26 13-28L18-22C13-20 12-13 10-9Z', '#9A4E34') + fil('M8-11C8-17 11-22 15-24', '#F0E3C6', 1.3) + pose('M9-27C10-34 17-35 22-31L23-26C18-23 12-23 9-27Z', '#26403F') + pose('M10-30L1-33L10-27Z', '#26403F') + pose('M22-31L40-23L22-26.4Z', '#4A4640')
+    return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'

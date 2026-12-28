@@ -215,6 +215,29 @@ Les articles de presse ont été lus par extraits de recherche, pas en entier : 
 
 Non imprimé, faute de source sûre : l'encens fait de résine de gommier, la date de domestication de la poule, les costumes en feuilles de bananier.
 
+## « Mémoire du pays » et « Le saviez-vous ? » (A1, A2 et B1, n° 5)
+
+Lu dans des résultats de recherche le 28 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
+
+**A1, page 16, Manman dlo.** Une croyance, imprimée comme telle.
+- **La sirène qui demande un peigne à un pêcheur, sans qu'il puisse refuser** : Hélène Migerel, helenemigerel.com, « Mer et imaginaire ». **Moitié femme, moitié poisson, gardienne des eaux ; les enfants et les bassins** : inaya-zouk.com, « Contes créoles », seule source pour la Guadeloupe. **Lien avec Mami Wata** : « Mami Wata » (Wikipédia). « Manman dlo » : fiche « faune » de Medhi ; « manman » et « dlo » sont dans le corpus, l'expression entière non.
+- **Le lamantin** : disparu au début du XXe siècle (une fiche du Parc dit XIXe : imprimé « il y a plus de cent ans »), chassé pour sa viande, observation au Moule en juillet 2025 « à confirmer », guadeloupe-parcnational.fr. Le lien avec les sirènes : fiche « faune » de Medhi, imprimé « on dit que ».
+
+**A1, page 14, le crabe sémafòt** (crabe violoniste) : pince du mâle repliée devant le corps, d'où « cé ma faute », Parc national de la Guadeloupe, fiche C1. « Sémafòt » : corpus Potomitan.
+
+**A2, page 18, la dissidence.**
+- **Le gouverneur Sorin, en poste du 30 avril 1940 à juillet 1943, suit Pétain** : Dominique Chathuant, erudit.org (1043730ar), et la1ere.franceinfo.fr.
+- **Départs de Bananier à Trois-Rivières, de nuit, dans le canal des Saintes ; monument au Bord-de-Mer de Trois-Rivières** : la1ere.franceinfo.fr (Traditour 2025) et le-souvenir-francais.fr.
+- **Nuits sans lune, passagers qui ne savent pas nager, patrouilles** : discours de Fort-de-France, 25 juin 2009, elysee.fr. **4 000 à 5 000 départs, Guadeloupe et Martinique ensemble** : Eric Jennings, cité par la presse ; 4 500 à 5 000 selon le Sénat (r13-705). Le nombre pour la seule Guadeloupe varie : non imprimé.
+
+**A2, page 12, le poisson volant** : plane sur ses nageoires, parfois plus de 50 mètres, fuit ses prédateurs ; fishipedia.fr et figaronautisme.meteoconsult.fr. Les records varient (100, 200 mètres) : non imprimés.
+
+**B1, page 18, l'indemnité de 1849.**
+- **Décret du 27 avril 1848** : fr.wikisource.org. **27 mai, le gouverneur Layrle devance le texte devant la révolte ; Gatine n'arrive que le 5 juin** : erudit.org (1043285ar), herodote.net, rci.fm.
+- **Loi du 30 avril 1849, 126 millions de francs pour toutes les colonies, réservés aux propriétaires et non aux personnes asservies ; base de données en ligne depuis 2021** : esclavage-indemnites.fr (projet Repairs, CNRS), inshs.cnrs.fr. **Des petits propriétaires aussi, dont plus de 30 % de personnes de couleur** : imazpress.com, d'après Repairs. Le montant par esclave en Guadeloupe n'a pas été recoupé : non imprimé.
+
+**B1, page 3, le kio** (*Butorides virescens*) : « kio » en Guadeloupe d'après son cri, « kayali » en Martinique, outremerspot.com et arrêté du 17 février 1989 ; pêche avec un morceau de pain comme appât, ornithomedia.com. « Kio » n'est pas dans le corpus : il s'imprime comme un nom propre, pas en rouge.
+
 ## « Mémoire du pays » et « Le saviez-vous ? » (A1, A2 et B1, n° 4)
 
 Lu dans des résultats de recherche le 27 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
