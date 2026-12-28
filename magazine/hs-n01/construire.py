@@ -31,12 +31,12 @@ pages.append(couverture(('#16264F', '#FFE08A', '#FFF3D6'), 'Spécial', 'Le magaz
     pp(LUDO, 31, 250, 1.12) + pp(TITIN, 81, 250, 1.12) + pp(ALBE, 131, 250, 1.12, inv=True) + pp(NINA, 181, 250, 1.12, inv=True) + table(250) + lucioles(16, 6, 122, 204, 178, 4)))
 
 # 2 souhaiter
-VOEUX = [('Bon lanné !', 'Bonne année !'), ('An ka swété-w on bon lanné.', 'Je te souhaite une bonne année. Je vous souhaite une bonne année.'), ('An ka swété-zòt santé é lapé.', 'Je vous souhaite à tous la santé et la paix.'), ('Mèsi, ou menm osi !', 'Merci, vous aussi !')]
+VOEUX = [('Bon lanné !', 'Bonne année !'), ('An ka swété-w on bon lanné.', 'Je te souhaite une bonne année. Je vous souhaite une bonne année.'), ('An ka swété-zòt santé é lapé.', 'Je vous souhaite à tous la santé et la paix.'), ('Mèsi, vou menm osi !', 'Merci, vous aussi !')]
 SOUHAITS = [('santé', 'la santé'), ('lapé', 'la paix'), ('jwa', 'la joie'), ('chans', 'la chance'), ('kouraj', 'du courage'), ('lanmou', "de l'amour")]
 pages.append(rub('Souhaiter', 'Bon lanné !', "Une phrase suffit. Dites-la en regardant la personne, puis attendez sa réponse.", pos='50% 60%')
     + edito('hs-n01', 12, 58, 186, 32)
     + fenetre(12, 97, 186, 42, 'grande_anse_nuit', pp(NINA, 26, 39, .56) + pp(TITIN, 160, 39, .56, inv=True) + lucioles(9, 66, 20, 120, 38, 9), '50% 60%')
-    + bulle(kr('Bon lanné, Man Titin !'), 'left:57mm;top:102mm', ('g', 4.4, 'bas', .75)) + bulle(kr('Mèsi, Nina. Ou menm osi !'), 'right:57mm;top:117mm', ('d', 4.4, 'bas', .75))
+    + bulle(kr('Bon lanné, Man Titin !'), 'left:57mm;top:102mm', ('g', 4.4, 'bas', .75)) + bulle(kr('Mèsi, Nina. Vou menm osi !'), 'right:57mm;top:117mm', ('d', 4.4, 'bas', .75))
     + boite(12, 146, 186, 62, '<h2>Quatre phrases pour ce soir</h2><table class="voc">' + ''.join(f'<tr><td style="width:46%">{kr(a)}</td><td>{b}</td></tr>' for a, b in VOEUX) + '</table>', 'clair voeux')
     + boite(12, 218, 112, 63, f'<h2><span class="cr">✎</span> Composez votre vœu</h2><p class="deb">{KR("An ka swété-w")}…</p><div class="choix">' + ''.join(f'<p><b class="kr">{kr(a)}</b><small>{b}</small></p>' for a, b in SOUHAITS) + f'</div><p class="lig"><i></i></p>', 'exo compo')
     + boite(130, 218, 68, 63, f'<h2>À un, à plusieurs</h2><p>{KR("swété-w")} : à une seule personne, tu ou vous.</p><p>{KR("swété-zòt")} : à plusieurs, toute la famille ou tout le quartier.</p><p style="margin:0">{KR("é")} veut dire « et ».</p>', 'jaune', 'font-size:13pt;line-height:1.3'))
@@ -69,7 +69,7 @@ MSG = [('À toute la famille', 'Bon lanné tout moun ! An ka swété-zòt santé
        ("À quelqu'un qui a eu une année difficile", 'Kouraj, zanmi. Lanné-lasa ké pli dou.', 'Courage, mon ami, mon amie. Cette année sera plus douce.')]
 pages.append('<div class="rub seul">À vous d\'envoyer : cinq messages prêts</div><p class="modemploi">Pour WhatsApp, un SMS ou une autre messagerie. Choisissez, recopiez, changez un mot : le message devient le vôtre.</p>'
     + '<div class="b fond" style="left:12mm;top:44mm;width:186mm;height:152mm">' + ''.join(f'<div class="env"><h3>{a}</h3><div class="msg">{KR(b)}<small>{c}</small><i>00:0{i} ✓✓</i></div></div>' for i, (a, b, c) in enumerate(MSG, 1)) + '</div>'
-    + boite(12, 204, 186, 20, f'<p style="margin:0"><b>On vous répond ?</b> {KR("Mèsi, ou menm osi !")} Merci, vous aussi !</p>', 'jaune', 'font-size:14.6pt')
+    + boite(12, 204, 186, 20, f'<p style="margin:0"><b>On vous répond ?</b> {KR("Mèsi, vou menm osi !")} Merci, vous aussi !</p>', 'jaune', 'font-size:14.6pt')
     + boite(12, 234, 90, 44, "<h2>Dites-le de vive voix</h2><p style='margin:0'>Un message vocal touche encore plus. Lisez la phrase deux fois tout bas, puis appuyez sur le micro.</p>", 'clair', F_))
 
 # 5 (encart) et 6 : la luciole, et le ben démaré. Sources dans LIEUX.md.
@@ -110,7 +110,7 @@ pages.append(memoire.page("Rimèd razyé : l'arada", "Une herbe du bord des chem
 
 # 9 l'application, comme dans les numéros du mois (à la place de la carte à remplir, à la demande de Medhi, 28 décembre 2026)
 PHRASE = MSG[0][1]
-FIL = [('Nina', 'Bon lanné tout moun !', 'Bonne année tout le monde !'), ('Ludo', 'Mèsi, Nina. Ou menm osi !', 'Merci, toi aussi !'), ('Man Titin', 'An ké vin vwè-zòt dimanch.', 'Je viendrai vous voir dimanche.')]
+FIL = [('Nina', 'Bon lanné tout moun !', 'Bonne année tout le monde !'), ('Ludo', 'Mèsi, Nina. Vou menm osi !', 'Merci, toi aussi !'), ('Man Titin', 'An ké vin vwè-zòt dimanch.', 'Je viendrai vous voir dimanche.')]
 pages.append(promo('hs-n01', 'place_victoire_nuit', 'Vos vœux ? Écrivez-les.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
     'La famille', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), ''.join(f'<div class="recu"><b>{q}</b>{KR(a)}<small>{b}</small></div>' for q, a, b in FIL), kr('Bon lanné tout moun ! An ka swété-zòt') + ' <u>sant</u>',
     f'<p>Répondez à toute la famille :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec un message de la page 5.</li></ol>', 35, PHRASE,

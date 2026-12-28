@@ -193,6 +193,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | La dernière page du spécial des vœux comme celle des autres numéros | `promo()` aussi dans un hors-série, avec des messages d'exemple dans le téléphone ; mentions légales en bas (`plus=`), et `dos` = numéro de la dernière page dans `ecrire()` |
 | « Grand-mère » s'écrit « gran manman » | En deux mots partout, ni « grann » ni « granmanman » |
 | Un édito dans chaque numéro, plus tard écrit par un invité | `editos.py` : texte de 50 mots environ, nom et qualité ; `edito('a1-n08')` page 2, sous le grand titre, à la place de l'introduction, et le sommaire en `'somed'`. Demander à Medhi qui est l'invité du numéro ; l'invité approuve son texte avant la mise en ligne ; ne jamais signer de son nom un texte qu'il n'a pas relu |
+| « Vou menm osi », jamais « ou menm osi » | Pour rendre un vœu ou un compliment, la forme pleine : `vou menm` (quatre fois dans le corpus, contre une) |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 

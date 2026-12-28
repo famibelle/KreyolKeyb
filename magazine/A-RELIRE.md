@@ -3490,11 +3490,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 2**
 
 - [ ] Bon lanné, Man Titin !
-- [ ] Mèsi, Nina. Ou menm osi !
+- [ ] Mèsi, Nina. Vou menm osi !
 - [ ] Bon lanné !
 - [ ] An ka swété-w on bon lanné.
 - [ ] An ka swété-zòt santé é lapé.
-- [ ] Mèsi, ou menm osi !
+- [ ] Mèsi, vou menm osi !
 - [ ] An ka swété-w
 - [ ] swété-w
 - [ ] swété-zòt
