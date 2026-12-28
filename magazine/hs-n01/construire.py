@@ -34,8 +34,9 @@ pages.append(couverture(('#16264F', '#FFE08A', '#FFF3D6'), 'Spécial', 'Le magaz
 VOEUX = [('Bon lanné !', 'Bonne année !'), ('An ka swété-w on bon lanné.', 'Je te souhaite une bonne année. Je vous souhaite une bonne année.'), ('An ka swété-zòt santé é lapé.', 'Je vous souhaite à tous la santé et la paix.'), ('Mèsi, ou menm osi !', 'Merci, vous aussi !')]
 SOUHAITS = [('santé', 'la santé'), ('lapé', 'la paix'), ('jwa', 'la joie'), ('chans', 'la chance'), ('kouraj', 'du courage'), ('lanmou', "de l'amour")]
 pages.append(rub('Souhaiter', 'Bon lanné !', "Une phrase suffit. Dites-la en regardant la personne, puis attendez sa réponse.", pos='50% 60%')
-    + fenetre(12, 62, 186, 74, 'grande_anse_nuit', pp(NINA, 28, 66, .94) + pp(TITIN, 158, 66, .94, inv=True) + lucioles(9, 70, 40, 116, 66, 9), '50% 60%')
-    + bulle(kr('Bon lanné, Man Titin !'), 'left:62mm;top:72mm', ('g', 4.4, 'bas', .75)) + bulle(kr('Mèsi, Nina. Ou menm osi !'), 'right:62mm;top:91mm', ('d', 4.4, 'bas', .75))
+    + edito('hs-n01', 12, 58, 186, 32)
+    + fenetre(12, 97, 186, 42, 'grande_anse_nuit', pp(NINA, 26, 39, .56) + pp(TITIN, 160, 39, .56, inv=True) + lucioles(9, 66, 20, 120, 38, 9), '50% 60%')
+    + bulle(kr('Bon lanné, Man Titin !'), 'left:57mm;top:102mm', ('g', 4.4, 'bas', .75)) + bulle(kr('Mèsi, Nina. Ou menm osi !'), 'right:57mm;top:117mm', ('d', 4.4, 'bas', .75))
     + boite(12, 146, 186, 62, '<h2>Quatre phrases pour ce soir</h2><table class="voc">' + ''.join(f'<tr><td style="width:46%">{kr(a)}</td><td>{b}</td></tr>' for a, b in VOEUX) + '</table>', 'clair voeux')
     + boite(12, 218, 112, 63, f'<h2><span class="cr">✎</span> Composez votre vœu</h2><p class="deb">{KR("An ka swété-w")}…</p><div class="choix">' + ''.join(f'<p><b class="kr">{kr(a)}</b><small>{b}</small></p>' for a, b in SOUHAITS) + f'</div><p class="lig"><i></i></p>', 'exo compo')
     + boite(130, 218, 68, 63, f'<h2>À un, à plusieurs</h2><p>{KR("swété-w")} : à une seule personne, tu ou vous.</p><p>{KR("swété-zòt")} : à plusieurs, toute la famille ou tout le quartier.</p><p style="margin:0">{KR("é")} veut dire « et ».</p>', 'jaune', 'font-size:13pt;line-height:1.3'))

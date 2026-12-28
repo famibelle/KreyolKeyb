@@ -3,6 +3,7 @@ import json, re, random, math
 from commun import *
 from une import *
 from personnages import perso
+from editos import edito, CSS_EDITO
 import unicodedata
 A = RACINE / 'android_keyboard/app/src/main/assets'
 charge = lambda n: json.loads((A / f'creole_{n}.json').read_text())
@@ -223,6 +224,7 @@ CSS += """.serre .som{padding:1.1mm 0;min-height:0}.serre .som>b{font-size:18pt}
 .defi ol{margin:0 0 2.4mm;padding-left:5mm}.defi li{margin-bottom:1.2mm}.match{display:flex;align-items:flex-end;gap:3mm;line-height:1}.match div{flex:1;font-size:10.8pt;font-weight:600}.match strong{display:block;font-family:Lora;font-size:40pt;line-height:.95;color:var(--acc)}.match div+div strong{color:var(--exo)}
 .inst{display:flex;align-items:center;gap:4mm}.inst svg{width:35mm;height:35mm;flex:none}.inst p{margin:0 0 1.4mm}.app .finp{position:absolute;left:12mm;right:12mm;bottom:8mm;display:flex;justify-content:space-between;align-items:baseline;color:var(--ptx);font-size:12.4pt}.app .finp p{margin:0}
 """
+CSS += CSS_EDITO
 PLAY = 'https://play.google.com/store/apps/details?id=com.potomitan.kreyolkeyboard&referrer=utm_source%3Dmagazine%26utm_medium%3Dimprime%26utm_campaign%3D'
 def promo(numero, paysage, titre, chapo, contact, avatar, recu, saisie, defi, touches, phrase, bas, t=84, h=182, d=97, hd=92, pt=37, pos='50% 100%', pied=279, sur='Notre application', plus=''):
     """La dernière page : un téléphone, un défi avec les mots du numéro, un code pour installer. t, h : le téléphone ; d, hd : le défi ; pied : la feuille du bas (mm).

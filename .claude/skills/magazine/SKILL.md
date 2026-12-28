@@ -191,6 +191,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | « Mémoire du pays » et « Le saviez-vous ? » dans les trois séries, à partir de janvier 2027, et dans le spécial du 31 décembre | `memoire.py`, § 2 |
 | La dernière page du spécial des vœux comme celle des autres numéros | `promo()` aussi dans un hors-série, avec des messages d'exemple dans le téléphone ; mentions légales en bas (`plus=`), et `dos` = numéro de la dernière page dans `ecrire()` |
 | « Grand-mère » s'écrit « gran manman » | En deux mots partout, ni « grann » ni « granmanman » |
+| Un édito dans chaque numéro, plus tard écrit par un invité | `editos.py` : texte de 50 mots environ, nom et qualité ; `edito('a1-n08')` page 2, sous le grand titre, à la place de l'introduction, et le sommaire en `'somed'`. Demander à Medhi qui est l'invité du numéro ; l'invité approuve son texte avant la mise en ligne ; ne jamais signer de son nom un texte qu'il n'a pas relu |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 
@@ -202,6 +203,7 @@ Une nouvelle décision s'ajoute à ce tableau, le jour même.
 | `adultes.py` | `kr()`, `cite()`, bulles, cases, mots croisés, `promo()`, `ecrire()`, styles |
 | `jeux.py`, `boites.json` | La grande image et le jeu de l'oie ; la taille des dessins, mesurée toute seule |
 | `agenda.py`, `FETES.md` | Le calendrier du mois ; les fêtes des 32 communes, avec leur fiabilité |
+| `editos.py` | Les éditos, leurs signatures et leur mise en page |
 | `memoire.py` | « Mémoire du pays » et « Le saviez-vous ? », leurs plantes et leurs animaux |
 | `une.py`, `personnages.py`, `silhouettes.py` | Couverture et papier découpé, personnages, formes |
 | `chercher.py`, `a_relire.py`, `fabriquer.py` | Trouver la matière, lister les phrases à relire, fabriquer et contrôler |

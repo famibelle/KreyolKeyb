@@ -45,8 +45,8 @@ def coiffe(qui, x, y, k, dessus='', inv=False, geste='bas'):
     """Un personnage costumé : [dessus] se dessine dans son repère, sur sa tête."""
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{perso(qui, 0, 0, 1, geste=geste)}{dessus}</g>'
 CH, LU = chapeau(R_), loup(3, -39.4, .3, J_)
-pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', coiffe(NINA, 35, 277, 1.05, CH), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Annou dansé !")}</div><p class="gd">« Dansons ! » Le ka approche, et la rue change de couleur. Ce mois-ci, vous vous habillez pour le carnaval : un chapeau, un masque, et les mots pour le dire. Avec huit couleurs, vous décrirez déjà tout ce qui passe.</p>')
- + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
+pages.append('<div class="colonne">' + decor('mascarade', 'width:100%;height:100%;display:block', '100% 100%') + svg('0 0 70 297', coiffe(NINA, 35, 277, 1.05, CH), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 18, f'<div class="moien">{kr("Annou dansé !")}</div>') + edito('a1-n03')
+ + boite(76, 91, 122, 133, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'somed')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer huit couleurs</li><li>choisir un vêtement</li><li>dire comment quelqu'un est habillé</li><li>nommer les parties du corps</li><li>demander qui est là</li></ul>", 'clair')
  + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 17.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
