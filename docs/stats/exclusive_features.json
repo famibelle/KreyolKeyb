@@ -1,8 +1,18 @@
 {
   "production_version": "26.1.0",
-  "latest_version": "27.38.0",
-  "as_of": "2026-12-27",
+  "latest_version": "27.38.1",
+  "as_of": "2026-12-28",
   "features": [
+    {
+      "version": "27.38.1",
+      "emoji": "🎴",
+      "title": "La carte du mot du jour sort de sa pochette",
+      "description": "Déchirez la pochette du jour : la carte monte du sachet, puis se retourne en grand devant vous, avec son mot et son sens. Jusqu'ici, on n'en voyait que le dos, et l'accueil revenait aussitôt. Refermez-la, et elle vous attend en petit sur l'accueil. Où la trouver : le premier onglet, « Dékolaj ».",
+      "release_url": "https://github.com/famibelle/KreyolKeyb/releases/tag/v27.38.1",
+      "curated": true,
+      "image": "Screenshots/nouveaute_27.38.1_carte_sort_du_sachet.png",
+      "image_alt": "Deux moments côte à côte. À gauche, le sachet de madras « Mot du jour » déchiré : le dos bleu nuit d'une carte « Sanblé » au cadre doré en sort. À droite, la même carte retournée en grand par-dessus l'accueil : le mot « prèmye » gravé sur la plaque, « premier » et la phrase « A ki lè prémyé vizit-la yé ? » dans le panneau, et la mention « Très rare » en bas."
+    },
     {
       "version": "27.38.0",
       "emoji": "🌙",

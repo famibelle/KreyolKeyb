@@ -52,6 +52,29 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.38.1": [
+        {
+            "emoji": "\U0001F3B4",
+            "title": "La carte du mot du jour sort de sa pochette",
+            "description": (
+                "Déchirez la pochette du jour : la carte monte du sachet, puis "
+                "se retourne en grand devant vous, avec son mot et son sens. "
+                "Jusqu'ici, on n'en voyait que le dos, et l'accueil revenait "
+                "aussitôt. Refermez-la, et elle vous attend en petit sur "
+                "l'accueil. Où la trouver : le premier onglet, « Dékolaj »."
+            ),
+            "image": "Screenshots/nouveaute_27.38.1_carte_sort_du_sachet.png",
+            "image_alt": (
+                "Deux moments côte à côte. À gauche, le sachet de madras "
+                "« Mot du jour » déchiré : le dos bleu nuit d'une carte "
+                "« Sanblé » au cadre doré en sort. À droite, la même carte "
+                "retournée en grand par-dessus l'accueil : le mot « prèmye » "
+                "gravé sur la plaque, « premier » et la phrase « A ki lè "
+                "prémyé vizit-la yé ? » dans le panneau, et la mention « Très "
+                "rare » en bas."
+            ),
+        },
+    ],
     "27.38.0": [
         {
             "emoji": "\U0001F319",
