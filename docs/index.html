@@ -21,7 +21,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/logo/klavye-logo-192.png">
 <link rel="apple-touch-icon" href="assets/logo/klavye-logo-192.png">
 <!-- Fredoka embarquée plutôt que servie par Google Fonts : l'accueil ne
-     contacte aucun service tiers. -->
+     contacte aucun service tiers. Seule exception, à la demande : la vidéo,
+     chargée depuis YouTube quand le visiteur appuie sur lecture. -->
 <link rel="stylesheet" href="assets/fredoka-embed.css">
 <link rel="stylesheet" href="assets/theme.css">
 <script>(function(){try{var t=localStorage.getItem('kreyol-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -149,6 +150,14 @@ nav.site{margin-bottom:0}
 .essai-cadre iframe{display:block;width:100%;height:600px;border:0;background:transparent}
 .essai-note{margin-top:6px;font-size:14px;color:var(--ink-soft);text-align:center}
 
+/* ---------- La vidéo ---------- */
+.film{padding-top:0;scroll-margin-top:130px}
+.lecteur{justify-self:center;width:min(300px,100%)}
+.lecteur a,.lecteur iframe{display:block;position:relative;width:100%;aspect-ratio:9/16;border:0;border-radius:22px;overflow:hidden;box-shadow:0 5px 14px rgba(0,0,0,.24)}
+.lecteur img{display:block;width:100%;height:100%;object-fit:cover}
+.lire{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:#0E6E76;color:#F5F2EA;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .2s ease}
+.lecteur a:hover .lire{transform:scale(1.08)}
+
 /* ---------- Ils l'écrivent déjà ---------- */
 .preuve{background:var(--card);border-block:1px solid var(--line)}
 .chiffres{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:30px}
@@ -235,7 +244,7 @@ footer.site{margin-top:0}
 @media (max-width:480px){
   .badge-play img{height:64px}
 }
-@media (prefers-reduced-motion:reduce){.telephone{transform:none}.vers-play,.vers-play:hover,.badge-play,.badge-play:hover{transition:none;transform:none}}
+@media (prefers-reduced-motion:reduce){.lire,.lecteur a:hover .lire{transition:none;transform:none}.telephone{transform:none}.vers-play,.vers-play:hover,.badge-play,.badge-play:hover{transition:none;transform:none}}
 </style>
 </head>
 <body>
@@ -380,6 +389,26 @@ footer.site{margin-top:0}
                 title="Clavier d'essai : il écrit tout seul des phrases en kréyòl ; touchez une lettre pour écrire à votre tour"></iframe>
         <p class="essai-note">Le clavier d'essai tourne dans votre navigateur&nbsp;:
         rien de ce que vous y tapez n'est envoyé.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bande film" id="video" aria-labelledby="t-video">
+    <div class="enveloppe duo">
+      <div>
+        <p class="surtitre-clair">En vidéo</p>
+        <h2 id="t-video">Tout le clavier <span class="accent">en 50 secondes</span></h2>
+        <p class="chapo">Les mots proposés, les accents remis, le dictionnaire,
+        les jeux et leurs cartes, le voyage en Guadeloupe et les trois
+        magazines.</p>
+      </div>
+      <!-- L'aperçu est à nous ; le lecteur YouTube ne se charge qu'au clic.
+           Sans script, le lien ouvre la vidéo sur YouTube. -->
+      <div class="lecteur">
+        <a id="film-lien" href="https://www.youtube.com/shorts/ETPTLCJrEkc" aria-label="Lire la vidéo de présentation, 50 secondes, sur YouTube">
+          <img src="assets/video-promotion-apercu.jpg" alt="" width="720" height="1280" loading="lazy">
+          <span class="lire" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        </a>
       </div>
     </div>
   </section>
@@ -631,6 +660,26 @@ footer.site{margin-top:0}
 </footer>
 <!-- footer:end -->
 
+<script>
+/* La vidéo : l'aperçu laisse la place au lecteur YouTube au premier appui.
+   Un clic avec Ctrl, Cmd ou la molette garde l'ouverture dans un onglet. */
+(function () {
+  var lien = document.getElementById('film-lien');
+  if (!lien) return;
+  lien.addEventListener('click', function (e) {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+    e.preventDefault();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/ETPTLCJrEkc?autoplay=1&playsinline=1&rel=0&hl=fr';
+    f.title = 'Vidéo de présentation de Klavyé Kréyòl';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.allowFullscreen = true;
+    lien.replaceWith(f);
+    f.focus();
+  });
+})();
+</script>
 <script>
 /* Les deux boutons du kiosque : ils avancent de ce qui tient à l'écran. Sans
    script, la rangée se fait glisser quand même et les boutons restent cachés. */
