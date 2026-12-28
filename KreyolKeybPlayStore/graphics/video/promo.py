@@ -158,7 +158,7 @@ def disque(im, x, y, r, a=1.0):
 
 # ------------------------------------------------ 1 et 2. Le clavier, 12 s
 
-DURÉE_1, DURÉE_2 = 7.0, 5.0
+DURÉE_1, DURÉE_2 = 7.0, 4.5
 GESTES = [l.split("\t") for l in (CAP / "clavier/journal.txt").read_text().splitlines()]
 GESTES = [(int(g[1]), int(g[2]), g[3]) for g in GESTES]
 # L'instant de chaque geste. Le premier (« A ») est déjà fait à l'image 0.
@@ -249,7 +249,7 @@ MOT, FICHE = "ananas", 2.15
 
 def dictionnaire(t):
     im = base().copy()
-    bas = titre(im, f"Un mot vous échappe{NB}?", "Il le traduit", t, 0.15, 3.75)
+    bas = titre(im, f"Un mot vous échappe{NB}?", "Il le traduit", t, 0.15, 3.55)
     n = sum(t >= 0.3 + 0.2 * (i + 1) for i in range(len(MOT)))
     e = cap(f"dico/{n:02d}").crop((0, 0, 1233, 1560)).copy()
     if 1.8 <= t < FICHE + 0.1:
@@ -271,7 +271,7 @@ LÂCHÉ = next(i for i in range(20, len(TRAIT)) if not TRAIT[i][2])
 
 def lyannaj(t):
     im = base().copy()
-    bas = titre(im, "Apprendre en jouant,", "à tout âge", t, 0.15, 3.95)
+    bas = titre(im, "Apprendre en jouant,", "à tout âge", t, 0.15, 3.75)
     k = round(t * FPS)
     # Le mot trouvé : on passe d'un fondu par-dessus la pluie de papier.
     def vue(i):
@@ -329,7 +329,7 @@ def pochette(t):
 
 # --------------------------------------------- 5 bis. La partie de cartes
 
-PARTIE, HAUT_TABLE = 5.4, 420     # `table/rendre.js` ; le mot le plus long gagne
+PARTIE, HAUT_TABLE = 5.2, 420     # `table/rendre.js` ; le mot le plus long gagne
 
 
 @functools.lru_cache(8)
@@ -348,7 +348,7 @@ def partie(t):
 
 # ------------------------------------------------------------ 6. Le voyage
 
-VOYAGE, HAUT_V, PIED = 8.1, 480, 1330
+VOYAGE, HAUT_V, PIED = 7.6, 480, 1330
 # (arrivée, départ, étape)
 HALTES = ((0, 0.9, 1), (2.0, 2.6, 8), (3.7, 4.3, 17), (5.4, 6.0, 27), (7.0, 99, 32))
 K = W / 1233
@@ -471,7 +471,8 @@ def voyage(t):
 
 # --------------------------------------------------------- 7. Les magazines
 
-FOCUS, OUVRE = 2.8, 3.25
+# L'instant où chaque magazine prend la scène ; il s'ouvre sur ses pages 4 et 5.
+MAGAZINES, FOCUS, OUVRE = 7.1, (1.35, 3.25, 5.15), 0.3
 MAGS = (("a1-n01", "A1 Débuter", (14, 92, 112)), ("a2-n01", "A2 Avancer", (168, 22, 38)),
         ("b1-n01", "B1 Discuter", (77, 36, 72)))
 LP, HP = 500, 707
@@ -497,45 +498,51 @@ def pastille(nom, coul, k=1.0):
     return c
 
 
+def magazine(im, i, cx, l, a, tour, k):
+    """Le magazine `i` : fermé à `tour` = 0, ouvert en double page à 1."""
+    n, nom, coul = MAGS[i]
+    h, cx = round(l * HP / LP), round(cx)
+    c = Image.new("RGBA", (W * 3, H))       # de la marge : il entre et sort par les côtés
+    x, y = W + cx, 1040 - h // 2
+    reliure = round(x - l / 2 + l / 2 * tour)
+    lt = max(2, round(l * abs(math.cos(math.pi * tour))))
+    ombre(c, (reliure - (lt if tour > 0.5 else 0), y, reliure + l, y + h))
+    couverture = f"klavye-kreyol-{n}.jpg"
+    if tour > 0:
+        c.alpha_composite(page(f"pages/{n}/05.webp"), (reliure, y))
+        feuille = page(couverture if tour < 0.5 else f"pages/{n}/04.webp").resize((lt, h), Image.BILINEAR)
+        c.alpha_composite(feuille, (reliure if tour < 0.5 else reliure - lt, y))
+        pli = Image.new("RGBA", c.size)
+        d = ImageDraw.Draw(pli)
+        for q in range(25):
+            for s in (reliure + q, reliure - 1 - q) if tour == 1 else (reliure + q,):
+                d.line((s, y, s, y + h), fill=(0, 0, 0, 50 - 2 * q))
+        c.alpha_composite(pli)
+    else:
+        c.alpha_composite(page(couverture, l, h), (reliure, y))
+    q = pastille(nom, coul, k)
+    c.alpha_composite(q, (round(x - q.width / 2), y - q.height - 30))
+    poser(im, c.crop((W, 0, 2 * W, H)), (0, 0), a)
+
+
 def magazines(t):
     im = base().copy()
-    titre(im, "Chaque mois,", "trois magazines gratuits", t, 0.15, 5.05)
-    cy = 1040
-    f = doux(mélange(t, FOCUS, FOCUS + 0.4))
-    tour = doux(mélange(t, OUVRE, OUVRE + 0.7))
-    for i, (n, nom, coul) in reversed(list(enumerate(MAGS))):
-        a = ease((t - 0.1 - 0.4 * i) / 0.4)
-        if i:
-            a *= 1 - f
-        if a <= 0:
+    titre(im, "Chaque mois,", "trois magazines gratuits", t, 0.15, MAGAZINES - 0.25)
+    f = doux(mélange(t, FOCUS[0], FOCUS[0] + 0.4))
+    for i in (2, 1):                        # les deux autres couvertures s'effacent
+        a = ease((t - 0.1 - 0.25 * i) / 0.4) * (1 - f)
+        if a > 0:
+            magazine(im, i, 200 + 340 * i, 316, a, 0, 1)
+    for i, q in enumerate(FOCUS):
+        entre = doux(mélange(t, q, q + 0.4))
+        sort = doux(mélange(t, FOCUS[i + 1], FOCUS[i + 1] + 0.4)) if i < 2 else 0
+        if sort == 1 or i and entre == 0:
             continue
-        g = f if i == 0 else 0
-        l = round(316 + (LP - 316) * g)
-        h = round(l * HP / LP)
-        cx = 200 + 340 * i + (W / 2 - 200) * g
-        c = Image.new("RGBA", (W, H))
-        reliure = round(cx - l / 2 + l / 2 * tour) if i == 0 else round(cx - l / 2)
-        y = cy - h // 2 + round(90 * (1 - ease((t - 0.1 - 0.4 * i) / 0.4)))
-        lt = max(2, round(l * abs(math.cos(math.pi * tour)))) if i == 0 else l
-        gauche = reliure - (lt if i == 0 and tour > 0.5 else 0)
-        ombre(c, (gauche, y, reliure + l, y + h))
-        if i == 0 and tour > 0:
-            c.alpha_composite(page(f"pages/{n}/05.webp"), (reliure, y))
-            if tour < 0.5:
-                c.alpha_composite(page(f"klavye-kreyol-{n}.jpg").resize((lt, h), Image.BILINEAR), (reliure, y))
-            else:
-                c.alpha_composite(page(f"pages/{n}/04.webp").resize((lt, h), Image.BILINEAR), (reliure - lt, y))
-            pli = Image.new("RGBA", c.size)
-            d = ImageDraw.Draw(pli)
-            for k in range(26):
-                for s in (reliure + k, reliure - 1 - k) if tour == 1 else (reliure + k,):
-                    d.line((s, y, s, y + h), fill=(0, 0, 0, 50 - 2 * k if k < 25 else 0))
-            c.alpha_composite(pli)
+        tour = doux(mélange(t, q + OUVRE, q + OUVRE + 0.55))
+        if i:                               # il chasse le précédent vers la gauche
+            magazine(im, i, W / 2 + W * (1 - entre) - W * sort, LP, 1, tour, 1.25)
         else:
-            c.alpha_composite(page(f"klavye-kreyol-{n}.jpg", l, h), (reliure, y))
-        q = pastille(nom, coul, 1 + 0.25 * g)
-        c.alpha_composite(q, (round(cx - q.width / 2), y - q.height - 30))
-        poser(im, c, (0, 0), a)
+            magazine(im, 0, 200 + 340 * f - W * sort, round(316 + (LP - 316) * f), ease((t - 0.1) / 0.4), tour, 1 + 0.25 * f)
     return im
 
 
@@ -571,8 +578,8 @@ def fin(t):
     return im
 
 
-SCÈNES = [(clavier, DURÉE_1 + DURÉE_2), (dictionnaire, 4.0), (lyannaj, 4.2), (pochette, 6.2), (partie, PARTIE),
-          (voyage, VOYAGE), (magazines, 5.3), (fin, 4.8)]
+SCÈNES = [(clavier, DURÉE_1 + DURÉE_2), (dictionnaire, 3.8), (lyannaj, 4.0), (pochette, 6.2), (partie, PARTIE),
+          (voyage, VOYAGE), (magazines, MAGAZINES), (fin, 4.6)]
 DURÉE = sum(d for _, d in SCÈNES)
 
 
@@ -593,8 +600,8 @@ def sons():
             (P + CARTE + 0.45, "retournement", 1.2), (P + CARTE + 0.75, "carte_rare", 1),
             (P + PENCHE + 0.55, "souffle", 0.6), (P + PENCHE + 1.4, "souffle", 0.5)]
     out += [(T + 0.3, "retournement", 1), (T + 0.82, "rabat", 0.8), (T + 1.2, "retournement", 1), (T + 1.72, "rabat", 0.8)]
-    out += [(T + 0.9 + 0.1 * i, "tic", 1.3) for i in range(3)] + [(T + 1.8 + 0.09 * i, "tic", 1.3) for i in range(8)]
-    out += [(T + 2.75, "reussite", 1), (T + 4.5, "souffle", 0.8), (T + 4.7, "souffle", 0.8), (T + 5.25, "rabat", 0.7)]
+    out += [(T + 0.9 + 0.1 * i, "tic", 1.3) for i in range(3)] + [(T + 1.8 + 0.09 * i, "tic", 1.3) for i in range(7)]
+    out += [(T + 2.75, "reussite", 1), (T + 4.5, "souffle", 0.8), (T + 4.7, "souffle", 0.8), (T + 5.1, "rabat", 0.7)]
     # de plus en plus gai : une note, deux, trois, le carillon, puis la série
     out += [(VO + a + (0.15 if i == 0 else 0), n, 0.95) for i, ((a, _, _), n) in enumerate(
         zip(HALTES, ("carte_commun", "mot_trouve", "fin_session", "carte_tres_rare", "serie")))]
@@ -606,8 +613,9 @@ def sons():
             out.append((VO + k / FPS, "tic", 1.1))
         vu, k = max(r, vu), k + 1
     out += [(VO + d + 0.05, "souffle", 0.8) for _, d, _ in HALTES[:-1]]
-    out += [(M + 0.1 + 0.4 * i, "souffle", 0.7) for i in range(3)]
-    out += [(M + FOCUS, "retournement", 0.8), (M + OUVRE + 0.05, "eventail", 1.2), (M + OUVRE + 0.85, "carte_peu_commun", 0.7)]
+    out += [(M + 0.1 + 0.25 * i, "souffle", 0.7) for i in range(3)]
+    for q, n in zip(FOCUS, ("carte_commun", "carte_peu_commun", "mot_trouve")):
+        out += [(M + q, "retournement", 0.8), (M + q + OUVRE + 0.05, "eventail", 1.2), (M + q + OUVRE + 0.6, n, 0.7)]
     out += [(F + q, n, 1) for q, n in zip(PHRASES, ("carte_commun", "carte_peu_commun", "carte_rare"))]
     out.append((F + NOM, "serie", 1))
     return sorted(out)

@@ -404,8 +404,7 @@ class CapturePromoTest {
         Carnet::class.java.getDeclaredField("charge").apply { isAccessible = true }.setBoolean(Carnet, false)
         Carnet.charger(ctx)
         attendre(2000)
-        val mots = mapOf("kaz" to "kaz", "zannanna" to "zannanna")
-        for ((mot, nom) in mots) {
+        for (mot in listOf("kaz", "padavwa")) {
             Carnet.ajouter(ctx, mot, JeuCarte.LYANNAJ)
             val contenu = CarteCarnet.contenu(ctx, Carnet.cartes(ctx).first { it.forme == mot })
             println("carte $mot ${contenu.rarete} ${contenu.glose}")
@@ -413,7 +412,7 @@ class CapturePromoTest {
             carte.measure(View.MeasureSpec.makeMeasureSpec(900, View.MeasureSpec.EXACTLY),
                 View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED))
             carte.layout(0, 0, carte.measuredWidth, carte.measuredHeight)
-            detourer(carte.measuredWidth, carte.measuredHeight, "table/$nom") { carte.draw(it) }
+            detourer(carte.measuredWidth, carte.measuredHeight, "table/$mot") { carte.draw(it) }
         }
         val logo = android.graphics.BitmapFactory.decodeResource(ctx.resources, R.drawable.logo_potomitan)
         detourer(900, 1320, "table/dos") {

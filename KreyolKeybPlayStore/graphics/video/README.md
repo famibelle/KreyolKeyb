@@ -14,7 +14,7 @@ Instagram recouvre le bas. Sons de l'application seulement, sans musique.
 2. **Le badge.** `node badge.js <captures>/badge.png <GoogleSans-500.ttf>`.
    La police vient de fonts.googleapis.com (« Google Sans », 500).
 3. **La table.** `table/rendre.js` (mode d'emploi en tête) joue la partie avec
-   les vraies cartes « kaz » et « zannanna » et leur dos, rendus à l'étape 1.
+   les vraies cartes « kaz » et « padavwa » et leur dos, rendus à l'étape 1.
    Ce jeu de cartes n'est pas imprimé : la scène ne montre ni boîte ni nom.
 4. **Le montage.** `pip install pillow numpy fonttools brotli`, `ffmpeg`, puis
    `python3 promo.py <captures> <sortie.mp4>` (moins d'une minute). Des instants

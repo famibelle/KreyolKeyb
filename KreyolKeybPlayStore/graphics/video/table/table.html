@@ -23,7 +23,7 @@ const sun=new T.DirectionalLight(0xfff0d8,2.3);sun.position.set(-26,46,8);sun.ca
 function table(w,p){const s=new T.Shape,r=5,a=w/2,b=p/2;s.moveTo(-a+r,-b);s.lineTo(a-r,-b);s.quadraticCurveTo(a,-b,a,-b+r);s.lineTo(a,b-r);s.quadraticCurveTo(a,b,a-r,b);s.lineTo(-a+r,b);s.quadraticCurveTo(-a,b,-a,b-r);s.lineTo(-a,-b+r);s.quadraticCurveTo(-a,-b,-a+r,-b)
  const g=new T.ExtrudeGeometry(s,{depth:2,bevelEnabled:true,bevelSize:.4,bevelThickness:.4,bevelSegments:4});const t=bois();t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(1/56,1/56);t.offset.set(.5,.5)
  const m=new T.Mesh(g,[std({map:t,roughness:.55}),std({color:0x8a5428})]);m.rotation.x=-Math.PI/2;m.position.y=-2.4;m.receiveShadow=true;S.add(m)}
-const faces={};for(const n of['kaz','zannanna','dos'])faces[n]=await tex(`/cartes/${n}.png`)
+const faces={};for(const n of['kaz','padavwa','dos'])faces[n]=await tex(`/cartes/${n}.png`)
 const pg=new T.PlaneGeometry(6.3,9.24),mat=n=>new T.MeshStandardMaterial({map:faces[n],alphaTest:.5,roughness:.45})
 function carte(n,x,z,rot=0,y=.05){const g=new T.Group;for(const[f,r,dy]of[[n,-Math.PI/2,.012],['dos',Math.PI/2,-.012]]){const m=new T.Mesh(pg,mat(f));m.castShadow=m.receiveShadow=true;m.rotation.set(r,0,r>0?Math.PI:0);m.position.y=dy;g.add(m)}g.position.set(x,y,z);g.rotation.order='YXZ';g.rotation.y=rot;S.add(g);return g}
 function paquet(x,z,rot,h=1.4){for(let i=0;i<=h/.07;i++)carte('dos',x+(rnd()-.5)*.12,z+(rnd()-.5)*.12,rot+(rnd()-.5)*.03,.04+i*.07)}
@@ -45,10 +45,10 @@ const poseDe=(g,t,a,P,Q)=>{const u=ss(mx(t,a,a+.6));g.visible=t>=a;g.position.se
 const range=(g,t,a,P,Q)=>{const u=ss(mx(t,a,a+.6));if(u<=0)return;g.position.set(lr(Q[0],P[0],u),lr(Q[3]??.06,.1,u)+3.2*Math.sin(Math.PI*u),lr(Q[1],P[1],u));g.rotation.set(lr(Q[5]??0,0,u),lr(Q[2],P[2],u),-Math.PI*ss(mx(u,.1,.8)));g.scale.setScalar(lr(Q[4],1,u));if(u>=1)g.visible=false}
 let anime
 {table(50,50);const A=[-10.5,-15,.1],B=[9.2,15.5,-.1];paquet(...A);paquet(...B);tasse(-12,-3.4,0x0e6e76,0x4a2814,2.8);tasse(11.2,-13.5,0xc97f1e,0x4a2814,.5)
- const K=[-7.2,5.2,.1,.06,1.05],Q0=[2.2,-3.2,-.1,.06,1.2],Q=[1.9,.2,-.1,7,1.4,.95],k=carte('kaz',0,0),q=carte('zannanna',0,0),l=lueur(1.9,0,0,9.2,13.3,'#ffe9b8',6.75);l.rotation.order='YXZ'
+ const K=[-7.2,5.2,.1,.06,1.05],Q0=[2.2,-3.2,-.1,.06,1.2],Q=[1.9,.2,-.1,7,1.4,.95],k=carte('kaz',0,0),q=carte('padavwa',0,0),l=lueur(1.9,0,0,9.2,13.3,'#ffe9b8',6.75);l.rotation.order='YXZ'
  anime=t=>{cadre(41,[0,40,46],[0,1.6,-1],130);poseDe(k,t,.25,A,K);poseDe(q,t,1.15,B,Q0);const w=ea(mx(t,2.75,3.25)),fl=.25*Math.sin((t-3.25)*2.2)*mx(t,3.25,3.55);if(t>2.75){q.position.set(lr(Q0[0],Q[0],w),lr(.06,7,w)+fl,lr(Q0[1],Q[1],w));q.scale.setScalar(lr(1.2,1.4,w));q.rotation.x=.95*w}
   const o=1-mx(t,4.35,4.55);l.position.set(q.position.x,q.position.y-.25,q.position.z-.3);l.rotation.set(-Math.PI/2+q.rotation.x,-.1,0);l.material.opacity=w*o;range(k,t,4.5,B,K);range(q,t,4.7,B,Q)
-  const p=pt(-7,0,11);et('',p[0]+10,p[1]+40,tuiles('KAZ',t,.85,.1,'o'),1,o);et('',735,1330,tuiles('ZANNANNA',t,1.75,.09),1,o);et('g',735,1440,`8${nb}lettres${nb}: gagné${nb}!`,pop(t,2.9),o)}}
+  const p=pt(-7,0,11);et('',p[0]+10,p[1]+40,tuiles('KAZ',t,.85,.1,'o'),1,o);et('',735,1330,tuiles('PADAVWA',t,1.75,.09),1,o);et('g',735,1440,`7${nb}lettres${nb}: gagné${nb}!`,pop(t,2.9),o)}}
 window.rendu=t=>{H='';anime(t);U.innerHTML=H;R.render(S,cam)}
 rendu(0);await document.fonts.ready;await Promise.all([...document.images].map(i=>i.decode()));window.pret=1
 </script>
