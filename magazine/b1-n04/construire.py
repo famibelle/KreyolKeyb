@@ -62,7 +62,7 @@ pages.append(rub('Pour ou contre', 'La machine ou la main ?', "Man Titin épluch
  + boite(108, 218, 90, 63, "<h2>Jouez à deux</h2><p>Choisissez un métier : coiffeuse, caissier, pêcheur, institutrice. L'un défend la machine, l'autre la main.</p><p style='margin:0'>Au bout de deux minutes, échangez les camps. C'est souvent là que l'on trouve ses meilleurs arguments.</p>", 'clair', 'font-size:12.6pt;line-height:1.27'))
 
 # 5 à deux voix : faire raconter un métier
-ENT = [('g', 'Titin, ki travay granmanman a-w té ka fè ?', 'Titin, quel travail faisait ta grand-mère ?'), ('d', 'I té ka travay an lizin a zannanna, Lapwent.', "Elle travaillait à l'usine d'ananas, à Pointe-à-Pitre."),
+ENT = [('g', 'Titin, ki travay gran manman a-w té ka fè ?', 'Titin, quel travail faisait ta grand-mère ?'), ('d', 'I té ka travay an lizin a zannanna, Lapwent.', "Elle travaillait à l'usine d'ananas, à Pointe-à-Pitre."),
        ('g', 'Ka yo té ka fè la ?', 'Que faisait-on, là-bas ?'), ('d', 'Yo té ka kalé zannanna, é mété-y an bwèt.', "On épluchait l'ananas, et on le mettait en boîte."),
        ('g', 'É li, ola i té yé ?', 'Et elle, où était-elle ?'), ('d', 'Doubout douvan on tab, tout lajouné.', 'Debout devant une table, toute la journée.'), ('g', 'Mésyé ! Travay-la té rèd !', 'Mon Dieu ! Le travail était dur !')]
 QENT = [('Ki travay ou té ka fè ?', 'Quel travail faisiez-vous ?'), ('Ola ?', 'Où ?'), ('A ki lè ou té ka lévé ?', 'À quelle heure vous leviez-vous ?'), ('Ka ou té enmé ?', "Qu'est-ce que vous aimiez ?")]

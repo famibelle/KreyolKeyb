@@ -142,7 +142,7 @@ pages.append(oie("Le jeu de l'oie : de la porte au jardin", CARTES, D, 'case_pai
 pages.append(regles(CARTES, D, DEFIS, "Avancez case par case, et répondez à voix haute."))
 
 # 11 décrire une maison
-JI = [('Kaz a granmanman an mwen té piti.', 'La maison de ma grand-mère était petite.'), ('I té ni dé pyès.', 'Elle avait deux pièces.'), ('Douvan pòt-la, té ni on ban.', 'Devant la porte, il y avait un banc.'), ('Dèyè kaz-la, té ni on jaden.', 'Derrière la maison, il y avait un jardin.')]
+JI = [('Kaz a gran manman an mwen té piti.', 'La maison de ma grand-mère était petite.'), ('I té ni dé pyès.', 'Elle avait deux pièces.'), ('Douvan pòt-la, té ni on ban.', 'Devant la porte, il y avait un banc.'), ('Dèyè kaz-la, té ni on jaden.', 'Derrière la maison, il y avait un jardin.')]
 T11 = [('Lontan, pa té ni limyè.', "Autrefois, il n'y avait pas l'électricité.", 'Jòdijou, ni on lanp an chak pyès.', "Aujourd'hui, il y a une lampe dans chaque pièce."), ('Lontan, dlo-la té déwò.', "Autrefois, l'eau était dehors.", 'Jòdijou, i andidan kaz-la.', "Aujourd'hui, elle est dans la maison.")]
 LI11 = ['Kaz an mwen', 'I ni', 'Douvan kaz-la, ni', 'Dèyè kaz-la, ni']
 pages.append(rub('Décrire une maison', 'À vous de décrire', "La taille, les pièces, le devant, le derrière : quatre phrases, et l'on y est.")
@@ -152,10 +152,10 @@ pages.append(rub('Décrire une maison', 'À vous de décrire', "La taille, les p
  + boite(140, 202, 58, 79, f"<h2>À deux</h2><p>L'un décrit une pièce. L'autre la dessine, sans regarder.</p><p>{KR('Ni on tab. Lanp-la asi tab-la.')}</p><p style='margin:0'>Puis comparez : qui parle le mieux, qui dessine le mieux ?</p>", 'jaune'))
 
 # 12-13 lecture
-TXT = ["Man Titin ka balyé kaz-la. Anba kabann-la, i touvé on gwo biten nwè.", "« Ka sa yé ? » Nina mandé. « Sé on kawo. Kawo a granmanman an mwen. »", "Nina pran kawo-la. I lou ! « Mé ola fil-la ? »",
-       "Man Titin ri. « Pa ni fil ! Ou ka mété chabon cho andidan, é kawo-la ka vin cho. »", "« Chak simenn, granmanman té ka pasé lenj a tout moun. Lenj-la té ka santi bon ! »", "Jòdijou, kawo-la bò pòt-la. Lè van-la ka souflé, i ka kenbé pòt-la ouvè."]
+TXT = ["Man Titin ka balyé kaz-la. Anba kabann-la, i touvé on gwo biten nwè.", "« Ka sa yé ? » Nina mandé. « Sé on kawo. Kawo a gran manman an mwen. »", "Nina pran kawo-la. I lou ! « Mé ola fil-la ? »",
+       "Man Titin ri. « Pa ni fil ! Ou ka mété chabon cho andidan, é kawo-la ka vin cho. »", "« Chak simenn, gran manman té ka pasé lenj a tout moun. Lenj-la té ka santi bon ! »", "Jòdijou, kawo-la bò pòt-la. Lè van-la ka souflé, i ka kenbé pòt-la ouvè."]
 GLO = [('balyé', 'balayer'), ('biten', 'la chose'), ('nwè', 'noir'), ('mandé', 'demander'), ('lou', 'lourd'), ('fil', 'le fil'), ('ri', 'rire'), ('chabon', 'le charbon'), ('lenj', 'le linge'), ('santi bon', 'sentir bon'), ('souflé', 'souffler'), ('kenbé', 'tenir')]
-QR = [('Ola Man Titin touvé kawo-la ?', 'anba kabann-la'), ('Kimoun té ka pasé lenj-la ?', 'granmanman a Man Titin'), ('Ès kawo-la ni on fil ?', 'awa, i pa ni fil'), ('Ka ou ka mété andidan kawo-la ?', 'chabon cho'), ('Ola kawo-la jòdijou ?', 'bò pòt-la')]
+QR = [('Ola Man Titin touvé kawo-la ?', 'anba kabann-la'), ('Kimoun té ka pasé lenj-la ?', 'gran manman a Man Titin'), ('Ès kawo-la ni on fil ?', 'awa, i pa ni fil'), ('Ka ou ka mété andidan kawo-la ?', 'chabon cho'), ('Ola kawo-la jòdijou ?', 'bò pòt-la')]
 KAZ_ = ti_kaz(158, 100, .98, paille=True)
 pages.append(rub('Lecture', 'Le vieux fer', h=109, corps='<path d="M0 62Q50 58 105 62T212 61V112H0Z" fill="#7DB548"/>' + KAZ_ + '<path d="M0 98Q50 94 105 98T212 97V114H0Z" fill="#A9713A"/><g transform="translate(20 0)">' + coiffe(TITIN, 30, 100, .86) + coiffe(NINA, 88, 100, .84, inv=True) + '</g>' + kawo(79, 104, .62, False), pos='50% 40%') + boite(12, 118, 118, 164, ''.join(f'<p style="font-size:17.6pt;line-height:1.38;margin-bottom:3.6mm">{kr(t)}</p>' for t in TXT), 'lect')
  + boite(136, 122, 62, 154, '<h2>Les mots nouveaux</h2><table class="voc" style="font-size:11.8pt">' + ''.join(f'<tr><td style="padding-right:2mm;white-space:nowrap">{kr(a)}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair'))

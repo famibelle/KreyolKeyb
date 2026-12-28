@@ -163,7 +163,7 @@ pages.append(rub('Lecture', 'La tache', h=109, corps='<path d="M0 0H210V112H0Z" 
  + boite(136, 122, 62, 154, '<h2>Les mots nouveaux</h2><table class="voc" style="font-size:11.8pt">' + ''.join(f'<tr><td style="padding-right:2mm;white-space:nowrap">{kr(a)}</td><td>{b}</td></tr>' for a, b in GLO) + '</table>', 'clair'))
 pages.append(bandeau(92, corps='<path d="M-2 78Q50 72 106 75T212 72V96H-2Z" fill="#7DB548"/>' + kod_lenj(-6, 216, 26, .95, [(.14, 'chimiz', JO), (.36, 'wob', CR), (.6, 'dra', '#F2A7B8'), (.85, 'pantalon', BL)], 4), pos='50% 60%').replace('@D@', 'riviere_peres_peu_commun')
  + boite(12, 100, 186, 84, '<h2><span class="cr">✎</span> Répondez en quelques mots</h2>' + ''.join(f'<p class="lig">{i}. {KR(q)} <i></i></p>' for i, (q, _) in enumerate(QR, 1)), 'exo')
- + boite(12, 194, 110, 87, '<h2><span class="cr">✎</span> Et dans votre famille ?</h2><p>Que faisait votre mère, votre grand-père ? Un métier, une habitude.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Lontan, granmanman té ka', 'Chak simenn, i té ka', 'I pa té ka']), 'exo')
+ + boite(12, 194, 110, 87, '<h2><span class="cr">✎</span> Et dans votre famille ?</h2><p>Que faisait votre mère, votre grand-père ? Un métier, une habitude.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Lontan, gran manman té ka', 'Chak simenn, i té ka', 'I pa té ka']), 'exo')
  + boite(130, 194, 68, 87, "<h2>Discutez-en</h2><p>Pourquoi la mère de Titin ne répond-elle rien ?</p><p>Titin ne veut pas d'argent. Que demande-t-elle à la place ?</p><p style='margin:0'>Un nom que l'on prononce, c'est quelqu'un que l'on n'a pas oublié.</p>", 'jaune', 'font-size:13pt;line-height:1.3'))
 for _, r in QR: kr(r)
 

@@ -127,7 +127,7 @@ pdftoppm -r 260 -f 4 -l 4 -png magazine/a1-n02/sortie/klavye-kreyol-a1-n02.pdf <
 node magazine/clavier.js "Wi, an dakò !" "Wi, an " "da" <brouillon>/clavier.png      # la phrase, le début déjà écrit, les lettres du mot en cours (sans espace)
 ```
 
-La commande donne le nombre de touches et photographie le clavier, à convertir en `<numéro>/appli/clavier.webp`. Le texte affiché dans le téléphone (`saisie`) doit être celui de l'écran photographié. `promo()` annonce « six jeux » : le vérifier dans l'application. Ne promettre que ce qu'elle fait, pour Android.
+La commande donne le nombre de touches et photographie le clavier, à convertir en `<numéro>/appli/clavier.webp`. Le texte affiché dans le téléphone (`saisie`) doit être celui de l'écran photographié. `promo()` annonce « sept jeux » : le vérifier dans l'application. Ne promettre que ce qu'elle fait, pour Android.
 
 `mentions()` est commun aux séries. Aucune adresse personnelle ; seul contact imprimé : celui qui y figure déjà. Ne pas citer LuxKeyb dans le magazine.
 
@@ -190,6 +190,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | « Rimèd razyé » et des lieux spirituels dans le spécial des vœux | `memoire.page()` pour la plante et sa part de résistance, `memoire.lieux()` pour quatre lieux et leur texte ; seulement les lieux de la fiche retrouvés dans une autre source |
 | « Mémoire du pays » et « Le saviez-vous ? » dans les trois séries, à partir de janvier 2027, et dans le spécial du 31 décembre | `memoire.py`, § 2 |
 | La dernière page du spécial des vœux comme celle des autres numéros | `promo()` aussi dans un hors-série, avec des messages d'exemple dans le téléphone ; mentions légales en bas (`plus=`), et `dos` = numéro de la dernière page dans `ecrire()` |
+| « Grand-mère » s'écrit « gran manman » | En deux mots partout, ni « grann » ni « granmanman » |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 

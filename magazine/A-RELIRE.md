@@ -494,6 +494,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Mandé Man Titin !
 - [ ] flè jòn
 - [ ] fèy anmè
+- [ ] gran manman
 
 **Page 17**
 
@@ -1872,7 +1873,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 11**
 
 - [ ] Lanp-la asi tab-la.
-- [ ] Kaz a granmanman an mwen té piti.
+- [ ] Kaz a gran manman an mwen té piti.
 - [ ] I té ni dé pyès.
 - [ ] Douvan pòt-la, té ni on ban.
 - [ ] Dèyè kaz-la, té ni on jaden.
@@ -1887,10 +1888,10 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 12**
 
 - [ ] Man Titin ka balyé kaz-la. Anba kabann-la, i touvé on gwo biten nwè.
-- [ ] « Ka sa yé ? » Nina mandé. « Sé on kawo. Kawo a granmanman an mwen. »
+- [ ] « Ka sa yé ? » Nina mandé. « Sé on kawo. Kawo a gran manman an mwen. »
 - [ ] Nina pran kawo-la. I lou ! « Mé ola fil-la ? »
 - [ ] Man Titin ri. « Pa ni fil ! Ou ka mété chabon cho andidan, é kawo-la ka vin cho. »
-- [ ] « Chak simenn, granmanman té ka pasé lenj a tout moun. Lenj-la té ka santi bon ! »
+- [ ] « Chak simenn, gran manman té ka pasé lenj a tout moun. Lenj-la té ka santi bon ! »
 - [ ] Jòdijou, kawo-la bò pòt-la. Lè van-la ka souflé, i ka kenbé pòt-la ouvè.
 - [ ] chabon cho
 - [ ] bò pòt-la
@@ -1938,7 +1939,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Ni on chèz.
 - [ ] Té ni on pyé-mang.
-- [ ] granmanman a Man Titin
+- [ ] gran manman a Man Titin
 - [ ] awa, i pa ni fil
 - [ ] an ka bwè kafé
 
@@ -2081,7 +2082,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ka Titin ka mandé ?
 - [ ] Kimoun té ka lavé lenj a moun lavil ?
 - [ ] Ki non a manman a Titin ?
-- [ ] Lontan, granmanman té ka
+- [ ] Lontan, gran manman té ka
 - [ ] Chak simenn, i té ka
 - [ ] manman a Titin
 
@@ -2690,7 +2691,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ki travay ou té ka fè ?
 - [ ] A ki lè ou té ka lévé ?
 - [ ] Ka ou té enmé ?
-- [ ] Titin, ki travay granmanman a-w té ka fè ?
+- [ ] Titin, ki travay gran manman a-w té ka fè ?
 - [ ] I té ka travay an lizin a zannanna, Lapwent.
 - [ ] Ka yo té ka fè la ?
 - [ ] Yo té ka kalé zannanna, é mété-y an bwèt.
@@ -3522,7 +3523,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] Bon lanné tout moun ! An ka swété-zòt santé é lapé.
 - [ ] Bon lanné ! Ou lwen, mé an ka sonjé-w.
-- [ ] Bon lanné, Grann ! An ké vin vwè-w dimanch.
+- [ ] Bon lanné, Gran manman ! An ké vin vwè-w dimanch.
 - [ ] Bon lanné, vwazen ! Santé é kouraj pou tout moun.
 - [ ] Kouraj, zanmi. Lanné-lasa ké pli dou.
 - [ ] Klendenden-la limé !
