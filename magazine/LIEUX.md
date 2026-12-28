@@ -215,6 +215,30 @@ Les articles de presse ont été lus par extraits de recherche, pas en entier : 
 
 Non imprimé, faute de source sûre : l'encens fait de résine de gommier, la date de domestication de la poule, les costumes en feuilles de bananier.
 
+## « Mémoire du pays » et « Le saviez-vous ? » (A1, A2 et B1, n° 4)
+
+Lu dans des résultats de recherche le 27 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
+
+**A1, page 16, le zèb a pik** (*Neurolaena lobata*). Aucune préparation, aucune dose, et un renvoi au pharmacien.
+- **Usage traditionnel contre la fièvre et la grippe, feuilles lobées, petites fleurs jaunes en bouquets** : tramil.net, wikiphyto.org (« Herbe à pic »), journals.openedition.org/ethnoecologie/10181. Le nom « zèb a pik » en Guadeloupe : la1ere.franceinfo.fr, 933286. La fiche « flore » de Medhi donne ce nom à une autre plante, la sensitive (*Mimosa pudica*) : **à trancher par Medhi**. Le mot « pik » n'est pas dans le corpus : il s'imprime comme un nom propre, pas en rouge.
+- **La loi qui interdit aux esclaves de soigner** : ordonnance de 1743, voir A2, n° 2.
+- **2013, quinze plantes de Guadeloupe à la pharmacopée française** : thesesante.ups-tlse.fr/776 ; la1ere.franceinfo.fr, 11 août 2013. L'herbe à pic n'y avait pas été présentée : plantes-et-sante.fr, 5137.
+
+**A1, page 14, le pic de la Guadeloupe** (*Melanerpes herminieri*) : « tapeur », endémique, niche dans un tronc mort ; oiseaux.net, ebird.org, en.wikipedia.org.
+
+**A2, page 18, les marrons des Mamelles.**
+- **Le camp des Kellers, le plus ancien et le plus grand de l'île selon l'historienne Josette Fallope ; jardins, chasse, pêche ; « petite république indépendante »** : la1ere.franceinfo.fr, 592361. **Du côté des Mamelles** : archivesguadeloupe.fr (26 mai 2025), iocp.potomitan.info/matinik/marron.htm. Les dates se contredisent (1776 à 1832, ou jusqu'à l'abolition) : non imprimées. Les prélèvements sur les habitations voisines, cités par la même source, ne sont pas repris.
+- **« Cimarrón »** : archivesguadeloupe.fr, même page.
+
+**A2, page 12, la frégate** : plumage non imperméable, ne se pose pas sur l'eau, pêche en vol ; futura-sciences.com, « Frégate superbe ».
+
+**B1, page 18, les engagés indiens.**
+- **24 décembre 1854, l'*Aurélie*, de Pondichéry à Pointe-à-Pitre ; 314 ou 344 passagers selon la source, donc « plus de trois cents »** : archivesguadeloupe.fr (24 décembre 2024), acgai.fr. **42 873 arrivées jusqu'en 1889** : hal-02319823. **9 700 rapatriements de 1861 à 1906**, soit moins d'un quart : ac-martinique.fr, « L'engagisme ».
+- **Contrat de cinq ans, salaire, riz, retour payé ; riz refusé par certains propriétaires, forte mortalité** : ac-martinique.fr, identitescaraibes.org, « Immigration indienne en Guadeloupe » (Wikipédia). Les taux de mortalité varient beaucoup : non imprimés.
+- **Henry Sidambarom, 1904 à 1923** : outremers360.com, potomitan.info/sahai/sidambarom.php, archivesguadeloupe.fr.
+
+**B1, page 7, le bernard-l'ermite** (*Coenobita clypeatus*) : file par taille et changements de coquille à la suite, Rotjan, Chabot et Lewis, *Behavioral Ecology*, 2010 ; scientificamerican.com.
+
 ## A1, numéro 4 : « Le cacao »
 
 Les pages web ont été lues par extraits de recherche, pas en entier.

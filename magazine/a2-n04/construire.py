@@ -43,12 +43,12 @@ pages.append(couverture(('#F4E3BE', '#B31224', '#33260F'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Au téléphone', 'Demander comment on fait'), (4, 'Une scène, six répliques', 'Une matinée chez Man Titin'), (6, 'La règle du numéro', 'Il faut, il ne faut pas'), (7, 'Dire « le » et « les »', 'Le petit mot qui remplace'), (8, 'La recette en six gestes', 'De la racine à la cassave'),
        (9, "Le jeu de l'oie", 'Du jardin à la cassave'), (11, 'Donner une recette', 'À vous de cuisiner'), (12, 'Lecture', 'Qui a pris les feuilles ?'), (14, 'An tan lontan', 'La farine de manioc'), (16, 'La plante du mois', 'Fwomajé, le fromager'), (17, "L'animal du mois", 'Foumi, la fourmi-manioc'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Wouplanté, au marché'), (20, 'À ne pas rater', 'Le calendrier de mars'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Les marrons des Mamelles'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Wouplanté, au marché'), (21, 'À ne pas rater', 'Le calendrier de mars'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Fwomajé', 'Foumi', 'Wouplanté'): kr(w)
 pages.append('<div class="colonne">' + decor('case_paille', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Annou fè kasav !")}</div><p class="gd">« Faisons des cassaves ! » Une racine rude, un feu, une galette dorée : ce mois-ci, vous suivez une recette, puis vous donnez la vôtre. Et vous apprenez à dire ce qu\'il faut faire, et ce qu\'il ne faut surtout pas faire.</p>')
- + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
+ + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>demander comment on fait</li><li>dire « il faut »</li><li>remplacer un nom par un petit mot</li><li>donner une recette</li></ul>", 'clair')
- + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p>', 'clair')
+ + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 19.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 au téléphone
@@ -192,8 +192,24 @@ pages.append(rub("L'animal du mois", 'Foumi, la fourmi-manioc', "Une petite voil
  + boite(12, 219, 186, 25, f"""<h2>Une croyance de chemin</h2><p style="margin:0">On dit qu'enjamber une file de fourmis sans en écraser une seule porte bonheur. Essayez donc : {KR('Atansyon foumi-la !')} Attention à la fourmi !</p>""", 'jaune', 'font-size:12.4pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.8pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(FVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 18 mots croisés
-DEF = dict(MANNYÒK='La plante du numéro', RASIN='La partie que l\'on pèle', FARIN='Blanche, elle sèche au feu', KASAV='La galette', KOKO='On en garnit la galette', FOUMI='Elle porte une feuille', FWOMAJÉ='Un géant à épines', KOUTO='Il coupe', SAK='On y presse la farine', JADEN='Albè y travaille', WOUPLANTÉ='Le mot de la carte, page 19')
+# 12 (encart) et 18 : la frégate, et les marrons des Mamelles. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import ajoupa, fregate
+pages[11] += memoire.saviez(12, 242, 118, 40, 38, '#BFE0E6', '<path d="M-2 33Q8 30 19 33T40 33V42H-2Z" fill="#2E8FB3"/>' + fregate(19, 17, .46, 14),
+    f'<p>La <b>frégate</b> vit au-dessus de la mer, sans jamais s\'y poser : ses plumes prennent l\'eau. Elle attrape le poisson en plein vol.</p><p style="margin:0">{KR("Fo pa i mouyé !")}<br>Il ne faut pas qu\'elle se mouille !</p>', '12pt')
+MAW = [('Il faut marcher la nuit.', '', 'Fò nou maché lannuit.'), ('Il ne faut pas faire de bruit.', '', 'Fo pa nou fè dézòd.'), ('Il faut planter un jardin.', '', 'Fò nou planté on jaden.')]
+for *_, r in MAW: kr(r)
+pages.append(memoire.page('Les marrons des Mamelles', "Deux montagnes rondes, au milieu de la forêt. On y cherchait la liberté.",
+    ('mamelles_tres_rare', '<path d="M-2 66Q90 60 190 66V82H-2Z" fill="#22301F"/>' + plant(120, 77, .3) + plant(134, 75, .27) + plant(149, 78, .32) + plant(164, 75, .27) + ajoupa(72, 75, 1.05)),
+    [('ajoupa', "l'abri de branches", 14, 124, 36), ('jaden', 'le jardin', 141, 82, 28)],
+    ('Partir, et tenir', "<p>Sous l'esclavage, des hommes et des femmes s'enfuient des habitations. On les appelle les <b>marrons</b>.</p><p>Certains se regroupent dans les bois. Le camp des <b>Kellers</b>, du côté des Mamelles, passe pour le plus ancien et le plus grand de l'île. On y plante des jardins, on chasse, on pêche.</p><p style='margin:0'>Des gens de l'époque parlent d'une « petite république indépendante ».</p>"),
+    [('bwa', 'la forêt, le bois'), ('mòn', 'la colline'), ('kaché', 'cacher'), ('kouri', 'courir'), ('lannuit', 'la nuit'), ('lib', 'libre'), ('libèté', 'la liberté')],
+    ('Un lieu, une mémoire', "<p>La route de la Traversée passe aujourd'hui tout près des deux Mamelles. Arrêtez-vous un instant, et écoutez la forêt.</p><p style='margin:0'>Le mot « marron » vient de l'espagnol <b>cimarrón</b>. Il se disait d'abord du bétail échappé.</p>"),
+    ('Il faut, il ne faut pas', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _, _) in enumerate(MAW, 1)) + '<p style="margin:1.6mm 0 0;font-size:10.8pt">' + KR("fò") + ' ou ' + KR("fo pa") + ' : voyez page 6. « Nous » se dit ' + KR("nou") + '.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(MAW, 1)), cadrage='50% 30%'))
+
+# 19 mots croisés
+DEF = dict(MANNYÒK='La plante du numéro', RASIN='La partie que l\'on pèle', FARIN='Blanche, elle sèche au feu', KASAV='La galette', KOKO='On en garnit la galette', FOUMI='Elle porte une feuille', FWOMAJÉ='Un géant à épines', KOUTO='Il coupe', SAK='On y presse la farine', JADEN='Albè y travaille', WOUPLANTÉ='Le mot de la carte, page 20')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -203,9 +219,9 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
  + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 16', 'Ligne par ligne : ' + ' · '.join(l for _, l in KW)) + S('Page 17', VF_(FVF))
-  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+  + '<h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('wouplanté', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Wouplanté, au marché', h=100, pos='0% 100%').replace('@D@', 'marche_trois_rivieres_tres_rare')
  + carte_lue('wouplante', 138, 38, 48, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -216,7 +232,7 @@ pages.append(rub('La carte du numéro', 'Wouplanté, au marché', h=100, pos='0%
  + boite(124, 214, 74, 30, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 252, 186, 29, f'<h2><span class="cr">✎</span> Et vous, que faut-il faire ce mois-ci ?</h2><p class="lig" style="margin:0">{KR("Fò an")} <i></i></p><p class="lig" style="margin:0">{KR("Fo pa an")} <i></i></p>', 'exo'))
 
-# 20 l'application : touches comptées par clavier.js
+# 22 l'application : touches comptées par clavier.js
 PHRASE = 'Fò nou achté kasav !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a2-n04'))
@@ -227,4 +243,5 @@ pages.append(promo('a2-n04', 'case_paille_haut', 'La liste des courses ?<br>En k
 
 SUITE = [('', ''), ('', ''), ('case_paille', 'Demander'), ('case_paille', 'Lire'), ('', 'Répondre'), ('tambours', 'Comprendre'), ('case_paille', 'Remplacer'), ('riviere_peres', 'Cuisiner'), ('', 'Jouer'), ('', 'Réviser'),
          ('fontaine_marche', 'Expliquer'), ('case_paille', 'Lire'), ('traversee_tres_rare', 'Écrire'), ('case_paille', 'Regarder'), ('', 'Répondre'), ('grand_etang', 'Planter'), ('traversee', 'Observer'), ('sofaia', 'Jouer'), ('marche_trois_rivieres_tres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 4', SUITE, 'a2', range(1, 22))
+SUITE.insert(17, ('mamelles', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 4', SUITE, 'a2', range(1, 23))

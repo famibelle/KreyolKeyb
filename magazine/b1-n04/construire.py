@@ -30,12 +30,12 @@ pages.append(couverture(('#F4C64F', '#7A1230', '#2A1C10'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Ils travaillent', 'Six phrases sur le travail'), (4, 'Pour ou contre', 'La machine ou la main ?'), (5, 'À deux voix', 'Raconte-moi son métier'), (6, 'La règle du numéro', "On le fait, c'est fait"), (7, 'À vous de trier', 'Ils, on, ou déjà fait ?'), (8, 'Expliquer', 'Du champ à la boîte'), (9, 'Le bon ton', 'Dire ce qui ne va pas'),
        (10, 'Lecture', 'Quarante-cinq ans'), (12, 'Imaginer', 'Et si on changeait tout ?'), (13, "À vous d'écrire", 'Racontez un travail'), (14, 'An tan lontan', "L'usine d'ananas de Pointe-à-Pitre"), (16, 'La plante du mois', "Zannanna, l'ananas"), (17, "L'animal du mois", 'Foufou, le colibri'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Zannanna, aux Saintes'), (20, 'À ne pas rater', 'Le calendrier de mars'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Cinq ans, disait le contrat'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Zannanna, aux Saintes'), (21, 'À ne pas rater', 'Le calendrier de mars'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Zannanna', 'Foufou'): kr(w)
 pages.append('<div class="colonne">' + decor('marche_trois_rivieres_peu_commun', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', pp(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka yo ka fè ?")}</div><p class="gd">« Que fait-on ? » On ouvre une boîte d\'ananas, et l\'on oublie les mains qui l\'ont remplie. Ce mois-ci, vous expliquez un travail, vous en discutez, et vous rencontrez celles qui le faisaient, debout, à Pointe-à-Pitre.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 92, "<h2>Vous saurez</h2><ul><li>expliquer un travail</li><li>dire « on »</li><li>dire « c'est fait »</li><li>signaler un problème</li><li>imaginer mieux</li></ul>", 'clair')
- + boite(10, 118, 52, 100, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair')
+ + boite(10, 118, 52, 100, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Quand une phrase est signée, elle est reprise au mot près.</p><p>Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 19, ou au bas de la page.</p>", 'clair')
  + mentions(226, 56, SOURCES + ' Citations : Sonny Rupaire, « Somanbil », dans « Gran parad ti kou baton », Parabole, 1971.', 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six phrases de Rupaire
@@ -91,7 +91,7 @@ SUI = [('Akaz an mwen, yo ka', 'Chez moi, on…'), ('Antan lontan, yo té ka', '
 QUES = [('Manjé-la paré ?', 'Wi, i ja paré.'), ('Travay-la fèt ?', 'Awa, i pòkò fèt.'), ('Had-la lavé ?', 'Wi, tout lavé !')]
 for a, b in QUES: kr(a); kr(b)
 pages.append(rub('À vous de trier', 'Ils, on, ou déjà fait ?', "Cherchez qui fait l'action. Si vous le savez, c'est « ils ». Sinon, c'est « on ».")
- + boite(12, 62, 186, 122, f'<h2><span class="cr">✎</span> Écrivez I (ils), O (on), ou F (c\'est fait)</h2><div class="tria">' + ''.join(f'<p><b class="nn">{i}</b><span>{KR(a)}</span><i></i></p>' for i, (a, _) in enumerate(TRI, 1)) + f'</div><p style="margin:3mm 0 0;font-size:12pt">Pour vous aider : {KR("fen")}, avoir faim ; {KR("laplas")}, le marché ; {KR("fin")}, finir, fini.</p>', 'exo')
+ + boite(12, 62, 186, 82, f'<h2><span class="cr">✎</span> Écrivez I (ils), O (on), ou F (c\'est fait)</h2><div class="tria">' + ''.join(f'<p style="min-height:12.6mm"><b class="nn">{i}</b><span>{KR(a)}</span><i></i></p>' for i, (a, _) in enumerate(TRI, 1)) + f'</div><p style="margin:2mm 0 0;font-size:12pt">Pour vous aider : {KR("fen")}, avoir faim ; {KR("laplas")}, le marché ; {KR("fin")}, finir, fini.</p>', 'exo')
  + boite(12, 194, 122, 87, '<h2><span class="cr">✎</span> Continuez librement</h2>' + ''.join(f'<p class="lig" style="margin:0">{KR(a)} <i></i></p><p style="margin:0 0 3mm"><small>{f}</small></p>' for a, f in SUI), 'exo')
  + boite(140, 194, 58, 87, '<h2>C\'est prêt ?</h2><table class="voc un">' + ''.join(f'<tr><td><b>{a}</b><b class="kr">{b}</b></td></tr>' for a, b in QUES) + f'</table><p style="margin:2mm 0 0;font-size:12pt;line-height:1.24">{KR("ja")}, déjà ; {KR("pòkò")}, pas encore. Deux mots à garder sous la main.</p>', 'jaune'))
 
@@ -192,7 +192,23 @@ pages.append(rub("L'animal du mois", 'Foufou, le colibri', "Un bruit d'ailes, un
  + boite(12, 219, 186, 25, f"""<h2>Une croyance du matin</h2><p style="margin:0">Qui voit un colibri de bon matin aura de la chance, dit-on. Saluez-le : {KR('Bonjou, ti foufou ! Ban-mwen chans !')} Bonjour, petit colibri ! Donne-moi de la chance !</p>""", 'jaune', 'font-size:12.4pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> En un mot de kréyòl</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0"><span style="width:50mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(FEX, 1)) + '</div>', 'exo', 'padding-top:4.6mm;padding-bottom:1.4mm'))
 
-# 18 mots croisés et solutions
+# 7 (encart) et 18 : le bernard-l'ermite, et les engagés indiens. Sources dans LIEUX.md.
+import memoire; memoire.brancher()
+from memoire import navire, ermite
+pages[6] += memoire.saviez(12, 150, 186, 36, 62, '#BFE0E6', '<path d="M-2 10Q30 7 64 10V24H-2Z" fill="#3D9DB0"/><path d="M-2 21Q30 17 64 22V38H-2Z" fill="#E6CE9C"/>' + ermite(8.6, 31.6, .36) + ermite(24, 32.2, .48, c='#D8B78A') + ermite(45, 33, .7, c='#B9835A'),
+    f'<p>Le <b>bernard-l\'ermite</b> loge dans une coquille vide, et déménage en grandissant. Parfois, plusieurs se rangent par taille : le plus gros change de coquille, et chacun prend celle du voisin.</p><p style="margin:0">{KR("Yo ka chanjé kaz.")} Ils changent de maison.</p>', '12.2pt')
+ENG = [('Yo koupé kann-la.', '', 'Kann-la koupé.'), ('Yo chajé bato-la.', '', 'Bato-la chajé.'), ('Yo péyé travay-la.', '', 'Travay-la péyé.')]
+for *_, r in ENG: kr(r)
+pages.append(memoire.page('Cinq ans, disait le contrat', "L'esclavage est aboli depuis six ans. Les planteurs cherchent des bras, très loin d'ici.",
+    ('les_saintes', '<path d="M-2-2H190V82H-2Z" fill="#F3D9A0"/><circle cx="164" cy="20" r="11" fill="#F2A24A"/><path d="M-2 26Q30 18 60 25T120 22T190 27V60H-2Z" fill="#F8E6BE"/><path d="M-2 50Q20 38 44 46Q60 40 78 50Z" fill="#6E8F5A"/><path d="M-2 50H190V82H-2Z" fill="#2E7F9B"/><path d="M-2 62Q12 59 26 62T54 62T82 62T110 62T138 62T166 62T194 62V82H-2Z" fill="#1F6680"/>' + navire(104, 65, 1) + '<path d="M-2 72Q12 69 26 72T54 72T82 72T110 72T138 72T166 72T194 72V82H-2Z" fill="#174F66"/>'),
+    [('bato', "le bateau", 162, 122, 28), ('péyi-la', 'le pays, tout près', 16, 94, 36)],
+    ('24 décembre 1854', "<p>L'<i>Aurélie</i> arrive à Pointe-à-Pitre. À son bord, plus de trois cents Indiens partis de Pondichéry. Jusqu'en 1889, plus de 40 000 personnes feront ce voyage.</p><p>Le contrat dit : cinq ans, un salaire, du riz, et le retour payé. Dans les champs de canne, la promesse est souvent trahie, et beaucoup meurent.</p><p style='margin:0'>Moins d'un quart repartira. Ceux qui restent sont d'ici, et leurs enfants aussi.</p>"),
+    [('bato', 'le bateau'), ('lanmè', 'la mer'), ('kann', 'la canne'), ('diri', 'le riz'), ('lajan', "l'argent"), ('dwa', 'le droit'), ('rété', 'rester')],
+    ('Discutez-en', f"<p>En 1904, <b>Henry Sidambarom</b>, fils d'Indiens, réclame en justice le droit de voter pour les siens. Il lui faudra attendre 1923.</p><p style='margin:0'>Et vous, qu'est-ce qui fait qu'on est d'un pays ? {KR('Dapré mwen…')}</p>"),
+    ("Dites que c'est fait", ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(ENG, 1)) + '<p style="margin:1.6mm 0 0;font-size:10.8pt">Sans « être », comme page 6.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(ENG, 1)), corps='12.2pt'))
+
+# 19 mots croisés et solutions
 DEF = dict(ZANNANNA='Le fruit du numéro', BWÈT='Elle est ronde, en fer', LIZIN='On y travaille, à Pointe-à-Pitre', KOUTO='Il épluche', PAPYÉ="On le colle sur la boîte", PATWON='Il promet, page 10', FOUFOU='Il boit les fleurs', PANNYÉ='On y met les fruits', LAJAN='On le gagne', MACHIN='Pour ou contre ?', DOUBOUT="Pas assis")
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -203,9 +219,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(56, 60*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('zannanna', 'chassecroise', 1)
 pages.append(rub('La carte du numéro', 'Zannanna, aux Saintes', h=106, pos='0% 80%').replace('@D@', 'les_saintes_rare')
  + carte_lue('zannanna', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -216,7 +232,7 @@ pages.append(rub('La carte du numéro', 'Zannanna, aux Saintes', h=106, pos='0% 
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Mimez un métier. L'autre devine : {KR('Ou ka kalé zannanna !')} Puis on échange.</p>", 'jaune'))
 
-# 20 l'application : touches comptées par clavier.js
+# 22 l'application : touches comptées par clavier.js
 PHRASE = 'Yo ka travay an lizin-la.'
 import agenda; agenda.brancher()
 pages.append(agenda.page('b1-n04'))
@@ -250,4 +266,5 @@ CSS_B1 += '''.et{position:absolute;box-sizing:border-box;background:#FFFDF5;box-
 SUITE = [('', ''), ('', ''), ('marche_trois_rivieres', 'Lire'), ('marche_trois_rivieres_peu_commun', 'Discuter'), ('fontaine_marche', 'Répondre'), ('train_canne', 'Comprendre'), ('riviere_peres', 'Trier'), ('marche_trois_rivieres', 'Expliquer'), ('datcha', 'Apaiser'), ('recolte_cacao_rare', 'Lire'), ('', 'Répondre'), ('mamelles', 'Imaginer'), ('chalands', 'Écrire'), ('fontaine_marche', 'Regarder'), ('', 'Raconter'),
          ('marche_trois_rivieres', 'Planter'), ('traversee', 'Observer'), ('cabrouets', 'Jouer'), ('les_saintes_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 4', SUITE, 'b1', range(1, 22))
+SUITE.insert(17, ('les_saintes', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 4', SUITE, 'b1', range(1, 23))

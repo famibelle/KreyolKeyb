@@ -40,12 +40,12 @@ pages.append(couverture(('#4A2817', '#FFE1A0', '#FFF6E0'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "Sur la table de Man Titin"), (4, 'Une scène, six répliques', 'Ça sent bon !'), (6, 'La règle du numéro', 'Un verbe seul commande'), (7, 'En cuisine', 'La recette, dans le bon ordre'), (8, 'Les quantités', 'Un peu, assez, trop'),
        (9, 'La grande image', 'La cour du cacao'), (11, 'An tan lontan', 'La cueillette du cacao'), (12, 'La plante du mois', 'Kako, le cacaoyer'), (13, "L'animal du mois", "Gouti, l'agouti"),
-       (14, 'La lecture', "Le jardin d'Albè"), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Chokola, et la récolte'), (18, 'À ne pas rater', 'Le calendrier de mars'), (19, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', "Le jardin d'Albè"), (16, 'Mémoire du pays', "Zèb a pik, l'herbe amère"), (17, 'Mots croisés et solutions', 'Onze mots du numéro'), (18, 'La carte du numéro', 'Chokola, et la récolte'), (19, 'À ne pas rater', 'Le calendrier de mars'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Chokola', 'Kako', 'Gouti'): kr(w)
 pages.append('<div class="colonne">' + decor('recolte_cacao', 'width:100%;height:100%;display:block', '36% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 277, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Sa ka santi bon !")}</div><p class="gd">« Ça sent bon ! » Quelque part, un chocolat chauffe doucement. Ce mois-ci, nous remontons la piste : de la tasse à la casserole, de la casserole à l\'arbre. En chemin, vous apprendrez à demander, à refuser et à donner un ordre, avec le sourire.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer ce qu'on met dans un chocolat</li><li>donner un ordre, ou l'interdire</li><li>suivre une recette</li><li>demander un peu, assez, encore</li><li>lire une histoire au jardin</li></ul>", 'clair')
- + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
+ + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 17.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots : deux étagères, huit choses
@@ -174,7 +174,23 @@ pages.append(bandeau(94, corps='<path d="M-2 78H212V96H-2Z" fill="#8A5A34"/><pat
  + boite(12, 188, 104, 93, '<h2><span class="cr">✎</span> Recevez quelqu\'un</h2><p>Un ami arrive chez vous. Que lui dites-vous ?</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Bonjou ! Vini', 'Ou vlé', 'Pran on', 'Annou']), 'exo')
  + boite(122, 188, 76, 93, f"<h2>Le chocolat des grands jours</h2><p>Aux Antilles, on sert un chocolat épais et parfumé pour les communions, avec du pain au beurre, une brioche tressée.</p><p>La tradition est très forte en Martinique. En Guadeloupe, on offre aussi le chaudeau, au lait et aux œufs.</p><p style='margin:0'>Et chez vous ? {KR('Kafé, oben chokola ?')}</p>", 'jaune', 'font-size:13pt;line-height:1.27'))
 
-# 16 mots croisés
+# 14 (encart) et 16 : le pic de la Guadeloupe, et le zèb a pik. Sources dans LIEUX.md. Aucune préparation, aucune dose.
+import memoire; memoire.brancher()
+from memoire import zeb_a_pik, tapeur
+pages[13] += memoire.saviez(12, 242, 116, 40, 38, '#CFE3D2', '<path d="M26-2H36L38 42H25Z" fill="#8A6238"/><path d="M29 0V42M33 0V42" stroke="#6B4526" stroke-width=".7"/><ellipse cx="31" cy="30" rx="3" ry="3.8" fill="#2E1E12"/>' + tapeur(20, 22, .82),
+    f'<p>Toc, toc, toc ! Le <b>pic de la Guadeloupe</b>, dit « le tapeur », creuse son nid dans un tronc mort. Il ne vit que dans notre archipel.</p><p style="margin:0">{KR("Kouté zwazo-la !")} Écoutez l\'oiseau !</p>', '12pt')
+ZEB = [('Regardez la fleur jaune.', '', 'Gadé flè jòn-la !'), ('Ne touchez pas la feuille.', '', 'Pa touché fèy-la !'), ('Demandez à Man Titin.', '', 'Mandé Man Titin !')]
+for *_, r in ZEB: kr(r)
+pages.append(memoire.page("Zèb a pik, l'herbe amère", "Le cacao cru est amer. Cette herbe l'est encore plus, et bien des familles s'en souviennent en grimaçant.",
+    ('ravine_chaude', '<path d="M-2 66Q90 60 190 66V82H-2Z" fill="#5C8A3A"/>' + zeb_a_pik(26, 76, .72) + zeb_a_pik(66, 77, .98) + pp(TITIN, 146, 76, .9, geste='montrer')),
+    [('flè jòn', 'les fleurs jaunes', 104, 71, 34), ('fèy anmè', 'la feuille amère', 14, 72, 32)],
+    ('Rimèd razyé', "<p>Les <b>rimèd razyé</b> sont les plantes qui soignent. Le zèb a pik y tient une grande place : on le prend, par tradition, contre la fièvre et la grippe.</p><p>Sous l'esclavage, une loi interdit aux esclaves de soigner. Le savoir continue pourtant, de bouche à oreille.</p><p style='margin:0'>En 2013, quinze plantes de Guadeloupe entrent dans la liste officielle des plantes médicinales, en France. Celle-ci n'en fait pas partie.</p>"),
+    [('zèb', "l'herbe"), ('anmè', 'amer'), ('dou', 'doux'), ('rimèd', 'le remède'), ('lafyèv', 'la fièvre'), ('grann', 'la grand-mère'), ('jaden', 'le jardin')],
+    ('Demandez avant', "<p>Une plante peut soigner, et peut aussi faire du mal. Avant d'en prendre, parlez-en à votre pharmacien ou à votre médecin, surtout pour un enfant ou pendant une grossesse.</p><p style='margin:0'>Et chez vous, qui connaît les plantes ?</p>"),
+    ('Donnez un ordre, page 6', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _, _) in enumerate(ZEB, 1)) + '<p style="margin:1.6mm 0 0;font-size:10.8pt">Pour interdire, ' + KR("pa") + ' se place devant.</p>'),
+    ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(ZEB, 1)), cadrage='50% 0%', corps='12.2pt'))
+
+# 17 mots croisés
 DEF = dict(CHOKOLA='On le boit chaud', KAKO='Il pousse sur le tronc', LÈT='Blanc, dans un pot', SIK='Il vient de la canne', KANNÈL='Une écorce qui parfume', GRENN="L'agouti l'enterre", PANNYÉ='On y met la récolte', GOUTI='Un petit animal roux', FLÈ='Avant le fruit', DOUSMAN='Le contraire de vite', TIBWEN='Un peu')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -184,9 +200,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(54, 56*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Avec les accents : {KR("é")} comme dans « été », {KR("è")} comme dans « mère ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 176, 186, 105, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 176, 186, 105, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 17, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 17 la carte du numéro
+# 18 la carte du numéro
 carte_du_numero('chokola', 'chassecroise', 2)
 pages.append(rub('La carte du numéro', 'Chokola, le chocolat', h=106, pos='0% 100%')
  + carte_lue('chokola', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -197,7 +213,7 @@ pages.append(rub('La carte du numéro', 'Chokola, le chocolat', h=106, pos='0% 1
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Donnez un ordre : {KR('Touné !')}, {KR('Gadé !')}, {KR('Pa ri !')} L'autre obéit. Au premier qui se trompe, on échange.</p>", 'jaune'))
 
-# 18 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 20 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'On chokola cho, souplé !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a1-n04'))
@@ -208,4 +224,5 @@ pages.append(promo('a1-n04', 'recolte_cacao_haut', 'Un chocolat ?<br>Commandez-l
 
 SUITE = [('', ''), ('', ''), ('recolte_cacao', 'Nommer'), ('riviere_peres', 'Lire'), ('', 'Répondre'), ('sofaia', 'Comprendre'), ('mamelles', 'Cuisiner'), ('fontaine_marche', 'Doser'), ('', 'Chercher'), ('', 'Réviser'),
          ('recolte_cacao', 'Regarder'), ('traversee', 'Planter'), ('grand_etang', 'Observer'), ('recolte_cacao', 'Lire'), ('recolte_cacao', 'Écrire'), ('sofaia', 'Jouer'), ('recolte_cacao_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 4', SUITE, numeros=range(1, 20))
+SUITE.insert(15, ('ravine_chaude', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 4', SUITE, numeros=range(1, 21))

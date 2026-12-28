@@ -207,3 +207,47 @@ def lieux(rubrique, titre, chapo, L, bas, pos='50% 45%'):
 CSS += """
 .lieu{background:var(--ton);box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18);overflow:hidden}.lieu>div:last-child{padding:3mm 5mm 0}.lieu h3{margin:0 0 1.4mm;font:700 15pt/1.1 Lora;color:var(--acc)}
 .lieu h3 small{font:600 10.4pt 'Source Sans 3',SS;color:#4A4234}.lieu p{margin:0 0 1.6mm;font-size:12pt;line-height:1.26}.lieu .ph{font-size:13pt;margin:0}.lieu .ph small{display:block;font:400 11pt/1.25 'Source Sans 3',SS!important;color:#4A4234}"""
+
+# ---------- numéro 4 : le zèb a pik, les marrons des Mamelles, les engagés indiens ----------
+def zeb_a_pik(x, y, k=1.0):
+    """Neurolaena lobata : haute, droite, des feuilles à trois pointes, de petites fleurs jaunes en bouquets au sommet."""
+    f = 'M0 0C-1.6-3-6-4-9.6-9.4C-6.6-9.2-4.8-9.6-3.6-10.6C-3.6-14-1.6-18 0-21C1.6-18 3.6-14 3.6-10.6C4.8-9.6 6.6-9.2 9.6-9.4C6-4 1.6-3 0 0Z'; o = ''
+    T = ((-14, 50), (0, 64), (15, 53))
+    for a, h in T: o += fil(f'M{a*.2} 0Q{a*.3} {-h*.5} {a} {-h}', '#6E8A4A', 1.8)
+    for i, (a, b, r, s) in enumerate(((-3, -9, -84, .9), (4, -10, 80, .9), (-6, -21, -70, 1), (6, -22, 66, 1), (0, -30, -48, .95), (1, -33, 50, .95), (-11, -36, -82, .85), (12, -37, 82, .85), (-13, -44, -36, .75), (14, -46, 42, .75), (0, -48, -62, .8), (0, -50, 62, .8))):
+        o += _g(pose(f, ('#5E9A55', '#7DB36A', '#4C8649')[i % 3]) + fil('M0-1V-17M0-5L-6.4-8.4M0-5L6.4-8.4', '#CFE3BD', .4), a, b, s, r)
+    for a, h in T:
+        for dx, dy in ((-6, -4), (-3, -8), (0, -4.6), (0, -11), (3.4, -8), (6, -4)):
+            o += fil(f'M{a} {-h}L{a+dx} {-h+dy}', '#8FA85A', .7) + f'<circle cx="{a+dx}" cy="{-h+dy}" r="1.9" fill="#F2C22E" stroke="#B98A12" stroke-width=".3"/>'
+    return _g(o, x, y, k)
+def tapeur(x, y, k=1.0):
+    """Le pic de la Guadeloupe, accroché à un tronc à sa droite : tout noir, le ventre rouge sombre. Les pattes en (0, 0)."""
+    n = '#26242B'
+    o = pose('M-7 11L-3 25L.6 24L-1 9Z', n) + pose('M-3 12C-9 4-10-6-5-13C-1-17 3-14 3-8C3 0 1 8-3 12Z', n) + pose('M-1.4 9C2.6 3 4-4 2.4-10C-.4-7-2.4 1-1.4 9Z', '#8E2B2B')
+    o += pose('M-6.6-11C-8-18-4-23 1-22C5-21 5-16 2.6-13C0-10-4-9-6.6-11Z', n) + pose('M3.4-20.4L12-17.6L3.8-16.4Z', '#4A4752') + pose('M-8 6C-10-2-8-9-4-12C-3-5-4 4-8 6Z', '#3A3742')
+    return _g(o + fil('M1.6 1L6 0M1 4L6 5', '#6E6A72', 1.1), x, y, k)
+def ajoupa(x, y, k=1.0):
+    """L'ajoupa : quatre bois, un toit de feuilles, et la lueur d'un feu dessous. Le sol en y = 0."""
+    o = pose('M-20 0L-18.6-17H-16.6L-17.6 0ZM17.6 0L16.6-17H18.6L20 0Z', '#5C4028') + plat('M-17-17H17V0H-17Z', '#10160F', .55)
+    o += plat('M-13 0A13 7 0 0 1 13 0Z', '#FFB347', .35) + pose('M-3.4 0C-5-4-1-5-1.4-9C2-7 4-3.6 3 0Z', '#F28A2E') + plat('M-1.4 0C-2-2 .4-3 .4-5C2-3.4 2-1.6 1.4 0Z', '#FFE27A')
+    return _g(o + pose('M-26-13L-3-33H3L26-13L20-14.6L15-12.4L9-14.6L3-12.4L-3-14.6L-9-12.4L-15-14.6L-20-12.4Z', '#8C7A45') + ''.join(fil(f'M{a*.12:.1f}-31L{a}-15', '#5E5230', .8) for a in (-20, -13, -6, 0, 6, 13, 20)), x, y, k)
+def fregate(x, y, k=1.0, r=0):
+    """La frégate de dessous : longues ailes coudées, queue en ciseaux, la gorge rouge du mâle."""
+    n = '#2A2830'
+    o = pose('M-2 6L-6 22L-1 13L0 11L1 13L6 22L2 6Z', n) + pose('M0-6C-8-10-13-13-19-12C-26-9-32-2-37 7C-29 1-23-2-18-1C-12 2-6 6 0 6C6 6 12 2 18-1C23-2 29 1 37 7C32-2 26-9 19-12C13-13 8-10 0-6Z', n)
+    return _g(o + pose('M-2.6 7C-3.6-4-2.4-11 0-13C2.4-11 3.6-4 2.6 7Z', '#38353F') + pose('M-2-9C-2.6-5 2.6-5 2-9C1-11-1-11-2-9Z', '#C41627') + pose('M-.9-12L-.4-21L1.4-22.4L.9-12Z', '#CFCBC0'), x, y, k, r)
+def navire(x, y, k=1.0):
+    """Un trois-mâts du XIXe siècle, sous voiles, vu de côté. La flottaison en y = 0."""
+    o = ''.join(fil(f'M{a}-7V{-h}', '#5C4028', 1.4) for a, h in ((-24, 50), (0, 58), (23, 48))) + fil('M36-9L54-17', '#5C4028', 1.3) + fil('M53-16L23-46L0-57L-24-49L-42-12', '#6B5B42', .5)
+    for a, h in ((-24, 48), (0, 56), (23, 46)):
+        for i, (l, e) in enumerate(((7, .26), (9.4, .3), (11, .32))):
+            t = -h + sum((.26, .3, .32)[:i]) * (h - 10); b = t + e * (h - 10) - 1.4
+            o += pose(f'M{a-l} {t:.1f}H{a+l}Q{a+l+3.6} {(t+b)/2:.1f} {a+l+1.4} {b:.1f}Q{a+1} {b-3:.1f} {a-l-1.4} {b:.1f}Q{a-l+2.4} {(t+b)/2:.1f} {a-l} {t:.1f}Z', '#F6EBCF')
+    return _g(o + pose('M-42-13L-38 0C-20 3 20 3 34 0L42-11C30-7-24-7-42-13Z', '#4A3323') + fil('M-39-7C-20-3 24-3 38-7', '#E9CF9A', 1), x, y, k)
+def ermite(x, y, k=1.0, inv=False, c='#C9A06A'):
+    """Le bernard-l'ermite : une coquille en spirale, des pattes et une grosse pince. Le sol en y = 0, sans œil."""
+    o = plat('M-13 .6A14 1.5 0 1 0 17 .6A14 1.5 0 1 0-13 .6Z', '#10202A', .22)
+    o += ''.join(fil(d, '#8E3F2C', 2.1) for d in ('M4-6Q10-9 11 0', 'M6-6Q14-10 16 0', 'M2-5Q5-5 5 0')) + fil('M9-9Q14-15 17-16M9-9Q15-12 19-12', '#8E3F2C', .7)
+    o += pose('M5-8C9-12 15-9 17-5C15-2 11-1 8-3Z', '#7A4BA0') + fil('M11-4.6L17-5', '#3E2550', .7)
+    o += pose('M8-6C7-16-2-20-9-15C-14-12-18-13-21-17C-20-9-17-2-9-1C-3 0 6 0 8-6Z', c) + fil('M3-14Q-1-8 1-1M-5-16.6Q-9-9-6-1M-12-13.6Q-15-9-13-3', '#8A6238', .9)
+    return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'

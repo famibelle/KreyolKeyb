@@ -480,6 +480,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Man Titin ka di : « Vini-zòt, annou bwè ! »
 - [ ] ti bèt
 - [ ] Jaden a Albè
+- [ ] Kouté zwazo-la !
 
 **Page 15**
 
@@ -488,6 +489,14 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 16**
 
+- [ ] Gadé flè jòn-la !
+- [ ] Pa touché fèy-la !
+- [ ] Mandé Man Titin !
+- [ ] flè jòn
+- [ ] fèy anmè
+
+**Page 17**
+
 - [ ] Bwè lèt-la.
 - [ ] Pa bwè kafé-la.
 - [ ] Mété sik-la.
@@ -495,12 +504,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pa manjé bè-la.
 - [ ] on pannyé
 
-**Page 17**
+**Page 18**
 
 - [ ] An enmé chokola !
 - [ ] Annou bwè on chokola.
 
-**Page 18**
+**Page 19**
 
 - [ ] Mété chimiz wouj a-w !
 - [ ] An ka li.
@@ -509,7 +518,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Annou manjé krab !
 - [ ] Nou ka bengné !
 
-**Page 19**
+**Page 20**
 
 - [ ] Ka ou ka bwè ?
 
@@ -1510,6 +1519,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] an jaden a-y
 - [ ] i té ka dòmi
 - [ ] on chèz é on limyè
+- [ ] Fo pa i mouyé !
 
 **Page 13**
 
@@ -1534,6 +1544,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Fò nou maché lannuit.
+- [ ] Fo pa nou fè dézòd.
+- [ ] Fò nou planté on jaden.
+
+**Page 19**
+
 - [ ] Fò nou atann.
 - [ ] Fò i pati.
 - [ ] Fò an lévé bonnè.
@@ -1543,12 +1559,12 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Pòté-yo.
 - [ ] sé foumi-la
 
-**Page 19**
+**Page 20**
 
 - [ ] Fò nou wouplanté tij-la.
 - [ ] Fo pa an
 
-**Page 20**
+**Page 21**
 
 - [ ] Ou ja ni chimiz wouj a-w ?
 - [ ] Li on poèm ban-mwen.
@@ -1557,7 +1573,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Vin manjé matété akaz !
 - [ ] Ou vlé vin bengné èvè nou ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ka fò nou achté ?
 - [ ] Fò nou achté kasav !
@@ -2679,6 +2695,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Akaz an mwen, yo ka
 - [ ] Antan lontan, yo té ka
 - [ ] Alè, yo pa ka
+- [ ] Yo ka chanjé kaz.
 
 **Page 8**
 
@@ -2713,6 +2730,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Dépi karann-senk lanné, i
 - [ ] Nou ka mandé-w
 - [ ] Si ou pa dakò, nou
+- [ ] Dapré mwen…
 
 **Page 12**
 
@@ -2759,12 +2777,21 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] foufou-la
 - [ ] Bonjou, ti foufou ! Ban-mwen chans !
 
-**Page 19**
+**Page 18**
+
+- [ ] Kann-la koupé.
+- [ ] Bato-la chajé.
+- [ ] Travay-la péyé.
+- [ ] Yo koupé kann-la.
+- [ ] Yo chajé bato-la.
+- [ ] Yo péyé travay-la.
+
+**Page 20**
 
 - [ ] Zannanna-la kalé, ou pé manjé-y.
 - [ ] Ou ka kalé zannanna !
 
-**Page 20**
+**Page 21**
 
 - [ ] Poukwa wouj é nwè ?
 - [ ] Ki poèm ou ka sonjé ?
@@ -2773,7 +2800,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Matété san krab, ès sé matété ?
 - [ ] Kimoun ka nétwayé plaj-la apré ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Asi foto-la, ola yo yé ?
 - [ ] Yo ka travay an lizin-la.
