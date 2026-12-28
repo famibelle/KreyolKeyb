@@ -42,12 +42,12 @@ pages.append(couverture(('#7A2F52', '#FFD97A', '#FFF6EE'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Par message', 'Mon drap est rose !'), (4, 'Une scène, six répliques', 'À la rivière'), (6, 'La règle du numéro', 'Je faisais, je fais'), (7, 'Comparer', 'Le linge, hier et ce matin'), (8, 'Dire comment on fait', 'La lessive en six gestes'),
        (9, "Le jeu de l'oie", "De la cuvette à l'armoire"), (11, 'Décrire un vêtement', "Qu'est-ce que tu portes ?"), (12, 'Lecture', 'La tache'), (14, 'An tan lontan', 'La blanchisseuse'), (16, 'La plante du mois', "Le savonnier, l'arbre à savon"), (17, "L'animal du mois", 'Rakoun, le raton laveur'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Lenj, à la fontaine'), (20, 'À ne pas rater', 'Le calendrier de juin'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', "Le vétiver, l'odeur des armoires"), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Lenj, à la fontaine'), (21, 'À ne pas rater', 'Le calendrier de juin'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Rakoun', 'Lenj'): kr(w)
 pages.append('<div class="colonne">' + decor('riviere_peres', 'width:100%;height:100%;display:block', '40% 100%') + svg('0 0 70 297', kod_lenj(-4, 74, 214, .62, [(.3, 'chimiz', JO), (.68, 'wob', RO)], 3) + coiffe(TITIN, 35, 293, .92), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Ka ou té ka fè ?")}</div><p class="gd">« Que faisais-tu ? » La question ouvre les souvenirs. Ce mois-ci, Man Titin raconte la lessive d\'autrefois, à la rivière, puis le fer chauffé au charbon. Et vous apprenez à dire ce que l\'on faisait tous les jours.</p>')
- + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
+ + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>dire ce que l'on faisait</li><li>comparer hier et aujourd'hui</li><li>expliquer une lessive</li><li>décrire un vêtement</li></ul>", 'clair')
- + boite(10, 122, 52, 72, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p>', 'clair')
+ + boite(10, 122, 52, 72, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 19.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 par message
@@ -206,8 +206,21 @@ pages.append(rub("L'animal du mois", 'Rakoun, le raton laveur', "Un masque noir,
  + boite(12, 221, 186, 23, """<h2>Le bon geste</h2><p style="margin:0">Au pique-nique, il s'approche et tend la patte. Il est drôle, ne le nourrissez pas. Fermez le sac, et remportez vos restes.</p>""", 'jaune', 'font-size:12.6pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.8pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(FVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 18 mots croisés
-DEF = dict(LENJ='Le mot de la carte, page 19', SAVON='Il mousse', KUVÈT='Pleine de linge, en couverture', DRA='Celui de Ludo est rose', CHIMIZ='Rouge, page 3', WÒB='Celle de Nina a une tache', TACH='Une goutte de café suffit', RIVYÈ='On y battait le linge', KAWO='Il chauffait au charbon', RAKOUN='Il porte un masque', LONTAN='Le contraire d\'aujourd\'hui')
+# 18 mémoire du pays. Chaque fait a sa source dans LIEUX.md.
+import memoire; memoire.brancher()
+VETI = [('Lenj-la ka santi bon.', 'Lenj-la té ka santi bon.'), ('An ka pliyé dra-la.', 'An té ka pliyé dra-la.'), ('Titin ka koupé zèb-la.', 'Titin té ka koupé zèb-la.')]
+pages.append(memoire.page("Le vétiver, l'odeur des armoires", "Vous ouvrez la porte, et quelqu'un revient. Cette odeur a une racine.",
+    ('riviere_peres', '<path d="M-2-2H190V82H-2Z" fill="#E9F0DC" opacity=".6"/><path d="M-2 40Q50 37 100 40V82H-2Z" fill="#8A5430"/><path d="M-2 40Q50 37 100 40V43.4Q50 40.4-2 43.4Z" fill="#6E8F43"/><path d="M96-2H190V82H96Z" fill="#EAD9B4"/><path d="M96 72H190V82H96Z" fill="#A9713A"/><path d="M95-2h3V82h-3Z" fill="#8A5A34"/>' + memoire.veti(30, 41, .92, 38) + memoire.veti(68, 40.6, .84, 36) + memoire.armoire(144, 77, 1.0)),
+    [('zèb', "l'herbe", 14, 68, 22), ('rasin', 'la racine', 48, 127, 26), ('lenj', 'le linge', 174, 71, 22)],
+    ('Une herbe, deux métiers', "<p>Le <b>vétiver</b> est une grande herbe, venue de l'Inde. Au-dessus, rien ne sent. Le trésor est sous la terre.</p><p>Aux Antilles, depuis plus d'un siècle, on lave ses racines, on les sèche, on les noue. Glissées entre les draps, elles parfument le linge et éloignent les mites.</p><p style='margin:0'>Dehors, elles plongent tout droit, sur plusieurs mètres. Au bord des routes, elles retiennent la terre.</p>"),
+    [('zèb', "l'herbe"), ('rasin', 'la racine'), ('tè', 'la terre'), ('lodè', "l'odeur"), ('santi bon', 'sentir bon'), ('lenj', 'le linge'), ('dra', 'le drap')],
+    ('Ouvrez, sentez, demandez', f"<p>Une odeur garde un souvenir mieux qu'une photo. Demandez à un aîné ce que sentait l'armoire de sa mère.</p><p style='margin:0'>{KR('Ka i té ka santi ?')}<br>Qu'est-ce que ça sentait ?</p>"),
+    ('Reculez la montre, page 6', ''.join(f'<p class="lig" style="margin:0 0 .6mm;font-size:12pt;flex-wrap:wrap"><span style="width:100%">{i}. {KR(a)}</span><i></i></p>' for i, (a, _) in enumerate(VETI, 1))),
+    ' '.join(f'{i}. {KR(r)}' for i, (_, r) in enumerate(VETI, 1)), corps='12.1pt'))
+pages[11] += memoire.saviez(12, 249, 118, 33, 38, '#A9D3DA', '<path d="M-2 24Q18 20 40 24V36H-2Z" fill="#8C8577"/>' + memoire.sirik_rivye(19, 17.6, .58),
+    f"<p style='margin:0'>Sous les roches de nos rivières vit le cirique, un crabe d'eau douce. La mère porte ses œufs, puis garde un temps ses petits près d'elle : {KR('pitit a-y')}.</p>", '11.6pt')
+# 19 mots croisés
+DEF = dict(LENJ='Le mot de la carte, page 20', SAVON='Il mousse', KUVÈT='Pleine de linge, en couverture', DRA='Celui de Ludo est rose', CHIMIZ='Rouge, page 3', WÒB='Celle de Nina a une tache', TACH='Une goutte de café suffit', RIVYÈ='On y battait le linge', KAWO='Il chauffait au charbon', RAKOUN='Il porte un masque', LONTAN='Le contraire d\'aujourd\'hui')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -217,9 +230,9 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
  + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 16', num_l(l for _, l in KG)) + S('Page 17', VF_(FVF))
-  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+  + '<h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('lenj', 'chassecroise', 2, commune=True)
 pages.append(rub('La carte du numéro', 'Lenj, à la fontaine', h=100, pos='0% 60%').replace('@D@', 'fontaine_marche')
  + carte_lue('lenj', 138, 38, 48, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -230,7 +243,7 @@ pages.append(rub('La carte du numéro', 'Lenj, à la fontaine', h=100, pos='0% 6
  + boite(124, 214, 74, 30, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 252, 186, 29, f'<h2><span class="cr">✎</span> Et vous ?</h2><p class="lig" style="margin:0">{KR("Lè an té piti, an té ka")} <i></i></p><p class="lig" style="margin:0">{KR("Jòdijou, an ka")} <i></i></p>', 'exo'))
 
-# 20 le calendrier, 21 l'application : le nombre de touches est compté par clavier.js, à recompter si la phrase change
+# 21 le calendrier, 22 l'application : le nombre de touches est compté par clavier.js, à recompter si la phrase change
 PHRASE = 'Mété savon èvè dlo frèt !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a2-n07'))
@@ -241,4 +254,5 @@ pages.append(promo('a2-n07', 'riviere_peres_haut_peu_commun', 'Une tache ?<br>É
 
 SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Conseiller'), ('riviere_peres', 'Lire'), ('', 'Répondre'), ('riviere_peres_peu_commun', 'Comprendre'), ('fontaine_marche', 'Comparer'), ('riviere_peres', 'Laver'), ('', 'Jouer'), ('', 'Réviser'),
          ('fontaine_marche_rare', 'Décrire'), ('riviere_peres', 'Lire'), ('riviere_peres_peu_commun', 'Écrire'), ('fontaine_marche_peu_commun', 'Regarder'), ('', 'Répondre'), ('traversee', 'Planter'), ('grand_etang', 'Observer'), ('grand_etang', 'Jouer'), ('fontaine_marche', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 7', SUITE, 'a2', range(1, 22))
+SUITE.insert(17, ('riviere_peres', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 7', SUITE, 'a2', range(1, 23))

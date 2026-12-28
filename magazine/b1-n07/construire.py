@@ -27,12 +27,12 @@ pages.append(couverture(('#CFE9EF', '#1C5B45', '#0F3527'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Dire ce qui ne va pas', 'Six phrases sur le robinet'), (4, 'Pour ou contre', "Payer plus, si l'on use plus ?"), (5, 'À deux voix', 'Une fuite devant la porte'), (6, 'La règle du numéro', 'Pouvoir, devoir, il faut'), (7, 'À vous de choisir', "On peut, on doit, on n'a pas"), (8, 'Expliquer', 'De la pluie à votre verre'), (9, 'Le bon ton', 'Proposer, sans imposer'),
        (10, 'Lecture', "Le seau de Sidoni"), (12, 'Convaincre', 'Un chiffre qui parle'), (13, "À vous d'écrire", 'Une solution, noir sur blanc'), (14, 'An tan lontan', 'La grande chute de la Lézarde'), (16, 'La plante du mois', "Zannanna-bwa, l'ananas-bois"), (17, "L'animal du mois", "Zangi, l'anguille voyageuse"),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Lanviwonnaj'), (20, 'À ne pas rater', 'Le calendrier de juin'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Le chlordécone, et nos rivières'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Lanviwonnaj'), (21, 'À ne pas rater', 'Le calendrier de juin'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Zannanna-bwa', 'Zangi', 'Lanviwonnaj'): kr(w)
 pages.append('<div class="colonne">' + decor('saut_lezarde', 'width:100%;height:100%;display:block', '50% 100%') + svg('0 0 70 297', robine(47, 222, .8) + so(28.7, 289, .74, True, '#C41627'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka nou pé fè ?")}</div><p class="gd">« Que pouvons-nous faire ? » L\'eau coule sur la montagne, et manque au robinet. Se plaindre est facile. Ce mois-ci, vous proposez : ce que l\'on peut, ce que l\'on doit, et par où commencer.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 78, "<h2>Vous saurez</h2><ul><li>dire ce que l'on peut, et ce que l'on doit</li><li>proposer une solution</li><li>appuyer une idée sur un chiffre</li><li>signaler une panne</li></ul>", 'clair')
- + boite(10, 105, 52, 66, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair', 'font-size:12.6pt;line-height:1.26')
+ + boite(10, 105, 52, 66, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 19, ou au bas de la page.</p>", 'clair', 'font-size:12.6pt;line-height:1.26')
  + mentions(226, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 six phrases : les trois premières sont dans le corpus
@@ -205,8 +205,22 @@ pages.append(rub("L'animal du mois", "Zangi, l'anguille voyageuse", "Elle vit so
  + boite(12, 224, 186, 21, """<h2>À vous de voir</h2><p style="margin:0">Au bord d'une rivière, cherchez les ouvrages : un barrage, un petit mur. Y a-t-il un passage pour les animaux ?</p>""", 'jaune', 'font-size:12.4pt;line-height:1.24')
  + boite(12, 252, 186, 29, '<h2><span class="cr">✎</span> En un mot de kréyòl</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0"><span style="width:58mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(FEX, 1)) + '</div>', 'exo', 'padding-top:4.6mm;padding-bottom:1.4mm'))
 
-# 18 mots croisés et solutions
-DEF = dict(LANVIWONNAJ='Le mot de la carte, page 19', ROBINÉ='Il fuit, page 3', RÉZO='Il passe sous la terre, et il est vieux', RIVYÈ="L'anguille y grandit", ZANGI='Elle est née loin d\'ici', FORÈ="Elle retient l'eau", DWÈT="Obligé, en un mot", LAPLI='Tout commence avec elle', GOUT="Une par seconde, page 12", BARIK='On y garde la pluie', KONTÉ='Ce que fait Sidoni')
+# 18 mémoire du pays. Chaque fait a sa source dans LIEUX.md.
+import memoire; memoire.brancher()
+from pwason import kannot
+CHLO = [('Yo', 'nétwayé tè-la.', 'Ils doivent nettoyer la terre.', 'dwèt'), ('', 'nou sav.', 'Il faut que nous sachions.', 'Fò'), ('Ou', 'mandé.', 'Tu peux demander.', 'pé')]
+pages.append(memoire.page('Le chlordécone, et nos rivières', "Un poison répandu pour sauver des bananes. Il est encore là, et il suit l'eau.",
+    ('traversee', memoire.coupe_bananeraie() + kannot(152, 63, .62)),
+    [('bannann', 'la banane', 78, 72, 26), ('rivyè', 'la rivière', 112, 100, 25), ('lanmè', 'la mer', 172, 100, 22)],
+    ('Vingt ans, et après ?', "<p><b>De 1972 à 1993</b>, dans les bananeraies, on répand un insecticide contre un charançon : le chlordécone. La terre le garde. La pluie l'entraîne vers les rivières, puis vers la mer, où des zones de pêche sont interdites.</p><p><b>2024.</b> En Guadeloupe, on en trouve dans le sang de huit adultes sur dix. C'est moins qu'en 2013.</p><p style='margin:0'><b>12 juin 2026.</b> Une loi le dit enfin : l'État reconnaît sa part de responsabilité.</p>"),
+    [('bannann', 'la banane'), ('pwazon', 'le poison'), ('tè', 'la terre'), ('rivyè', 'la rivière'), ('lapèch', 'la pêche'), ('pwason', 'le poisson'), ('lalwa', 'la loi')],
+    ('Le débat reste ouvert', f"<p>Réparer : payer les victimes, nettoyer la terre, juger ? La loi fixe des buts. En juin 2026, la justice a confirmé qu'il n'y aurait pas de procès pénal.</p><p style='margin:0'>Par quoi commencer ? {KR('Dapré mwen, fò…')}</p>"),
+    ('Écrivez pé, dwèt ou fò', ''.join(f'<p style="margin:0 0 1.1mm;line-height:1.2">{i}. {KR(a) + " " if a else ""}<span class="trou" style="border-bottom:.35mm solid #4A4234"></span> {KR(b)}<br><span style="font-size:10.4pt">{f}</span></p>' for i, (a, b, f, _) in enumerate(CHLO, 1))),
+    ' '.join(f'{i}. {KR(r)}.' for i, (*_, r) in enumerate(CHLO, 1)), corps='12pt'))
+pages[2] = pages[2].replace('margin-bottom:10.4mm', 'margin-bottom:2.7mm').replace('height:158mm', 'height:118mm') + memoire.saviez(12, 184, 120, 38, 40, '#A9D3DA', '<path d="M-2-2H15C11 10 17 22 12 40H-2Z" fill="#6E6A62"/><path d="M15-2C11 10 17 22 12 40H42V-2Z" fill="#CDE8EE"/><path d="M22-2Q19 18 24 40M32-2Q29 18 34 40" fill="none" stroke="#fff" stroke-width="1.6"/>' + memoire.kolwoch(18, 19, .62, -86),
+    f"<p>Le <b>colle-roche</b> naît en rivière. Le courant l'emporte à la mer, tout petit. Puis il revient, et remonte les chutes : son ventre porte une ventouse.</p><p style='margin:0'>{KR('Ti pwason, gran kouraj.')}</p>", '11.6pt')
+# 19 mots croisés et solutions
+DEF = dict(LANVIWONNAJ='Le mot de la carte, page 20', ROBINÉ='Il fuit, page 3', RÉZO='Il passe sous la terre, et il est vieux', RIVYÈ="L'anguille y grandit", ZANGI='Elle est née loin d\'ici', FORÈ="Elle retient l'eau", DWÈT="Obligé, en un mot", LAPLI='Tout commence avec elle', GOUT="Une par seconde, page 12", BARIK='On y garde la pluie', KONTÉ='Ce que fait Sidoni')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -216,9 +230,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(56, 60*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('lanviwonnaj', 'chassecroise', 2)
 pages.append(rub('La carte du numéro', 'Lanviwonnaj', h=106, pos='0% 80%').replace('@D@', 'traversee_rare')
  + carte_lue('lanviwonnaj', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -229,7 +243,7 @@ pages.append(rub('La carte du numéro', 'Lanviwonnaj', h=106, pos='0% 80%').repl
  + boite(108, 221, 90, 38, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal.</p>", 'clair', 'font-size:12.4pt')
  + boite(12, 266, 186, 15, f"<p style='margin:0;font-size:12pt;line-height:1.2'><b>À retenir.</b> {KR('Si nou vlé dlo, fò nou pwotéjé forè-la.')} Si nous voulons de l'eau, protégeons la forêt.</p>", 'jaune'))
 
-# 20 le calendrier, 21 l'application : touches comptées par clavier.js
+# 21 le calendrier, 22 l'application : touches comptées par clavier.js
 PHRASE = 'Fò nou pwotéjé dlo-la !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('b1-n07'))
@@ -263,4 +277,5 @@ CSS_B1 += '''.et{position:absolute;box-sizing:border-box;background:#FFFDF5;box-
 SUITE = [('', ''), ('', ''), ('fontaine_marche', 'Signaler'), ('riviere_peres_peu_commun', 'Discuter'), ('rue_schoelcher', 'Appeler'), ('traversee', 'Comprendre'), ('grand_etang', 'Choisir'), ('saut_lezarde', 'Expliquer'), ('grand_etang', 'Proposer'), ('saut_lezarde', 'Lire'), ('grand_etang_peu_commun', 'Répondre'), ('chutes_carbet', 'Convaincre'), ('rue_schoelcher', 'Écrire'), ('saut_lezarde_rare', 'Regarder'), ('', 'Raconter'),
          ('traversee', 'Planter'), ('saut_lezarde', 'Observer'), ('traversee', 'Jouer'), ('traversee_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 7', SUITE, 'b1', range(1, 22))
+SUITE.insert(17, ('saut_lezarde', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 7', SUITE, 'b1', range(1, 23))

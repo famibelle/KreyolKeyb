@@ -26,12 +26,12 @@ pages.append(couverture(('#D9CBE6', '#8E1B2A', '#2A1C30'), 'Niveau B1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Je veux, nous voulons', 'Six phrases pour vouloir'), (4, 'Pour ou contre', 'Marcher, ou écrire ?'), (5, 'À deux voix', 'Le bus du soir'), (6, 'La règle du numéro', 'Vouloir que, pour que'), (7, 'À vous de choisir', 'Qui doit agir ?'), (8, 'Expliquer', "D'une idée à la rue"), (9, 'Le bon ton', 'Demander sans menacer'),
        (10, 'Lecture', 'Le chemin de Flora'), (12, 'Convaincre', 'Dire pourquoi'), (13, "À vous d'écrire", 'Un appel à marcher'), (14, 'An tan lontan', 'La foule de Pointe-à-Pitre'), (16, 'La plante du mois', 'Kann, la canne à sucre'), (17, "L'animal du mois", 'Pipirit, le petit qui ose'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Loraj'), (20, 'À ne pas rater', 'Le calendrier de mai'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', 'Mai 1967, à Pointe-à-Pitre'), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Loraj'), (21, 'À ne pas rater', 'Le calendrier de mai'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Kann', 'Pipirit', 'Loraj'): kr(w)
 pages.append('<div class="colonne">' + decor('fort_delgres_rare', 'width:100%;height:100%;display:block', '20% 100%') + svg('0 0 70 297', silhouette(20, 288, .9, 1) + silhouette(51, 292, .95, 0) + pankat(35, 262, 46, 22, .9, ('Nou la !',), t=10), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 52, f'<div class="moien">{kr("Ka ou vlé ?")}</div><p class="gd">« Que veux-tu ? » Dans une foule, la question devient difficile : tout le monde est fâché, personne n\'a la même phrase. Ce mois-ci, vous dites ce que vous voulez, et pourquoi.</p>')
  + boite(76, 68, 122, 157, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 74, "<h2>Vous saurez</h2><ul><li>dire ce que vous voulez</li><li>donner une raison, puis un but</li><li>demander sans menacer</li><li>appeler les autres à venir</li></ul>", 'clair')
- + boite(10, 101, 52, 66, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 18, ou au bas de la page.</p>", 'clair', 'font-size:12.6pt;line-height:1.26')
+ + boite(10, 101, 52, 66, "<h2>Mode d'emploi</h2><p><b class='kc'>En rouge</b>, le kréyòl. Lisez d'abord sans la traduction.</p><p>Le crayon <span class='cr'>✎</span> signale un exercice. Solutions page 19, ou au bas de la page.</p>", 'clair', 'font-size:12.6pt;line-height:1.26')
  + mentions(226, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 kr('Nou la !')
 
@@ -42,7 +42,7 @@ DUR = [('On vous dit merci, au revoir', 5), ('On vous croit venus mendier', 4), 
 pages.append(rub('Je veux, nous voulons', 'Six phrases pour vouloir', "Dites-les seul, puis à plusieurs. Le même mot change de poids quand dix voix le portent.")
  + boite(12, 62, 120, 158, ''.join(f'<div class="ep" style="margin-bottom:10.4mm"><b>{i}</b><div><b class="kr" style="font-size:17pt">{kr(p)}</b><small>{f}</small></div></div>' for i, (p, f) in enumerate(SIX, 1)))
  + boite(140, 66, 58, 84, '<h2>Les mots clés</h2><table class="voc un">' + ''.join(f'<tr><td><b class="kr">{kr(a)}</b><small>{b}</small></td></tr>' for a, b in MOTSF) + '</table>', 'jaune')
- + boite(140, 160, 58, 60, f"<h2>Un mot de mai</h2><p style='margin:0'>{KR('Libèté')} : ce mois-ci, on la fête le 27. Le 28, on se souvient de ceux qui sont morts pour elle, en 1802. Leur histoire est page 19.</p>", 'clair')
+ + boite(140, 160, 58, 60, f"<h2>Un mot de mai</h2><p style='margin:0'>{KR('Libèté')} : ce mois-ci, on la fête le 27. Le 28, on se souvient de ceux qui sont morts pour elle, en 1802. Leur histoire est page 20.</p>", 'clair')
  + boite(12, 230, 186, 51, '<h2><span class="cr">✎</span> Quelle phrase ? Écrivez son numéro</h2><div class="reg3">' + ''.join(f'<p class="lig">{a} : <i></i></p>' for a, _ in DUR) + f'</div><p class="lig" style="margin:0">Et vous ? {KR("An vlé")} <i></i></p>', 'exo'))
 
 # 4 pour ou contre
@@ -199,8 +199,22 @@ pages.append(rub("L'animal du mois", 'Pipirit, le petit qui ose', "Pour défendr
  + boite(12, 224, 186, 21, """<h2>À vous de voir</h2><p style="margin:0">Un matin de mai, levez-vous avant le soleil. Notez l'heure du premier chant. Demain, est-ce la même ?</p>""", 'jaune', 'font-size:12.4pt;line-height:1.24')
  + boite(12, 252, 186, 29, '<h2><span class="cr">✎</span> En un mot de kréyòl</h2><div class="duo2" style="row-gap:0">' + ''.join(f'<p class="lig" style="margin:0"><span style="width:58mm">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(FEX, 1)) + '</div>', 'exo', 'padding-top:4.6mm;padding-bottom:1.4mm'))
 
-# 18 mots croisés et solutions
-DEF = dict(LORAJ='Le mot de la carte, page 19', DRAPO='On le lève pour être vu', FOUL='Deux cents personnes, par exemple', KANN='Une herbe géante, et sucrée', PIPIRIT="Il chante avant le soleil", GRÈV='Le travail s\'arrête', LIBÈTÉ='On la fête le 27 mai', KIDONK='Il annonce la suite', BALKON='Les dames y regardent passer 1908', SIYÉ='Mettre son nom au bas de la lettre', NICH="La maison de l'oiseau")
+# 18 mémoire du pays. Chaque fait a sa source dans LIEUX.md.
+import memoire; memoire.brancher()
+M67 = [('Nou vlé', 'konprann.', 'Nous voulons comprendre.', '(rien)'), ('Yo ka maché pou', 'sav.', 'Ils marchent pour que nous sachions.', 'nou'), ('An ka ékri pou', 'sonjé.', "J'écris pour que tu te souviennes.", 'ou')]
+pages.append(memoire.page('Mai 1967, à Pointe-à-Pitre', "Des ouvriers demandent un peu plus d'argent. Trois jours plus tard, la ville compte ses morts.",
+    ('rue_schoelcher', '<path d="M-2-2H190V82H-2Z" fill="#10202A" opacity=".3"/><path d="M-2 62Q90 58 190 62V82H-2Z" fill="#B99A72"/>' + memoire.chantier(76, 74, 1.0), '50% 60%'),
+    [('grèv', 'la grève', 158, 74, 26)],
+    ('Le chantier se tait', "<p><b>24 mai.</b> Les ouvriers du bâtiment arrêtent le travail. Ils demandent 2 % de plus, selon la plupart des récits.</p><p><b>26 mai.</b> On négocie, une foule attend. Les forces de l'ordre tirent. Jacques Nestor, militant connu, est tué l'un des premiers. On tire encore le lendemain.</p><p style='margin:0'><b>Combien de morts ?</b> Huit ont un nom. En 1985, un secrétaire d'État parle de 87. En 2016, des historiens rouvrent le dossier, sans pouvoir fixer le chiffre.</p>"),
+    [('grèv', 'la grève'), ('ouvriyé', "l'ouvrier"), ('lajan', "l'argent"), ('travay', 'le travail'), ('moun mò', 'les morts'), ('vérité', 'la vérité'), ('mémwa', 'la mémoire')],
+    ('Le poète n\'oublie pas', f"<p><b class='kr'>{cite('Fò pa nou jen obliyé mé 67 Lapwent.')}</b></p><p>Il ne faut jamais que nous oubliions mai 67, à Pointe-à-Pitre.</p><p style='margin:0;font-size:11pt'>Sonny Rupaire, <i>Somanbil</i>. Comment parle-t-on de mai 67 chez vous ?</p>"),
+    ('Écrivez nou, ou, ou barrez', ''.join(f'<p style="margin:0 0 1.1mm;line-height:1.2">{i}. {KR(a)} <span class="trou" style="border-bottom:.35mm solid #4A4234"></span> {KR(b)}<br><span style="font-size:10.4pt">{f}</span></p>' for i, (a, b, f, _) in enumerate(M67, 1))),
+    ' '.join(f'{i}. {r}.' for i, (*_, r) in enumerate(M67, 1)), corps='12pt', cadrage='20% 100%'))
+_six = lambda h, m: (h.replace('margin-bottom:10.4mm', f'margin-bottom:{m}mm').replace('height:158mm', 'height:118mm'))
+pages[2] = _six(pages[2], 3.6) + memoire.saviez(12, 184, 120, 38, 40, '#CFE4EA', memoire.essaim(20, 18, .5),
+    f"<p>Un essaim cherche une maison. Des éclaireuses visitent, puis dansent pour leur préférée. La plus fréquentée l'emporte.</p><p style='margin:0'>{KR('Yo ka chwazi ansanm.')} Elles choisissent ensemble.</p>", '11.4pt')
+# 19 mots croisés et solutions
+DEF = dict(LORAJ='Le mot de la carte, page 20', DRAPO='On le lève pour être vu', FOUL='Deux cents personnes, par exemple', KANN='Une herbe géante, et sucrée', PIPIRIT="Il chante avant le soleil", GRÈV='Le travail s\'arrête', LIBÈTÉ='On la fête le 27 mai', KIDONK='Il annonce la suite', BALKON='Les dames y regardent passer 1908', SIYÉ='Mettre son nom au bas de la lettre', NICH="La maison de l'oiseau")
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -210,9 +224,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(56, 60*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tous ces mots sont dans les pages précédentes.')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 177, 186, 104, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('loraj', 'chassecroise', 2)
 pages.append(rub('La carte du numéro', 'Loraj', h=106, pos='0% 80%').replace('@D@', 'fort_delgres_rare')
  + carte_lue('loraj', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -223,7 +237,7 @@ pages.append(rub('La carte du numéro', 'Loraj', h=106, pos='0% 80%').replace('@
  + boite(108, 221, 90, 38, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal.</p>", 'clair', 'font-size:12.4pt')
  + boite(12, 266, 186, 15, f"<p style='margin:0;font-size:12pt;line-height:1.2'><b>À retenir.</b> {KR('Loraj-la pasé. Non a-yo rété.')} L'orage est passé. Leur nom est resté.</p>", 'jaune'))
 
-# 20 l'application : touches comptées par clavier.js
+# 21 l'application : touches comptées par clavier.js
 PHRASE = 'Nou vlé yo kouté-nou !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('b1-n06'))
@@ -257,4 +271,5 @@ CSS_B1 += '''.et{position:absolute;box-sizing:border-box;background:#FFFDF5;box-
 SUITE = [('', ''), ('', ''), ('fort_delgres', 'Vouloir'), ('place_victoire', 'Discuter'), ('rue_schoelcher', 'Réclamer'), ('memorial_acte', 'Comprendre'), ('fontaine_marche', 'Choisir'), ('rue_schoelcher', 'Expliquer'), ('datcha', 'Apaiser'), ('rue_schoelcher_rare', 'Lire'), ('rue_schoelcher', 'Répondre'), ('place_victoire', 'Convaincre'), ('rue_schoelcher', 'Écrire'), ('place_victoire', 'Regarder'), ('', 'Raconter'),
          ('cabrouets', 'Planter'), ('matouba', 'Observer'), ('memorial_acte', 'Jouer'), ('fort_delgres_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
 import adultes; adultes.CSS += CSS_B1
-ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 6', SUITE, 'b1', range(1, 22))
+SUITE.insert(17, ('rue_schoelcher', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl B1, n° 6', SUITE, 'b1', range(1, 23))

@@ -41,12 +41,12 @@ pages.append(couverture(('#1F5D54', '#F2A81D', '#FFFDF5'), 'Niveau A2', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Par message', "J'ai trouvé une maison"), (4, 'Une scène, six répliques', 'Entrez, entrez !'), (6, 'La règle du numéro', 'Elle a, il y a : un seul mot'), (7, 'Dire où sont les choses', 'Où est la lampe ?'), (8, 'La maison en six gestes', 'Le grand ménage'),
        (9, "Le jeu de l'oie", 'De la porte au jardin'), (11, 'Décrire une maison', 'À vous de décrire'), (12, 'Lecture', 'Le vieux fer'), (14, 'An tan lontan', 'Sous les toits de paille'), (16, 'La plante du mois', 'Bazilik, le basilic'), (17, "L'animal du mois", 'Zandoli, le voisin du mur'),
-       (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Kawo, dans la case en paille'), (20, 'À ne pas rater', 'Le calendrier de mai'), (21, 'Notre application', 'Le défi du mois')]
+       (18, 'Mémoire du pays', "L'atoumo, derrière la maison"), (19, 'Mots croisés et solutions', 'Onze mots du numéro'), (20, 'La carte du numéro', 'Kawo, dans la case en paille'), (21, 'À ne pas rater', 'Le calendrier de mai'), (22, 'Notre application', 'Le défi du mois')]
 for w in ('Bazilik', 'Zandoli', 'Kawo'): kr(w)
 pages.append('<div class="colonne">' + decor('case_paille_rare', 'width:100%;height:100%;display:block', '40% 100%') + svg('0 0 70 297', coiffe(TITIN, 35, 293, 1.05), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 54, f'<div class="moien">{kr("Antré, sizé !")}</div><p class="gd">« Entrez, asseyez-vous ! » Ce mois-ci, Man Titin ouvre sa porte. Deux pièces, une cuisine dehors, et beaucoup de souvenirs. Vous apprenez à décrire une maison : ce qu\'elle a, ce qu\'il y a dedans, et ce qui n\'y est plus.</p>')
- + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
+ + boite(76, 68, 122, 156, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre quinze')
  + boite(10, 18, 52, 96, "<h2>Vous saurez</h2><ul><li>nommer les pièces</li><li>dire « il y a », et « il n'y a pas »</li><li>dire où sont les choses</li><li>décrire une maison, d'hier ou d'aujourd'hui</li></ul>", 'clair')
- + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 18.</p>', 'clair')
+ + boite(10, 122, 52, 80, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 19.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 par message
@@ -204,8 +204,21 @@ pages.append(rub("L'animal du mois", 'Zandoli, le voisin du mur', "Il ne paie pa
  + boite(12, 221, 186, 23, f"""<h2>Le bon geste</h2><p style="margin:0">Un cousin de Cuba, toujours brun, jamais vert, est arrivé en 2023 avec des plantes en pot. Il menace le nôtre : n'en transportez aucun.</p>""", 'jaune', 'font-size:12.6pt;line-height:1.26')
  + boite(12, 251, 186, 30, '<h2><span class="cr">✎</span> Vrai (V) ou faux (F) ?</h2><div class="duo2" style="row-gap:0;column-gap:5mm">' + ''.join(f'<p class="lig" style="margin:0;font-size:11.8pt;flex-wrap:nowrap;min-height:7.6mm;line-height:1.15"><span style="width:auto;flex:1">{i}. {q}</span><i style="flex:0 0 8mm"></i></p>' for i, (q, _) in enumerate(FVF, 1)) + '</div>', 'exo', 'padding-top:5mm;padding-bottom:1.6mm'))
 
-# 18 mots croisés
-DEF = dict(KABANN='On y dort', FINÈT="On l'ouvre le matin", PÒT='On la ferme le soir', KUIZIN='Dehors, dans la vieille case', LANP='Elle est sur la table, page 7', BALÉ='Il attend à côté de la porte', CHÈZ='On y est assis', KAWO='Le mot de la carte, page 19', ZANDOLI='Le voisin du mur', BAZILIK='Il sent bon près de la cuisine', JADEN='Derrière la case')
+# 18 mémoire du pays. Chaque fait a sa source dans LIEUX.md.
+import memoire; memoire.brancher()
+ATOU = [("La maison a un jardin.", 'Kaz-la ni on jaden.'), ("Il y a des fleurs.", 'Ni flè.'), ("Il n'y a pas de remède.", 'Pa ni rimèd.'), ("Il y avait une plante.", 'Té ni on plant.')]
+pages.append(memoire.page("L'atoumo, derrière la maison", "« À tous maux » : son nom est une promesse. Beaucoup de jardins en ont un pied.",
+    ('traversee', '<path d="M-2-2H190V82H-2Z" fill="#DDEFE0" opacity=".5"/><path d="M-2 60Q90 55 190 60V82H-2Z" fill="#7F9E4E"/>' + ti_kaz(38, 71, .86) + memoire.touffe_atoumo(96, 73, .94) + '<circle cx="156" cy="37" r="28" fill="#10202A" opacity=".22"/><circle cx="156" cy="36.2" r="28" fill="#F3E3BC"/>' + memoire.fleur_atoumo(154, 32, .84), '50% 60%'),
+    [('kaz-la', 'la maison', 23, 72, 27), ('flè', 'la fleur, en grand', 150, 130, 37)],
+    ('Rimèd razyé, chez soi', "<p>Il vient d'Asie. Mais nos jardins l'ont adopté, tout près de la maison. En Martinique, on dit surtout <b>atoumo</b>. En Guadeloupe, on l'appelle aussi <b>dégonflé</b>.</p><p>Par tradition, on prend ses feuilles contre la grippe et la fièvre. Des chercheurs de la Caraïbe ont étudié cet usage, et le retiennent contre la grippe.</p><p style='margin:0'>Sous l'esclavage, la loi interdisait aux esclaves de soigner. Garder ses plantes, et leurs noms, c'était déjà résister.</p>"),
+    [('rimèd', 'le remède'), ('razyé', 'les broussailles'), ('fèy', 'la feuille'), ('flè', 'la fleur'), ('lafyèv', 'la fièvre'), ('jaden', 'le jardin'), ('dèyè kaz-la', 'derrière la maison')],
+    ('Un savoir, pas une ordonnance', "<p>Cette page raconte un usage, elle ne donne pas de recette. Certaines personnes doivent l'éviter, les femmes enceintes d'abord.</p><p style='margin:0'>Avant d'en prendre, demandez à votre pharmacien.</p>"),
+    ('Avec ni, page 6', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.2mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(ATOU, 1)) + '<p style="margin:1.4mm 0 0;font-size:10.8pt">« Elle a », « il y a » : cherchez qui possède.</p>'),
+    ' '.join(f'{i}. {KR(r)}' for i, (_, r) in enumerate(ATOU, 1)), corps='12pt'))
+pages[11] += memoire.saviez(12, 240, 118, 42, 38, '#DDEBD0', '<path d="M-2 38Q18 35 40 38V44H-2Z" fill="#6E8F43"/>' + memoire.nid_poulbwa(19, 40, .66),
+    f"<p>Cette boule brune, dans l'arbre, est la ville des termites : {KR('poulbwa')}, le « pou de bois ».</p><p style='margin:0'>Leurs soldats sont aveugles. Par une corne sur la tête, ils projettent une colle.</p>", '11.8pt')
+# 19 mots croisés
+DEF = dict(KABANN='On y dort', FINÈT="On l'ouvre le matin", PÒT='On la ferme le soir', KUIZIN='Dehors, dans la vieille case', LANP='Elle est sur la table, page 7', BALÉ='Il attend à côté de la porte', CHÈZ='On y est assis', KAWO='Le mot de la carte, page 20', ZANDOLI='Le voisin du mur', BAZILIK='Il sent bon près de la cuisine', JADEN='Derrière la case')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
 VF_ = lambda l: num_l('V' if v else 'F' for _, v in l)
@@ -216,9 +229,9 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Sans {KR("-la")}, et
  + boite(12, 60, 100, 100, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 62, 80, 98, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
  + boite(12, 171, 186, 110, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div>' + S('Page 16', num_l(l for _, l in KW)) + S('Page 17', VF_(FVF))
-  + '<h3>Page 18, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
+  + '<h3>Page 19, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune deux'))
 
-# 19 la carte
+# 20 la carte
 carte_du_numero('kawo', 'chassecroise', 2)
 pages.append(rub('La carte du numéro', 'Kawo, dans la case en paille', h=100, pos='0% 60%').replace('@D@', 'case_paille_rare')
  + carte_lue('kawo', 138, 38, 48, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -229,7 +242,7 @@ pages.append(rub('La carte du numéro', 'Kawo, dans la case en paille', h=100, p
  + boite(124, 214, 74, 30, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal.</p>", 'clair', 'font-size:11.8pt;line-height:1.25')
  + boite(12, 252, 186, 29, f'<h2><span class="cr">✎</span> Et chez vous ?</h2><p class="lig" style="margin:0">{KR("An kaz an mwen, ni")} <i></i></p><p class="lig" style="margin:0">{KR("Pa ni")} <i></i></p>', 'exo'))
 
-# 20 l'application : touches comptées par clavier.js
+# 21 l'application : touches comptées par clavier.js
 PHRASE = 'Kaz-la ni on jaden !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a2-n06'))
@@ -240,4 +253,5 @@ pages.append(promo('a2-n06', 'case_paille_haut_rare', 'Votre maison ?<br>Écrive
 
 SUITE = [('', ''), ('', ''), ('rue_schoelcher', 'Visiter'), ('case_paille', 'Lire'), ('', 'Répondre'), ('case_paille', 'Comprendre'), ('case_paille_rare', 'Situer'), ('traversee', 'Ranger'), ('', 'Jouer'), ('', 'Réviser'),
          ('case_paille', 'Décrire'), ('case_paille', 'Lire'), ('case_paille', 'Écrire'), ('case_paille_rare', 'Regarder'), ('', 'Répondre'), ('case_paille', 'Planter'), ('case_paille', 'Observer'), ('matouba', 'Jouer'), ('case_paille_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 6', SUITE, 'a2', range(1, 22))
+SUITE.insert(17, ('traversee', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A2, n° 6', SUITE, 'a2', range(1, 23))

@@ -302,3 +302,130 @@ def kio(x, y, k=1.0, inv=False):
     o = fil('M-2-9L-3 0M3-9L4 0M-3 0L-7 1M-3 0L1 1M4 0L0 1M4 0L8 1', '#E0A030', 1.2) + pose('M-22-9C-16-20-4-25 8-23C13-21 13-13 7-9C-2-5-12-7-22-4L-25-5Z', '#3E6E68') + ''.join(fil(d, '#8FB5A6', .6) for d in ('M-18-9C-10-15-2-18 5-18', 'M-14-7C-6-11 1-13 7-13'))
     o += pose('M4-10C2-18 6-26 13-28L18-22C13-20 12-13 10-9Z', '#9A4E34') + fil('M8-11C8-17 11-22 15-24', '#F0E3C6', 1.3) + pose('M9-27C10-34 17-35 22-31L23-26C18-23 12-23 9-27Z', '#26403F') + pose('M10-30L1-33L10-27Z', '#26403F') + pose('M22-31L40-23L22-26.4Z', '#4A4640')
     return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'
+
+# ---------- mai : le maître du ka, l'atoumo, le chantier arrêté ; et trois encarts ----------
+BRONZE, BRONZE2, BRONZE3 = '#7A5A36', '#5C4226', '#A17B4C'
+def statue_ka(x, y, k=1.0):
+    """Une statue de bronze : un tambouyé à califourchon sur son ka, sur un socle. Aucun visage, ce n'est pas un portrait."""
+    o = plat('M-34 1A34 4 0 1 0 34 1A34 4 0 1 0-34 1Z', '#10202A', .28) + pose('M-29-9H29V0H-29Z', '#B9AE9A') + pose('M-25-22H25V-9H-25Z', '#D3CAB8') + plat('M-13-19.4H13V-11.6H-13Z', '#7A6E5C')
+    o += pose('M-22-37C-22-41-20-43-17-43.6L17-46V-24.6L-17-26C-20-27-22-31-22-35Z', BRONZE2) + pose('M17-46A4.6 10.8 0 1 1 17-24.4A4.6 10.8 0 1 1 17-46Z', BRONZE3) + fil('M-14-43.4V-26.2M4-44.6V-25.4', BRONZE3, 1.3)       # le ka couché
+    o += pose('M-15-47C-9-52 3-51 8-46C13-42 12-33 10-27L13-23.4C14-21.8 3-21.8 3.4-23.6L3-38C-4-37-12-38-15-41Z', BRONZE)                                      # la cuisse, le pied
+    o += pose('M-14-44C-17-56-15-68-9-74C-4-78 4-77 7-72C10-64 7-52 4-44Q-5-40-14-44Z', BRONZE) + pose('M-3.6-83H4V-73Q0-70.6-3.6-73Z', BRONZE2)
+    o += pose('M-7.4-88A8 9 0 1 1 8.6-88A8 9 0 1 1-7.4-88Z', BRONZE) + pose('M-8.6-90C-8.4-101 9.6-101 9.8-90C4-93-3-93-8.6-90Z', BRONZE2)
+    o += fil('M5-70L16-58L20-44', BRONZE2, 5.2) + fil('M5-70L16-58L20-44', BRONZE, 3.8) + fil('M-8-70L-1-57L14-49', BRONZE2, 5.4) + fil('M-8-70L-1-57L14-49', BRONZE3, 3.8)
+    return _g(o, x, y, k)
+def gratte_koui(x, y, k=1.0):
+    """La sauterelle « gratte-coui », de côté sur sa brindille : ailes brunes, longues antennes, sans œil."""
+    o = fil('M-34 6Q0 2 36 7', '#6B4526', 2.6) + pose('M30 6C36-2 44-3 48 0C44 6 37 9 30 6Z', '#7FA04E')
+    o += fil('M-15-3C-23-20-24-20-26 5M-6-2L-10 5M8-2L11 5M14-3L19 5', '#8A5A2E', 1.5)
+    o += pose('M20-5C22-12 14-15 6-14L-24-5C-28-3-26 0-22 0L12 1C18 1 20-1 20-5Z', '#A5743C') + pose('M6-14L-25-5.6C-15-1 0-2 10-5Z', '#C39255') + ''.join(fil(f'M{a}-{b}l-6 4', '#8A5A2E', .6) for a, b in ((3, 11), (-3, 9), (-9, 7.4)))
+    o += pose('M14-3C12-9 15-13 20-12C25-11 26-5 23-2C20 0 16 0 14-3Z', '#8F6231') + fil('M21-11C26-22 34-26 44-24M20-12C22-24 28-31 38-33', '#5A3C20', .7)
+    return _g(o, x, y, k) + ''.join(fil(f'M{x-18*k-i*4*k:.1f} {y-14*k-i*3*k:.1f}q{-4*k:.1f} {-4*k:.1f} {-1*k:.1f} {-10*k:.1f}', '#FFFDF5', 1, .9) for i in range(3))
+def fleur_atoumo(x, y, k=1.0):
+    """Une grappe d'atoumo, qui pend : boutons de porcelaine au bout rose, deux fleurs ouvertes au cœur jaune et rouge."""
+    o = fil('M-14-26C-4-30 4-24 4-14Q5 4 1 20', '#6E8F43', 1.8)
+    for a, b, r in ((8, -14, -22), (-2, -9, 24), (9, -4, -22), (-3, 1, 24), (7, 7, -20), (-3, 11, 20), (4, 16, -10), (0, 20, 6)):
+        o += f'<g transform="translate({a} {b}) rotate({r})">' + pose('M0-3C3.4-2 4 4 0 8.4C-4 4-3.4-2 0-3Z', '#FFFAF2') + plat('M-2.2 4.4Q0 5.4 2.2 4.4Q1.4 7 0 8.4Q-1.4 7-2.2 4.4Z', '#E58AA0') + '</g>'
+    for a, b, r in ((15, -9, -46), (-10, -3, 52)):
+        o += f'<g transform="translate({a} {b}) rotate({r})">' + pose('M0-6C5-5 8 3 5 9C2 12-2 12-5 9C-8 3-5-5 0-6Z', '#F6C833') + ''.join(fil(f'M{c}-2L{c*1.6:.1f} 8', '#C9342B', .9) for c in (-2.4, 0, 2.4)) + pose('M-5-6C-2-9 2-9 5-6Q0-2-5-6Z', '#FFFAF2') + '</g>'
+    return _g(o, x, y, k)
+def touffe_atoumo(x, y, k=1.0):
+    """La touffe : de longues tiges arquées, des feuilles en fer de lance sur deux rangs, quelques grappes."""
+    o = ''
+    for i, (dx, h) in enumerate(((-30, 40), (30, 40), (-18, 52), (19, 53), (-7, 58), (8, 57))):
+        o += fil(f'M{dx*.12:.1f} 0Q{dx*.3:.1f} {-h*.7:.1f} {dx} {-h}', '#4F7434', 1.5)
+        for j in range(5):
+            t = .3 + j*.17; px = 2*(1-t)*t*dx*.3 + t*t*dx + (1-t)**2*dx*.12; py = -2*(1-t)*t*h*.7 - t*t*h
+            for s in (-1, 1):
+                r = s*(58 - j*7) + dx*.8
+                o += f'<g transform="translate({px:.1f} {py:.1f}) rotate({r:.0f})">' + pose('M0 0C-3.6-5-3-14 0-20C3-14 3.6-5 0 0Z', ('#6E9A45', '#5C8638', '#7DAA52')[(i+j) % 3]) + fil('M0-1V-18', '#A9C97C', .5) + '</g>'
+    return _g(plat('M-26 1A26 3 0 1 0 26 1A26 3 0 1 0-26 1Z', '#10202A', .22) + o + fleur_atoumo(-33, -31, .42) + fleur_atoumo(31, -30, .42), x, y, k)
+def nid_poulbwa(x, y, k=1.0, h=60):
+    """Le nid des poux-de-bois : une boule brune collée au tronc, et ses galeries de terre qui descendent."""
+    o = pose(f'M-7 0C-5 {-h*.4:.0f}-6 {-h*.8:.0f}-5 {-h}H5C6 {-h*.8:.0f} 5 {-h*.4:.0f} 8 0Z', '#A98256') + ''.join(fil(f'M{a} {-b}v-7', '#8A6540', .6) for a, b in ((-3, 6), (3, 14), (-2, 22), (3, 46), (-3, 50)))
+    o += fil('M2-26C-1-20 5-14 2-8S5-3 4 0M-2-24Q-5-14-2-6', '#5A3A22', 1.5)
+    o += pose('M-13-36C-14-46-6-52 2-51C12-50 16-42 14-34C12-26 5-22-1-23C-8-24-13-29-13-36Z', '#6B4628') + ''.join(plat(f'M{a} {-b}q2.4-2.4 5-.4q-2 2.8-5 .4Z', '#55361E', .8) for a, b in ((-9, 40), (-2, 45), (5, 40), (-5, 33), (3, 30), (8, 34), (-1, 37)))
+    return _g(o, x, y, k)
+def chantier(x, y, k=1.0):
+    """Le chantier arrêté : un mur à demi monté, l'échafaudage vide, la brouette, la pelle, les chapeaux posés."""
+    o = ''
+    for j in range(6):
+        for i in range(12 - (j > 2)*3 - (j > 4)*2):
+            a = -52 + i*9 + (4.5 if j % 2 else 0); o += pose(f'M{a}-{(j+1)*6}h8.4v5.4h-8.4Z', ('#D9CDB4', '#CBBD9F', '#E3D8C2')[(i*2+j) % 3])
+    for a in (-46, -8, 30): o += pose(f'M{a}-56h2.6V0h-2.6Z', '#A9713A')
+    o += pose('M-52-42H38v3H-52Z', '#8A5A34') + fil('M-45-3L-7-40M-7-3L31-40', '#8A5A34', 1.4)
+    for a, b in ((-34, -44), (-18, -44), (18, -44)):
+        o += pose(f'M{a-8} {b}Q{a} {b+3.6} {a+8} {b}Q{a} {b-3.4} {a-8} {b}Z', '#E3C68A') + pose(f'M{a-4.4} {b-.6}C{a-4} {b-8} {a+4} {b-8} {a+4.4} {b-.6}Z', '#D9B878') + fil(f'M{a-4.3} {b-1.8}Q{a} {b} {a+4.3} {b-1.8}', '#5A3218', 1)
+    o += pose('M58-15H82L76-5H64Z', '#7C8B94') + fil('M80-14L98-19M75-5L78 0', '#5C6A72', 1.8) + pose('M59.4-1A4.6 4.6 0 1 1 68.6-1A4.6 4.6 0 1 1 59.4-1Z', '#3A3F44') + plat('M61.6-1A2.4 2.4 0 1 1 66.4-1A2.4 2.4 0 1 1 61.6-1Z', '#A9B4BA')
+    o += f'<g transform="translate(49 0) rotate(9)">' + fil('M0-12V-46', '#A9713A', 1.8) + pose('M-4.6-14H4.6V-5Q0 2-4.6-5Z', '#7C8B94') + fil('M-3-46H3', '#A9713A', 2) + '</g>'
+    return _g(plat('M-58 1A80 4 0 1 0 102 1A80 4 0 1 0-58 1Z', '#10202A', .2) + o, x, y, k)
+def abeille(x, y, k=1.0, r=0):
+    o = pose('M-1-3C-6-12-14-12-13-7C-12-3-6-2-1-3Z', '#EAF2F4') + pose('M2-3C1-13 9-15 10-10C10-6 6-3 2-3Z', '#EAF2F4')
+    o += pose('M-11 0C-10-5-4-6 2-4.6C6-3.6 6 3.6 2 4.6C-4 6-10 5-11 0Z', '#D98E1F') + ''.join(fil(f'M{a}-4.6Q{a+1.4} 0 {a} 4.6', '#3E2A16', 1.7) for a in (-7.6, -4, -.4)) + pose('M3-3.6C7-5 11-3 11 0S7 5 3 3.6Z', '#5A3E1E') + fil('M9.6-3Q12-6 14-6', '#3E2A16', .8)
+    return _g(o, x, y, k, r)
+def essaim(x, y, k=1.0):
+    """L'essaim en grappe sous sa branche, et des éclaireuses qui dansent autour."""
+    o = pose('M-34-19Q0-26 36-18L36-14.6Q0-21-34-15.6Z', '#8A5A34') + pose('M26-18C32-27 42-27 45-23C41-17 33-15 26-18Z', '#7FA04E') + pose('M-30-17C-36-27-45-26-47-21C-43-16-36-14-30-17Z', '#6E8F43')
+    o += pose('M-15-20C-19-8-14 10-1 17C12 11 18-7 14-20Q0-23-15-20Z', '#A8691C')
+    for i in range(42):
+        a = -12 + (i % 6)*4.6 + (i // 6 % 2)*2; b = -16 + (i // 6)*5 + (i*7 % 3); l = 15 - max(0, b)*.72
+        if abs(a) < l - 2: o += f'<g transform="translate({a} {b}) rotate({(i*67 + i*i*13) % 180})">' + plat('M-2.8 0A2.8 1.7 0 1 1 2.8 0A2.8 1.7 0 1 1-2.8 0Z', ('#E0A030', '#C27F22', '#F0B84A')[i % 3]) + plat('M-.7-1.6h1.2v3.2h-1.2Z', '#4A3016') + '</g>'
+    return _g(o + abeille(-27, 1, .46, -20) + abeille(27, 5, .46, 200) + abeille(-24, 16, .4, 30), x, y, k)
+
+# ---------- juin : l'île d'avant, le vétiver, la bananeraie ; et trois encarts ----------
+def ile_d_avant(w=186):
+    """La Basse-Terre vue de la mer : les montagnes, les nuages, trois rivières qui descendent jusqu'à la plage."""
+    o = plat('M-2-2H190V60H-2Z', '#CFE8EE') + pose('M60 14C62 6 74 4 80 9C86 2 104 3 108 11C117 8 126 14 122 19C100 24 76 24 60 19C56 18 57 15 60 14Z', '#FFFDF5')
+    o += pose('M-2 48C14 40 26 30 40 28C54 20 70 10 84 12C92 10 100 14 108 21C122 22 136 34 150 36C164 40 178 46 190 50V62H-2Z', '#5C8650') + pose('M-2 54C18 46 34 38 50 40C66 32 78 28 92 33C108 32 124 40 142 44C160 46 176 52 190 54V62H-2Z', '#46713F')
+    o += pose('M-2 58C20 52 44 50 62 52C84 47 112 48 132 53C152 52 172 56 190 57V64H-2Z', '#35592F')
+    for d in ('M84 24C80 32 90 38 85 46Q82 54 86 63', 'M48 38Q42 46 48 52T44 63', 'M126 40Q133 47 127 54T132 63'): o += fil(d, '#EAF6F8', 2.6) + fil(d, '#6FC0D2', 1.1)
+    return o + plat('M-2 61Q50 58 94 61T190 60V71H-2Z', '#E9D5A0')
+def pirogue(x, y, k=1.0):
+    """La grande pirogue creusée dans un gommier, tirée sur le sable, avec ses pagaies."""
+    o = plat('M-44 2A46 3 0 1 0 48 2A46 3 0 1 0-44 2Z', '#10202A', .24) + pose('M-50-13C-36-7-20-6 0-6S36-7 52-15C50-4 40 2 26 2H-26C-40 2-48-4-50-13Z', '#8A5230') + pose('M-50-13C-36-7-20-6 0-6S36-7 52-15C40-10 20-3.4 0-3.4S-38-7-50-13Z', '#5E351C')
+    o += fil('M-40-3Q0 1.4 42-4', '#B87B4C', .9) + ''.join(fil(f'M{a}-1L{a+18}-20', '#C79A5E', 1.5) + pose(f'M{a+16.4}-19C{a+17}-26 {a+23}-29 {a+25}-27C{a+25}-22 {a+22}-18 {a+18.6}-17.4Z', '#C79A5E') for a in (-16, 4))
+    return _g(o, x, y, k)
+def libellule(x, y, k=1.0, r=0):
+    """La libellule vue du dessus : quatre ailes, un long corps rouge. Sans yeux dessinés."""
+    o = ''.join(pose(d, '#DCEBF0') for d in ('M-1-6C-12-15-30-16-33-11C-32-6-14-3-1-4Z', 'M1-6C12-15 30-16 33-11C32-6 14-3 1-4Z', 'M-1-2C-12-1-28 5-28 9C-24 13-8 6-1 1Z', 'M1-2C12-1 28 5 28 9C24 13 8 6 1 1Z'))
+    o += ''.join(fil(d, '#8FB0BC', .5) for d in ('M-3-5L-30-11', 'M3-5L30-11', 'M-3-1L-25 8', 'M3-1L25 8')) + ''.join(plat(f'M{a}-13.4h3v1.8h-3Z', '#7A2E2A') for a in (-29, 26))
+    o += pose('M-1.7 1L-1.3 28Q0 31 1.3 28L1.7 1Z', '#C43A33') + ''.join(fil(f'M-1.5 {b}h3', '#8E2420', .6) for b in range(6, 28, 4)) + pose('M-3.6-8C-4 0-2.4 3 0 3S4 0 3.6-8Q0-11-3.6-8Z', '#A92F2A') + pose('M-4-11A4 3.4 0 1 1 4-11A4 3.4 0 1 1-4-11Z', '#8E2420')
+    return _g(o, x, y, k, r)
+def veti(x, y, k=1.0, prof=34):
+    """Le vétiver en coupe : la touffe au-dessus, le sol, et les racines qui descendent tout droit. Le sol est en y = 0."""
+    o = ''.join(fil(f'M{i*.8-6:.1f} 0Q{(i-7.5)*1.6:.1f} {-24-(i*7 % 9)} {(i-7.5)*3.4:.1f} {-30-(i*11 % 13)}', ('#6E8F43', '#86A857', '#557537')[i % 3], 1.5) for i in range(16))
+    o += ''.join(fil(f'M{i*.9-5.4:.1f} 0C{(i-6)*1.7:.1f} {prof*.3:.0f} {(i-6)*1.1:.1f} {prof*.6:.0f} {(i-6)*1.9:.1f} {prof-(i*5 % 9)}', ('#E8CF9A', '#D9B878', '#F3E0B4')[i % 3], .9) for i in range(13))
+    return _g(o, x, y, k)
+def armoire(x, y, k=1.0):
+    """L'armoire ouverte : trois étagères de linge plié, et un fagot de racines sur chacune."""
+    o = plat('M-40 1A40 4 0 1 0 40 1A40 4 0 1 0-40 1Z', '#10202A', .24) + pose('M-24-66H24V0H-24Z', '#8A5230') + plat('M-21-62H21V-4H-21Z', '#4E2D18') + pose('M-27-70H27V-65H-27Z', '#A9683E')
+    o += pose('M-24-65L-40-70V4L-24 0Z', '#A9683E') + pose('M24-65L40-70V4L24 0Z', '#A9683E') + fil('M-27-61L-37-64V-36L-27-34ZM-27-30L-37-31V-2L-27-4ZM27-61L37-64V-36L27-34ZM27-30L37-31V-2L27-4Z', '#7A4526', 1)
+    for j, C in enumerate((('#FFFDF5', '#C8E3EA', '#FFFDF5'), ('#F2C9A0', '#FFFDF5', '#E9B8B0'), ('#FFFDF5', '#DCE8C8', '#FFFDF5'))):
+        b = -43 + j*19.4; o += pose(f'M-21 {b}H21v1.8H-21Z', '#A9683E') + ''.join(pose(f'M-18 {b-4-4*i}Q-19.4 {b-2-4*i}-18 {b-.4-4*i}H3.6V{b-4-4*i}Z', c) for i, c in enumerate(C))
+        o += ''.join(fil(f'M{7+(i % 2)} {b-1-i*1.1:.1f}Q13 {b-2.4-i*1.2:.1f} {19-(i % 3)} {b-.8-i*1.2:.1f}', ('#D9B878', '#C79A5E')[i % 2], 1) for i in range(5)) + fil(f'M12.8 {b-7.4}V{b-.6}', '#C41627', 1.3)
+    return _g(o, x, y, k)
+def sirik_rivye(x, y, k=1.0, petits=True):
+    """Le cirique de rivière : carapace brune, pattes et pinces jaune orangé, ses petits tout près. Sans yeux."""
+    def un(s):
+        o = ''.join(fil(f'M{a*9} {b}L{a*19} {b-7+i*3}L{a*24} {b+5+i*2}', '#D98E2F', 2) for a in (-1, 1) for i, b in enumerate((-3, 1, 4)))
+        o += ''.join(fil(f'M{a*10}-6L{a*18}-13', '#D98E2F', 3.4) + pose(f'M{a*15}-14C{a*14}-22 {a*22}-26 {a*27}-21L{a*21.6}-18.4L{a*27}-15C{a*24}-10 {a*17}-10 {a*15}-14Z', '#E8A23C') for a in (-1, 1))
+        return o + pose('M-15-4C-14-12 14-12 15-4C15 5 7 9 0 9S-15 5-15-4Z', '#6B3F22') + fil('M-9-5Q0-1 9-5M-6 3Q0 5 6 3', '#8F5C36', 1)
+    return _g(un(1) + (''.join(_g(un(1), a, b, .22) for a, b in ((-26, 14), (-12, 17), (4, 15), (19, 17))) if petits else ''), x, y, k)
+def bananier(x, y, k=1.0, i=0):
+    o = plat('M-9 .6A9 1.4 0 1 0 9 .6A9 1.4 0 1 0-9 .6Z', '#10202A', .22) + pose('M-2.6 0L-1.6-24H1.8L2.8 0Z', '#B0A25A') + fil('M-1.4-4V-20M1-3V-22', '#8A7C3C', .5)
+    for r, l in ((-104, 19), (98, 19), (-66, 22), (62, 22), (-28, 23), (24, 24)):
+        o += f'<g transform="translate(0 -23) rotate({r + (i*7 % 11) - 5})">' + pose(f'M0 0C-4.4-5-5 {-l+5}-1 {-l}C4 {-l+4} 5-6 0 0Z', ('#6FA04A', '#5C8C3C', '#83B45A')[(int(l)+i) % 3]) + fil(f'M0-1Q.6 {-l*.5:.0f}-.6 {-l+2}', '#B9D48C', .6) + '</g>'
+    return _g(o + fil('M1-22Q6-20 6-15', '#8A9A4A', 1) + pose('M3.4-16H8.6L8-8.6Q6-6.6 4-8.6Z', '#A9BE4C') + pose('M5-7.4h2l-.4 3.4Q6-3 5.4-4Z', '#8E3A5A'), x, y, k)
+def coupe_bananeraie():
+    """De la bananeraie à la mer, en coupe : la pluie, la terre, la rivière, la mer. Les points orange suivent l'eau."""
+    o = plat('M-2-2H190V82H-2Z', '#CFE4EA') + pose('M14 10C16 2 30 1 34 7C42 2 54 6 52 12Q33 14 14 10Z', '#8FA3AE') + ''.join(fil(f'M{20+i*5} 14l-1.4 5', '#4F8CA6', 1) for i in range(6))
+    o += pose('M-2 38C26 32 60 36 88 44C104 48 112 54 122 60L190 66V82H-2Z', '#6E8F43') + pose('M-2 43C26 37 60 41 87 49C102 53 110 58 120 64L190 80V82H-2Z', '#8A5430') + plat('M-2 60C30 58 70 62 100 68L150 82H-2Z', '#6B3F22', .8)
+    o += pose('M84 46C96 48 108 56 124 60L190 60V82H146C124 74 104 64 84 52Z', '#4FA3BC') + plat('M124 60L190 60V82H150C140 74 130 68 124 60Z', '#2E7F9B') + ''.join(fil(f'M{a} {b}q4-2 8 0t8 0', '#BFE3EA', .9) for a, b in ((138, 65), (164, 67), (152, 73), (170, 77)))
+    o += ''.join(bananier(a, b, .62, i) for i, (a, b) in enumerate(((7, 38), (23, 37), (39, 37), (55, 38.6), (71, 41.6))))
+    for a, b, r in ((9, 47, 1.3), (20, 51, 1.1), (30, 46, 1.4), (42, 52, 1.2), (50, 47, 1.3), (60, 55, 1.1), (68, 50, 1.3), (78, 54, 1.2), (88, 52, 1.1), (96, 55.6, 1.2), (106, 60, 1.1), (118, 64, 1.1), (131, 67, 1), (144, 70.6, 1), (158, 71, .9)): o += plat(f'M{a-r} {b}A{r} {r} 0 1 1 {a+r} {b}A{r} {r} 0 1 1 {a-r} {b}Z', '#FFB02E')
+    return o
+def kolwoch(x, y, k=1.0, r=0):
+    """Le colle-roche : petit poisson trapu, la ventouse sous le ventre, plaqué à la roche. Tête vers le haut si r = -90. Sans œil."""
+    o = pose('M-20 0L-30-6Q-27 0-30 5Z', '#B4863E') + pose('M-22-1.6C-10-7 6-9 15-6C21-4 22 2 18 4H-6L-22 2Z', '#8A6B3A') + pose('M-10-6L-4-12L8-11L6-7Z', '#C79A4E') + ''.join(plat(f'M{a}-7l3 0-1 10-3 0Z', '#5E4624', .7) for a in (-12, -5, 2, 9))
+    o += pose('M4 3C6 8 14 8 15 3.4Z', '#E3C48A') + pose('M8-2C4-3 1 0 1 3C5 4 9 2 8-2Z', '#D3A85C') + fil('M20 1Q17.4 2.6 16 2', '#4A3518', .8)
+    return _g(o, x, y, k, r)

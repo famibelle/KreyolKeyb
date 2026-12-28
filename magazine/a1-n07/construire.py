@@ -44,12 +44,12 @@ pages.append(couverture(('#14566E', '#FFD35C', '#F2FBFD'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', "L'eau de la maison"), (4, 'Une scène, six répliques', 'À qui est ce seau ?'), (6, 'La règle du numéro', 'À moi, à toi, à elle'), (7, 'Les verbes de l\'eau', 'Six gestes, un robinet'), (8, 'Les contraires', 'Plein ou vide ?'),
        (9, 'La grande image', 'La cour de Man Titin'), (11, 'An tan lontan', "L'eau était dans la rue"), (12, 'La plante du mois', 'Pyé-mango, le manguier'), (13, "L'animal du mois", 'Wasou, le roi des sources'),
-       (14, 'La lecture', 'Pas une goutte'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', "Dlo, et l'îlet du Gosier"), (18, 'À ne pas rater', 'Le calendrier de juin'), (19, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', 'Pas une goutte'), (16, 'Mémoire du pays', 'Karukera, un nom, une île'), (17, 'Mots croisés et solutions', 'Onze mots du numéro'), (18, 'La carte du numéro', "Dlo, et l'îlet du Gosier"), (19, 'À ne pas rater', 'Le calendrier de juin'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Pyé-mango', 'Wasou', 'Dlo'): kr(w)
 pages.append('<div class="colonne">' + decor('ilet_gosier', 'width:100%;height:100%;display:block', '70% 100%') + svg('0 0 70 297', '<path d="M-2 268Q30 262 72 267V299H-2Z" fill="#E3C48A"/>' + fontenn(37, 286, .82) + so(19, 290, .42, True, ROUGE), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Dlo-la frèt !")}</div><p class="gd">« L\'eau est fraîche ! » Juin arrive, il fait chaud, et l\'on ne pense plus qu\'à elle. Ce mois-ci, nous ouvrons le robinet : boire, laver, arroser, remplir. Et nous apprenons à dire à qui est ce seau, avant que quelqu\'un ne parte avec.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer ce qui garde l'eau</li><li>dire à qui sont les choses</li><li>employer six verbes de tous les jours</li><li>dire le contraire</li><li>lire une petite histoire</li></ul>", 'clair')
- + boite(10, 122, 52, 62, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 16.</p>', 'clair', 'font-size:12.4pt')
+ + boite(10, 122, 52, 62, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Solutions page 17.</p>', 'clair', 'font-size:12.4pt')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots
@@ -181,7 +181,20 @@ pages.append(bandeau(94, corps='<path d="M-2 76Q50 72 106 75T212 72V96H-2Z" fill
  + boite(12, 188, 104, 93, '<h2><span class="cr">✎</span> Et chez vous ?</h2><p>À qui sont les choses autour de vous ? Terminez les phrases, avec un nom ou un petit mot de la page 6.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['Kaz-lasa, sé kaz', 'Tab-lasa, sé tab', 'Boutèy-lasa, sé boutèy']), 'exo')
  + boite(122, 188, 76, 93, f"<h2>Demander un service</h2><p>{KR('Ou pé ban-mwen dlo, souplé ?')}<br>Tu peux me donner de l'eau, s'il te plaît ?</p><p>{KR('An swèf !')}<br>J'ai soif !</p><p>{KR('Mi on vè dlo.')}<br>Voici un verre d'eau.</p><p style='margin:0'>Un verre d'eau ne se refuse à personne. Apprenez au moins ces trois phrases.</p>", 'jaune', 'font-size:13pt;line-height:1.27'))
 
-# 16 mots croisés
+# 16 mémoire du pays. Chaque fait a sa source dans LIEUX.md.
+import memoire; memoire.brancher()
+KARU = [('notre pays', 'péyi an nou'), ('leur eau', 'dlo a yo'), ('son nom', 'non a-y'), ('ma rivière', 'rivyè an mwen')]
+pages.append(memoire.page('Karukera, un nom, une île', "Avant « Guadeloupe », l'île avait déjà un nom. Il parle peut-être d'eau.",
+    ('sofaia', memoire.ile_d_avant() + '<path d="M-2 66.6Q50 64 94 66.6T190 66V82H-2Z" fill="#3D93A8"/><path d="M-2 74Q40 71 90 74T190 73V82H-2Z" fill="#2E7F9B"/>' + memoire.pirogue(66, 68, .62)),
+    [('rivyè', 'la rivière', 142, 113, 27), ('kannòt', 'la pirogue', 98, 122, 30)],
+    ('Les premiers à la nommer', "<p>Les <b>Kalinagos</b> vivaient ici, avec leurs jardins, leurs pirogues et leur langue. Leur nom pour l'île nous est venu sous la forme <b>Karukera</b>.</p><p>On le traduit souvent par « l'île aux belles eaux ». D'autres lisent « la terre aux gommiers », l'arbre des pirogues. Personne n'en est sûr.</p><p style='margin:0'>En novembre 1493, Christophe Colomb arrive. Il la nomme Guadeloupe, comme un sanctuaire d'Espagne.</p>"),
+    [('péyi', 'le pays'), ('non', 'le nom'), ('dlo', "l'eau"), ('rivyè', 'la rivière'), ('mòn', 'le morne'), ('kannòt', 'le canot'), ('pyébwa', "l'arbre")],
+    ('Ils sont toujours là', "<p>Pas seulement dans les musées : à la Dominique, l'île voisine, plus de deux mille Kalinagos vivent sur leur territoire.</p><p style='margin:0'>Par temps clair, on voit leur île depuis le sud de la nôtre.</p>"),
+    ("À qui ? Voyez page 6", ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.2mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(KARU, 1)) + '<p style="margin:1.4mm 0 0;font-size:10.8pt">La chose devant, son propriétaire derrière.</p>'),
+    ' '.join(f'{i}. {KR(r)}.' for i, (_, r) in enumerate(KARU, 1)), corps='12.2pt'))
+pages[13] += memoire.saviez(12, 242, 118, 39, 38, '#BFE0E6', '<path d="M-2 31Q18 28 40 31V41H-2Z" fill="#3FA6C0"/>' + memoire.libellule(18, 15, .5, -24),
+    "<p>Avant de voler, la libellule vit sous l'eau, des mois ou des années. Elle y mange, entre autres, des larves de moustiques.</p><p style='margin:0'>On en compte 38 espèces en Guadeloupe.</p>", '11.8pt')
+# 17 mots croisés
 DEF = dict(SO='On le porte par son anse', ROBINÉ="On l'ouvre, puis on le ferme", BARIK='Sous le toit de Titin', LAPLI='Elle le remplit', RIVYÈ="Le chemin de l'ouassou", WASOU='Le roi des sources', MANGO='Le fruit de juin', WOUZÉ='Donner à boire au jardin', BENGNÉ='Ludo le fait, page 7', PLEN='Le contraire de vide', BOUTÈY='Ludo apporte la sienne, vide')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -191,9 +204,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(54, 56*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Avec les accents : {KR("é")} comme dans « été », {KR("è")} comme dans « mère », {KR("ò")} comme dans « or ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 17, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 17 la carte du numéro : le mot même du mois, facile à gagner (et la page le dit)
+# 18 la carte du numéro : le mot même du mois, facile à gagner (et la page le dit)
 carte_du_numero('dlo', 'chassecroise', 2, commune=True)
 pages.append(rub('La carte du numéro', "Dlo, et l'îlet du Gosier", h=106, pos='0% 60%').replace('@D@', 'ilet_gosier')
  + carte_lue('dlo', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -204,7 +217,7 @@ pages.append(rub('La carte du numéro', "Dlo, et l'îlet du Gosier", h=106, pos=
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal. Elle n'est pas rare : c'est une carte pour commencer.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Montrez un objet : {KR('Sé ta kimoun ?')} Répondez sans hésiter : {KR('Sé tan-mwen !')} ou {KR('Sé ta-w !')} Trois secondes, pas plus.</p>", 'jaune'))
 
-# 18 le calendrier, 19 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 19 le calendrier, 20 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An ka vini èvè dlo !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a1-n07'))
@@ -215,4 +228,5 @@ pages.append(promo('a1-n07', 'fontaine_marche_haut', "Plus d'eau ?<br>Écrivez-l
 
 SUITE = [('', ''), ('', ''), ('ilet_gosier', 'Nommer'), ('fontaine_marche', 'Lire'), ('', 'Répondre'), ('fontaine_marche_peu_commun', 'Comprendre'), ('grande_anse', 'Bouger'), ('sofaia', 'Comparer'), ('', 'Chercher'), ('', 'Réviser'),
          ('fontaine_marche', 'Regarder'), ('grande_vigie', 'Planter'), ('saut_lezarde', 'Observer'), ('grande_vigie', 'Lire'), ('ilet_gosier', 'Écrire'), ('sofaia', 'Jouer'), ('ilet_gosier', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 7', SUITE, numeros=range(1, 20))
+SUITE.insert(15, ('sofaia', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 7', SUITE, numeros=range(1, 21))

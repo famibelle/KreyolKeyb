@@ -730,23 +730,28 @@ Fichier produit par `python3 magazine/a_relire.py`.
 **Page 16**
 
 - [ ] Nina ka chanté.
+- [ ] Foul-la ka kouté.
+- [ ] foul-la
+
+**Page 17**
+
 - [ ] Zòt ka dansé.
 - [ ] Yo ka kouté.
 - [ ] An pa ka dansé.
 - [ ] Ludo ka kouté.
 
-**Page 17**
+**Page 18**
 
 - [ ] Wi ! An ka vini !
 
-**Page 18**
+**Page 19**
 
 - [ ] Jòdila, an pa ka travay !
 - [ ] Annou ay bòdlanmè !
 - [ ] Nou ka rété kaz.
 - [ ] Bon fèt, manman !
 
-**Page 19**
+**Page 20**
 
 - [ ] Ka ou ka fè oswè-la ?
 - [ ] An ka dansé oswè-la !
@@ -858,6 +863,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 16**
 
+- [ ] dlo a yo
+- [ ] rivyè an mwen
+
+**Page 17**
+
 - [ ] dlo an mwen
 - [ ] chapo a-w
 - [ ] kaz a yo
@@ -871,19 +881,19 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] on baton
 - [ ] dé pyébwa
 
-**Page 17**
+**Page 18**
 
 - [ ] dlo lanmè
 - [ ] Mi dlo a-w !
 
-**Page 18**
+**Page 19**
 
 - [ ] Bon fèt, papa !
 - [ ] An ka chanté oswè-la !
 - [ ] Gadé, difé-la bèl !
 - [ ] Nou ka ay an fèt-la !
 
-**Page 19**
+**Page 20**
 
 - [ ] An ka vini èvè dlo !
 
@@ -1784,6 +1794,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] On pyé-mang ? An ka vini dèmen !
 - [ ] Ni dé chanm
 - [ ] Ès ni on jaden ?
+- [ ] dèyè kaz-la
 
 **Page 4**
 
@@ -1916,18 +1927,27 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Kaz-la ni on jaden.
+- [ ] Ni flè.
+- [ ] Pa ni rimèd.
+- [ ] Té ni on plant.
+- [ ] Kaz-la ni on
+- [ ] Kaz-la ni on jaden !
+
+**Page 19**
+
 - [ ] Ni on chèz.
 - [ ] Té ni on pyé-mang.
 - [ ] granmanman a Man Titin
 - [ ] awa, i pa ni fil
 - [ ] an ka bwè kafé
 
-**Page 19**
+**Page 20**
 
 - [ ] Ni on vyé kawo anba kabann-la.
 - [ ] An kaz an mwen, ni
 
-**Page 20**
+**Page 21**
 
 - [ ] Ou ka travay sanmdi ?
 - [ ] Ou vlé vin manjé akaz jédi ?
@@ -1935,11 +1955,9 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ou vlé vin kouté ka-la èvè nou ?
 - [ ] Manman, pa fè manjé jòdila !
 
-**Page 21**
+**Page 22**
 
 - [ ] Ki jan kaz-la yé ?
-- [ ] Kaz-la ni on
-- [ ] Kaz-la ni on jaden !
 
 ## A2, n° 7 : Le linge et le fer
 
@@ -2089,6 +2107,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 18**
 
+- [ ] Ka i té ka santi ?
+- [ ] Lenj-la ka santi bon.
+- [ ] An ka pliyé dra-la.
+- [ ] Titin ka koupé zèb-la.
+- [ ] Lenj-la té ka santi bon.
+- [ ] An té ka pliyé dra-la.
+- [ ] Titin té ka koupé zèb-la.
+
+**Page 19**
+
 - [ ] An té ka travay.
 - [ ] I pa té ka lavé.
 - [ ] Yo té ka ay an rivyè-la.
@@ -2098,7 +2126,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] on ti pantalon
 - [ ] on dra blan
 
-**Page 19**
+**Page 20**
 
 - [ ] lenj sal
 - [ ] Mété lenj a-w !
@@ -2106,7 +2134,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Lè an té piti, an té ka
 - [ ] Jòdijou, an ka
 
-**Page 20**
+**Page 21**
 
 - [ ] Annou ay bò rivyè-la sanmdi !
 - [ ] Papa, vin manjé akaz dimanch !
@@ -2114,7 +2142,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ou vlé vin vwè difé-la èvè nou ?
 - [ ] Ou ka vin an fèt-la èvè mwen ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Kafé tonbé asi chimiz an mwen !
 - [ ] Mété savon èvè dlo frèt !
@@ -2475,6 +2503,10 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Nou enmé yo davwa yo ka fè moun ri.
 - [ ] An té las. Poutan, an maché jis la.
 - [ ] I ja ta, alò an ka rantré.
+- [ ] Sé van-la ki menné-y ?
+- [ ] Sé fwèt-la ki ka palé.
+- [ ] Sé mas-la ki ka fè timoun pè.
+- [ ] Sé zansèt an nou nou ka sonjé.
 
 **Page 3**
 
@@ -2543,7 +2575,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] nou ka tann yo.
 - [ ] Sé dèmen
 - [ ] Dapré mwen, sé
-- [ ] Sé van-la ki menné-y ?
 - [ ] Dapré mwen, sé…
 
 **Page 8**
@@ -2597,17 +2628,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] sé ti-poul-la
 
-**Page 18**
-
-- [ ] Sé fwèt-la ki ka palé.
-- [ ] Sé mas-la ki ka fè timoun pè.
-- [ ] Sé zansèt an nou nou ka sonjé.
-
-**Page 20**
+**Page 19**
 
 - [ ] Sé on krab !
 
-**Page 21**
+**Page 20**
 
 - [ ] Ès fò péyé pou vwè défilé-la ?
 - [ ] Ès timoun pé dansé tout lannuit ?
@@ -2616,7 +2641,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ès timoun konnèt istwa-lasa ?
 - [ ] Ès fò aprann kréyòl lékòl ?
 
-**Page 22**
+**Page 21**
 
 - [ ] Ou pito plim oben tanbou ?
 - [ ] Mwen, sé tanbou-la an enmé !
@@ -3066,6 +3091,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ba-nou on répons.
 - [ ] Nou ké rété doubout.
 - [ ] Ba-nou
+- [ ] Yo ka chwazi ansanm.
 - [ ] Nou vlé yo
 - [ ] Nou vlé yo kouté-nou !
 
@@ -3230,11 +3256,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] O pipirit chantan
 
-**Page 19**
+**Page 18**
+
+- [ ] Yo ka maché pou
+- [ ] moun mò
+
+**Page 20**
 
 - [ ] Loraj-la pasé. Non a-yo rété.
 
-**Page 20**
+**Page 21**
 
 - [ ] Ka ou té ké chanjé an travay a-w ?
 - [ ] Kimoun an fanmi a-w ay fè lagè ?
@@ -3242,7 +3273,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Kijan ou ka rakonté sa ba timoun ?
 - [ ] Ka manman a-w montré-w ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ka nou ka ékri asi drapo-la ?
 
@@ -3277,6 +3308,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Fò nou pwotéjé rivyè-la.
 - [ ] Ki lè dlo-la ka viré ?
 - [ ] Ès nou pé bengné ?
+- [ ] Ti pwason, gran kouraj.
 
 **Page 4**
 
@@ -3427,11 +3459,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Wòch é pyébwa
 - [ ] Si an té la, an té ké
 
-**Page 19**
+**Page 18**
+
+- [ ] Dapré mwen, fò…
+- [ ] nétwayé tè-la.
+
+**Page 20**
 
 - [ ] Si nou vlé dlo, fò nou pwotéjé forè-la.
 
-**Page 20**
+**Page 21**
 
 - [ ] Ka ou ka fè pou pwotéjé dlo-la ?
 - [ ] Ka papa a-w montré-w ?
@@ -3439,12 +3476,16 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ki fèt ou pa vlé pèd ?
 - [ ] Ès fèt a komin a-w chanjé ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ka nou ka ékri ba mè-la ?
 - [ ] Fò nou pwotéjé dlo-la !
 
 ## Klavyé Kréyòl, spécial 31 décembre : Les vœux en kréyòl
+
+**Exercices, page 14 et phrases à compléter**
+
+- [ ] An ké vin vwè-zòt dimanch.
 
 **Page 2**
 
@@ -3513,7 +3554,3 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ké obliyé.
 - [ ] Nou ké vann jaden-la.
 - [ ] Yo ké koupé pyébwa-la.
-
-**Page 9**
-
-- [ ] An ké vin vwè-zòt dimanch.

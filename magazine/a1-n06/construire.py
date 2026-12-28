@@ -43,12 +43,12 @@ pages.append(couverture(('#7E2230', '#FFD98A', '#FFF3DC'), 'Niveau A1', 'Le maga
 # 2 édito et sommaire
 SOM = [(3, 'Premiers mots', 'Autour du ka'), (4, 'Une scène, six répliques', 'Tu entends le ka ?'), (6, 'La règle du numéro', 'Ka, et tout se met à bouger'), (7, 'Le corps en action', 'Des pieds à la voix'), (8, 'Le rythme', 'Frappez avec nous'),
        (9, 'La grande image', 'La nuit du ka'), (11, 'An tan lontan', "La danse sur l'herbe"), (12, 'La plante du mois', 'Flanbwayan, le flamboyant'), (13, "L'animal du mois", 'Gounouy, la grenouille'),
-       (14, 'La lecture', 'Samedi soir'), (16, 'Mots croisés et solutions', 'Onze mots du numéro'), (17, 'La carte du numéro', 'Dansé, au son des ka'), (18, 'À ne pas rater', 'Le calendrier de mai'), (19, 'Notre application', 'Le défi du mois')]
+       (14, 'La lecture', 'Samedi soir'), (16, 'Mémoire du pays', 'Vélo, le maître du ka'), (17, 'Mots croisés et solutions', 'Onze mots du numéro'), (18, 'La carte du numéro', 'Dansé, au son des ka'), (19, 'À ne pas rater', 'Le calendrier de mai'), (20, 'Notre application', 'Le défi du mois')]
 for w in ('An tan lontan', 'Flanbwayan', 'Gounouy', 'Dansé'): kr(w)
 pages.append('<div class="colonne">' + decor('tambours', 'width:100%;height:100%;display:block', '78% 100%') + svg('0 0 70 297', danseuse(35, 284, 1.02), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 60, f'<div class="moien">{kr("Ou ka tann ?")}</div><p class="gd">« Tu entends ? » Le soir tombe, un ka appelle, et l\'on y va. Le 27 mai, la Guadeloupe se souvient de la fin de l\'esclavage, en 1848. Ce mois-ci, nous apprenons les verbes de la ronde : jouer, chanter, danser. Et écouter.</p>')
  + boite(76, 72, 122, 154, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'serre')
  + boite(10, 18, 52, 98, "<h2>Vous saurez</h2><ul><li>nommer ceux qui font la ronde</li><li>dire ce que vous êtes en train de faire</li><li>employer dix verbes d'action</li><li>compter les coups jusqu'à huit</li><li>lire une soirée de musique</li></ul>", 'clair')
- + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 16.</p>', 'clair')
+ + boite(10, 122, 52, 84, '<h2>Mode d\'emploi</h2><p><b class="kc">En rouge</b>, le kréyòl. Lisez-le toujours à voix haute.</p><p>Le crayon <span class="cr">✎</span> signale un exercice. Les solutions sont page 17.</p>', 'clair')
  + mentions(227, 56, SOURCES, 'Lora et Source Sans 3', 76, 122, 'oursclair'))
 
 # 3 premiers mots : la ronde
@@ -182,7 +182,21 @@ pages.append(bandeau(94, corps='<path d="M-2 78Q50 74 106 77T212 74V96H-2Z" fill
  + boite(12, 188, 104, 93, '<h2><span class="cr">✎</span> Et vous, que faites-vous ?</h2><p>Regardez autour de vous, en ce moment. Terminez les phrases.</p>' + ''.join(f'<p class="lig">{KR(a)} <i></i></p>' for a in ['An ka', 'An pa ka', 'Fanmi an mwen ka', 'Oswè, an ka']), 'exo')
  + boite(122, 188, 76, 93, f"<h2>La ronde, mode d'emploi</h2><p>On danse chacun son tour, au milieu, face aux ka.</p><p>Le {KR('boula')} tient le rythme. Le {KR('makè')} suit les pas : c'est la danse qui mène, pas l'inverse.</p><p>Autour, on frappe des mains, et l'on reprend le refrain.</p><p style='margin:0'>Une nuit de gwoka s'appelle un « léwòz ». Tout le monde peut venir. {KR('Vini !')}</p>", 'jaune', 'font-size:13pt;line-height:1.27'))
 
-# 16 mots croisés
+# 16 mémoire du pays. Chaque fait a sa source dans LIEUX.md.
+import memoire; memoire.brancher()
+VELO = [('Vélo joue.', '<b>Vélo</b> ' + KR('ka jwé.')), ('La foule écoute.', KR('Foul-la ka kouté.')), ('Nina chante.', KR('Nina ka chanté.')), ('Nous nous souvenons.', KR('Nou ka sonjé.'))]
+from lari import foul
+pages.append(memoire.page('Vélo, le maître du ka', "À Pointe-à-Pitre, un homme de bronze joue du ka, jour et nuit. Voici son histoire.",
+    ('rue_schoelcher', '<path d="M-2-2H190V82H-2Z" fill="#FFF3D6" opacity=".2"/><path d="M-2 62Q90 58 190 62V82H-2Z" fill="#D8B98A"/>' + foul(10, 62, 71, .47, 4) + foul(128, 178, 71, .47, 4, 2) + memoire.statue_ka(94, 77, .7)),
+    [('foul-la', 'la foule', 13, 69, 26)],
+    ('Un homme, un ka', "<p>Marcel Lollia naît en 1931. Son père s'appelle Vénance Lollia : de ces deux noms, on fait <b>Vélo</b>.</p><p>Il apprend le ka très jeune, en écoutant et en regardant les anciens. Il ne sait ni lire ni écrire. Mais ceux qui jouent viennent à lui, et il forme les plus jeunes.</p><p style='margin:0'>Il meurt pauvre, le 5 juin 1984. Plus de cinq mille personnes l'accompagnent.</p>"),
+    [('ka', 'le ka'), ('tanbouyé', 'qui joue du ka'), ('mèt', 'le maître'), ('lari', 'la rue'), ('lanmen', 'la main'), ('foul', 'la foule'), ('sonjé', 'se souvenir')],
+    ('Allez le voir', "<p>Sa statue est rue Saint-John-Perse, face au marché. Elle a été inaugurée le 5 juin 2004, vingt ans après sa mort.</p><p style='margin:0'>Longtemps, le ka a été moqué. L'homme qui en jouait a maintenant sa statue en pleine ville.</p>"),
+    ('Mettez en marche, page 6', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.2mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {a}</span><i></i></p>' for i, (a, _) in enumerate(VELO, 1)) + '<p style="margin:1.4mm 0 0;font-size:10.8pt">Un seul petit mot, devant le verbe.</p>'),
+    ' '.join(f'{i}. {r}' for i, (_, r) in enumerate(VELO, 1)), corps='12.4pt', cadrage='20% 100%'))
+pages[13] += memoire.saviez(12, 249, 118, 33, 38, '#1E3350', '<circle cx="31" cy="7" r="4" fill="#F6E3A8"/>' + memoire.gratte_koui(17, 25, .44),
+    "<p style='margin:0'>Une sauterelle s'appelle <b>gratte-coui</b>. Elle frotte ses ailes, comme on gratte une calebasse. Et elle secoue son ventre contre la branche.</p>", '11.8pt')
+# 17 mots croisés
 DEF = dict(TANBOU='Il est couvert de peau', BOULA='On le joue assis dessus', MAKÈ='Il suit les pas', DANSÉ='Tourner, avancer, page 6', CHANTÉ='La grenouille aussi le fait', KOUTÉ='Ouvrir grand ses oreilles', LANMEN='On en a deux pour frapper', GOUNOUY='Pas plus de cinq centimètres', TÒCH='Elle éclaire la ronde', LALIN='Ronde, ou en croissant', FLÈ='Quatre pétales, plus un')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11, len(PX_)
@@ -192,9 +206,9 @@ EC = min(9.6, 94 / LX, 92 / HX); L2 = min(54, 56*LX/HX)
 pages.append(rub('Mots croisés', 'Onze mots du numéro', f'Avec les accents : {KR("é")} comme dans « été », {KR("è")} comme dans « mère », {KR("ò")} comme dans « or ».')
  + boite(12, 62, 100, 106, svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num), f'width:{LX*EC:.1f}mm;height:{HX*EC:.1f}mm;margin:0 auto'), 'cx')
  + boite(118, 64, 80, 104, '<h3>Horizontalement</h3>' + definitions(DEF, PX_, num, 'h') + '<h3 style="margin-top:3mm">Verticalement</h3>' + definitions(DEF, PX_, num, 'v'), 'clair df dfp', 'font-size:12.4pt')
- + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 16, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
+ + boite(12, 174, 186, 107, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 17, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{L2:.1f}mm;height:{L2*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
-# 17 la carte du numéro : choisie parce qu'elle montre la scène du numéro (et la page dit qu'elle est facile à gagner)
+# 18 la carte du numéro : choisie parce qu'elle montre la scène du numéro (et la page dit qu'elle est facile à gagner)
 carte_du_numero('dansé', 'chassecroise', 2, commune=True)
 pages.append(rub('La carte du numéro', 'Dansé, au son des ka', h=106, pos='0% 100%').replace('@D@', 'tambours')
  + carte_lue('danse', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
@@ -205,7 +219,7 @@ pages.append(rub('La carte du numéro', 'Dansé, au son des ka', h=106, pos='0% 
  + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Normal. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>Frappez un rythme de huit temps sur la table. {KR('Kouté !')} L'autre le refait. S'il réussit, c'est à lui d'inventer.</p>", 'jaune'))
 
-# 18 le calendrier, 19 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
+# 19 le calendrier, 20 l'application : le nombre de touches est compté par clavier.js (docs/simulateur.html), à recompter si la phrase change
 PHRASE = 'An ka dansé oswè-la !'
 import agenda; agenda.brancher()
 pages.append(agenda.page('a1-n06'))
@@ -216,4 +230,5 @@ pages.append(promo('a1-n06', 'tambours_haut_peu_commun', 'Ce soir ?<br>Écrivez-
 
 SUITE = [('', ''), ('', ''), ('tambours', 'Nommer'), ('riviere_peres', 'Lire'), ('', 'Répondre'), ('tambours_rare', 'Comprendre'), ('grande_anse', 'Bouger'), ('place_victoire', 'Compter'), ('', 'Chercher'), ('', 'Réviser'),
          ('tambours_rare', 'Regarder'), ('grande_vigie', 'Planter'), ('grande_anse_nuit', 'Observer'), ('tambours_tres_rare', 'Lire'), ('tambours', 'Écrire'), ('sofaia', 'Jouer'), ('tambours_rare', 'Découvrir'), ('', 'Sortir'), ('', '')]
-ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 6', SUITE, numeros=range(1, 20))
+SUITE.insert(15, ('rue_schoelcher', 'Se souvenir'))
+ecrire(ICI, pages, 'Klavyé Kréyòl A1, n° 6', SUITE, numeros=range(1, 21))

@@ -93,6 +93,44 @@ Les tables de faune et de flore du dossier `FlashInfoKarukera` ont servi à choi
 - **Les bœufs-tirants courent par catégories A, B et C, menés par des associations, à Sainte-Anne (Grand Prix des Volcans) comme à Anse-Bertrand (Grand Prix des Titans du Nord)** : rci.fm, pages « bœufs-tirants » et résultats de Grand Prix.
 - **À Marie-Galante, les chants de labour donnaient la cadence et guidaient les bêtes ; Les Forçats (Grand-Bourg) et Les Rapides (Saint-Louis) y mènent des attelages** : fiche d'inventaire du patrimoine culturel immatériel, « Chants de labour dans les pratiques et rituels du charronnage ancestral sur l'île de Marie-Galante », culture.gouv.fr.
 - **Le bœuf créole cède la place à des croisés dans les attelages** : document de l'INRAE (hal.inrae.fr). **Aucune proportion n'est imprimée** : la source n'en donne pas.
+## « Mémoire du pays » et « Le saviez-vous ? », mai et juin 2027 (A1, A2 et B1, n° 6 et 7)
+
+Sources lues en résumé de recherche, le 28 décembre 2026 (les pages ne s'ouvrent pas d'ici).
+
+**A1, n° 6, page 16, Vélo**
+- Marcel Lollia, 7 décembre 1931 à 5 juin 1984, le nom tiré de Vénance Lollia, son père : richeskarayib.com ; fr.wikipedia.org, « Marcel Lollia ». Un site donne 1938 : non retenu.
+- Ni lire ni écrire, peu d'argent : memoires-de-guadeloupe.com, fiche 57. Mort dans la misère, école de ka : outremermemory.com. Plus de 5 000 personnes aux funérailles : richeskarayib.com.
+- Statue rue Saint-John-Perse, face au marché, 5 juin 2004 : memoire-esclavage.org ; naosibes.com. Une version en résine date du 7 décembre 2014. Le dessin est une silhouette de bronze, pas un portrait.
+- **Page 14, le gratte-coui** (*Nesonotus reticulatus*) : espacepourlavie.ca ; étude des Pseudophyllinae de Guadeloupe, PMC4015413.
+
+**A2, n° 6, page 18, l'atoumo** (*Alpinia zerumbet*)
+- Usage de la feuille contre l'état grippal, recommandé par le réseau TRAMIL : tramil.net, fiche de l'espèce (nom relevé en **Martinique** : atoumo). Origine asiatique, tisane en Guadeloupe : valombreuse.com. Femmes enceintes : déconseillé, TRAMIL.
+- « **Dégonflé** » en Guadeloupe : pha-tad-ke.com et un site marchand seulement. **À confirmer par Medhi.**
+- La loi qui interdit aux esclaves de soigner : ordonnance de 1743, voir A2, n° 2.
+- **Page 12, les termites** : genre *Nasutitermes* en Guadeloupe, guadeloupe-parcnational.fr (inventaire de 2017) ; nid et galeries, xylodiag.fr ; soldats aveugles et jet de colle, larousse.fr, « Termite ». Le mot « poulbwa » est dans le corpus.
+
+**B1, n° 6, page 18, mai 1967**
+- Grève du bâtiment le 24 mai, 2 % (2,5 % selon une source), négociation du 26, mort de Jacques Nestor, tirs du 27 : fr.wikipedia.org, « Émeutes de mai 1967 en Guadeloupe » ; archivesguadeloupe.fr, exposition virtuelle.
+- Huit morts connus par leur nom, 87 selon un secrétaire d'État en 1985, jusqu'à 200 selon d'autres ; le rapport de la commission Stora (2016) ne tranche pas : mêmes sources. La page imprime le désaccord.
+- Citation : Sonny Rupaire (mort en 1991), *Somanbil*, corpus Potomitan.
+- **Page 3, les abeilles** : Seeley et Visscher, *Apidologie*, 2004 ; news.cornell.edu ; quae.com, *La démocratie chez les abeilles*.
+
+**A1, n° 7, page 16, Karukera**
+- « L'île aux belles eaux », lecture discutée, et « terre aux gommiers » : nofi.media, « Les noms ancestraux des îles des Caraïbes » ; guadeloupe-voyage.fr. Colomb, novembre 1493, Notre-Dame de Guadalupe : lesilesdeguadeloupe.com.
+- Kalinagos de la Dominique : 2 112 habitants au recensement de 2011, environ 3 000 selon d'autres : en.wikipedia.org, « Kalinago Territory ».
+- **Page 14, la libellule** : larve aquatique, quelques mois à 5 ans, lpo.fr ; 38 espèces en Guadeloupe, espace-sciences.org (F. Meurgey).
+
+**A2, n° 7, page 18, le vétiver**
+- Linge et insectes aux Antilles depuis le XIXe siècle : charlescatorc.unblog.fr, d'après un texte de 1897 ; teranga-afrique.com. Racines droites de plusieurs mètres, talus des routes : guadeloupe.domiciles.net. Origine indienne : fragrantica.fr.
+- Pas de nom kréyòl dans le corpus : le mot est imprimé en gras, pas en rouge.
+- **Page 12, le cirique** (*Guinotia dentata*) : crabe d'eau douce, la femelle porte ses œufs et protège ses jeunes, en.wikipedia.org. Le Parc national se contredit sur une phase en mer : **ne rien en dire**.
+
+**B1, n° 7, page 18, le chlordécone**
+- 1972 à 1993, loi n° 2026-491 du 12 juin 2026, « l'État reconnaît sa part de responsabilité » : temeum.ofb.fr ; blog.landot-avocats.net ; fao.org, FAOLEX. Non-lieu confirmé en appel le 22 juin 2026 : cap-infos.fr. **À revérifier avant juin 2027** : un pourvoi ou un décret peut tout changer.
+- 81,3 % des adultes de Guadeloupe (prélèvements jusqu'en 2024), plus de neuf Antillais sur dix en 2013-2014 : santepubliquefrance.fr, étude Kannari 2, 24 juin 2026.
+- Zones de pêche interdites : dm.guadeloupe.developpement-durable.gouv.fr, plaquettes de 2014 et 2024.
+- **Page 3, le colle-roche** (*Sicydium*) : ventouse, larves en mer, retour en amont, guadeloupe-parcnational.fr, panneau des rivières ; borea.mnhn.fr, Labeille et al., 2024.
+
 ## « Mémoire du pays » et « Le saviez-vous ? » (A1, A2 et B1, n° 2)
 
 Tout ce qui suit a été lu dans des résultats de recherche le 27 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
