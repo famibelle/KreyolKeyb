@@ -233,7 +233,7 @@ def promo(numero, paysage, titre, chapo, contact, avatar, recu, saisie, defi, to
         + f'<p class="sur">{sur}</p><h1 style="font-size:{pt}pt">{titre}</h1><p class="chp" style="top:{26+pt*.381*(titre.count("<br>")+1)+4.6:.1f}mm">{chapo}</p></div>'
         + f'<div class="tel" style="left:12mm;top:{t}mm;width:94mm;height:{h}mm"><div><div class="qui">{avatar}{contact}</div><div class="fil">{recu}</div><p class="ecr">{saisie}<i></i></p><img src="appli/clavier.webp" alt=""></div></div>'
         + boite(114, d, 84, hd, f'<h2>Le défi du mois</h2>{defi}<div class="match"><div><strong>{len(phrase)}</strong>caractères à écrire</div><div><strong>{touches}</strong>touches suffisent</div></div>', 'clair defi')
-        + boite(114, d + hd + 10, 84, t + h - d - hd - 10, '<h2>Installez-le</h2><div class="inst">' + qr(PLAY + numero, 'installer Klavyé Kréyòl Karukera') + '<div><p><b>Klavyé Kréyòl Karukera</b></p><p>Gratuit, pour téléphone Android.</p></div></div><p class="pt">Ce que vous tapez reste sur votre téléphone. Six jeux vous attendent aussi dans l\'application.</p>', 'clair defi')
+        + boite(114, d + hd + 10, 84, t + h - d - hd - 10, '<h2>Installez-le</h2><div class="inst">' + qr(PLAY + numero, 'installer Klavyé Kréyòl Karukera') + '<div><p><b>Klavyé Kréyòl Karukera</b></p><p>Gratuit, pour téléphone Android.</p></div></div><p class="pt">Ce que vous tapez reste sur votre téléphone. Sept jeux vous attendent aussi dans l\'application.</p>', 'clair defi')
         + plus + f'<div class="app"><div class="finp">{bas}</div></div>')
 def folio(i, serie, geste):
     return f'<div class="folio {"d" if i % 2 or i == 2 else "g"}"><span><b>{i}</b></span>{serie}' + (f' · {geste}' if geste else '') + '</div>'

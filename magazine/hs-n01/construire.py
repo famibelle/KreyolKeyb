@@ -63,7 +63,7 @@ pages.append(rub('An tan lontan', 'Des vœux par la mer', "Vers 1910, pas de mes
 # 5 cinq messages prêts à recopier (à la place de la carte postale à remplir, à la demande de Medhi, 28 décembre 2026)
 MSG = [('À toute la famille', 'Bon lanné tout moun ! An ka swété-zòt santé é lapé.', 'Bonne année tout le monde ! Je vous souhaite la santé et la paix.'),
        ("À quelqu'un qui vit loin", 'Bon lanné ! Ou lwen, mé an ka sonjé-w.', 'Bonne année ! Tu es loin, mais je pense à toi.'),
-       ('À votre grand-mère', 'Bon lanné, Grann ! An ké vin vwè-w dimanch.', 'Bonne année, Grand-mère ! Je viendrai te voir dimanche.'),
+       ('À votre grand-mère', 'Bon lanné, Gran manman ! An ké vin vwè-w dimanch.', 'Bonne année, Grand-mère ! Je viendrai te voir dimanche.'),
        ('À un voisin, à une voisine', 'Bon lanné, vwazen ! Santé é kouraj pou tout moun.', 'Bonne année, voisin ! Santé et courage à tous.'),
        ("À quelqu'un qui a eu une année difficile", 'Kouraj, zanmi. Lanné-lasa ké pli dou.', 'Courage, mon ami, mon amie. Cette année sera plus douce.')]
 pages.append('<div class="rub seul">À vous d\'envoyer : cinq messages prêts</div><p class="modemploi">Pour WhatsApp, un SMS ou une autre messagerie. Choisissez, recopiez, changez un mot : le message devient le vôtre.</p>'
@@ -114,7 +114,7 @@ pages.append(promo('hs-n01', 'place_victoire_nuit', 'Vos vœux ? Écrivez-les.',
     'La famille', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), ''.join(f'<div class="recu"><b>{q}</b>{KR(a)}<small>{b}</small></div>' for q, a, b in FIL), kr('Bon lanné tout moun ! An ka swété-zòt') + ' <u>sant</u>',
     f'<p>Répondez à toute la famille :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec un message de la page 5.</li></ol>', 35, PHRASE,
     '<p><b>Pour continuer :</b> trois magazines chaque mois</p><p>famibelle.github.io/KreyolKeyb</p>', t=57, h=174, d=68, hd=88, pos='50% 100%', pied=240,
-    plus=mentions(241.5, 38, SOURCES, 'Lora et Source Sans 3', 12, 186, 'ours')).replace('Le défi du mois', 'Le défi du 31').replace('Six jeux', 'Sept jeux'))
+    plus=mentions(241.5, 38, SOURCES, 'Lora et Source Sans 3', 12, 186, 'ours')).replace('Le défi du mois', 'Le défi du 31'))
 
 import adultes; adultes.CSS += '''
 .voeux .voc td{font-size:14pt;padding:2.1mm 2mm 2.1mm 0;line-height:1.2}.voeux .voc td:first-child{font-family:Lora;font-size:16pt}.voeux{padding-top:7mm}.kr,.voc td:first-child{color:#B31224}
