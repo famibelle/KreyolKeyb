@@ -220,7 +220,7 @@ Non imprimé, faute de source sûre : l'encens fait de résine de gommier, la da
 Lu dans des résultats de recherche le 27 décembre 2026, pas sur les pages elles-mêmes : à relire à la source.
 
 **A1, page 16, le zèb a pik** (*Neurolaena lobata*). Aucune préparation, aucune dose, et un renvoi au pharmacien.
-- **Usage traditionnel contre la fièvre et la grippe, feuilles lobées, petites fleurs jaunes en bouquets** : tramil.net, wikiphyto.org (« Herbe à pic »), journals.openedition.org/ethnoecologie/10181. Le nom « zèb a pik » en Guadeloupe : la1ere.franceinfo.fr, 933286. La fiche « flore » de Medhi donne ce nom à une autre plante, la sensitive (*Mimosa pudica*) : **à trancher par Medhi**. Le mot « pik » n'est pas dans le corpus : il s'imprime comme un nom propre, pas en rouge.
+- **Usage traditionnel contre la fièvre et la grippe, feuilles lobées, petites fleurs jaunes en bouquets** : tramil.net, wikiphyto.org (« Herbe à pic »), journals.openedition.org/ethnoecologie/10181. Le nom « zèb a pik » en Guadeloupe : la1ere.franceinfo.fr, 933286. La fiche « flore » de Medhi donne ce nom à une autre plante, la sensitive (*Mimosa pudica*) : Medhi a confirmé le 28 décembre 2026 que « zèb a pik » est bien la grande herbe amère à fleurs jaunes. Le mot « pik » n'est pas dans le corpus : il s'imprime comme un nom propre, pas en rouge.
 - **La loi qui interdit aux esclaves de soigner** : ordonnance de 1743, voir A2, n° 2.
 - **2013, quinze plantes de Guadeloupe à la pharmacopée française** : thesesante.ups-tlse.fr/776 ; la1ere.franceinfo.fr, 11 août 2013. L'herbe à pic n'y avait pas été présentée : plantes-et-sante.fr, 5137.
 
