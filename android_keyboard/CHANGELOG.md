@@ -5,6 +5,14 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.38.1] - 2026-12-28
+
+La carte du mot du jour sort enfin de sa pochette.
+
+### 🐛 Corrigé
+
+- **La carte du mot du jour s'affiche** : quand vous déchiriez la pochette, le dos de la carte montait, puis tout disparaissait et vous retrouviez l'accueil. La carte se retourne maintenant en grand devant vous, et la refermer vous ramène à l'accueil.
+
 ## [27.38.0] - 2026-12-27
 
 Votre voyage à travers la Guadeloupe a maintenant sa nuit.

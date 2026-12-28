@@ -12,6 +12,8 @@ import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import com.example.kreyolkeyboard.carnet.CarteCarnet
 import com.example.kreyolkeyboard.carnet.CarteMot
+import com.example.kreyolkeyboard.carnet.Carton
+import com.example.kreyolkeyboard.carnet.Dechirure
 import com.example.kreyolkeyboard.carnet.FicheDuMot
 import com.example.kreyolkeyboard.carnet.JeuCarte
 import com.example.kreyolkeyboard.carnet.VoileGlissable
@@ -108,6 +110,35 @@ class CarteDuJourTest {
         assertFalse("pas de partage", dansLeVoile.any { it == ctx.getString(R.string.carte_partager) })
         assertFalse("pas de cession", dansLeVoile.any { it == ctx.getString(R.string.carte_ceder) })
         assertFalse("pas de provenance", dansLeVoile.any { it.startsWith("Gagnée") })
+    }
+
+    /** Jusqu'en 27.38.0, le sachet s'ouvrait et la carte ne s'affichait jamais. */
+    @Test
+    fun `dechirer la pochette montre la carte qui en sort`() {
+        val a = ouvrir()
+        val racine = a.findViewById<View>(android.R.id.content)
+        vues(racine).filterIsInstance<TextView>().first { it.text.toString() == "Déchirer" }.performClick()
+        val sachet = vues(racine).filterIsInstance<Dechirure>().first()
+        assertTrue("rien ne s'ouvre avant la déchirure", vues(racine).none { it is VoileGlissable })
+
+        sachet.performClick()
+        repeat(60) { Thread.sleep(25); shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)) }
+
+        assertTrue("le sachet est parti", vues(racine).none { it is Dechirure })
+        val voile = vues(racine).filterIsInstance<VoileGlissable>().firstOrNull()
+        assertTrue("la carte s'affiche en grand", voile != null)
+        val carte = vues(voile!!).filterIsInstance<Carton>().first()
+        assertEquals("elle est visible", View.VISIBLE, carte.visibility)
+        assertEquals("et de face", 0f, carte.rotationY, 15f)
+
+        // Retour ferme la carte, et l'accueil garde sa vignette.
+        a.onBackPressedDispatcher.onBackPressed()
+        repeat(10) { shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(100)) }
+        assertTrue("la carte se referme", vues(racine).none { it is VoileGlissable })
+        assertFalse("l'application reste ouverte", a.isFinishing)
+        assertTrue("la vignette est sur l'accueil", vues(racine).any {
+            it.contentDescription?.toString()?.endsWith("Ouvrir la carte.") == true
+        })
     }
 
     @Test
