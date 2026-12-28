@@ -78,7 +78,9 @@ a,button{font:inherit;font-weight:700;color:inherit}
     N = NUMEROS[m[1]][2];
     return [m[1], Math.min(N, Math.max(1, +m[2] || 1))];
   }
-  function src(p) { return 'magazine/pages/' + NUMEROS[num][1] + '/' + (p < 10 ? '0' : '') + p + '.webp'; }
+  // La date de mise en ligne suit l'adresse des images : après une correction, recharger la page suffit à voir la nouvelle version.
+  var EDITION = Math.floor(Date.parse(document.lastModified) / 1000) || 0;
+  function src(p) { return 'magazine/pages/' + NUMEROS[num][1] + '/' + (p < 10 ? '0' : '') + p + '.webp?v=' + EDITION; }
   function large() { return innerWidth > innerHeight && innerWidth >= 900; }        // deux pages côte à côte, comme un vrai magazine ouvert
   function charger() {
     [v, v + 1, v - 1, v + 2].forEach(function (i) {
