@@ -61,6 +61,11 @@ section{margin-top:40px;}
 .qr{width:112px;height:112px;border-radius:8px;border:1px solid var(--line);flex:0 0 auto;background:#fff;}
 .split{display:flex;gap:16px;align-items:center;flex-wrap:wrap;}
 .split > div{flex:1 1 220px;}
+#video-promotion{scroll-margin-top:130px;}
+.support{display:flex;gap:18px;align-items:center;flex-wrap:wrap;}
+.support video{display:block;flex:0 0 auto;width:220px;max-width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;border:1px solid var(--line);}
+.support > div{flex:1 1 240px;}
+@media (max-width:560px){.support video{margin:0 auto;}}
 .note{background:var(--sun-soft);border:1px solid color-mix(in srgb, var(--sun) 30%, transparent);border-radius:10px;padding:14px 16px;font-size:14px;margin-top:18px;}
 .note a{color:var(--sea);font-weight:600;}
 .gauge-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:22px;}
@@ -142,7 +147,7 @@ section{margin-top:40px;}
 <header>
   <p class="eyebrow">Klavyé Kréyòl Karukera · kit ambassadeur</p>
   <h1>Espace ambassadeurs <span class="carte" role="img" aria-label="Silhouette de la Guadeloupe"></span></h1>
-  <p class="lead">Une seule adresse à envoyer, et tout le kit est là : les missions prêtes à l'emploi, la charte du réseau, les supports à imprimer et les visuels à publier. Rien à installer, rien à demander : servez-vous.</p>
+  <p class="lead">Une seule adresse à envoyer, et tout le kit est là : les missions prêtes à l'emploi, la charte du réseau, les supports à imprimer, la vidéo et les visuels à publier. Rien à installer, rien à demander : servez-vous.</p>
 
   <div class="gauge-card">
     <div class="gauge-head">
@@ -231,6 +236,20 @@ section{margin-top:40px;}
 <section id="publier">
   <h2>3. Publier en ligne</h2>
   <p class="section-sub">Pour une story, une page d'association, une campagne payante ou vos propres supports.</p>
+
+  <div class="card" id="video-promotion">
+    <div class="support">
+      <video src="assets/video-promotion-klavye-kreyol-fr.mp4" poster="assets/video-promotion-apercu.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Vidéo verticale de 50 secondes présentant Klavyé Kréyòl"></video>
+      <div>
+        <h3>🎬 Vidéo de promotion</h3>
+        <p class="meta">50 secondes, format vertical, en français · Instagram, Facebook, TikTok, groupes WhatsApp</p>
+        <p>Toute l'application en moins d'une minute : les mots proposés, les accents remis, le dictionnaire, les jeux et leurs cartes, le voyage en Guadeloupe et les trois magazines. On y entend les sons de l'application, sans musique : ajoutez celle de votre choix au moment de publier.</p>
+        <div class="actions">
+          <a class="btn primary" href="assets/video-promotion-klavye-kreyol-fr.mp4" download>📥 Télécharger la vidéo</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <div class="card">
     <div class="split">

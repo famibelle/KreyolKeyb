@@ -149,6 +149,11 @@ nav.site{margin-bottom:0}
 .essai-cadre iframe{display:block;width:100%;height:600px;border:0;background:transparent}
 .essai-note{margin-top:6px;font-size:14px;color:var(--ink-soft);text-align:center}
 
+/* ---------- La vidéo ---------- */
+.film{padding-top:0;scroll-margin-top:130px}
+.film video{display:block;justify-self:center;width:min(300px,100%);height:auto;aspect-ratio:9/16;border-radius:22px;box-shadow:0 5px 14px rgba(0,0,0,.24)}
+.film .lien{margin-top:18px}
+
 /* ---------- Ils l'écrivent déjà ---------- */
 .preuve{background:var(--card);border-block:1px solid var(--line)}
 .chiffres{display:flex;flex-wrap:wrap;gap:20px 56px;margin-top:30px}
@@ -381,6 +386,20 @@ footer.site{margin-top:0}
         <p class="essai-note">Le clavier d'essai tourne dans votre navigateur&nbsp;:
         rien de ce que vous y tapez n'est envoyé.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="bande film" id="video" aria-labelledby="t-video">
+    <div class="enveloppe duo">
+      <div>
+        <p class="surtitre-clair">En vidéo</p>
+        <h2 id="t-video">Tout le clavier <span class="accent">en 50 secondes</span></h2>
+        <p class="chapo">Les mots proposés, les accents remis, le dictionnaire,
+        les jeux et leurs cartes, le voyage en Guadeloupe et les trois
+        magazines.</p>
+        <p class="lien"><a href="ambassadeurs.html#video-promotion">Télécharger la vidéo pour la partager</a></p>
+      </div>
+      <video src="assets/video-promotion-klavye-kreyol-fr.mp4" poster="assets/video-promotion-apercu.jpg" width="1080" height="1920" controls playsinline preload="none" aria-label="Vidéo verticale de 50 secondes présentant Klavyé Kréyòl"></video>
     </div>
   </section>
 
