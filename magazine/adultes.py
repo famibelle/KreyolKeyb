@@ -237,10 +237,10 @@ def promo(numero, paysage, titre, chapo, contact, avatar, recu, saisie, defi, to
         + plus + f'<div class="app"><div class="finp">{bas}</div></div>')
 def folio(i, serie, geste):
     return f'<div class="folio {"d" if i % 2 or i == 2 else "g"}"><span><b>{i}</b></span>{serie}' + (f' · {geste}' if geste else '') + '</div>'
-def ecrire(ici, pages, titre, suite, serie='a1', numeros=None):
-    """[suite] : pour chaque page, le paysage de son bandeau et ce qu'on y fait. [numeros] : pour une maquette, les seules pages montrées."""
+def ecrire(ici, pages, titre, suite, serie='a1', numeros=None, dos=None):
+    """[suite] : pour chaque page, le paysage de son bandeau et ce qu'on y fait. [numeros] : pour une maquette, les seules pages montrées. [dos] : la quatrième de couverture d'un hors-série plus court."""
     numeros = numeros or range(1, 17)
-    corps, dos = '', max(16, *numeros)      # la quatrième de couverture : la dernière page d'un numéro complet
+    corps, dos = '', dos or max(16, *numeros)      # la quatrième de couverture : la dernière page d'un numéro complet
     for i, p, (lieu, geste) in zip(numeros, pages, suite):
         extra = {1: ' couv', dos: ' dos16'}.get(i, '')
         corps += f'<section class="page{extra}">' + p.replace('@D@', lieu) + (folio(i, titre.replace(', ', ' · '), geste) if 1 < i < dos else '') + '</section>'

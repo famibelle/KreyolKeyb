@@ -189,6 +189,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | « Ou pé pa », jamais « Ou pa pé » | Après « pé » (pouvoir), la négation suit : `an pé pa`. « Avoir peur » s'écrit `pè` : `pa pè` |
 | « Rimèd razyé » et des lieux spirituels dans le spécial des vœux | `memoire.page()` pour la plante et sa part de résistance, `memoire.lieux()` pour quatre lieux et leur texte ; seulement les lieux de la fiche retrouvés dans une autre source |
 | « Mémoire du pays » et « Le saviez-vous ? » dans les trois séries, à partir de janvier 2027, et dans le spécial du 31 décembre | `memoire.py`, § 2 |
+| La dernière page du spécial des vœux comme celle des autres numéros | `promo()` aussi dans un hors-série, avec des messages d'exemple dans le téléphone ; mentions légales en bas (`plus=`), et `dos` = numéro de la dernière page dans `ecrire()` |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
 

@@ -27,7 +27,7 @@ def table(y):
     return bord + nappe + f'<path d="M-4 {y}H214" stroke="#FFFBF0" stroke-width="1"/>' + ''.join(sol(x, y + 6, t * .34, 1.6) + decoupe(n, x, y + 6 - t * b, t, c) for n, x, t, c, b in fruits)
 
 # 1 couverture
-pages.append(couverture(('#16264F', '#FFE08A', '#FFF3D6'), 'Spécial', 'Le magazine du kréyòl guadeloupéen', '31 décembre 2026 · Gratuit', 'Les vœux en kréyòl', ['Souhaiter la bonne année', 'Dire ses résolutions', 'Une carte à remplir et à envoyer'], 'place_victoire_nuit', 88,
+pages.append(couverture(('#16264F', '#FFE08A', '#FFF3D6'), 'Spécial', 'Le magazine du kréyòl guadeloupéen', '31 décembre 2026 · Gratuit', 'Les vœux en kréyòl', ['Souhaiter la bonne année', 'Dire ses résolutions', 'Cinq messages prêts à envoyer'], 'place_victoire_nuit', 88,
     pp(LUDO, 31, 250, 1.12) + pp(TITIN, 81, 250, 1.12) + pp(ALBE, 131, 250, 1.12, inv=True) + pp(NINA, 181, 250, 1.12, inv=True) + table(250) + lucioles(16, 6, 122, 204, 178, 4)))
 
 # 2 souhaiter
@@ -107,15 +107,14 @@ pages.append(memoire.page("Rimèd razyé : l'arada", "Une herbe du bord des chem
     ('Dites non, au futur', ''.join(f'<p class="lig" style="margin:0;font-size:12pt;min-height:9.6mm;flex-wrap:nowrap"><span style="width:auto;white-space:nowrap">{i}. {KR(a)}</span><i></i></p>' for i, (a, _, _) in enumerate(NON, 1)) + f'<p style="margin:1.6mm 0 0;font-size:10.8pt">{KR("pé")} se place devant {KR("ké")}, page 3.</p>'),
     ' '.join(f'{i}. {r}' for i, (*_, r) in enumerate(NON, 1)), cadrage='50% 70%'))
 
-# 9 la carte
-ligne = lambda t, fr: f'<p class="lig"><span class="ou">{t}</span> <i></i><small>{fr}</small></p>'
-pages.append('<div class="rub seul">Votre carte de vœux</div>'
-    + '<p class="modemploi">Écrivez à la main, prenez la carte en photo, envoyez-la. Imprimée, elle se découpe en suivant le bord.</p>'
-    + f'<div class="b cvoeux" style="left:12mm;top:42mm;width:186mm;height:142mm">{decor("grande_anse_nuit", "position:absolute;inset:0;width:100%;height:100%", "50% 75%")}'
-    + svg('0 0 186 142', lucioles(14, 8, 30, 178, 62, 21), 'position:absolute;inset:0;width:100%;height:100%')
-    + f'<h2>{kr("Bon lanné")} {AN}&nbsp;!</h2><div class="papier4">' + ligne('Pour', 'le nom de la personne') + ligne(KR('An ka swété-w'), 'je te souhaite, je vous souhaite') + ligne(KR('An ké'), 'ma promesse pour cette année') + ligne('De la part de', 'votre nom') + '</div></div>'
-    + boite(12, 196, 186, 40, '<div class="inst">' + qr(PLAY + 'hs-n01', 'installer Klavyé Kréyòl Karukera') + f'<div><p><b style="font-size:15pt">Et par message ?</b></p><p>Avec le clavier Klavyé Kréyòl Karukera, la plupart des accents s\'ajoutent tout seuls. Gratuit, pour téléphone Android.</p><p>Trois magazines pour continuer : famibelle.github.io/KreyolKeyb</p></div></div>', 'jaune')
-    + mentions(243, 40, SOURCES, 'Lora et Source Sans 3', 12, 186, 'oursclair'))
+# 9 l'application, comme dans les numéros du mois (à la place de la carte à remplir, à la demande de Medhi, 28 décembre 2026)
+PHRASE = MSG[0][1]
+FIL = [('Nina', 'Bon lanné tout moun !', 'Bonne année tout le monde !'), ('Ludo', 'Mèsi, Nina. Ou menm osi !', 'Merci, toi aussi !'), ('Man Titin', 'An ké vin vwè-zòt dimanch.', 'Je viendrai vous voir dimanche.')]
+pages.append(promo('hs-n01', 'place_victoire_nuit', 'Vos vœux ? Écrivez-les.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
+    'La famille', svg('-16.5 -62 34 34', pp(TITIN, 0, 0, 1)), ''.join(f'<div class="recu"><b>{q}</b>{KR(a)}<small>{b}</small></div>' for q, a, b in FIL), kr('Bon lanné tout moun ! An ka swété-zòt') + ' <u>sant</u>',
+    f'<p>Répondez à toute la famille :</p><p>{KR(PHRASE)}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Recommencez avec un message de la page 5.</li></ol>', 35, PHRASE,
+    '<p><b>Pour continuer :</b> trois magazines chaque mois</p><p>famibelle.github.io/KreyolKeyb</p>', t=57, h=174, d=68, hd=88, pos='50% 100%', pied=240,
+    plus=mentions(241.5, 38, SOURCES, 'Lora et Source Sans 3', 12, 186, 'ours')).replace('Le défi du mois', 'Le défi du 31').replace('Six jeux', 'Sept jeux'))
 
 import adultes; adultes.CSS += '''
 .voeux .voc td{font-size:14pt;padding:2.1mm 2mm 2.1mm 0;line-height:1.2}.voeux .voc td:first-child{font-family:Lora;font-size:16pt}.voeux{padding-top:7mm}.kr,.voc td:first-child{color:#B31224}
@@ -124,11 +123,11 @@ import adultes; adultes.CSS += '''
 .reso{background:var(--ton)}.reso .mini{position:relative;height:44.4mm;overflow:hidden}.reso p{margin:2.4mm 3mm .8mm;font-size:14.4pt;line-height:1.18}.reso small{display:block;margin:0 3mm;font-size:11.4pt;line-height:1.2;color:#4A4234}
 .futur .q{margin:0;font-size:12.8pt;line-height:1.2}.futur .q small{white-space:nowrap;font-size:10.4pt;color:#4A4234}.futur .lig{min-height:7mm;margin:0 0 1.6mm}.mes .lig{min-height:10.4mm;font-size:16pt;margin-bottom:1.4mm}.mes .lig>b:first-child{color:var(--acc);font-family:Lora}
 .modemploi{position:absolute;left:12mm;top:24mm;width:186mm;margin:0;font-size:14pt;line-height:1.3;color:#3B3226}
-.cvoeux{overflow:hidden;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.18)}.b.cvoeux>h2:first-of-type{all:unset;position:absolute;left:0;right:0;top:8mm;text-align:center;font-family:Lora;font-weight:700;font-size:38pt;line-height:1;color:#FFF3D6}
-.papier4{position:absolute;left:14mm;right:14mm;bottom:9mm;background:#FFFDF5;padding:4mm 8mm 5mm;box-shadow:.7mm 1.1mm 0 rgba(16,32,42,.3)}.papier4 .lig{font-size:15pt;min-height:14mm;margin:0;position:relative;padding-bottom:4.4mm;flex-wrap:nowrap}.papier4 .lig small{position:absolute;right:0;bottom:0;font-size:9.4pt;color:#5A4B33}.papier4 .ou{width:auto;white-space:nowrap}
+.recu{background:#fff;border-radius:0 4mm 4mm 4mm;padding:1.2mm 4mm 1.5mm;margin:0 0 2mm;width:fit-content;max-width:72mm;line-height:1.2}.recu>b:first-child{display:block;font-size:10.4pt;color:#16264F}.recu small{display:block;font-size:10.4pt;color:#4A4234}.tel .fil{padding-top:3mm}.tel .qui{padding:2mm 4mm 1.4mm}.tel .qui svg{width:11mm;height:11mm}
+.dos16 .ours{background:none;border:0;padding:0!important}.dos16 .ours>h2:first-child{all:unset;display:block;font:700 12pt Lora;margin:0 0 1.2mm}.dos16 .leg{column-gap:6mm;font-size:7.8pt}
 .fond{background:var(--ton);padding:5mm 8mm!important;box-sizing:border-box}.env{margin:0 0 4.4mm}.env h3{margin:0 0 1mm;font:700 13pt/1.2 'Source Sans 3',SS;color:#16264F}
 .msg{position:relative;background:#DDF3D3;border-radius:3mm 0 3mm 3mm;padding:2.4mm 20mm 2.6mm 4mm;margin-left:14mm;font-size:16.4pt;line-height:1.2;box-shadow:.3mm .5mm 0 rgba(16,32,42,.22)}.msg small{display:block;font-size:12pt;color:#3E4A3C;margin-top:.6mm}.msg i{position:absolute;right:2.6mm;bottom:1.4mm;font:400 8.6pt 'Source Sans 3',SS;color:#4F5B52}
 '''
-SUITE = [('', ''), ('les_saintes_nuit', 'Souhaiter'), ('place_victoire_nuit', 'Promettre'), ('hydravion', 'Regarder'), ('', 'Envoyer'), ('', 'Offrir')]
+SUITE = [('', ''), ('les_saintes_nuit', 'Souhaiter'), ('place_victoire_nuit', 'Promettre'), ('hydravion', 'Regarder'), ('', 'Envoyer'), ('', '')]
 SUITE[5:5] = [('datcha', 'Se souvenir'), ('soufriere', 'Se recueillir'), ('case_paille', 'Transmettre')]
-ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 10))
+ecrire(ICI, pages, 'Klavyé Kréyòl, spécial 31 décembre', SUITE, 'hs', range(1, 10), 9)
