@@ -2475,10 +2475,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Nou enmé yo davwa yo ka fè moun ri.
 - [ ] An té las. Poutan, an maché jis la.
 - [ ] I ja ta, alò an ka rantré.
-- [ ] Sé van-la ki menné-y ?
-- [ ] Sé fwèt-la ki ka palé.
-- [ ] Sé mas-la ki ka fè timoun pè.
-- [ ] Sé zansèt an nou nou ka sonjé.
 
 **Page 3**
 
@@ -2547,6 +2543,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] nou ka tann yo.
 - [ ] Sé dèmen
 - [ ] Dapré mwen, sé
+- [ ] Sé van-la ki menné-y ?
 - [ ] Dapré mwen, sé…
 
 **Page 8**
@@ -2600,11 +2597,17 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] sé ti-poul-la
 
-**Page 19**
+**Page 18**
+
+- [ ] Sé fwèt-la ki ka palé.
+- [ ] Sé mas-la ki ka fè timoun pè.
+- [ ] Sé zansèt an nou nou ka sonjé.
+
+**Page 20**
 
 - [ ] Sé on krab !
 
-**Page 20**
+**Page 21**
 
 - [ ] Ès fò péyé pou vwè défilé-la ?
 - [ ] Ès timoun pé dansé tout lannuit ?
@@ -2613,7 +2616,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ès timoun konnèt istwa-lasa ?
 - [ ] Ès fò aprann kréyòl lékòl ?
 
-**Page 21**
+**Page 22**
 
 - [ ] Ou pito plim oben tanbou ?
 - [ ] Mwen, sé tanbou-la an enmé !
@@ -3454,7 +3457,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ka swété-w
 - [ ] swété-w
 - [ ] swété-zòt
-- [ ] Bon lanné
 
 **Page 3**
 
@@ -3483,6 +3485,8 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Bon lanné, vwazen ! Santé é kouraj pou tout moun.
 - [ ] Kouraj, zanmi. Lanné-lasa ké pli dou.
 - [ ] Klendenden-la limé !
+- [ ] Bon lanné tout moun !
+- [ ] Bon lanné tout moun ! An ka swété-zòt
 
 **Page 6**
 
@@ -3509,3 +3513,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] An ké obliyé.
 - [ ] Nou ké vann jaden-la.
 - [ ] Yo ké koupé pyébwa-la.
+
+**Page 9**
+
+- [ ] An ké vin vwè-zòt dimanch.
