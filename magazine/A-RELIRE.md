@@ -3452,9 +3452,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 **Page 5**
 
-- [ ] An ké ékri-w ankò.
-- [ ] Isidan, nou byen.
-- [ ] Fanmi-la ka voyé bonjou.
+- [ ] Bon lanné tout moun ! An ka swété-zòt santé é lapé.
+- [ ] Bon lanné ! Ou lwen, mé an ka sonjé-w.
+- [ ] Bon lanné, Grann ! An ké vin vwè-w dimanch.
+- [ ] Bon lanné, vwazen ! Santé é kouraj pou tout moun.
+- [ ] Kouraj, zanmi. Lanné-lasa ké pli dou.
 - [ ] Klendenden-la limé !
 
 **Page 6**
