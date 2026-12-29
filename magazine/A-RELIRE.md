@@ -2305,11 +2305,25 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Yo ké pati bonnè.
 - [ ] Si pa té ni pon, an té ké
 
+**Page 16**
+
+- [ ] Si an té ni tan, an té ké ay
+- [ ] Nou ka sonjé sé maren-la.
+- [ ] Kouté sé zwazo-la.
+- [ ] Difé-la pa ka mò.
+- [ ] Nou pa ka obliyé zòt.
+
 **Page 17**
+
+- [ ] Si nou té koupé bwa-la, krab-la té ké pati.
+- [ ] Si pa té ni rasin, tè-la té ké pati.
+- [ ] Si ou té vini, an té ké kontan.
+
+**Page 19**
 
 - [ ] Si an té on zwazo…
 
-**Page 18**
+**Page 20**
 
 - [ ] Ou ni rézon, mé fò nou
 - [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.

@@ -191,6 +191,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | « Rimèd razyé » et des lieux spirituels dans le spécial des vœux | `memoire.page()` pour la plante et sa part de résistance, `memoire.lieux()` pour quatre lieux et leur texte ; seulement les lieux de la fiche retrouvés dans une autre source |
 | « Mémoire du pays » et « Le saviez-vous ? » dans les trois séries, à partir de janvier 2027, et dans le spécial du 31 décembre | `memoire.py`, § 2 |
 | La dernière page du spécial des vœux comme celle des autres numéros | `promo()` aussi dans un hors-série, avec des messages d'exemple dans le téléphone ; mentions légales en bas (`plus=`), et `dos` = numéro de la dernière page dans `ecrire()` |
+| « Lieux spirituels » et « Mémoire du pays » dans le B1 n° 1 aussi, comme dans le spécial du 31 décembre | Pages 16 et 17 de `b1-n01`, qui passe à 20 pages ; les lieux et la plante suivent le thème du numéro |
 | « Grand-mère » s'écrit « gran manman » | En deux mots partout, ni « grann » ni « granmanman » |
 | Un édito dans chaque numéro, plus tard écrit par un invité | `editos.py` : texte de 50 mots environ, nom et qualité ; `edito('a1-n08')` page 2, sous le grand titre, à la place de l'introduction, et le sommaire en `'somed'`. Demander à Medhi qui est l'invité du numéro ; l'invité approuve son texte avant la mise en ligne ; ne jamais signer de son nom un texte qu'il n'a pas relu |
 | « Vou menm osi », jamais « ou menm osi » | Pour rendre un vœu ou un compliment, la forme pleine : `vou menm` (quatre fois dans le corpus, contre une) |
