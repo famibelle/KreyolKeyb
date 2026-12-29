@@ -14,7 +14,6 @@
 |---|---|---|---|
 | 15 juillet | Le kréyòl et le français sur un même clavier | Deux rangées de suggestions, kréyòl prioritaire ; quatre jours plus tard, essai du clavier avant activation | 7.1.0, 8.0.0 |
 | 11 août | 3 000 installations | « 100+ » le 1er août, « 1 000+ » le 3, 3 000 le 11 ; Canal 10 et Guadeloupe la 1ère fin juillet, France-Antilles le 4 août | `downloads.json`, dossier de presse |
-| 17 août | Écrire avec peu de gestes : une fiche pour les ergothérapeutes | 41 des 50 mots les plus fréquents proposés dès la première lettre ; ce n'est pas un dispositif médical | `docs/ergotherapie.html` |
 | 5 et 6 septembre | Un dictionnaire et deux nouveaux jeux pour la rentrée | 1 145 formes traduites, recherche dans les deux sens ; Fraz a twou, 389 phrases d'auteurs ; Mokwaré, 180 grilles | 11.0.0, 12.0.0, 20.0.0 |
 | 19 septembre | Les accents reviennent tout seuls, et les mots deviennent des cartes | Jamais un mot remplacé par un autre ; carnet Sanblé, révision Sonjé, sixième jeu ; plus aucune sauvegarde dans le cloud | 22.0.2, 22.1.0 |
 | 19 octobre | Trente lieux de Guadeloupe à collectionner | Faune, flore, saisons ; correction des fautes de frappe, tablettes, cartes à donner par QR code | 23.0.0, 23.1.0 |
@@ -23,11 +22,11 @@
 
 Le communiqué des magazines (29 décembre) est déjà écrit.
 
-Les sept premiers sont rédigés dans `docs/presse/`. Celui de Chalviraj attend l'accord de son auteur.
+Tous sauf le dernier sont rédigés dans `docs/presse/`. Celui de Chalviraj attend l'accord de son auteur.
 
 ## Passages à la télévision et dans la presse
 
-Canal 10 (juillet), Guadeloupe la 1ère (journal du 28 juillet, article du 30), France-Antilles Guadeloupe (4 août). Ils sont listés au bas de `docs/presse/index.html`. Tout autre passage est à ajouter.
+Canal 10 (juillet), Guadeloupe la 1ère (journal du 28 juillet, article du 30), France-Antilles Guadeloupe (4 août). Ils sont dans la chronologie de `docs/presse/index.html`. Tout autre passage est à ajouter.
 
 ## Vrais communiqués à venir, à la sortie sur le Play Store
 
@@ -39,6 +38,7 @@ Canal 10 (juillet), Guadeloupe la 1ère (journal du 28 juillet, article du 30), 
 
 ## À garder de côté
 
+- **Fiche pour les ergothérapeutes** (17 août) : communiqué retiré par Médhi.
 - **Campagne des 10 000 et réseau d'ambassadeurs** (12 juillet) : l'objectif n'est pas atteint, et le dernier relevé est ancien. À ressortir avec un chiffre frais.
 - **Mo an Karénaj** (4 août) : une phrase dans le communiqué de septembre suffit.
 - **Mesures face à Gboard** (17 août) et **clavier d'Apple** (19 septembre) : nos propres essais, sur des versions précises, et des concurrents nommés. Mieux en argument d'entretien.

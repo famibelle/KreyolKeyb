@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Communiqués de presse · Klavyé Kréyòl</title>
-<meta name="description" content="Les communiqués de presse de Potomitan™ sur le clavier et les magazines Klavyé Kréyòl, du plus récent au plus ancien.">
+<meta name="description" content="Les communiqués de presse et les passages dans les médias de Potomitan™, sur le clavier et les magazines Klavyé Kréyòl, du plus récent au plus ancien.">
 <link rel="icon" type="image/png" sizes="32x32" href="../assets/logo/klavye-logo-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="../assets/logo/klavye-logo-192.png">
 <link rel="apple-touch-icon" href="../assets/logo/klavye-logo-192.png">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="Klavyé Kréyòl Karukera">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Communiqués de presse">
-<meta property="og:description" content="Les communiqués de presse de Potomitan™ sur le clavier et les magazines Klavyé Kréyòl, du plus récent au plus ancien.">
+<meta property="og:description" content="Les communiqués de presse et les passages dans les médias de Potomitan™, sur le clavier et les magazines Klavyé Kréyòl, du plus récent au plus ancien.">
 <meta property="og:url" content="https://famibelle.github.io/KreyolKeyb/presse/">
 <meta property="og:image" content="https://famibelle.github.io/KreyolKeyb/presse/2026-12-magazines/partage.png">
 <meta property="og:image:width" content="1200">
@@ -57,14 +57,13 @@ footer{font-size:14px; color:var(--ink-soft); display:grid; gap:6px}
 footer a{color:var(--sea)}
 .theme-toggle{position:fixed; top:12px; right:12px}
 .mention{margin:0; font-size:15px; color:var(--ink-soft)}
-.medias{display:grid; gap:18px}
-.medias h2{font:700 30px/1.15 "Fredoka",sans-serif; margin:16px 0 0}
-.grille{display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:20px}
-.media{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; display:grid; gap:8px; align-content:start; min-width:0}
-.media video{width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; display:block}
-.media h3{font:600 21px/1.2 "Fredoka",sans-serif; margin:0}
-.media p{margin:0; font-size:16px; color:var(--ink-soft)}
+/* Un passage dans les médias : même carte, mais la vidéo se lit sur place. */
+.ligne{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.media{border-left:5px solid var(--sun)}
+.media video{width:100%; aspect-ratio:16/9; background:#000; display:block; align-self:center}
 .media a{color:var(--sea)}
+.une{margin:0; padding:28px 26px; background:var(--sun-soft); font:600 23px/1.35 "Fredoka",sans-serif; display:grid; align-content:center}
+@media (max-width:620px){.ligne{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -75,8 +74,8 @@ footer a{color:var(--sea)}
 
   <header>
     <div class="tete">Espace presse</div>
-    <h1>Communiqués <em>de presse</em></h1>
-    <p class="chapo">Le plus récent en premier, puis les <a href="#medias" style="color:var(--sea)">passages à la télévision et dans la presse</a>. Les faits clés et les visuels sont dans le <a style="color:var(--sea)" href="../presskit.html">dossier de presse</a>.</p>
+    <h1>Communiqués <em>et médias</em></h1>
+    <p class="chapo">Nos communiqués de presse et nos passages dans les médias, du plus récent au plus ancien. Les faits clés et les visuels sont dans le <a href="../presskit.html" style="color:var(--sea)">dossier de presse</a>.</p>
   </header>
 
   <ol class="editions" reversed>
@@ -136,17 +135,6 @@ footer a{color:var(--sea)}
       </a>
     </li>
     <li class="edition">
-      <a href="2026-08-ergotherapie.html">
-        <img src="2026-08-ergotherapie/partage.png" alt="Le clavier propose un mot, un toucher l'écrit en entier" width="1200" height="630" loading="lazy">
-        <div class="texte">
-          <span class="date">17 août 2026</span>
-          <h2>Écrire en kréyòl avec peu de gestes&nbsp;: une fiche pour les ergothérapeutes</h2>
-          <p>Une fiche pour les professionnels qui accompagnent des personnes gênées dans le geste.</p>
-          <span class="lire">Lire le communiqué →</span>
-        </div>
-      </a>
-    </li>
-    <li class="edition">
       <a href="2026-08-3000-installations.html">
         <img src="2026-08-3000-installations/partage.png" alt="Le clavier présenté à l'antenne de Canal 10" width="1200" height="630" loading="lazy">
         <div class="texte">
@@ -156,6 +144,36 @@ footer a{color:var(--sea)}
           <span class="lire">Lire le communiqué →</span>
         </div>
       </a>
+    </li>
+    <li class="edition media" id="medias">
+      <div class="ligne">
+        <blockquote class="une">«&nbsp;Si le créole guadeloupéen n'existe pas, petit à petit, on s'efface&nbsp;»</blockquote>
+        <div class="texte">
+          <span class="date">Presse écrite · 4 août 2026</span>
+          <h2>Dans France-Antilles Guadeloupe</h2>
+          <p>Un entretien avec Médhi Famibelle, par Stéphanie Vélin, dans l'édition papier et en ligne. <a href="https://www.guadeloupe.franceantilles.fr/actualite/economie/si-le-creole-guadeloupeen-nexiste-pas-petit-a-petit-on-sefface-1088477.php">Lire l'article</a></p>
+        </div>
+      </div>
+    </li>
+    <li class="edition media">
+      <div class="ligne">
+        <video controls preload="none" poster="../Medias/TV_Guadeloupe1ère_poster.jpg" aria-label="Extrait du journal de Guadeloupe la 1ère"><source src="../Medias/TV_Guadeloupe1ère.mp4" type="video/mp4"></video>
+        <div class="texte">
+          <span class="date">Télévision · 28 juillet 2026</span>
+          <h2>Au journal de Guadeloupe la 1ère</h2>
+          <p>«&nbsp;Karukéra&nbsp;: on jan pou maké kréyòl-la&nbsp;», dans <i>Guadeloupe Soir 19h30</i>, avec le témoignage d'un utilisateur. <a href="https://la1ere.franceinfo.fr/guadeloupe/programme-video/la1ere_guadeloupe_guadeloupe-soir-19h30/diffusion/8682591-emission-du-mardi-28-juillet-2026.html">Voir le journal complet</a>, ou <a href="https://la1ere.franceinfo.fr/guadeloupe/klavye-kreyol-karukera-l-appli-pour-smartphone-qui-facilite-la-redaction-de-messages-en-creole-guadeloupeen-1723969.html">lire l'article du 30 juillet</a>, par Nadine Fadel et Rudy Rilcy.</p>
+        </div>
+      </div>
+    </li>
+    <li class="edition media">
+      <div class="ligne">
+        <video controls preload="none" poster="../Medias/TV_Canal10_poster.jpg" aria-label="Extrait du sujet de Canal 10"><source src="../Medias/TV_Canal10.mp4" type="video/mp4"></video>
+        <div class="texte">
+          <span class="date">Télévision · juillet 2026</span>
+          <h2>Sur Canal 10</h2>
+          <p>«&nbsp;Une application intuitive pour écrire en créole&nbsp;», sujet Tech, avec une démonstration du clavier à l'antenne.</p>
+        </div>
+      </div>
     </li>
     <li class="edition">
       <a href="2026-07-bilingue.html">
@@ -170,34 +188,6 @@ footer a{color:var(--sea)}
     </li>
   </ol>
   <p class="mention">Les communiqués de juillet à novembre 2026 ont été rédigés en décembre 2026. Leur date est celle du fait annoncé.</p>
-
-  <section class="medias" id="medias">
-    <h2>À la télévision et dans la presse</h2>
-    <div class="grille">
-      <article class="media">
-        <video controls preload="none" poster="../Medias/TV_Guadeloupe1ère_poster.jpg" aria-label="Extrait du journal de Guadeloupe la 1ère"><source src="../Medias/TV_Guadeloupe1ère.mp4" type="video/mp4"></video>
-        <span class="date">Télévision · 28 juillet 2026</span>
-        <h3>Guadeloupe la 1ère</h3>
-        <p>« Karukéra&nbsp;: on jan pou maké kréyòl-la », dans <i>Guadeloupe Soir 19h30</i>, avec le témoignage d'un utilisateur. <a href="https://la1ere.franceinfo.fr/guadeloupe/programme-video/la1ere_guadeloupe_guadeloupe-soir-19h30/diffusion/8682591-emission-du-mardi-28-juillet-2026.html">Voir le journal complet</a></p>
-      </article>
-      <article class="media">
-        <video controls preload="none" poster="../Medias/TV_Canal10_poster.jpg" aria-label="Extrait du sujet de Canal 10"><source src="../Medias/TV_Canal10.mp4" type="video/mp4"></video>
-        <span class="date">Télévision · juillet 2026</span>
-        <h3>Canal 10</h3>
-        <p>«&nbsp;Une application intuitive pour écrire en créole&nbsp;», sujet Tech, avec une démonstration du clavier à l'antenne.</p>
-      </article>
-      <article class="media">
-        <span class="date">Presse écrite · 4 août 2026</span>
-        <h3>France-Antilles Guadeloupe</h3>
-        <p><a href="https://www.guadeloupe.franceantilles.fr/actualite/economie/si-le-creole-guadeloupeen-nexiste-pas-petit-a-petit-on-sefface-1088477.php">«&nbsp;Si le créole guadeloupéen n'existe pas, petit à petit, on s'efface&nbsp;»</a>, un entretien avec Médhi Famibelle, par Stéphanie Vélin.</p>
-      </article>
-      <article class="media">
-        <span class="date">Article web · 30 juillet 2026</span>
-        <h3>la1ere.franceinfo.fr</h3>
-        <p><a href="https://la1ere.franceinfo.fr/guadeloupe/klavye-kreyol-karukera-l-appli-pour-smartphone-qui-facilite-la-redaction-de-messages-en-creole-guadeloupeen-1723969.html">«&nbsp;Klavyé Kréyòl Karukera, l'appli. pour smartphone qui facilite la rédaction de messages en créole guadeloupéen&nbsp;»</a>, par Nadine Fadel et Rudy Rilcy.</p>
-      </article>
-    </div>
-  </section>
 
   <footer>
     <p>Potomitan™, Teknoloji pou tout moun.</p>
