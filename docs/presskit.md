@@ -14,6 +14,7 @@ lang: fr
     <div class="menu-panel">
       <a href="corpus.html">Le corpus en chiffres</a>
       <a href="presskit.html" aria-current="page">Dossier de presse</a>
+      <a href="presse/">Communiqués de presse</a>
       <a href="partenaires.html">Partenariats institutionnels</a>
       <a href="notes_techniques.html">Notes techniques</a>
       <a href="https://github.com/famibelle/KreyolKeyb">Code source</a>
@@ -58,6 +59,10 @@ lang: fr
 # Dossier de presse : Klavyé Kréyòl Karukera
 
 *Dernière mise à jour : 30 septembre 2026*
+
+**Dernier communiqué, 29 décembre 2026** : [un magazine gratuit pour apprendre
+le kréyòl guadeloupéen](presse/2026-12-magazines.html).
+[Tous les communiqués de presse](presse/)
 
 ## En une phrase
 
@@ -139,7 +144,7 @@ claviers standards.
 
 | Média | Date | Format | Sujet |
 |---|---|---|---|
-| Canal 10 | juillet 2026 | Télévision, sujet Tech | « Une application intuitive pour écrire en créole » |
+| Canal 10 | 25/07/2026 | Télévision, sujet Tech | « Une application intuitive pour écrire en créole » |
 | Guadeloupe la 1ère (France Télévisions) | 28/07/2026 | Télévision, *Guadeloupe Soir 19h30* | [« Karukéra : on jan pou maké kréyòl-la »](https://la1ere.franceinfo.fr/guadeloupe/programme-video/la1ere_guadeloupe_guadeloupe-soir-19h30/diffusion/8682591-emission-du-mardi-28-juillet-2026.html) |
 | la1ere.franceinfo.fr | 30/07/2026 | Article web | [« Klavyé Kréyòl Karukera, l'appli. pour smartphone qui facilite la rédaction de messages en créole guadeloupéen »](https://la1ere.franceinfo.fr/guadeloupe/klavye-kreyol-karukera-l-appli-pour-smartphone-qui-facilite-la-redaction-de-messages-en-creole-guadeloupeen-1723969.html) |
 | France-Antilles Guadeloupe | 04/08/2026 | Presse écrite, entretien | [« Si le créole guadeloupéen n'existe pas, petit à petit, on s'efface »](https://www.guadeloupe.franceantilles.fr/actualite/economie/si-le-creole-guadeloupeen-nexiste-pas-petit-a-petit-on-sefface-1088477.php) |
@@ -619,6 +624,7 @@ fetch('stats/downloads.json').then(function(r){ return r.json(); }).then(functio
       <strong>Le projet</strong>
       <a href="corpus.html">Le corpus en chiffres</a>
       <a href="presskit.html" aria-current="page">Dossier de presse</a>
+      <a href="presse/">Communiqués de presse</a>
       <a href="partenaires.html">Partenariats institutionnels</a>
       <a href="notes_techniques.html">Notes techniques</a>
       <a href="ergotherapie.html">Fiche ergothérapie</a>
