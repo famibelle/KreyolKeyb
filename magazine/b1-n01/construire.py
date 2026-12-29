@@ -22,11 +22,11 @@ def ph(p, fr): return f'{KR(p)}<small>{fr}</small>'
 maj = lambda a: a[0].upper() + a[1:]
 
 # 1 couverture
-pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le magazine pour discuter en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Sauver la mangrove', ['Pour ou contre ?', 'Si, et tout devient possible', 'Quatre palétuviers à reconnaître'], 'grand_cul_de_sac_haut', 96,
+pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le magazine pour discuter en kréyòl guadeloupéen', 'N° 1 · Mensuel · Gratuit', 'Sauver la mangrove', ['Visiter, ou laisser en paix ?', 'Si, et tout devient possible', 'Quatre palétuviers à reconnaître'], 'grand_cul_de_sac_haut', 96,
     sol(108, 281, 62, 4) + decoupe('krab', 108, 238, 128, '#3D7FB5')))
 
 # 2 édito et sommaire
-SOM = [(3, 'Ils la défendent', 'Six phrases pour la mangrove'), (4, 'Pour ou contre', 'Un magasin dans la mangrove ?'), (5, 'Oui, oui mais, non', 'Neuf façons de répondre'), (6, 'La règle du numéro', 'Si, et tout devient possible'), (7, 'À vous de relier', 'Six phrases coupées en deux'), (8, 'Dire poliment', 'Je voudrais, on pourrait'), (9, 'Le bon ton', 'Cinq situations'),
+SOM = [(3, 'Ils la défendent', 'Six phrases pour la mangrove'), (4, 'Deux avis', 'Visiter la mangrove ?'), (5, 'Oui, oui mais, non', 'Neuf façons de répondre'), (6, 'La règle du numéro', 'Si, et tout devient possible'), (7, 'À vous de relier', 'Six phrases coupées en deux'), (8, 'Dire poliment', 'Je voudrais, on pourrait'), (9, 'Le bon ton', 'Cinq situations'),
        (10, 'Lecture', 'Les quatre palétuviers'), (12, "L'orthographe", "Deux façons de s'écrire"), (13, "À vous d'écrire", 'Un message à la mairie'), (14, 'An tan lontan', 'Traverser la Rivière Salée'), (16, 'Lieux spirituels', "Là où l'on baisse la voix"), (17, 'Mémoire du pays', 'Le palétuvier rouge'), (18, 'Mots croisés et solutions', 'Onze mots du numéro'), (19, 'La carte du numéro', 'Klendenden, et la mangrove'), (20, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('grand_cul_de_sac', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(ALBE, 26, 293, 1.05, inv=True, geste='montrer'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 18, f'<div class="moien">{kr("Bonjou !")}</div>') + edito('b1-n01')
  + boite(76, 91, 122, 133, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'somed')
@@ -48,23 +48,24 @@ pages.append(rub('Ils la défendent', 'Six phrases pour la mangrove', "Deux voix
 kr('lanati')
 
 # 4 pour ou contre
-POUR = [('Moun ké touvé travay.', 'Des gens trouveront du travail.'), ('Nou bizwen on magazen isit.', "Nous avons besoin d'un magasin ici."), ("Nou pé ké ni pou ay Lapwent.", "Nous n'aurons plus à aller à Pointe-à-Pitre."), ('Ni mangwòv toupatou Gwadloup !', 'Il y a de la mangrove partout en Guadeloupe !')]
-CONTRE = [('Mangwòv-la ka pwotéjé nou.', 'La mangrove nous protège.'), ('Ola sé krab-la ké ay ?', 'Où iront les crabes ?'), ('Lè on siklon ké vin, dlo-la ké monté.', "Quand un cyclone viendra, l'eau montera."), ('Pyébwa-la ka mèt tan pou vini gran.', "Un arbre met du temps à grandir.")]
+# Tout le monde ici veut protéger la mangrove : on ne débat pas de sa destruction (Medhi, 29 décembre 2026)
+POUR = [('Lè ou konnèt, ou ka pwotéjé.', 'Quand on connaît, on protège.'), ('Timoun ké aprann non a sé pyébwa-la.', 'Les enfants apprendront le nom des arbres.'), ('Nou ké vwè sé zwazo-la.', 'Nous verrons les oiseaux.'), ('Sa ka bay moun travay.', 'Cela donne du travail à des gens.')]
+CONTRE = [('Motè-la ka fè zwazo-la pati.', "Le moteur fait partir l'oiseau."), ('Moun ka lésé plastik.', 'Des gens laissent du plastique.'), ('Lésé ti pwason-la trankil.', 'Laissez le petit poisson tranquille.'), ('Mangwòv-la pa bizwen nou.', "La mangrove n'a pas besoin de nous.")]
 AVIS = [('Dapré mwen, sé on bon lidé.', "D'après moi, c'est une bonne idée."), ('An ka kwè ou ni rézon.', 'Je crois que tu as raison.'), ('Mwen, an pa dakò.', "Moi, je ne suis pas d'accord.")]
 col = lambda x, t, l, cls: boite(x, 118, 90, 90, f'<h2>{t}</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in l), 'avis ' + cls)
-pages.append(rub('Pour ou contre', 'Un magasin dans la mangrove ?', "On veut abattre des palétuviers pour construire. Bonne idée ?", h=97, pos='50% 100%',
+pages.append(rub('Deux avis', 'Visiter la mangrove ?', "Tous veulent la protéger. Faut-il y emmener du monde, ou la laisser en paix ?", h=97, pos='50% 100%',
       corps=pp(LUDO, 22, 104, .92) + pp(TITIN, 47, 104, .92, geste='parler') + pp(NINA, 161, 104, .92, inv=True) + pp(ALBE, 186, 104, .92, inv=True))
- + bulle(ph("Fò nou ni travay !", "Il nous faut du travail !"), 'left:68mm;top:40mm;max-width:60mm', ('g', 10, 'bas', .75))
- + bulle(ph("Wi, mé ola sé pwason-la ké viv ?", "Oui, mais où vivront les poissons ?"), 'left:72mm;top:64mm;width:66mm', ('d', 8, 'bas', .75))
- + col(12, 'Pour', POUR, 'pour') + col(108, 'Contre', CONTRE, 'contre')
+ + bulle(ph("Annou montré-yo mangwòv-la !", "Montrons-leur la mangrove !"), 'left:68mm;top:40mm;max-width:60mm', ('g', 10, 'bas', .75))
+ + bulle(ph("Wi, mé san motè !", "Oui, mais sans moteur !"), 'left:72mm;top:64mm;width:66mm', ('d', 8, 'bas', .75))
+ + col(12, 'La visiter', POUR, 'pour') + col(108, 'La laisser en paix', CONTRE, 'pour')
  + boite(12, 218, 90, 63, '<h2>Pour donner votre avis</h2>' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in AVIS), 'jaune avis')
- + boite(108, 218, 90, 63, '<h2><span class="cr">✎</span> Et vous ?</h2><p>Répondez à une phrase de chaque colonne, à voix haute. Puis écrivez votre avis :</p>' + '<p class="lig"><i></i></p>' * 2 + '<p class="src">Le projet et le débat sont imaginaires.</p>', 'exo'))
+ + boite(108, 218, 90, 63, '<h2><span class="cr">✎</span> Et vous ?</h2><p>Répondez à une phrase de chaque colonne, à voix haute. Puis écrivez votre avis :</p>' + '<p class="lig"><i></i></p>' * 2 + '<p class="src">La discussion est imaginaire.</p>', 'exo'))
 
 # 5 répondre
 OUI = [('Wi, ou ni rézon !', 'Oui, tu as raison !'), ('An dakò èvè-w.', "Je suis d'accord avec toi."), ('Sé vré, ou byen di sa.', "C'est vrai, tu l'as bien dit.")]
 MAIS = [('Ou ni rézon, mé sé pa tout.', "Tu as raison, mais ce n'est pas tout."), ('Pétèt, mé an pa sèten.', "Peut-être, mais je n'en suis pas sûr."), ('Sé on bon lidé, mé i chè.', "C'est une bonne idée, mais elle est chère.")]
 NON = [('An pa dakò èvè-w.', "Je ne suis pas d'accord avec toi."), ('Awa, ou pa ni rézon.', "Non, tu n'as pas raison."), ('Awa, sé pa vré menm !', "Non, ce n'est pas vrai du tout !")]
-QUE = [('Ès fò nou koupé pyébwa pou fè chimen ?', 'Faut-il couper des arbres pour faire des routes ?'), ('Ès ni twòp loto Gwadloup ?', 'Y a-t-il trop de voitures en Guadeloupe ?')]
+QUE = [('Ès fò nou planté plis pyébwa ?', "Faut-il planter plus d'arbres ?"), ('Ès ni twòp loto Gwadloup ?', 'Y a-t-il trop de voitures en Guadeloupe ?')]
 band = lambda y, t, l, cls: boite(12, y, 186, 38, f'<h2>{t}</h2><div class="tri">' + ''.join(f'<p>{ph(a, b)}</p>' for a, b in l) + '</div>', 'avis ' + cls)
 pages.append(rub('Oui, oui mais, non', 'Neuf façons de répondre', 'Une bonne réponse commence souvent par un pas vers l\'autre. Choisissez la vôtre.')
  + band(64, 'Oui', OUI, 'pour') + band(110, 'Oui, mais…', MAIS, 'mais') + band(156, 'Non', NON, 'contre')
@@ -187,7 +188,7 @@ pages.append(memoire.page('Le palétuvier rouge', "On l'appelle aussi le mangle 
     [('rasin', 'la racine', 63, 122, 26)],
     ('Le bois, l\'écorce, les filets', f"<p>Son écorce est pleine de <b>tanin</b>, une matière brun-rouge. Aux Antilles, elle servait autrefois à tanner les peaux et à teindre les filets de pêche. Son bois finissait dans le feu.</p><p>André Alidor le rappelle à la mangrove : {Q("Moun té ka pran bwa a'w pou yo té fè zafè a yo")}. Les gens prenaient ton bois pour leurs affaires.</p><p style='margin:0'>On raconte aussi que des marrons, ces esclaves en fuite, s'y sont cachés.</p>"),
     [('palétivyé', 'le palétuvier'), ('rasin', 'la racine'), ('bwa', 'le bois'), ('chabòn', 'le charbon'), ('difé', 'le feu'), ('wouj', 'rouge'), ('koupé', 'couper')],
-    ('Prendre, ou laisser ?', f"<p style='margin:0 0 1mm'>{Q('Ni moun ka koupé enpè branch a palétivyé gri pou mofwazé yo an chabòn.')} Des gens coupent des branches de palétuvier gris pour en faire du charbon, dit Marga Anzala.</p><p style='margin:0'>Un peu, ou pas du tout ? Votre avis, avec {KR('dapré mwen')}.</p>"),
+    ('Et aujourd\'hui ?', f"<p style='margin:0 0 1mm'>{Q('Ni moun ka koupé enpè branch a palétivyé gri pou mofwazé yo an chabòn.')} Des gens coupent des branches de palétuvier gris pour en faire du charbon, dit Marga Anzala.</p><p style='margin:0'>Comment leur dire d'arrêter, sans les fâcher ? Essayez, avec {KR('Ou té ké pé…')}</p>"),
     ('Du projet au rêve', '<p style="margin:0 0 1.4mm">Ajoutez ' + KR('té') + ', puis ' + KR('té ké') + ' (page 6).</p>' + ''.join(f'<p style="margin:0 0 1.3mm;line-height:1.16"><span class="kr">{i}. {a.format(trou(8), trou(13))}</span><small style="display:block;font-size:10.4pt">{f}</small></p>' for i, (a, f) in enumerate(REVE, 1))),
     ' '.join(f'{i}. {a.format("té", "té ké")}' for i, (a, _) in enumerate(REVE, 1)), cadrage='50% 45%'))
 
@@ -217,8 +218,8 @@ pages.append(rub('La carte du numéro', 'Klendenden, la luciole', h=106, pos='0%
 # 20 l'application : touches comptées par clavier.js
 PHRASE = 'Ou ni rézon, mé fò nou pwotéjé mangwòv-la'
 pages.append(promo('b1-n01', 'grand_cul_de_sac_haut', 'Vous avez un avis ?<br>Écrivez-le.', 'Un clavier qui connaît les mots du kréyòl, et qui vous souffle la suite.',
-    'Ludo', svg('-16.5 -60 34 34', pp(LUDO, 0, 0, 1)), f'<p class="kr">{kr("Nou bizwen on magazen isit !")}</p>', kr('Ou ni rézon, mé fò nou') + ' <u>pwot</u>',
-    f'<p>Ludo n\'est pas de votre avis. Répondez-lui :</p><p>{KR(PHRASE + ".")}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Ajoutez votre argument.</li></ol>', 22, PHRASE,
+    'Ludo', svg('-16.5 -60 34 34', pp(LUDO, 0, 0, 1)), f'<p class="kr">{kr("An vlé vwè mangwòv-la !")}</p>', kr('Ou ni rézon, mé fò nou') + ' <u>pwot</u>',
+    f'<p>Ludo veut y aller tout de suite. Répondez-lui :</p><p>{KR(PHRASE + ".")}</p><ol><li>Tapez les premières lettres.</li><li>Touchez le mot dès qu\'il apparaît.</li><li>Ajoutez votre argument.</li></ol>', 22, PHRASE,
     '<p><b>Le mois prochain :</b> le travail</p><p>famibelle.github.io/KreyolKeyb</p>', pos='0% 100%'))
 
 CSS_B1 = '''.treize .som{padding:.55mm 0 .7mm}.treize .som>div{line-height:1.12}.treize .som strong{font-size:12.4pt;line-height:1.1}.treize .som div span{font-size:11pt;line-height:1.1;display:block}.treize .som>b{font-size:15.6pt;line-height:1.1;height:9mm}.ep{display:flex;gap:5mm;margin-bottom:4.6mm}.ep>b{font-family:Lora;font-size:30pt;line-height:.9;color:var(--acc);width:9mm;flex:none}.ep .kr{font-size:15.4pt;line-height:1.22;display:block}.ep small{display:block;font-size:12pt;line-height:1.2;color:#4A4234;margin-top:.8mm}.voc.un td{padding:.9mm 0}.voc.un b{display:block;line-height:1.15}.voc.un small{font-size:11pt;color:#4A4234;font-weight:400;display:block;line-height:1.15}.reg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6mm}
