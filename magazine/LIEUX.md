@@ -39,7 +39,7 @@ Le fond vient de *Scènes des Antilles antan lontan*, HC Éditions, 2009, redit 
 
 - **A1, n° 1, p. 14 et 15** : le marché couvert, la charpente de métal, les ignames, les balais en latanier, la fontaine restaurée et la misère, p. 96 et 97 ; les marchandes, p. 110 et 111. Photos : « La Guadeloupe illustrée », n° 131 (partie droite) et 162.
 - **A2, n° 1, p. 14 et 15** : l'arrivée du bateau, les habits blancs, l'attente, p. 68. Photos : Les Saintes et Basse-Terre, p. 68, série non identifiée ; « La Guadeloupe illustrée », n° 46, p. 71.
-- **B1, n° 1, p. 14 et 15** : le bac, le pont posé sur des flotteurs, p. 70 et 71. Photos : le pont (partie gauche) et la gabare de la Rivière Salée, série non identifiée. Le livre ne date pas le pont : aucune date imprimée.
+- **B1, n° 1, p. 14 et 15** : le bac, le pont posé sur des flotteurs, p. 70 et 71. Photos : le pont (partie gauche) et la gabare de la Rivière Salée, série non identifiée. Le livre ne date pas le pont : aucune date imprimée. Le pont de la Gabarre doit son nom à ce bac (PSS-Archi, Outremers 360, lus en résumé seulement) ; le pont s'écrit avec deux « r ». Date du pont suivant contradictoire (1929 ou 1950) : non imprimée.
 - **Spécial 31 décembre, p. 4 et 5** : paquebot, goélette, hydravion postal et attente des lettres, p. 74 et 75. Photos : « La Guadeloupe illustrée », n° 182 à confirmer (le « Normandie ») et n° 85 (le « Lillian »).
 
 Droits : « La Guadeloupe illustrée », 1907 à 1910, sans photographe connu. Pour les quatre cartes sans série identifiée, aucun nom n'est lisible sur la reproduction : **chercher l'éditeur au dos ou aux Archives départementales** (cote 5 FI). Phos (mort en 1931) serait libre ; Boisel a réédité ses clichés.
