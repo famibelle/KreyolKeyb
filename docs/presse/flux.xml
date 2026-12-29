@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Généré par scripts/generate_press_feed.py : ne pas modifier à la main. -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Klavyé Kréyòl : communiqués et médias</title>
+    <link>https://famibelle.github.io/KreyolKeyb/presse/</link>
+    <atom:link href="https://famibelle.github.io/KreyolKeyb/presse/flux.xml" rel="self" type="application/rss+xml"/>
+    <description>Les communiqués de presse et les passages dans les médias de Klavyé Kréyòl, le clavier et le magazine pour le kréyòl guadeloupéen.</description>
+    <language>fr</language>
+    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 -0400</lastBuildDate>
+    <item>
+      <title>« Bon lanné ! » : un magazine gratuit pour apprendre le kréyòl guadeloupéen</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-12-magazines.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-12-magazines.html</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Un magazine mensuel gratuit, en trois niveaux, et un numéro spécial pour les vœux du 31 décembre.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-12-magazines/partage.png" length="479466" type="image/png"/>
+    </item>
+    <item>
+      <title>La Guadeloupe en papier découpé, sur des cartes à collectionner</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-11-papier-decoupe.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-11-papier-decoupe.html</guid>
+      <pubDate>Sun, 08 Nov 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Trente lieux de Guadeloupe redessinés en papier découpé, puis deux nouveaux. Communiqué rédigé en décembre 2026 ; la date est celle du fait annoncé.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-11-papier-decoupe/partage.png" length="259049" type="image/png"/>
+    </item>
+    <item>
+      <title>Trente lieux de Guadeloupe à collectionner en apprenant le kréyòl</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-10-trente-lieux.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-10-trente-lieux.html</guid>
+      <pubDate>Mon, 19 Oct 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Des cartes de vocabulaire qui s'ouvrent sur l'archipel, et que l'on peut donner. Communiqué rédigé en décembre 2026 ; la date est celle du fait annoncé.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-10-trente-lieux/partage.png" length="269155" type="image/png"/>
+    </item>
+    <item>
+      <title>Kréyòl guadeloupéen : les accents reviennent tout seuls</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-09-accents-et-cartes.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-09-accents-et-cartes.html</guid>
+      <pubDate>Sat, 19 Sep 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Le clavier rétablit les accents, et les mots trouvés deviennent des cartes. Communiqué rédigé en décembre 2026 ; la date est celle du fait annoncé.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-09-accents-et-cartes/partage.png" length="126278" type="image/png"/>
+    </item>
+    <item>
+      <title>Un dictionnaire et deux nouveaux jeux pour apprendre le kréyòl</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-09-dictionnaire-et-jeux.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-09-dictionnaire-et-jeux.html</guid>
+      <pubDate>Sat, 05 Sep 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Klavyé Kréyòl Karukera traduit ses mots et ajoute deux jeux. Communiqué rédigé en décembre 2026 ; la date est celle du fait annoncé.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-09-dictionnaire-et-jeux/partage.png" length="82813" type="image/png"/>
+    </item>
+    <item>
+      <title>3 000 installations pour le clavier kréyòl guadeloupéen</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-08-3000-installations.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-08-3000-installations.html</guid>
+      <pubDate>Tue, 11 Aug 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Le cap a été franchi deux semaines après le journal de Guadeloupe la 1ère. Communiqué rédigé en décembre 2026 ; la date est celle du fait annoncé.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-08-3000-installations/partage.png" length="256217" type="image/png"/>
+    </item>
+    <item>
+      <title>Dans France-Antilles Guadeloupe</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/#france-antilles</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/#france-antilles</guid>
+      <pubDate>Tue, 04 Aug 2026 08:00:00 -0400</pubDate>
+      <category>Presse écrite</category>
+      <description>Presse écrite · 4 août 2026. Un entretien avec Médhi Famibelle, par Stéphanie Vélin, dans l'édition papier et en ligne. Lire l'article</description>
+    </item>
+    <item>
+      <title>Au journal de Guadeloupe la 1ère</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/#guadeloupe-la-1ere</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/#guadeloupe-la-1ere</guid>
+      <pubDate>Tue, 28 Jul 2026 08:00:00 -0400</pubDate>
+      <category>Télévision</category>
+      <description>Télévision · 28 juillet 2026. « Karukéra : on jan pou maké kréyòl-la », dans Guadeloupe Soir 19h30, avec le témoignage d'un utilisateur. Voir le journal complet, ou lire l'article du 30 juillet, par Nadine Fadel et Rudy Rilcy.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/Medias/TV_Guadeloupe1%C3%A8re_poster.jpg" length="18384" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Sur Canal 10</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/#canal-10</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/#canal-10</guid>
+      <category>Télévision</category>
+      <description>Télévision · juillet 2026. « Une application intuitive pour écrire en créole », sujet Tech, avec une démonstration du clavier à l'antenne.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/Medias/TV_Canal10_poster.jpg" length="22965" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Écrire en kréyòl et en français sans changer de clavier</title>
+      <link>https://famibelle.github.io/KreyolKeyb/presse/2026-07-bilingue.html</link>
+      <guid isPermaLink="true">https://famibelle.github.io/KreyolKeyb/presse/2026-07-bilingue.html</guid>
+      <pubDate>Wed, 15 Jul 2026 08:00:00 -0400</pubDate>
+      <category>Communiqué de presse</category>
+      <description>Deux rangées de suggestions, et le kréyòl d'abord. Communiqué rédigé en décembre 2026 ; la date est celle du fait annoncé.</description>
+      <enclosure url="https://famibelle.github.io/KreyolKeyb/presse/2026-07-bilingue/partage.png" length="130904" type="image/png"/>
+    </item>
+  </channel>
+</rss>
