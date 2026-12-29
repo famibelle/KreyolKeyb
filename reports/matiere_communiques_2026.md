@@ -26,7 +26,7 @@ Tous sauf le dernier sont rédigés dans `docs/presse/`. Celui de Chalviraj atte
 
 ## Passages à la télévision et dans la presse
 
-Canal 10 (juillet), Guadeloupe la 1ère (journal du 28 juillet, article du 30), France-Antilles Guadeloupe (4 août). Ils sont dans la chronologie de `docs/presse/index.html`. Tout autre passage est à ajouter.
+Canal 10 (25 juillet), Guadeloupe la 1ère (journal du 28 juillet, article du 30), France-Antilles Guadeloupe (4 août). Ils sont dans la chronologie de `docs/presse/index.html`. Tout autre passage est à ajouter.
 
 ## Vrais communiqués à venir, à la sortie sur le Play Store
 
