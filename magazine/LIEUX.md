@@ -578,3 +578,11 @@ Lu dans des résultats de recherche, pas sur les pages elles-mêmes : à relire 
 - **Charbon de palétuvier gris** : Marga Anzala, « Zyé a Mangrov'la », cité au mot près. **Le bois pris dans la mangrove** : André Alidor, cité au mot près.
 - **La mangrove, refuge de marrons** : arbredelannee.com (« Le palétuvier de Jarry ») et un ouvrage de l'IRD sur les mangroves en général. Aucun historien trouvé pour la Guadeloupe, d'où « on raconte que ».
 - Les usages médicinaux trouvés ne sont pas imprimés.
+
+## B1 n° 1, pages 18 et 19 : les animaux de la mangrove (29 décembre 2026, lu dans des résumés de recherche, pages non ouvertes)
+
+- **« Crabe à barbe » en Guadeloupe, « mantou » en Martinique** (*Ucides cordatus*), longues soies sur les pattes du mâle, courtes chez la femelle, sols vaseux, terrier au pied des arbres : fr.wikipedia.org « Ucides cordatus », atlas.karunati.fr, onf.fr (interreg mangroves). « Krab a bab », « babèt » : corpus Potomitan, dialogue entre Léontin et Dèdèt. « Mantou » y figure aussi.
+- **Environ huit feuilles sur dix, nord du Brésil** : 81 % de la litière produite, Nordhaus et al., Marine Biology, 2006 (doi 10.1007/s00227-006-0597-5). Mesuré au Brésil, pas en Guadeloupe : le dire.
+- **Trop chassé, en déclin** : guadeloupe-parcnational.fr, « À Pâques, protégeons nos crabes ! ». **Aucune date d'interdiction imprimée** : les sources se contredisent (16 mai au 30 septembre, ou 1er octobre au 20 décembre dans un projet).
+- **Huître de palétuvier** sur les racines du palétuvier rouge, découverte à marée basse, présente au Grand Cul-de-Sac Marin : archimer.ifremer.fr. **Aigrettes en dortoir la nuit dans la mangrove** : Parc national. **Rôle de nurserie** : fiche Ramsar n° 642.
+- **Décor sans raton laveur** (`grand_cul_de_sac_net`) : demande de Medhi, l'animal est introduit et envahissant. Dessiné par l'application, l'espèce retirée du lieu dans une copie.

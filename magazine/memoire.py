@@ -479,3 +479,48 @@ def prison_figuier():
     o += pose('M40 13L42 2H47L49 13Q45 9.6 40 13Z', r) + pose('M16 5C14-3 26-8 34-5C42-10 56-9 60-4C70-6 78 0 74 6C70 11 61 9 56 7C50 10 40 10 34 7C27 11 18 10 16 5Z', '#3E7A3A')
     f = 'M0 0C-2-1.4-2-4 0-5.6C2-4 2-1.4 0 0Z'
     return o + ''.join(_g(pose(f, ('#5E9A55', '#7DB36A', '#4C8649')[i % 3]), 20 + (i * 37) % 52, 4.4 + (i * 7) % 4, .7, (i * 47) % 360) for i in range(26))
+
+# ---------- les animaux de la mangrove (B1 n° 1) ----------
+def krab_a_bab(x, y, k=1.0, c='#6E7FA0', pat='#B5562E'):
+    """Le crabe à barbe (Ucides cordatus) : dos bombé, huit pattes rousses frangées de longs poils, deux pinces inégales. Le sol en y = 0, sans œil."""
+    from une import eclaircir
+    o = plat('M-40 .6A40 2.6 0 1 0 40 .6A40 2.6 0 1 0-40 .6Z', '#10202A', .24)
+    for s in (-1, 1):
+        for i, (a, h, b) in enumerate(((13, 21, 25), (15, 19, 31), (16, 16, 37))):
+            m = a + (b - a) * .55
+            o += fil(f'M{s*a} {-10-i}L{s*m:.1f} {-h}L{s*b} 0', pat, 3.2 - i * .3)
+            for j in range(9):      # la barbe : des soies pendues sous chaque patte
+                t = j / 8; u = m + (b - m) * t * .9; v = -h + h * t * .9
+                o += fil(f'M{s*u:.1f} {v:.1f}q{-s*1.4:.1f} 1.6 {-s*2.6:.1f} {min(4.6, -v+.6):.1f}', '#4A2E1C', .55)
+    for s, g in ((-1, 1.0), (1, .74)):      # deux pinces, l'une plus forte
+        o += fil(f'M{s*15}-13Q{s*24}-14 {s*24}-22', pat, 4.4) + f'<g transform="translate({s*24} -23) scale({s*g} {g})">' + pose('M-5 3C-9-5-6-15 2-18C-1-13 0-10 3-8C4-12 7-14 10-14C12-6 7 4 1 5Z', eclaircir(pat, .18)) + fil('M1-14Q-3-8-1-1', eclaircir(pat, .5), .9) + '</g>'
+    o += pose('M-20-12C-19-24-9-28 0-28S19-24 20-12C17-4 9-2 0-2S-17-4-20-12Z', c)
+    o += plat('M-16-15C-13-23-6-25.6 1-25.6C-6-22-10-17-11-10Z', eclaircir(c, .4), .7) + fil('M-7-22Q-3-16-6-9M7-22Q3-16 6-9M-4.6-15H4.6', eclaircir(c, -.3), 1)
+    return _g(o, x, y, k)
+def aigrette(x, y, k=1.0, inv=False):
+    """L'aigrette blanche : long cou en S, bec fin, pattes noires. Les pattes en y = 0, sans œil."""
+    o = fil('M-1-17L-2 0h4M3-17L5 0h4', '#33302B', 1.1) + pose('M-18-14C-13-23-3-28 5-27C10-25 10-19 5-15C-3-12-11-13-18-14Z', '#FFFEF8')
+    o += pose('M2-25C8-30 9-34 5-39C1-45 5-51 11-51C15-51 16-47.6 13-46.6C9-46.6 7-44 9.6-40C14-33 12-26 7-20Z', '#FFFEF8') + pose('M13.4-50L27-47.4L13.2-47Z', '#3A3530') + fil('M-13-15.6Q-4-17 3-23', '#D8D2C0', .8)
+    return f'<g transform="translate({x} {y}) scale({-k if inv else k} {k})">{o}</g>'
+def zuit(x, y, k=1.0, r=0):
+    """Une huître de palétuvier, collée à sa racine : une coquille plissée, plus claire au bord."""
+    return _g(pose('M0-7C5-7 7-2 5.6 3C4.4 7 1 9-2 7.4C-6 5-7-1-4.6-4.6C-3.4-6.4-2-7 0-7Z', '#B9B2A2') + plat('M0-4.6C3-4.4 4.4-1 3.4 2.4C2.4 5-.6 5.6-2.4 4C-4.4 1.6-4-2.6-2.4-4C-1.6-4.6-1-4.7 0-4.6Z', '#DAD5C6') + fil('M-3.6-3.4Q-5.6.6-3 5M3.4-4Q5.6-.4 4 3.6M-.4-2.6L.4 2.8', '#8E8674', .5), x, y, k, r)
+def vie_mangrove(reperes=()):
+    """La mangrove en coupe, 186 x 100 : la vase à gauche, l'eau à droite, les racines et ceux qui y vivent. [reperes] : (numéro, x, y)."""
+    from pwason import poisson
+    o = '<rect width="186" height="100" fill="#CFE3DF"/>' + plat('M0 40C22 30 40 36 60 32S104 28 126 34S166 28 186 34V62H0Z', '#8DB59B') + plat('M0 48C30 42 62 46 92 43S150 42 186 46V64H0Z', '#5F9478')
+    o += '<rect x="0" y="58" width="186" height="42" fill="#3D93A8"/>' + plat('M58 58H186V63Q160 60 132 63T58 62Z', '#8CC7CF', .7) + plat('M40 100Q80 88 120 92T186 88V100Z', '#8A6A48') + plat('M66 72Q110 68 186 73V80Q120 75 66 79Z', '#5FAFC0', .35)
+    o += pose('M-3 55Q20 51 42 56Q58 60 64 74T80 103H-3Z', '#7A5A3E') + plat('M-3 60Q22 56 40 61Q52 66 57 80T68 103H-3Z', '#654930', .75)
+    r = ('#93503A', '#7A3F2A')      # le palétuvier : le tronc au milieu, les racines en arche jusque sous l'eau
+    for i, (a, h, b) in enumerate(((78, 30, 94), (147, 30, 93), (88, 32, 92), (139, 32, 93), (98, 34, 92), (131, 34, 93), (108, 36, 92), (121, 36, 93))):
+        d = a - 115; o += fil(f'M{115+d*.08:.1f} {h-4}C{115+d*.55:.1f} {h-3} {115+d*.95:.1f} {h+16} {a} {b}', r[i % 2], 3.4 if i < 6 else 2.8)
+    o += pose('M110 34C111 22 111 12 110-3H121C120 12 120 22 121 34Z', r[1]) + fil('M112 10L82 2M119 12L160 9', r[1], 3.4)
+    for i in range(110):
+        a = (i * 61.8) % 190 - 2; h = 9 + 5 * math.sin(a / 13) + 3 * math.sin(a / 5.3)
+        if 104 < a < 126: h -= 4
+        o += _g(pose('M0 0C-3.4-2.6-3.4-7.4 0-10.6C3.4-7.4 3.4-2.6 0 0Z', ('#3E7A3A', '#5E9A55', '#4C8649', '#2F6636')[i % 4]), a, h - (i % 5) * 3.2, 1.05, (i * 47) % 360)
+    o += ''.join(zuit(a, b, c, d) for a, b, c, d in ((84.6, 58, .62, 12), (82.4, 65, .7, -10), (87, 68.6, .56, 20), (81, 72.6, .6, 4), (92.6, 61, .56, 0), (93, 68, .6, -14)))
+    o += ''.join(poisson(a, b, c, q, 11, '#F3E3B8', raies=e, inv=f) for a, b, c, q, e, f in ((111, 73, .19, '#E3B23A', 1, False), (118, 80, .17, '#E3B23A', 1, False), (126, 72, .16, '#C65B4A', 0, True), (108, 84, .15, '#C65B4A', 0, False), (136, 80, .17, '#E3B23A', 1, True)))
+    o += pose('M156 62Q170 57 189 60V103H168Q158 82 150 74Q148 66 156 62Z', '#7A5A3E')
+    o += aigrette(171, 62, .74, True) + krab_a_bab(23, 62, .56) + plat('M46 65.4Q46 62 50.6 62T55.4 65.4Q55 67.6 50.6 67.6T46 65.4Z', '#3A2718')
+    return o + ''.join(f'<circle cx="{a}" cy="{b}" r="4.6" fill="#C41627" stroke="#FFFDF5" stroke-width=".7"/><text x="{a}" y="{b+2}" text-anchor="middle" font-family="Source Sans 3" font-weight="700" font-size="5.8" fill="#fff">{n}</text>' for n, a, b in reperes)

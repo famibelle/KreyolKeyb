@@ -2319,11 +2319,24 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Si pa té ni rasin, tè-la té ké pati.
 - [ ] Si ou té vini, an té ké kontan.
 
+**Page 18**
+
+- [ ] kaz a krab-la
+
 **Page 19**
+
+- [ ] I ka dòmi adan pyébwa-la.
+- [ ] I ka viv anlè rasin-la.
+- [ ] I ka viv adan labou-la.
+- [ ] I ka grandi adan rasin-la.
+- [ ] Si pa té ni mangwòv, zégrèt blan-la pa té ké ni pyébwa pou dòmi.
+- [ ] Si pa té ni mangwòv,
+
+**Page 21**
 
 - [ ] Si an té on zwazo…
 
-**Page 20**
+**Page 22**
 
 - [ ] An vlé vwè mangwòv-la !
 - [ ] Ou ni rézon, mé fò nou
