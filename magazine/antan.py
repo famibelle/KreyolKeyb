@@ -65,7 +65,8 @@ def photo(nom, x, y, l, h, legende_):
 def double(titre, chapo, photos, regarder, gauche, scene, texte, vignette, exo, credit, solution):
     """La double page « An tan lontan » : à gauche on regarde les vraies photos, à droite on comprend et on s'exerce.
 
-    [photos] : une grande carte (nom, hauteur, légende), ou deux moyennes. [gauche], [texte] : (titre, html). [scene] : (décor, personnages)."""
+    [photos] : une grande carte (nom, hauteur, légende), ou deux moyennes. [gauche], [texte] : (titre, html). [scene] : (décor, personnages, et au besoin le cadrage).
+    La page de droite répète le titre : sur un téléphone, elle arrive seule."""
     F, G = 'font-size:14pt;line-height:1.3', 'font-size:15.6pt;line-height:1.34'      # la page de gauche se lit de loin
     if len(photos) == 1:
         n, h, l = photos[0]; bas = 62 + h + 17
@@ -74,7 +75,7 @@ def double(titre, chapo, photos, regarder, gauche, scene, texte, vignette, exo, 
         h = max(p[1] for p in photos); bas = 62 + h + 23
         g = ''.join(photo(n, 12 + 96 * i, 62, 90, x, l) for i, (n, x, l) in enumerate(photos)) + boite(12, bas, 90, 277 - bas, f'<h2>{gauche[0]}</h2>{gauche[1]}', 'clair', G) + boite(108, bas, 90, 277 - bas, f'<h2>Regardez bien</h2>{regarder}', 'jaune', G)
     n, l_, h, leg = vignette
-    d = (fenetre(12, 14, 186, 78, scene[0], scene[1], '50% 100%') + boite(12, 106, 180 - l_, h + 10, f'<h2>{texte[0]}</h2>{texte[1]}', 'clair', F) + photo(n, 198 - l_, 102, l_, h, leg)
+    d = (rub('An tan lontan, la suite', titre, h=94, corps=f'<g transform="translate(46 34) scale(.72)">{scene[1]}</g>', pos=(*scene, '50% 100%')[2]).replace('@D@', scene[0]) + boite(12, 106, 180 - l_, h + 10, f'<h2>{texte[0]}</h2>{texte[1]}', 'clair', F) + photo(n, 198 - l_, 102, l_, h, leg)
          + boite(12, 106 + h + 24, 186, 266 - (106 + h + 24), f'<h2><span class="cr">✎</span> {exo[0]}</h2>{exo[1]}', 'exo', 'font-size:13.4pt;line-height:1.3')
          + f'<div class="b" style="left:12mm;top:268.6mm;width:186mm;font-size:10.4pt;line-height:1.25;color:#4A4234"><b>Solutions :</b> {solution}</div>'
          + f'<div class="b" style="left:12mm;top:278mm;width:112mm;font-size:7.6pt;line-height:1.25;color:#4A4234">{credit} D\'après « Scènes des Antilles antan lontan », HC Éditions, 2009.</div>')
