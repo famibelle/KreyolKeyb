@@ -174,7 +174,7 @@ pages += double("La canne, du champ à l'usine", "Couper, attacher, charger, liv
     [('coupe-abymes-242', 97.3, 'Les Abymes, la coupe de la canne.')],
     f"<p>Cherchez les femmes en robe claire, courbées au milieu des cannes coupées.</p><p>Qui est debout ? Qui est assis, et sur quoi ?</p><p>{KR('kann-la')}, la canne<br>{KR('chapo-la')}, le chapeau<br>{KR('chouval-la')}, le cheval</p><p style='margin:0'>Qui semble regarder le photographe ?</p>",
     ('La vie en ce temps-là', "<p>On sarcle, on coupe, on attache, on porte. Les hommes coupent, les femmes lient les cannes en paquets : ce sont les amarreuses. Des enfants travaillent aussi, dans les « petites bandes ».</p><p>Du haut de son cheval, le géreur surveille et donne les ordres. Le salaire est maigre.</p><p style='margin:0'>Beaucoup de parents n'ont alors qu'une idée : envoyer leurs enfants à l'école, pour qu'ils ne connaissent pas cela.</p>"),
-    ('cabrouets', ''),
+    ('cabrouets', '', '50% 37%'),
     ("Vers l'usine", "<p>Des charrettes à grandes roues, les cabrouets, portent la canne, tirées par des bœufs ou des mulets. Des trains et des chalands la mènent plus loin.</p><p style='margin:0'>En février 1910, les ouvriers se mettent en grève pour leur salaire. Avaient-ils raison ? Discutez-en, avec les mots de la page 4.</p>"),
     ('train-darboussier', 90, 54.1, "Pointe-à-Pitre, un train de cannes arrive à l'usine Darboussier."),
     ('An tan lontan', '<p>Racontez comme autrefois, avec ' + KR('té ka') + '. Puis dites ce que vous en pensez.</p>' + reponses([(a, b) for a, b, _ in TEKA]) + '<p class="lig" style="margin:0;flex-wrap:nowrap"><span style="white-space:nowrap;width:auto">4. À vous : ' + KR('Dapré mwen, travay-lasa té') + '</span> <i style="flex:1 1 0;min-width:0"></i></p>'),
