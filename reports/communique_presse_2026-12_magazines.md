@@ -1,7 +1,7 @@
 # Communiqué de presse : la sortie des magazines
 
 **Document de travail interne.** Le texte à envoyer est entre les deux traits.
-Il reste un emplacement à remplir, le téléphone. Les deux citations sont
+Les deux citations sont
 reprises mot pour mot d'éditos déjà parus et signés (`magazine/editos.py`).
 
 *Établi le 29 décembre 2026.*
@@ -78,11 +78,6 @@ décembre 2026. Canal 10, Guadeloupe la 1ère et France-Antilles lui ont consacr
 des sujets à l'été 2026. Le magazine prolonge cette application, mais se lit
 sans elle.
 
-**Contact presse**
-
-Médhi Famibelle, Potomitan™
-contact@potomitan.io
-[TÉLÉPHONE]
 Dossier de presse : https://famibelle.github.io/KreyolKeyb/presskit.html
 
 ---
