@@ -73,8 +73,8 @@ https://famibelle.github.io/KreyolKeyb/magazine.html
 
 Potomitan™ édite Klavyé Kréyòl Karukera, un clavier Android gratuit qui
 propose les mots en kréyòl guadeloupéen pendant la frappe. Il est sans
-publicité et fonctionne hors ligne. Il comptait 3 356 installations au 28
-décembre 2026. Canal 10, Guadeloupe la 1ère et France-Antilles lui ont consacré
+publicité et fonctionne hors ligne. Il comptait 3 356 installations au 21
+août 2026. Canal 10, Guadeloupe la 1ère et France-Antilles lui ont consacré
 des sujets à l'été 2026. Le magazine prolonge cette application, mais se lit
 sans elle.
 
@@ -96,4 +96,5 @@ Dossier de presse : https://famibelle.github.io/KreyolKeyb/presskit.html
 
 - 22 numéros, 447 pages : pages comptées dans les PDF de `docs/magazine/`
   (A1 138, A2 150, B1 150, spécial 9).
-- 3 356 installations : `docs/stats/downloads.json`, relevé du 28 décembre 2026.
+- 3 356 installations : relevé de la Play Console du 21 août 2026 (la jauge avance sa date
+  chaque jour, mais la valeur n'a pas été relevée depuis).
