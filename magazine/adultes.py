@@ -38,6 +38,9 @@ def bandeau(h, lieu='@D@', corps='', pos='50% 45%'):
 def rub(r, t, chapo='', h=39, corps='', pos='50% 45%'):
     """L'ouverture d'un article : le paysage, puis la feuille de couleur qui porte la rubrique et le titre."""
     return bandeau(h, corps=corps, pos=pos) + ouverture(r, t, '' if corps else SUJETS.get(t, '')) + (f'<div class="chapo" style="top:{h + 1}mm"><p>{chapo}</p></div>' if chapo else '')
+def bandeau_titre(r, t, h, **q):
+    """La page qui suit une lecture : le grand dessin, sous un bandeau court. Sur un téléphone, chaque page arrive seule."""
+    return bandeau(h, **q) + ouverture(r, t, court=True).replace('class="rub"', 'class="rub" style="top:5.2mm"').replace('top:9.6mm', 'top:10.8mm')
 SUJETS = {}
 
 # ---------- dessin ----------
