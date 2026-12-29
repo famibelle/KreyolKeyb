@@ -41,6 +41,8 @@ class PaysagesAlbumTest {
         (chalviraj.optJSONObject("translations") ?: chalviraj).keys().forEach { vivier.add(plier(it)) }
         // Les cartes gagnées depuis le départ pour la pêche : tous les lieux.
         val actuelles = HashSet<Pair<Lieu, Rarete>>()
+        // Celles gagnées depuis que le crabe a rejoint la mangrove.
+        val dernieres = HashSet<Pair<Lieu, Rarete>>()
         // Celles gagnées depuis le train de la canne : quarante lieux.
         val courantes = HashSet<Pair<Lieu, Rarete>>()
         // Les cartes gagnées après la première bascule : trente-deux lieux, cent vingt-huit cases.
@@ -52,6 +54,7 @@ class PaysagesAlbumTest {
             if (plier(forme) in vivier) {
                 courantes += Lieu.courant(forme) to Rarete.pourRang(i)
                 actuelles += Lieu.actuel(forme) to Rarete.pourRang(i)
+                dernieres += Lieu.dernier(forme) to Rarete.pourRang(i)
             }
             if (plier(forme) in glosees) {
                 cases += Lieu.nouveau(forme) to Rarete.pourRang(i)
@@ -60,6 +63,7 @@ class PaysagesAlbumTest {
         }
         val actuellesManquantes = Lieu.values().flatMap { l -> Rarete.values().map { l to it } }.filter { it !in actuelles }
         assertEquals("cases de l'album sans aucun mot : $actuellesManquantes", emptyList<Pair<Lieu, Rarete>>(), actuellesManquantes)
+        assertEquals("cases vidées par la dernière bascule", emptySet<Pair<Lieu, Rarete>>(), actuelles - dernieres)
         val courantesManquantes = Lieu.values().take(Lieu.COURANTS).flatMap { l -> Rarete.values().map { l to it } }.filter { it !in courantes }
         assertEquals("cases des quarante lieux sans aucun mot : $courantesManquantes", emptyList<Pair<Lieu, Rarete>>(), courantesManquantes)
         val manquantes = Lieu.values().take(32).flatMap { l -> Rarete.values().map { l to it } }.filter { it !in cases }

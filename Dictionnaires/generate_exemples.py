@@ -127,6 +127,12 @@ CREDIT_MAX = 34
 PLANCHER_STRICT = 400
 
 
+# Les phrases choisies à la main, qui passent devant les autres. Celle du crabe
+# paraît dans le magazine B1 n° 1, sur la mangrove à protéger : la carte gagnée
+# doit porter la même. Si le corpus ne la contient plus, l'ordre habituel vaut.
+PHRASES_CHOISIES = {"krab": "Mèsi pou sa ou ka fè pou krab !"}
+
+
 def plier(mot):
     """Le mot sans ses accents ni sa casse.
 
@@ -275,6 +281,7 @@ def indexer(phrases):
 def score(candidat, forme):
     """Ce qui fait une bonne phrase de carte, du meilleur au moins bon.
 
+    0. Une phrase de `PHRASES_CHOISIES`.
     1. La forme telle que le dictionnaire l'écrit, accents compris. Le pli
        rattrape `ka`/`kà`, mais la carte montre l'orthographe du dictionnaire
        et la phrase doit la confirmer, pas la contredire.
@@ -283,7 +290,8 @@ def score(candidat, forme):
        corpus doivent produire le même fichier, sinon le diff est illisible.
     """
     phrase, _, brut = candidat
-    return (0 if brut == forme else 1,
+    return (0 if PHRASES_CHOISIES.get(forme) == phrase else 1,
+            0 if brut == forme else 1,
             abs(len(phrase.split()) - LONGUEUR_IDEALE),
             phrase)
 

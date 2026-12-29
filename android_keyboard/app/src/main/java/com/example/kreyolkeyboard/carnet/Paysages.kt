@@ -182,15 +182,25 @@ enum class Lieu(val nom: String) {
         }
 
         /**
-         * Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui est passé
-         * à trente-deux lieux le [bascule], à quarante le [basculeAntan] et à
-         * quarante-huit le [basculeScenes].
+         * Le lieu d'un mot pour une carte gagnée après la quatrième bascule :
+         * comme [actuel], sauf les mots de [DEPUIS_LE_CRABE]. C'est le lieu que
+         * raconte un nouveau numéro du magazine.
          */
-        fun pour(forme: String, gagneeLe: Long, bascule: Long, basculeAntan: Long, basculeScenes: Long): Lieu = when {
+        fun dernier(forme: String): Lieu = DEPUIS_LE_CRABE[cle(forme)] ?: actuel(forme)
+
+        /**
+         * Le lieu d'un mot gagné le [gagneeLe] (ms) sur un carnet qui est passé
+         * à trente-deux lieux le [bascule], à quarante le [basculeAntan], à
+         * quarante-huit le [basculeScenes], et dont le crabe a rejoint la
+         * mangrove le [basculeCrabe].
+         */
+        fun pour(forme: String, gagneeLe: Long, bascule: Long, basculeAntan: Long, basculeScenes: Long,
+                 basculeCrabe: Long): Lieu = when {
             gagneeLe < bascule -> du(forme)
             gagneeLe < basculeAntan -> nouveau(forme)
             gagneeLe < basculeScenes -> courant(forme)
-            else -> actuel(forme)
+            gagneeLe < basculeCrabe -> actuel(forme)
+            else -> dernier(forme)
         }
 
         /** Les mots qui montrent leur propre scène d'antan. Figée, comme les graines : la changer déplacerait des cartes gagnées. */
@@ -206,6 +216,13 @@ enum class Lieu(val nom: String) {
             // Les cartes des magazines déjà parus : la carte gagnée montre le lieu que la page raconte.
             "soup" to PLACE_VICTOIRE, "papiyon" to MARIE_GALANTE, "klendenden" to GRAND_CUL_DE_SAC,
             "pongnèt" to CASCADE_ECREVISSES, "kilibibi" to DATCHA)
+
+        /**
+         * Les mots qui ont changé de lieu avec la quatrième bascule : le crabe
+         * dans la mangrove, comme le raconte le magazine B1 n° 1. Figée à son
+         * tour dès qu'une version la publie.
+         */
+        private val DEPUIS_LE_CRABE = mapOf("krab" to GRAND_CUL_DE_SAC)
 
         private fun cle(forme: String) =
             java.text.Normalizer.normalize(forme.lowercase(), java.text.Normalizer.Form.NFC)

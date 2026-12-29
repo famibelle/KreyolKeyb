@@ -52,6 +52,25 @@ DIAGNOSTIC_PREFIXES = (
 # l'extraction automatique. Complétez cette liste au fil des prochaines
 # versions pour garder une formulation orientée utilisateur.
 CURATED: dict[str, list[dict[str, str]]] = {
+    "27.39.0": [
+        {
+            "emoji": "\U0001F980",
+            "title": "Le crabe est chez lui, dans la mangrove",
+            "description": (
+                "La carte « krab » montre maintenant la mangrove du Grand "
+                "Cul-de-Sac Marin, celle que raconte le magazine « Sauver la "
+                "mangrove ». Une carte déjà gagnée garde son paysage. Où la "
+                "trouver : l'onglet « Jé », puis « Mo an plas », niveau Facile."
+            ),
+            "image": "Screenshots/nouveaute_27.39.0_carte_crabe.png",
+            "image_alt": (
+                "La carte « krab » : la mangrove en papier découpé, le mot "
+                "« krab » sur une plaque de bois, le sens « crabe » et la "
+                "phrase « Mèsi pou sa ou ka fè pou krab ! », signée André "
+                "ALIDOR."
+            ),
+        },
+    ],
     "27.38.1": [
         {
             "emoji": "\U0001F3B4",

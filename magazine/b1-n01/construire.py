@@ -27,7 +27,7 @@ pages.append(couverture(('#4A2444', '#FFF3E0', '#FFF3E0'), 'Niveau B1', 'Le maga
 
 # 2 édito et sommaire
 SOM = [(3, 'Ils la défendent', 'Six phrases pour la mangrove'), (4, 'Deux avis', 'Visiter la mangrove ?'), (5, 'Oui, oui mais, non', 'Neuf façons de répondre'), (6, 'La règle du numéro', 'Si, et tout devient possible'), (7, 'À vous de relier', 'Six phrases coupées en deux'), (8, 'Dire poliment', 'Je voudrais, on pourrait'), (9, 'Le bon ton', 'Cinq situations'),
-       (10, 'Lecture', 'Les quatre palétuviers'), (12, "L'orthographe", "Deux façons de s'écrire"), (13, "À vous d'écrire", 'Un message à la mairie'), (14, 'An tan lontan', 'Traverser la Rivière Salée'), (16, 'Lieux spirituels', "Là où murmurent nos ancêtres"), (17, 'Mémoire du pays', 'Le palétuvier rouge'), (18, "L'animal du mois", 'Krab a bab, le crabe à barbe'), (19, 'Vivre ensemble', 'Qui vit dans la mangrove ?'), (20, 'Mots croisés et solutions', 'Onze mots du numéro'), (21, 'La carte du numéro', 'Klendenden, et la mangrove'), (22, 'Notre application', 'Le défi du mois')]
+       (10, 'Lecture', 'Les quatre palétuviers'), (12, "L'orthographe", "Deux façons de s'écrire"), (13, "À vous d'écrire", 'Un message à la mairie'), (14, 'An tan lontan', 'Traverser la Rivière Salée'), (16, 'Lieux spirituels', "Là où murmurent nos ancêtres"), (17, 'Mémoire du pays', 'Le palétuvier rouge'), (18, "L'animal du mois", 'Krab a bab, le crabe à barbe'), (19, 'Vivre ensemble', 'Qui vit dans la mangrove ?'), (20, 'Mots croisés et solutions', 'Onze mots du numéro'), (21, 'La carte du numéro', 'Krab, et la mangrove'), (22, 'Notre application', 'Le défi du mois')]
 pages.append('<div class="colonne">' + decor('grand_cul_de_sac_net', 'width:100%;height:100%;display:block', '60% 100%') + svg('0 0 70 297', pp(ALBE, 26, 293, 1.05, inv=True, geste='montrer'), 'position:absolute;inset:0;width:70mm;height:297mm') + '</div>' + boite(76, 16, 122, 18, f'<div class="moien">{kr("Bonjou !")}</div>') + edito('b1-n01')
  + boite(76, 91, 122, 133, ''.join(f'<div class="som"><b><span>{p}</span></b><div><strong>{t}</strong><span>{s}</span></div></div>' for p, t, s in SOM), 'somed')
  + boite(10, 18, 52, 88, "<h2>Vous saurez</h2><ul><li>donner votre avis</li><li>approuver, nuancer, refuser</li><li>imaginer avec « si »</li><li>demander poliment</li><li>lire des phrases d'auteurs</li></ul>", 'clair')
@@ -216,7 +216,7 @@ pages.append(rub('Vivre ensemble', 'Qui vit dans la mangrove ?', "Sur la berge, 
  + '<div class="b" style="left:12mm;top:278.6mm;width:186mm;font-size:9.6pt;line-height:1.2;color:#4A4234"><b>Solutions :</b> ' + ', '.join(f'{kr(a.lower())} {n}' for n, a, *_ in sorted(HAB)) + '.</div>')
 
 # 20 mots croisés et solutions
-DEF = dict(MANGWÒV='La forêt de ce numéro', PALÉTIVYÉ='Il y en a quatre sortes', KRAB='Il est en couverture', RASIN="Elle tient l'arbre debout", SIKLON='Son vent fait peur', PWASON="Il grandit entre les racines", ZUIT='On la trouve sur les racines', LANMÈ='Son eau est salée', FÈY='Elle porte des grains de sel', TRAVAY='« Fò nou… ! »', KLENDENDEN='La luciole')
+DEF = dict(MANGWÒV='La forêt de ce numéro', PALÉTIVYÉ='Il y en a quatre sortes', KRAB='Il est en couverture', RASIN="Elle tient l'arbre debout", SIKLON='Son vent fait peur', PWASON="Il grandit entre les racines", ZUIT='On la trouve sur les racines', LANMÈ='Son eau est salée', FÈY='Elle porte des grains de sel', TRAVAY='« Fò nou… ! »', LABOU='Le crabe à barbe y vit')
 for w in DEF: kr(w.lower())
 GX, PX_, LX, HX = croise(DEF); num = numeros(PX_); assert len(PX_) == len(DEF) == 11
 sol_ = S('Page 3', num_l(b for _, b in PART)) + S('Page 7', ' · '.join(f'<b>{i}</b> {CLE[i-1]}' for i in range(1, 7))) + S('Page 9', num_l(v for _, v, _, _ in TON) + '<br>' + ' · '.join(f'<b>{i}</b> {CS[i-1]}' for i in range(1, 6))) + S('Page 11', num_l(b for _, b in QL)) + S('Page 12', ' · '.join(b for _, b, _ in REC) + ' (le piège)<br>' + ' · '.join(f'<b>{i}</b> {"ABCD"[OO.index(i-1)]}' for i in range(1, 5))) + S('Page 18', ' · '.join(f'<b>{i}</b> {"vrai" if v else "faux"}' for i, (_, v) in enumerate(BAB_VF, 1)))
@@ -227,15 +227,14 @@ pages.append(rub('Mots croisés', 'Onze mots du numéro', 'Avec les accents. Tou
  + boite(12, 180, 186, 101, '<h2>Les solutions</h2><div class="solp"><div>' + sol_ + '</div><div><h3>Page 20, à l\'envers</h3>' + svg(f'-.5 -.5 {LX*10+1} {HX*10+1}', grille_croisee(GX, num, True), f'width:{min(56, 66*LX/HX):.1f}mm;height:{min(56, 66*LX/HX)*HX/LX:.1f}mm;transform:rotate(180deg)') + '</div></div>', 'jaune'))
 
 # 21 la carte
-carte_du_numero('klendenden', 'chassecroise', 1)
-cite('Klendenden limé dé ti klou an tèt a-y')
-pages.append(rub('La carte du numéro', 'Klendenden, la luciole', h=106, pos='0% 100%')
- + carte_lue('klendenden', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
- + legende(120, [('Le nombre : 10', 'Ses dix lettres.'), ('La scène', 'La mangrove, le soir.'), ('Le mot', KR('klendenden')), ('Le jeu', 'Mo an plas.'), ('Trois étoiles', 'Rare.')], '10.6pt')
+carte_du_numero('krab', 'chassecroise', 1, commune=True)      # la scène du numéro ; paysage de l'application depuis la 27.39.0
+pages.append(rub('La carte du numéro', 'Krab, le crabe', h=106, pos='0% 100%')
+ + carte_lue('krab', 136, 42, 50, ('force', 'scene', 'nom', 'jeu', 'etoiles'))
+ + legende(120, [('Le nombre : 4', 'Ses quatre lettres.'), ('La scène', 'La mangrove, le jour.'), ('Le mot', KR('krab')), ('Le jeu', 'Mo an plas.'), ('Une étoile', 'Commune.')], '10.6pt')
  + boite(12, 141, 122, 68, """<h2>Derrière la carte, un vrai lieu</h2><p>Le <b>Grand Cul-de-Sac Marin</b>, c'est une vaste baie entre Basse-Terre et Grande-Terre, fermée au large par une longue barrière de corail.</p><p>Sur ses bords, la mangrove. Les jeunes poissons grandissent à l'abri entre les racines des palétuviers, qui retiennent aussi le sol.</p><p style="margin:0"><b>À voir sur place :</b> les oiseaux, au coucher du soleil.</p>""", 'clair', 'font-size:12.4pt')
  + boite(140, 141, 58, 68, '<h2>Trois repères</h2>' + reperes_lieu([('1987', 'La baie devient réserve naturelle.'), ('1993', "Elle est reconnue par l'UNESCO et par Ramsar."), ('30 km', 'La longueur de sa barrière de corail.')], 'var(--acc)'), 'jaune')
- + boite(12, 217, 90, 40, f"<h2>À retenir</h2><p style='margin:0'><b class='kr'>Klendenden limé dé ti klou an tèt a-y</b><br>La luciole a allumé deux petits clous sur sa tête.</p><p class='src' style='margin-top:1mm'>« On lannuit Gwadloup », cité sur la carte.</p>", 'jaune', 'font-size:11.8pt;line-height:1.25')
- + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Chaque mot trouvé devient une carte de votre carnet.</p>", 'clair', 'font-size:12pt')
+ + boite(12, 217, 90, 40, f"<h2>À retenir</h2><p style='margin:0'><b class='kr'>{cite('Mèsi pou sa ou ka fè pou krab !')}</b><br>Merci pour ce que tu fais pour le crabe !</p><p class='src' style='margin-top:1mm'>André Alidor à la mangrove, cité sur la carte.</p>", 'jaune', 'font-size:11.8pt;line-height:1.25')
+ + boite(108, 217, 90, 40, "<h2>Où la gagner</h2><p style='margin:0'>Dans l'application, ouvrez l'onglet <b>Jé</b>, puis <b>Mo an plas</b>, niveau Facile. Cette carte est facile à gagner. Mettez l'application à jour : une carte gagnée avant garde son ancien paysage.</p>", 'clair', 'font-size:11.8pt;line-height:1.24')
  + boite(12, 265, 186, 16, f"<h2>Une pause jeu, à deux</h2><p style='margin:0;font-size:11.8pt;line-height:1.2'>L'un commence : {KR('Si an té on zwazo…')} L'autre finit la phrase avec {KR('an té ké…')}, puis on échange.</p>", 'jaune'))
 
 # 22 l'application : touches comptées par clavier.js

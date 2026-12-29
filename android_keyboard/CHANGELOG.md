@@ -5,6 +5,15 @@ Toutes les modifications notables de ce projet seront documentées dans ce fichi
 Le format est basé sur [Keep a Changelog](https://keepachangelog.com/fr/1.0.0/),
 et ce projet adhère au [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [27.39.0] - 2026-12-29
+
+Le crabe est rentré chez lui, dans la mangrove.
+
+### ✨ Ajouté
+
+- **La carte « krab » montre la mangrove** : gagnez-la dans « Mo an plas », et vous verrez le Grand Cul-de-Sac Marin derrière le crabe. C'est la carte que raconte le magazine « Sauver la mangrove ». Si vous l'aviez déjà, elle garde son paysage : rien ne bouge dans votre carnet.
+- **Une phrase qui le remercie** : « Mèsi pou sa ou ka fè pou krab ! », merci pour ce que tu fais pour le crabe, écrit André Alidor à la mangrove.
+
 ## [27.38.1] - 2026-12-28
 
 La carte du mot du jour sort enfin de sa pochette.

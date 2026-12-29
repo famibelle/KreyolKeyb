@@ -101,14 +101,26 @@ class SouvenirTest {
         val bascule = 1_800_000_000_000L
         val basculeAntan = bascule + 1_000_000L
         val basculeScenes = basculeAntan + 1_000_000L
+        val basculeCrabe = basculeScenes + 1_000_000L
         for (mot in listOf("lanmè", "kréyòl", "manjé", "zèl")) {
-            assertEquals(Lieu.du(mot), Lieu.pour(mot, bascule - 1, bascule, basculeAntan, basculeScenes))
-            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule, bascule, basculeAntan, basculeScenes))
-            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, basculeAntan - 1, bascule, basculeAntan, basculeScenes))
-            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeAntan, bascule, basculeAntan, basculeScenes))
-            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeScenes - 1, bascule, basculeAntan, basculeScenes))
-            assertEquals(Lieu.actuel(mot), Lieu.pour(mot, basculeScenes, bascule, basculeAntan, basculeScenes))
+            assertEquals(Lieu.du(mot), Lieu.pour(mot, bascule - 1, bascule, basculeAntan, basculeScenes, basculeCrabe))
+            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, bascule, bascule, basculeAntan, basculeScenes, basculeCrabe))
+            assertEquals(Lieu.nouveau(mot), Lieu.pour(mot, basculeAntan - 1, bascule, basculeAntan, basculeScenes, basculeCrabe))
+            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeAntan, bascule, basculeAntan, basculeScenes, basculeCrabe))
+            assertEquals(Lieu.courant(mot), Lieu.pour(mot, basculeScenes - 1, bascule, basculeAntan, basculeScenes, basculeCrabe))
+            assertEquals(Lieu.actuel(mot), Lieu.pour(mot, basculeScenes, bascule, basculeAntan, basculeScenes, basculeCrabe))
             assertTrue(Lieu.du(mot).ordinal < Lieu.ANCIENS)
         }
+    }
+
+    @Test
+    fun `le crabe rejoint la mangrove, et une carte deja gagnee ne bouge pas`() {
+        val t = 1_800_000_000_000L
+        fun krab(gagneeLe: Long) = Lieu.pour("krab", gagneeLe, t, t + 1, t + 2, t + 3)
+        assertEquals(Lieu.MARIE_GALANTE, krab(t + 2))
+        assertEquals(Lieu.GRAND_CUL_DE_SAC, krab(t + 3))
+        assertEquals(Lieu.GRAND_CUL_DE_SAC, Lieu.dernier("KRAB"))
+        // Aucun autre mot n'a changé de lieu ce jour-là.
+        for (mot in listOf("lanmè", "klendenden", "pwason", "zuit")) assertEquals(mot, Lieu.actuel(mot), Lieu.dernier(mot))
     }
 }
