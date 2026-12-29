@@ -198,10 +198,12 @@ def arada(x, y, k=1.0):
 def lieux(rubrique, titre, chapo, L, bas, pos='50% 45%'):
     """Quatre lieux, chacun avec son paysage, sa phrase en kréyòl et son texte. [L] : (décor, cadrage, nom, commune, phrase, sens, texte)."""
     from adultes import rub, KR, decor
+    from commun import svg
+    image = lambda d, c: svg('0 0 90 34', d, 'width:100%;height:34mm;display:block') if d.startswith('<') else decor(d, 'width:100%;height:34mm;display:block', c)      # un décor, ou un dessin
     o = rub(rubrique, titre, chapo, h=44, pos=pos)
     for i, (d, c, nom, ou, a, b, t) in enumerate(L):
         x, y = 12 + 96 * (i % 2), 66 + 89 * (i // 2)
-        o += (f'<div class="b lieu" style="left:{x}mm;top:{y}mm;width:90mm;height:84mm">{decor(d, "width:100%;height:34mm;display:block", c)}'
+        o += (f'<div class="b lieu" style="left:{x}mm;top:{y}mm;width:90mm;height:84mm">{image(d, c)}'
               f'<div><h3>{nom} <small>{ou}</small></h3><p>{t}</p><p class="ph">{KR(a)} <small>{b}</small></p></div></div>')
     return o + bas
 CSS += """
@@ -429,3 +431,51 @@ def kolwoch(x, y, k=1.0, r=0):
     o = pose('M-20 0L-30-6Q-27 0-30 5Z', '#B4863E') + pose('M-22-1.6C-10-7 6-9 15-6C21-4 22 2 18 4H-6L-22 2Z', '#8A6B3A') + pose('M-10-6L-4-12L8-11L6-7Z', '#C79A4E') + ''.join(plat(f'M{a}-7l3 0-1 10-3 0Z', '#5E4624', .7) for a in (-12, -5, 2, 9))
     o += pose('M4 3C6 8 14 8 15 3.4Z', '#E3C48A') + pose('M8-2C4-3 1 0 1 3C5 4 9 2 8-2Z', '#D3A85C') + fil('M20 1Q17.4 2.6 16 2', '#4A3518', .8)
     return _g(o, x, y, k, r)
+
+# ---------- décembre 2026 : la mangrove (B1, n° 1), ajouté après parution ----------
+def mang_wouj(x, y, k=1.0):
+    """Le palétuvier rouge : un tronc court porté par des racines en arche, un houppier rond, des plantules qui pendent. L'eau en y = 0."""
+    b, r = '#7A3F2A', '#93503A'; o = ''
+    for i, (a, h) in enumerate(((-27, 15), (27, 16), (-19, 20), (20, 19), (-11, 23), (12, 24), (-4, 24), (5, 22))):
+        o += fil(f'M{a*.06:.1f} {-h-5}C{a*.5:.1f} {-h-4} {a*.92:.1f} {-h*.7:.1f} {a} 1', (r, b)[i % 2], 2.5 if i < 6 else 2)
+    o += fil('M-14-17Q-20-16-22 1M15-17Q21-15 23 1', r, 1.5)
+    o += pose('M-3.4-22C-3-32-2.6-38-3-46H3C2.6-38 3-32 3.6-22Z', b) + fil('M0-40L-14-52M0-42L13-53', b, 2)
+    o += pose('M-30-47C-37-54-31-64-22-63C-20-73-6-77 1-71C10-78 23-73 23-64C33-64 37-54 30-47C24-42 14-45 8-43C0-40-6-45-13-43C-20-41-26-43-30-47Z', '#3E7A3A')
+    f = 'M0 0C-2.6-2-2.6-5.6 0-8C2.6-5.6 2.6-2 0 0Z'
+    for i in range(64):
+        t = i * 2.39996; q = math.sqrt((i + .5) / 64)
+        o += _g(pose(f, ('#5E9A55', '#7DB36A', '#4C8649')[i % 3]), 28 * q * math.cos(t), -56 + 13 * q * math.sin(t), .85, (i * 47) % 360)
+    return _g(o + ''.join(pose(f'M{a-.8} {-h}C{a-1.5} {-h+5} {a-.7} {-h+9} {a} {-h+11}C{a+.7} {-h+9} {a+1.5} {-h+5} {a+.8} {-h}Z', '#A7B04A') for a, h in ((-21, 44), (-9, 43), (11, 43), (22, 45))), x, y, k)
+def filet_teint(x, y, l=44, h=26):
+    """Un filet de pêche teint en brun-rouge, qui sèche entre deux piquets. Le sol en y = 0."""
+    c = '#8E3F2C'; t = -h - 4
+    dy = lambda a: 3.2 * math.sin(math.pi * a / l)
+    o = pose(f'M-1 2L-.8 {t-3}H.8L1 2ZM{l-1} 2L{l-.8} {t-3}H{l+.8}L{l+1} 2Z', '#6B4526')
+    n, m = 11, 6; P = lambda i, j: (i * l / n, t + dy(i * l / n) + j * (h - 3) / m)
+    for i in range(n):
+        for j in range(m):
+            (a, b), (e, g), (u, v), (w, z) = P(i + .5, j), P(i + 1, j + .5), P(i + .5, j + 1), P(i, j + .5)
+            o += f'<path d="M{a:.1f} {b:.1f}L{e:.1f} {g:.1f}L{u:.1f} {v:.1f}L{w:.1f} {z:.1f}Z" fill="{c}" fill-opacity=".16" stroke="{c}" stroke-width=".55"/>'
+    o += fil('M' + 'L'.join(f'{i*l/n:.1f} {t+dy(i*l/n):.1f}' for i in range(n + 1)), '#5C3820', 1.1)
+    return _g(o + ''.join(f'<circle cx="{i*l/n:.1f}" cy="{t+dy(i*l/n):.1f}" r="1.3" fill="#E9CF9A"/>' for i in range(1, n, 2)), x, y)
+def grandes_marches():
+    """Petit-Canal : le grand escalier de pierre qui descend, et à son pied la flamme. Dessin de 90 x 34, sans personnage."""
+    o = '<rect width="90" height="34" fill="#BFE0E6"/><path d="M0 20Q24 10 45 9T90 18V34H0Z" fill="#6E8F43"/><path d="M0 26Q14 21 27 23V34H0ZM90 25Q76 20 63 22V34H90Z" fill="#4F7A38"/>'
+    for i in range(12):
+        a = 7 + i * 1.25; y = 5.5 + i * 2.1
+        o += f'<path d="M{45-a:.1f} {y:.1f}H{45+a:.1f}L{45+a+1.2:.1f} {y+2.1:.1f}H{45-a-1.2:.1f}Z" fill="{("#D9CDB2", "#C6B896")[i % 2]}"/><path d="M{45-a-1.2:.1f} {y+2.1:.1f}H{45+a+1.2:.1f}" stroke="#8C7F66" stroke-width=".45"/>'
+    o += '<path d="M0 30.6H90V34H0Z" fill="#B7A57F"/>'
+    o += pose('M64 33L65 26H75L76 33Z', '#8C867C') + plat('M65 26H75V27.4H65Z', '#6F6A62')
+    return o + plat('M62 21A8 8 0 1 0 78 21A8 8 0 1 0 62 21Z', '#FFD774', .4) + pose('M67 26C65.4 22 69 20.6 68.8 16C72.4 18.6 75 22 73 26Z', '#F28A2E') + plat('M68.8 26C68 23.6 70 22.6 70 20.6C71.8 22.4 72.4 24.4 71.4 26Z', '#FFE27A')
+def prison_figuier():
+    """Petit-Canal : le mur en ruine de l'ancienne prison, et le figuier maudit qui l'enserre. Dessin de 90 x 34."""
+    r, q = '#8A6B4C', '#A58561'
+    o = '<rect width="90" height="34" fill="#CFE3D2"/><path d="M0 17Q18 9 40 14T90 11V34H0Z" fill="#7F9E4E"/><path d="M0 29Q45 26 90 29V34H0Z" fill="#5E7F3A"/>'
+    o += pose('M14 30V13L20 11L25 13.5L33 11H58L63 13L70 11.6L76 15V30Z', '#B9AD97')
+    o += ''.join(f'<path d="M{a} {b}h5" stroke="#8C7F66" stroke-width=".4"/>' for a, b in ((17, 16), (25, 19), (18, 23), (28, 26), (62, 17), (68, 21), (63, 26), (70, 27), (31, 15), (56, 28)))
+    for a in (20, 64): o += plat(f'M{a} 25V19.6Q{a+3} 16.4 {a+6} 19.6V25Z', '#3A332A') + ''.join(fil(f'M{a+b} 24.8V18.6', '#8C7F66', .5) for b in (1.6, 3, 4.4))
+    o += plat('M39 30V20Q44 14.6 49 20V30Z', '#2E2820')
+    for d, c, w in (('M43 8C40 15 35 17 33 22S30 28 26 31', r, 2.2), ('M46 8C50 15 54 17 55 22S59 28 63 31', r, 2.2), ('M42 8C36 13 29 14 27 19S21 26 15 31', q, 1.5), ('M47 8C55 13 61 14 62 19S69 26 74 31', q, 1.5), ('M44 8C41 14 39 20 38 31', q, 1.9), ('M45 8C49 14 50 21 51 31', q, 1.9), ('M34 19Q38 21 39 25M54 19Q51 22 50.5 26M28 18Q31 21 32 25M61 18Q58 21 57 25', q, .9)): o += fil(d, c, w)
+    o += pose('M40 13L42 2H47L49 13Q45 9.6 40 13Z', r) + pose('M16 5C14-3 26-8 34-5C42-10 56-9 60-4C70-6 78 0 74 6C70 11 61 9 56 7C50 10 40 10 34 7C27 11 18 10 16 5Z', '#3E7A3A')
+    f = 'M0 0C-2-1.4-2-4 0-5.6C2-4 2-1.4 0 0Z'
+    return o + ''.join(_g(pose(f, ('#5E9A55', '#7DB36A', '#4C8649')[i % 3]), 20 + (i * 37) % 52, 4.4 + (i * 7) % 4, .7, (i * 47) % 360) for i in range(26))

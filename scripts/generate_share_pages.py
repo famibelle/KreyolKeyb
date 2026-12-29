@@ -24,6 +24,9 @@ from generate_magazine_asset import COUVERTURES, RACINE, numeros
 SITE = 'https://famibelle.github.io/KreyolKeyb/'
 PAGES = RACINE / 'docs' / 'feuilleter'
 
+# Un titre réécrit à la demande de Medhi : « B1 » ne disait rien à qui reçoit le lien.
+TITRES = {'b1': 'Sauver la mangrove · magazine pour parler kréyòl, n° 1'}
+
 MODELE = '''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -78,7 +81,7 @@ def pages():
         quoi = f"{n['niveau']}, {serie}" if serie else 'spécial 31 décembre'
         largeur, hauteur = Image.open(COUVERTURES / f"klavye-kreyol-{n['id']}.jpg").size
         sortie[n['cle'] + '.html'] = MODELE.format(
-            titre=escape(f"{n['titre']} · magazine Klavyé Kréyòl {quoi}"),
+            titre=escape(TITRES.get(n['cle']) or f"{n['titre']} · magazine Klavyé Kréyòl {quoi}"),
             description=escape(description), alt=escape(alt), site=SITE,
             cle=n['cle'], dossier=n['id'], largeur=largeur, hauteur=hauteur)
     return sortie

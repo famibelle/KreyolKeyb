@@ -2305,11 +2305,25 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Yo ké pati bonnè.
 - [ ] Si pa té ni pon, an té ké
 
+**Page 16**
+
+- [ ] Si an té ni tan, an té ké ay
+- [ ] Rasin-la kenbé wòch-la.
+- [ ] Kouté sé zwazo-la.
+- [ ] Difé-la pa ka mò.
+- [ ] Nou pa ka obliyé zòt.
+
 **Page 17**
+
+- [ ] Si nou té koupé bwa-la, krab-la té ké pati.
+- [ ] Si pa té ni rasin, tè-la té ké pati.
+- [ ] Si ou té vini, an té ké kontan.
+
+**Page 19**
 
 - [ ] Si an té on zwazo…
 
-**Page 18**
+**Page 20**
 
 - [ ] Ou ni rézon, mé fò nou
 - [ ] Ou ni rézon, mé fò nou pwotéjé mangwòv-la.
@@ -2504,6 +2518,10 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Nou enmé yo davwa yo ka fè moun ri.
 - [ ] An té las. Poutan, an maché jis la.
 - [ ] I ja ta, alò an ka rantré.
+- [ ] Sé van-la ki menné-y ?
+- [ ] Sé fwèt-la ki ka palé.
+- [ ] Sé mas-la ki ka fè timoun pè.
+- [ ] Sé zansèt an nou nou ka sonjé.
 
 **Page 3**
 
@@ -2572,7 +2590,6 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] nou ka tann yo.
 - [ ] Sé dèmen
 - [ ] Dapré mwen, sé
-- [ ] Sé van-la ki menné-y ?
 - [ ] Dapré mwen, sé…
 
 **Page 8**
@@ -2626,17 +2643,11 @@ Fichier produit par `python3 magazine/a_relire.py`.
 
 - [ ] sé ti-poul-la
 
-**Page 18**
-
-- [ ] Sé fwèt-la ki ka palé.
-- [ ] Sé mas-la ki ka fè timoun pè.
-- [ ] Sé zansèt an nou nou ka sonjé.
-
-**Page 20**
+**Page 19**
 
 - [ ] Sé on krab !
 
-**Page 21**
+**Page 20**
 
 - [ ] Ès fò péyé pou vwè défilé-la ?
 - [ ] Ès timoun pé dansé tout lannuit ?
@@ -2645,7 +2656,7 @@ Fichier produit par `python3 magazine/a_relire.py`.
 - [ ] Ès timoun konnèt istwa-lasa ?
 - [ ] Ès fò aprann kréyòl lékòl ?
 
-**Page 22**
+**Page 21**
 
 - [ ] Ou pito plim oben tanbou ?
 - [ ] Mwen, sé tanbou-la an enmé !

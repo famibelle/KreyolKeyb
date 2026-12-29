@@ -561,3 +561,20 @@ Dates vérifiées les 26 et 27 décembre 2026, sur les sites des villes quand il
 | Juin | Saint-Jean : bûcher de Baie-Mahault, flambeaux et régates du Moule (19 au 21 juin 2026) | sites des communes |
 | Juin | Port-Louis, fête dès le 26 juin 2026 ; Saint-François, Rendez-vous aux jardins, 6 juin 2026 ; Deshaies, saint Pierre et saint Paul | sites des communes |
 | Juin | Saison des cyclones, du 1er juin au 30 novembre | Météo-France |
+
+## B1, numéro 1 : les deux pages ajoutées le 29 décembre 2026
+
+Lu dans des résultats de recherche, pas sur les pages elles-mêmes : à relire à la source avant une impression en nombre.
+
+**Page 16, les lieux spirituels.**
+- **L'ancienne prison de Petit-Canal** : construite au XIXe siècle, désaffectée, à restaurer (rci.fm/node/5350897, Loto du patrimoine 2025 ; monumentum.fr, PA00105886) ; ruines prises dans les racines d'un figuier maudit (routard.com, « Petit-Canal » ; waymarking.com, WM11PP0). Aucune source ne dit qui y était enfermé : la page n'en dit rien.
+- **L'îlet Macou, écarté** : déjà dans le spécial du 31 décembre.
+- **Grand Cul-de-Sac Marin** : aucun fait daté. La fiche de Medhi en fait un passage entre vivants et ancêtres ; retrouvé nulle part ailleurs, non imprimé.
+- **Petit-Canal, les marches des esclaves, la flamme à l'esclave inconnu** : mmoe.llc.ed.ac.uk, fiche 618 ; routard.com. Le nombre de marches ne vient que d'un guide : non imprimé.
+- **Cimetière de Morne-à-l'Eau** : carreaux noirs et blancs, bougies à la Toussaint (lonelyplanet.fr, « Morne-à-l'Eau » ; pariszigzag.fr). Le classement et l'origine du damier ne sont pas confirmés : non imprimés.
+
+**Page 17, le palétuvier rouge, *Rhizophora mangle*.**
+- **Écorce riche en tanin, tannage des peaux, teinture des filets ; nom « mangle rouge »** : plantuse.plantnet.org, « Rhizophora mangle (Rollet, Antilles) » ; techno-science.net. **Bois de chauffage** : techno-science.net ; guadeloupe-portcaraibes.com (Cáyoli).
+- **Charbon de palétuvier gris** : Marga Anzala, « Zyé a Mangrov'la », cité au mot près. **Le bois pris dans la mangrove** : André Alidor, cité au mot près.
+- **La mangrove, refuge de marrons** : arbredelannee.com (« Le palétuvier de Jarry ») et un ouvrage de l'IRD sur les mangroves en général. Aucun historien trouvé pour la Guadeloupe, d'où « on raconte que ».
+- Les usages médicinaux trouvés ne sont pas imprimés.
