@@ -20,3 +20,7 @@ Note the three palettes are deliberately distinct and must not be mixed inside o
 ## Newsletter (`newsletter/`)
 
 `newsletter/index.html` is the archive, newest edition first; each edition is `newsletter/AAAA-MM.html`, in French only, with its share image `newsletter/AAAA-MM/partage.png` rendered from the `partage.html` next to it. Editions reference the existing captures through `../Screenshots/` rather than copying them. The `substack` skill (`.claude/skills/substack/`) writes both the Substack post and the site edition; the footer links the archive as « Newsletters ».
+
+## Press releases (`presse/`)
+
+`presse/index.html` is the archive, newest first, on the newsletter template. Each release is `presse/AAAA-MM-<sujet>.html` plus `presse/AAAA-MM-<sujet>-mail.html`, the version the owner copies into a mail (inline styles, absolute URLs, `noindex`, subject and body copy buttons, sharing `newsletter/copier-mail.js`). Images and `partage.html`/`partage.png` go in the folder of the same name. To add one, copy the previous release's two pages, prepend a `<li class="edition">` to the archive and update the « Dernier communiqué » link in `presskit.md`. Never leave a placeholder such as `[TÉLÉPHONE]` in the mail version: it is sent as is.

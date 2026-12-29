@@ -14,6 +14,7 @@ lang: fr
     <div class="menu-panel">
       <a href="corpus.html">Le corpus en chiffres</a>
       <a href="presskit.html" aria-current="page">Dossier de presse</a>
+      <a href="presse/">Communiqués de presse</a>
       <a href="partenaires.html">Partenariats institutionnels</a>
       <a href="notes_techniques.html">Notes techniques</a>
       <a href="https://github.com/famibelle/KreyolKeyb">Code source</a>
@@ -58,6 +59,10 @@ lang: fr
 # Dossier de presse : Klavyé Kréyòl Karukera
 
 *Dernière mise à jour : 30 septembre 2026*
+
+**Dernier communiqué, 29 décembre 2026** : [un magazine gratuit pour apprendre
+le kréyòl guadeloupéen](presse/2026-12-magazines.html).
+[Tous les communiqués de presse](presse/)
 
 ## En une phrase
 
@@ -619,6 +624,7 @@ fetch('stats/downloads.json').then(function(r){ return r.json(); }).then(functio
       <strong>Le projet</strong>
       <a href="corpus.html">Le corpus en chiffres</a>
       <a href="presskit.html" aria-current="page">Dossier de presse</a>
+      <a href="presse/">Communiqués de presse</a>
       <a href="partenaires.html">Partenariats institutionnels</a>
       <a href="notes_techniques.html">Notes techniques</a>
       <a href="ergotherapie.html">Fiche ergothérapie</a>

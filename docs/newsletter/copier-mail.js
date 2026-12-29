@@ -58,7 +58,7 @@
         copiee = false;
       }
       if (copiee) {
-        dire('✓ Copié : collez dans Gmail (Ctrl+V)', true);
+        dire('✓ Copié : collez dans votre message (Ctrl+V)', true);
         return;
       }
     }
@@ -69,7 +69,7 @@
         'text/plain': new Blob([lettre.innerText || lettre.textContent], { type: 'text/plain' })
       };
       navigator.clipboard.write([new ClipboardItem(morceaux)]).then(
-        function () { dire('✓ Copié : collez dans Gmail (Ctrl+V)', true); },
+        function () { dire('✓ Copié : collez dans votre message (Ctrl+V)', true); },
         function () { dire('Copie refusée : faites Ctrl+C', false); }
       );
       return;

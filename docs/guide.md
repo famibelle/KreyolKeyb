@@ -14,6 +14,7 @@ lang: fr
     <div class="menu-panel">
       <a href="corpus.html">Le corpus en chiffres</a>
       <a href="presskit.html">Dossier de presse</a>
+      <a href="presse/">Communiqués de presse</a>
       <a href="partenaires.html">Partenariats institutionnels</a>
       <a href="notes_techniques.html">Notes techniques</a>
       <a href="https://github.com/famibelle/KreyolKeyb">Code source</a>
@@ -440,6 +441,7 @@ Une question qui n'est pas couverte ici ? Écrivez à
       <strong>Le projet</strong>
       <a href="corpus.html">Le corpus en chiffres</a>
       <a href="presskit.html">Dossier de presse</a>
+      <a href="presse/">Communiqués de presse</a>
       <a href="partenaires.html">Partenariats institutionnels</a>
       <a href="notes_techniques.html">Notes techniques</a>
       <a href="ergotherapie.html">Fiche ergothérapie</a>
