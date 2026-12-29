@@ -5,7 +5,7 @@ description: Créer, modifier ou publier un numéro du magazine Klavyé Kréyòl
 
 # Le magazine Klavyé Kréyòl
 
-Trois séries mensuelles, gratuites, de 18 à 22 pages A4 (numéros de janvier 2027 : 20 pour l'A1, 22 pour l'A2 et le B1) : `a1-n01` (débuter), `a2-n01` (avancer), `b1-n01` (discuter). Un numéro est un dossier `magazine/<numéro>/` dont `construire.py` écrit toutes les pages. Le n° 1 de chaque série est le modèle : l'ouvrir et regarder son PDF avant d'écrire.
+Trois séries mensuelles, gratuites, de 18 à 22 pages A4 (numéros de janvier 2027 : 20 pour l'A1, 22 pour l'A2 et le B1 ; B1 n° 1 : 20) : `a1-n01` (débuter), `a2-n01` (avancer), `b1-n01` (discuter). Un numéro est un dossier `magazine/<numéro>/` dont `construire.py` écrit toutes les pages. Le n° 1 de chaque série est le modèle : l'ouvrir et regarder son PDF avant d'écrire.
 
 Le magazine est en français ; le kréyòl est ce qu'on apprend. Lire `docs/CLAUDE.md` avant de toucher au site.
 
@@ -192,6 +192,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | « Mémoire du pays » et « Le saviez-vous ? » dans les trois séries, à partir de janvier 2027, et dans le spécial du 31 décembre | `memoire.py`, § 2 |
 | La dernière page du spécial des vœux comme celle des autres numéros | `promo()` aussi dans un hors-série, avec des messages d'exemple dans le téléphone ; mentions légales en bas (`plus=`), et `dos` = numéro de la dernière page dans `ecrire()` |
 | « Lieux spirituels » et « Mémoire du pays » dans le B1 n° 1 aussi, comme dans le spécial du 31 décembre | Pages 16 et 17 de `b1-n01`, qui passe à 20 pages ; les lieux et la plante suivent le thème du numéro |
+| Une description que sa maman comprend | Dire ce qu'on y trouve et qu'on apprend le kréyòl, sans « Pour discuter » ni « B1 » ; le titre partagé se réécrit dans `TITRES` de `generate_share_pages.py` |
 | L'îlet Macou « a déjà été utilisé » | Un lieu ne sert qu'une fois dans « Lieux spirituels » : chercher son nom dans tous les `construire.py`, spéciaux compris, avant de le proposer |
 | « Grand-mère » s'écrit « gran manman » | En deux mots partout, ni « grann » ni « granmanman » |
 | Un édito dans chaque numéro, plus tard écrit par un invité | `editos.py` : texte de 50 mots environ, nom et qualité ; `edito('a1-n08')` page 2, sous le grand titre, à la place de l'introduction, et le sommaire en `'somed'`. Demander à Medhi qui est l'invité du numéro ; l'invité approuve son texte avant la mise en ligne ; ne jamais signer de son nom un texte qu'il n'a pas relu |
