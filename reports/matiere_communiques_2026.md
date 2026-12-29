@@ -23,6 +23,12 @@
 
 Le communiqué des magazines (29 décembre) est déjà écrit.
 
+Les sept premiers sont rédigés dans `docs/presse/`. Celui de Chalviraj attend l'accord de son auteur.
+
+## Passages à la télévision et dans la presse
+
+Canal 10 (juillet), Guadeloupe la 1ère (journal du 28 juillet, article du 30), France-Antilles Guadeloupe (4 août). Ils sont listés au bas de `docs/presse/index.html`. Tout autre passage est à ajouter.
+
 ## Vrais communiqués à venir, à la sortie sur le Play Store
 
 | Sujet | Faits | Sources |
