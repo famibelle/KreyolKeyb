@@ -198,6 +198,7 @@ Contrôlés : débordements, EPUB, nombre de pages, codes à scanner, pages chan
 | L'îlet Macou « a déjà été utilisé » | Un lieu ne sert qu'une fois dans « Lieux spirituels » : chercher son nom dans tous les `construire.py`, spéciaux compris, avant de le proposer |
 | « Grand-mère » s'écrit « gran manman » | En deux mots partout, ni « grann » ni « granmanman » |
 | Un édito dans chaque numéro, plus tard écrit par un invité | `editos.py` : texte de 50 mots environ, nom et qualité ; `edito('a1-n08')` page 2, sous le grand titre, à la place de l'introduction, et le sommaire en `'somed'`. Demander à Medhi qui est l'invité du numéro ; l'invité approuve son texte avant la mise en ligne ; ne jamais signer de son nom un texte qu'il n'a pas relu |
+| L'édito de Tom Reuge (spécial du 31 décembre) reste en kréyòl, « pas besoin de version française » | Un édito d'invité écrit en kréyòl s'imprime tel quel, sans traduction ; Tom Reuge a donné son accord (30 décembre 2026) |
 | « Vou menm osi », jamais « ou menm osi » | Pour rendre un vœu ou un compliment, la forme pleine : `vou menm` (quatre fois dans le corpus, contre une) |
 
 Une nouvelle décision s'ajoute à ce tableau, le jour même.
